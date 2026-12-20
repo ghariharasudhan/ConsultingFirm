@@ -1,0 +1,732 @@
+[
+  {
+    "slug": "nbfc-registration",
+    "service": "NBFC Registration",
+    "category": "Regulatory",
+    "whatisit": "Obtaining a Certificate of Registration from the Reserve Bank of India (under Section 45-IA of the RBI Act, 1934) to operate as a Non-Banking Financial Company - a company whose principal business is financial activity (lending, investments, leasing, hire-purchase, etc.) but which is not a bank. Financial assets must be more than 50% of total assets and financial income more than 50% of gross income.",
+    "eligibility": [
+      "Registered as a private or public limited company under the Companies Act, 2013",
+      "Minimum Net Owned Fund (NOF) of INR 2 crore (INR 5 crore for NBFC-MFI; higher for specific categories)",
+      "Directors/promoters must satisfy the RBI 'fit and proper' criteria (clean credit and criminal record, financial-sector experience)",
+      "Cannot carry on agriculture, industrial activity, or purchase/sale of goods/immovable property as principal business"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA and AoA",
+      "Net worth certificates of directors, shareholders and the company",
+      "Qualification, experience and business profile of proposed directors; credit reports (CIBIL)",
+      "KYC/PAN/GST of the company; audited balance sheets for the last 3 years (or since incorporation)",
+      "Banker's report confirming no lien on the fixed deposit of NOF (INR 2 crore)",
+      "Board resolution for NBFC registration; 5-year business plan with loan model, risk policy, fair practice code and financial projections",
+      "IT policy and related-party disclosures"
+    ],
+    "process": [
+      "Incorporate a private/public limited company with a financial-services object clause",
+      "Raise and park the minimum NOF (INR 2 crore) as a fixed deposit with a bank",
+      "Prepare the 5-year business plan, policies and directors' KYC/credit documents",
+      "File the online application on the RBI COSMOS portal and note the CARN (application reference number)",
+      "Submit the signed hard-copy application with documents to the RBI regional office",
+      "RBI regional office verifies documents and forwards to the central office",
+      "RBI conducts due diligence and, if Section 45-IA conditions are met, grants the Certificate of Registration",
+      "Commence operations (the NBFC generally must begin within 6 months of the CoR)"
+    ],
+    "timeline": "Roughly 3-6 months (often longer)",
+    "fees": "Government/RBI processing costs plus professional fees; NOF of INR 2 crore must be maintained",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (RBI Act, 1934)",
+      "Categories: NBFC-ICC (investment & credit), NBFC-MFI, NBFC-Factor, IFC, IDF, NBFC-P2P, NBFC-AA, CIC, etc.; layered regulation (Base/Middle/Upper/Top) under the SBR framework",
+      "Operating without a CoR, or accepting deposits without authorisation, attracts fines and imprisonment; buying a ready NBFC is an alternative route"
+    ]
+  },
+  {
+    "slug": "takeover-of-nbfc",
+    "service": "Takeover of NBFC",
+    "category": "Regulatory",
+    "whatisit": "Acquisition of control (ownership and/or management) of an existing RBI-registered NBFC. Any change in control, or a change in shareholding of 26% or more, or a change of more than 30% of directors (other than independent directors), requires prior written approval of the RBI, followed by a 30-day public notice.",
+    "eligibility": [
+      "Acquirer may be another NBFC, a bank/financial institution, or an individual/entity (including NRIs and foreign entities) - subject to RBI approval",
+      "Acquirer and proposed directors must pass the RBI 'fit and proper' test",
+      "The target NBFC must be compliant with capital adequacy, asset classification and reporting norms"
+    ],
+    "documents": [
+      "Prior-approval application to the RBI in the prescribed format",
+      "Detailed business plan and financial projections for the acquired NBFC",
+      "Audited financial statements of the acquirer and the target NBFC for the last 3 years",
+      "Details of the acquirer's organisation, management team and key persons; source-of-funds declaration",
+      "'Fit and proper' declarations and KYC of proposed shareholders/directors",
+      "Share purchase agreement, board and shareholder resolutions",
+      "Copies of regulatory clearances/licences held by both entities"
+    ],
+    "process": [
+      "Conduct due diligence on the target NBFC's financial, operational and legal/compliance status",
+      "Value the target NBFC and negotiate the price, payment structure and conditions with the existing owners",
+      "File the prior-approval application with the RBI with the business plan, 'fit and proper' declarations and source-of-funds details",
+      "RBI examines and grants prior approval",
+      "Give a public notice in two newspapers (one vernacular) at least 30 days before effecting the change of control",
+      "Execute the share transfer, reconstitute the board, and integrate operations, systems and staff",
+      "File the post-transaction intimation with the RBI"
+    ],
+    "timeline": "Several months (RBI approval + notice period + closing)",
+    "fees": "Deal value + legal/advisory fees",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India",
+      "Effecting a change of control without prior RBI approval can lead to cancellation of the CoR, supersession of the board and appointment of an administrator",
+      "RBI has tightened 'fit and proper' scrutiny and reporting for NBFC takeovers"
+    ]
+  },
+  {
+    "slug": "nbfc-compliance",
+    "service": "NBFC Annual Compliance",
+    "category": "Regulatory",
+    "whatisit": "The ongoing regulatory reporting, auditing and prudential compliance an RBI-registered NBFC must maintain - monthly, quarterly and annual returns to the RBI, capital adequacy (CRAR), asset classification and provisioning, statutory auditor certification (SAC), KYC/AML, fair practice code, and board-approved policies - alongside Companies Act and income-tax compliance.",
+    "eligibility": [
+      "Every RBI-registered NBFC (deposit-taking and non-deposit-taking), with the intensity of compliance depending on its layer under the Scale-Based Regulation framework"
+    ],
+    "documents": [
+      "Certificate of Registration and constitutional documents",
+      "Audited financial statements and the Statutory Auditor's Certificate (SAC)",
+      "Board-approved policies - fair practice code, KYC/AML, credit/risk, IT, outsourcing, interest-rate, grievance redressal",
+      "Returns data - NBS/DNBS returns, CRAR computation, asset classification, exposure and liquidity statements",
+      "DIR-3 KYC, ROC filings, income-tax returns and GST filings"
+    ],
+    "process": [
+      "Maintain books, prudential ratios and board-approved policies through the year",
+      "File the periodic RBI returns on the COSMOS/DNBS portal (monthly, quarterly, annual as applicable)",
+      "Obtain and submit the Statutory Auditor's Certificate confirming continuance of NBFC status and NOF, by the due date",
+      "Hold board and committee meetings; get accounts audited; adopt at the AGM",
+      "File Companies Act annual returns (AOC-4, MGT-7), income-tax return and GST returns",
+      "Respond to RBI inspections/queries and file event-based intimations (change in directors, address, control, etc.)"
+    ],
+    "timeline": "Recurring - RBI returns monthly/quarterly/annually; SAC within one month of the AGM (by 31 December)",
+    "fees": "Professional retainer/fee by NBFC size and layer",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India",
+      "Non-compliance can lead to monetary penalties and, for serious/repeated breaches, cancellation of the CoR",
+      "Deposit-taking NBFCs have additional depositor-protection and liquid-asset requirements"
+    ]
+  },
+  {
+    "slug": "nbfc-account-aggregator-license",
+    "service": "NBFC Account Aggregator License",
+    "category": "Regulatory",
+    "whatisit": "RBI registration as an NBFC-Account Aggregator - a consent-based financial data-sharing intermediary that retrieves and consolidates a customer's financial information from Financial Information Providers (banks, mutual funds, insurers) and shares it, with the customer's explicit consent, with Financial Information Users. The AA cannot see the data itself (end-to-end encryption) and cannot undertake any other business.",
+    "eligibility": [
+      "A company incorporated in India, applying for (or already holding) NBFC status specific to the AA function",
+      "Minimum Net Owned Fund of INR 2 crore",
+      "Board with financial-sector expertise; robust, secure, scalable technology platform hosted in India",
+      "Leverage (debt) not exceeding seven times NOF; cannot undertake lending or any other financial business"
+    ],
+    "documents": [
+      "Application form with MoA and AoA (AA object clause)",
+      "Proof of registered office; details of directors and key personnel",
+      "Audited financial statements and NOF certificate from a CA",
+      "Detailed business plan and financial projections",
+      "IT system architecture, data-security and encryption framework details",
+      "Draft agreements with Financial Information Providers (FIPs) and Financial Information Users (FIUs); grievance-redressal mechanism"
+    ],
+    "process": [
+      "Incorporate/structure the company and raise NOF of INR 2 crore",
+      "File the application with the RBI with the MoA/AoA, business plan, audited financials and IT/data-security details",
+      "RBI assesses eligibility, infrastructure and readiness and grants in-principle approval (valid 12 months)",
+      "During the in-principle period, build the technology platform, complete FIP/FIU agreements, meet reporting and data-security conditions and keep leverage <= 7x",
+      "RBI verifies compliance and grants the final NBFC-AA Certificate of Registration",
+      "Commence operations under the ReBIT technical standards and the Account Aggregator ecosystem"
+    ],
+    "timeline": "In-principle approval, then up to 12 months to final registration",
+    "fees": "RBI processing costs + professional fees; NOF of INR 2 crore",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (Master Direction - NBFC-Account Aggregator, 2016)",
+      "Data flows are encrypted end-to-end; only the FIU can decrypt - the AA is 'blind' to the data",
+      "AAs enable consent-based lending, wealth management and personal finance use cases"
+    ]
+  },
+  {
+    "slug": "funding-in-nbfc",
+    "service": "Funding in NBFC",
+    "category": "Regulatory",
+    "whatisit": "Advisory and arrangement support for raising capital and debt for an NBFC - equity infusion, private equity/venture capital, NCDs and bonds, bank term loans and working-capital lines, external commercial borrowings (ECB), securitisation/direct assignment, and co-lending arrangements - within RBI and FEMA norms. FDI up to 100% is allowed under the automatic route for NBFCs in the 18 permitted activities, subject to minimum capitalisation.",
+    "eligibility": [
+      "Any RBI-registered NBFC seeking growth capital or funding lines",
+      "For foreign equity: the NBFC's activity must be in the permitted list and minimum capitalisation norms must be met",
+      "For ECB: compliance with the RBI ECB framework (eligible borrowers/lenders, end-use, all-in-cost ceiling)"
+    ],
+    "documents": [
+      "Certificate of Registration and audited financials",
+      "Business plan, financial model and projections",
+      "Board and shareholder resolutions authorising the fundraise",
+      "For equity: valuation report, shareholders'/investment agreement, cap table",
+      "For debt/NCD: information memorandum, credit rating, debenture trust deed",
+      "For ECB/FDI: FC-GPR/ECB-2 filings, FIRC, and FEMA compliance documents"
+    ],
+    "process": [
+      "Assess funding need and the optimal mix - equity, NCD/bond, bank lines, ECB, securitisation, co-lending",
+      "Prepare the business plan, financial model and investor/lender information memorandum",
+      "Approach and negotiate with investors/lenders; obtain credit rating for debt instruments",
+      "Execute the transaction documents (SSA/SHA, debenture trust deed, loan agreement)",
+      "Complete regulatory filings - PAS-3 for share allotment, FC-GPR for FDI, ECB-2 for ECB, RBI reporting",
+      "Deploy the funds and maintain ongoing covenant and RBI compliance"
+    ],
+    "timeline": "Weeks to a few months depending on instrument and investor process",
+    "fees": "Advisory/arranger fees; instrument-specific costs (rating, trustee, legal)",
+    "otherdetails": [
+      "Regulators: RBI (NBFC and ECB framework) and, for foreign capital, FEMA/DPIIT",
+      "Adequate funding lets an NBFC scale its loan book, diversify products and improve resilience",
+      "Public deposits can be raised only by NBFCs specifically authorised to accept deposits"
+    ]
+  },
+  {
+    "slug": "apply-ffmc-license-online",
+    "service": "FFMC License (Full-Fledged Money Changer)",
+    "category": "Regulatory",
+    "whatisit": "A licence from the RBI (under Section 10 of FEMA, 1999) permitting a company to buy and sell foreign currency notes, coins and travellers' cheques from/to residents and non-residents - used mainly by travel/tourism businesses and forex operators. The licence is valid for a period and renewable, and franchisee (money-changing) arrangements can be set up under it.",
+    "eligibility": [
+      "A company registered under the Companies Act, 2013 with money-changing in its object clause",
+      "Minimum net owned funds - INR 25 lakh for a single-branch FFMC, INR 50 lakh for multiple branches",
+      "No adverse regulatory/enforcement findings; directors of good standing (fit and proper)"
+    ],
+    "documents": [
+      "Application form to the RBI",
+      "Certificate of Incorporation, MoA and AoA (with money-changing object)",
+      "Audited balance sheet and P&L for the last 3 years and a net-owned-funds certificate from a CA",
+      "Detailed business plan - proposed activities, locations, target market",
+      "Board resolution approving the money-changing business",
+      "Bankers' report; KYC and identity/address proof of directors; IEC (where relevant)"
+    ],
+    "process": [
+      "Ensure the company meets the NOF requirement and has money-changing in its objects",
+      "Submit the application with audited financials, NOF certificate, business plan and board resolution to the RBI regional office",
+      "RBI examines the application and may seek clarifications, and grants in-principle approval",
+      "Meet the in-principle conditions (premises, systems, compliance framework)",
+      "RBI grants the FFMC licence; commence operations and file the prescribed periodic returns (FLM returns)",
+      "Apply for renewal before expiry"
+    ],
+    "timeline": "Roughly 2-4 months",
+    "fees": "RBI processing costs + professional fees; NOF of INR 25/50 lakh to be maintained",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (FEMA, 1999)",
+      "Types: individual/single-branch and company/multi-branch; AD-II licences are a related category",
+      "Ongoing: AML/KYC, transaction reporting, and RBI inspections"
+    ]
+  },
+  {
+    "slug": "micro-finance-company-registration",
+    "service": "Microfinance Company Registration",
+    "category": "Regulatory",
+    "whatisit": "Setting up an entity to provide micro-credit and financial services to low-income and unbanked households and micro-entrepreneurs. The two routes are: an NBFC-MFI (for-profit, RBI-registered, Companies Act company with a specified minimum NOF and qualifying-asset criteria) or a Section 8 company (non-profit, MCA-registered, exempt from RBI registration if it stays within prescribed limits).",
+    "eligibility": [
+      "NBFC-MFI: private/public limited company; minimum Net Owned Fund of INR 5 crore (INR 2 crore for the North-East); qualifying assets and lending norms per the RBI Master Direction on microfinance loans; 'fit and proper' promoters",
+      "Section 8 company: non-profit object of promoting microfinance/charitable activity; no RBI registration needed within prescribed conditions"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA and AoA",
+      "DSC and DIN of directors; identity/address proof",
+      "Audited financials and NOF fixed-deposit proof (NBFC-MFI)",
+      "Detailed 5-year business plan, credit and risk policy, fair practice code",
+      "KYC and credit reports of directors/promoters",
+      "Board resolution for the NBFC/Section 8 application"
+    ],
+    "process": [
+      "Incorporate a private or public limited company (or a Section 8 company for the non-profit route) - DSC, DIN, RUN name approval, SPICe+",
+      "For NBFC-MFI: raise and deposit the minimum NOF (INR 5 crore / INR 2 crore NE) as a fixed deposit",
+      "Prepare the business plan, policies and directors' KYC/credit documents",
+      "For NBFC-MFI: file the online application on the RBI COSMOS portal, submit hard copies to the regional office, and undergo RBI due diligence and background checks",
+      "RBI issues the Certificate of Registration (NBFC-MFI); or the MCA issues the Section 8 licence for the non-profit route",
+      "Commence lending within the microfinance norms (household income limits, per-borrower indebtedness, no collateral, transparent pricing)"
+    ],
+    "timeline": "NBFC-MFI: about 4-8 months; Section 8 route: about 1-2 months",
+    "fees": "RBI/MCA costs + professional fees; NOF of INR 5 crore (INR 2 crore NE) for NBFC-MFI",
+    "otherdetails": [
+      "Regulators: RBI (NBFC-MFI) and MCA (Section 8)",
+      "RBI's 2022 microfinance framework applies uniform household-income and indebtedness limits across lenders",
+      "Section 8 route suits grant-funded, not-for-profit microfinance"
+    ]
+  },
+  {
+    "slug": "housing-finance-company-registration",
+    "service": "Housing Finance Company Registration",
+    "category": "Regulatory",
+    "whatisit": "Registration of a Housing Finance Company - an NBFC that principally finances the purchase, construction or improvement of residential property. Since 2019, HFCs are regulated by the RBI (with the National Housing Bank as the supervisor). An HFC must have at least 60% of net assets deployed in housing finance (with 50% towards individual housing loans) and meet minimum NOF requirements.",
+    "eligibility": [
+      "Company incorporated under the Companies Act, 2013",
+      "Minimum Net Owned Fund of INR 20 crore",
+      "At least 3 directors on the board with relevant financial-sector experience",
+      "Principal business of housing finance - 60% of net assets in housing finance, 50% in individual housing loans"
+    ],
+    "documents": [
+      "Application form (NHB-HFC-NDI/CoR format)",
+      "Certificate of Incorporation, MoA and AoA (housing-finance objects)",
+      "Board resolution approving the CoR application",
+      "Proof of paid-up equity capital and net owned funds",
+      "Audited financial statements for the last 3 years (if applicable)",
+      "Detailed project report / 5-year business plan with financial projections",
+      "'Fit and proper' declarations and KYC of directors/promoters"
+    ],
+    "process": [
+      "Incorporate the company with housing-finance objects and raise the minimum NOF (INR 20 crore)",
+      "Prepare the business plan, policies and directors' documents",
+      "File the CoR application with the RBI (routed via NHB) with the MoA/AoA, financials, board resolution and project report",
+      "The regulator scrutinises the application, promoters and business model and may seek clarifications",
+      "On satisfaction, the RBI/NHB grants the Certificate of Registration as an HFC",
+      "Commence housing-finance operations and file periodic returns; comply with prudential and liquidity norms"
+    ],
+    "timeline": "Roughly 4-8 months",
+    "fees": "Regulator processing costs + professional fees; NOF of INR 20 crore",
+    "otherdetails": [
+      "Regulator: RBI (supervised by the National Housing Bank)",
+      "Types: deposit-taking HFCs (NHB permission) and non-deposit-taking HFCs",
+      "Must maintain the housing-finance asset ratios, CRAR and provisioning norms"
+    ]
+  },
+  {
+    "slug": "prepaid-wallet-license",
+    "service": "Prepaid Wallet License (PPI Authorisation)",
+    "category": "Regulatory",
+    "whatisit": "RBI authorisation under the Payment and Settlement Systems Act, 2007 to issue Prepaid Payment Instruments - wallets/cards that store value paid for in advance and are used to buy goods/services or transfer funds. Types: closed system (issuer's own ecosystem, no RBI licence), semi-closed (network of merchants) and open system (bank-partnered, cash withdrawal allowed).",
+    "eligibility": [
+      "A company incorporated in India under the Companies Act, 2013 with PPI issuance in its MoA object clause",
+      "Minimum net worth of INR 15 crore at application, rising to INR 25 crore within 3 years of operations",
+      "At least 3 years of experience in the payments/financial-services business",
+      "Sound financial background and clean track record; non-bank issuers must maintain an escrow account with a scheduled commercial bank"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA and AoA, company PAN",
+      "Identity and address proof of directors and promoters",
+      "Audited financial statements for the last 3 years and a CA net-worth certificate",
+      "Detailed business plan with projections and target market",
+      "Technology infrastructure, encryption, cybersecurity and data-handling details",
+      "Escrow account arrangement/letter; KYC/AML policy; grievance-redressal mechanism"
+    ],
+    "process": [
+      "Incorporate/structure the company with the PPI object clause and net worth of INR 15 crore",
+      "Submit Form A to the RBI with the required documents and fee (under the Payment and Settlement Systems Regulations)",
+      "RBI evaluates net worth, promoter background, technology, security and escrow structure",
+      "RBI grants an in-principle approval (valid 6 months)",
+      "Complete the in-principle conditions and submit a satisfactory system audit report",
+      "RBI grants the final authorisation to operate as a PPI issuer (validity 5 years, renewable)"
+    ],
+    "timeline": "About 6-12 months to final authorisation",
+    "fees": "RBI processing costs + system-audit and professional fees; net worth of INR 15 crore (INR 25 crore within 3 years)",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (Master Directions on PPIs)",
+      "KYC tiers: small (minimum-KYC) wallet up to INR 10,000; full-KYC wallet up to INR 2 lakh with interoperability",
+      "Ongoing: interoperability, escrow daily settlement, annual system audit, AML/CFT"
+    ]
+  },
+  {
+    "slug": "peer-to-peer-lending-license",
+    "service": "Peer to Peer (P2P) Lending License",
+    "category": "Regulatory",
+    "whatisit": "RBI registration as an NBFC-P2P - an online platform that matches individual lenders with individual borrowers for direct, unsecured loans, without lending from its own book or taking deposits. Governed by the RBI's Master Directions - NBFC-P2P (2017, amended through 2024), which set lender/borrower exposure caps, escrow requirements and fiduciary duties.",
+    "eligibility": [
+      "A company incorporated in India under the Companies Act, 2013 with P2P lending facilitation in its MoA",
+      "Minimum Net Owned Fund of INR 2 crore (maintained at all times)",
+      "Promoters/directors pass the 'fit and proper' test (no criminal record, clean credit)",
+      "Board with finance, technology, risk and compliance expertise; secure, scalable digital platform hosted in India",
+      "Escrow arrangement with a bank-promoted trustee company; must only facilitate, not lend on its own account"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA and AoA, company PAN and TAN",
+      "Board resolution approving the NBFC-P2P application",
+      "Latest audited balance sheet, financial statements and a CA NOF certificate",
+      "KYC, qualifications, DIN, credit report and 'fit and proper' declaration for each director and KMP",
+      "Detailed business plan with projected financials",
+      "Credit policy and risk-management framework; escrow account structure and trustee agreement",
+      "Grievance-redressal mechanism; cybersecurity/IT framework policy per the RBI IT framework"
+    ],
+    "process": [
+      "Incorporate the company with a financial-services / P2P object clause",
+      "Infuse the minimum NOF of INR 2 crore and obtain a CA certificate",
+      "Register on the RBI COSMOS portal and submit the online application with all documents; note the application reference number",
+      "RBI scrutinises promoter background, director fitness, business-model viability and IT/data-security readiness",
+      "RBI issues an in-principle approval valid for 12 months",
+      "Once the platform is operational and compliant, RBI conducts a final inspection/compliance audit (escrow, data protection, workflows, bureau reporting)",
+      "RBI grants the Certificate of Registration under the NBFC-P2P category"
+    ],
+    "timeline": "In-principle approval, then up to 12 months to the CoR",
+    "fees": "RBI processing costs + professional fees; NOF of INR 2 crore",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (Master Directions - NBFC-P2P)",
+      "Caps (as amended): aggregate lender exposure across all P2P platforms INR 50 lakh (with a net-worth certificate above INR 10 lakh), per lender-borrower exposure INR 50,000, borrower cap INR 10 lakh; loan tenure up to 36 months",
+      "The platform must not provide credit enhancement or guarantees and must route all funds through escrow"
+    ]
+  },
+  {
+    "slug": "payment-bank-license",
+    "service": "Payment Bank License",
+    "category": "Regulatory",
+    "whatisit": "RBI authorisation under the Banking Regulation Act, 1949 to operate a Payments Bank - a differentiated bank that can accept demand deposits up to INR 2,00,000 per customer, issue debit/ATM cards, offer payments and remittances (UPI/IMPS/NEFT/RTGS) and distribute third-party products, but CANNOT lend or issue credit cards. Minimum paid-up equity capital is INR 100 crore.",
+    "eligibility": [
+      "A resident-controlled company incorporated in India; eligible promoters include telecom companies, prepaid instrument issuers, retail chains, corporate business correspondents, NBFCs and public-sector entities",
+      "Minimum paid-up equity capital of INR 100 crore (with prescribed promoter contribution and lock-in)",
+      "Promoters and directors satisfy the 'fit and proper' criteria; compliance with FDI and shareholding norms"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA, AoA, registered-office details",
+      "Board resolution approving the Payments Bank licence application",
+      "Names, addresses, PAN/Aadhaar, net-worth certificates and 'fit and proper' declarations of promoters",
+      "Shareholding pattern of the applicant and group entities; source-of-funds details",
+      "Proof of minimum paid-up equity capital of INR 100 crore; audited financials of the applicant and group for the last 5 years",
+      "Detailed 5-year business plan - market analysis, technology architecture, risk framework, products, financial-inclusion strategy, projected outlets, AML/KYC framework"
+    ],
+    "process": [
+      "Build the 5-year business plan, technology stack, risk/compliance framework and line up the INR 100 crore capital with lock-in commitments",
+      "File the licence application with the RBI Department of Regulation with the annexures on ownership, governance, financials and promoter track record",
+      "RBI scrutinises financial soundness, governance, promoter integrity and business-model viability ('fit and proper')",
+      "RBI issues a time-bound in-principle approval subject to conditions",
+      "Set up the bank - board with independent directors, KMPs (CEO/CRO/CCO/CTO/CISO/CFO), core banking, payments connectivity (NPCI/card networks), cybersecurity, BC/agent controls, and customer policies (KYC/AML, privacy, grievance redress)",
+      "RBI conducts pre-licensing inspection and system audit; on satisfactory compliance grants the banking licence to commence operations"
+    ],
+    "timeline": "Roughly 12-24 months from application to licence",
+    "fees": "Very substantial - INR 100 crore capital plus setup and advisory costs",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (Banking Regulation Act, 1949)",
+      "Examples: Airtel Payments Bank, Fino Payments Bank, India Post Payments Bank, Jio Payments Bank",
+      "Ongoing: strict per-customer deposit cap, CRR/SLR, KYC/AML, cybersecurity and customer-protection compliance"
+    ]
+  },
+  {
+    "slug": "payment-gateway-license",
+    "service": "Payment Gateway License (Payment Aggregator Authorisation)",
+    "category": "Regulatory",
+    "whatisit": "RBI authorisation to operate as a Payment Aggregator (PA) - an entity that onboards merchants and collects payments from customers on their behalf, pooling funds before settling to merchants - under the Payment and Settlement Systems Act, 2007 and the RBI PA/PG Guidelines (2020). Pure Payment Gateways (technology providers that do not handle funds) do not need a licence but must meet the security standards.",
+    "eligibility": [
+      "A company incorporated in India under the Companies Act, 2013 with the PA object in its MoA",
+      "Minimum net worth of INR 15 crore at application, rising to INR 25 crore by the end of the third financial year",
+      "Promoters/directors satisfy the 'fit and proper' criteria (no financial-crime conviction)",
+      "Interoperable, PCI-DSS-compliant technology; a system audit certificate from a CISA-qualified auditor"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA & AoA, company PAN, GST certificate",
+      "Udyam/MSME and Shop & Establishment registration (if applicable)",
+      "Audited financial statements (last 3 years or since incorporation) and CA net-worth certificates; ITRs and bank statements",
+      "Working-capital and 3-5 year projected financials; escrow account agreement with a scheduled commercial bank",
+      "Business continuity/disaster recovery plan; cybersecurity framework per RBI IT guidelines; risk-management and grievance-redressal policies",
+      "KYC of directors/KMPs; board resolution authorising the application; shareholding and beneficial-ownership disclosure",
+      "IT architecture and data-flow diagrams; merchant-onboarding and due-diligence policy; fraud-monitoring mechanism; PCI-DSS certification/roadmap; DSC of authorised signatories"
+    ],
+    "process": [
+      "Incorporate/structure the company with the PA object and net worth of INR 15 crore",
+      "Set up the escrow account, PCI-DSS-compliant infrastructure and risk/compliance policies",
+      "Get the system audit done by a CISA-qualified auditor",
+      "File the application with the RBI (COSMOS portal) with the audited financials, net-worth certificate, escrow agreement, IT/security documents and the system audit report",
+      "RBI evaluates net worth, promoter fitness, technology and merchant-onboarding controls and may seek clarifications",
+      "RBI grants authorisation to operate as a Payment Aggregator; maintain net worth of INR 25 crore by year 3 and file periodic returns"
+    ],
+    "timeline": "Roughly 6-12 months",
+    "fees": "RBI processing costs + system-audit and professional fees; net worth INR 15 crore (INR 25 crore by year 3)",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (Payment and Settlement Systems Act, 2007; PA/PG Guidelines, 2020)",
+      "Only PAs (which handle funds) need the licence; pure PGs (tech only) do not but must follow security norms",
+      "Ongoing: escrow settlement timelines, merchant due diligence, PCI-DSS, cybersecurity and grievance redressal"
+    ]
+  },
+  {
+    "slug": "mobile-wallet-license",
+    "service": "Mobile Wallet License (PPI)",
+    "category": "Regulatory",
+    "whatisit": "RBI authorisation to issue a mobile wallet (Prepaid Payment Instrument) under the Payment and Settlement Systems Act, 2007 and the Master Directions on PPIs (2021). Wallets are classified as small (minimum-KYC) or full-KYC, and semi-closed or open; open wallets (with cash withdrawal) require bank partnership. Authorisation is valid for 5 years.",
+    "eligibility": [
+      "A company incorporated in India under the Companies Act, 2013 (partnerships/LLPs/unincorporated bodies are not eligible)",
+      "Minimum net worth of INR 15 crore at application, rising to INR 25 crore within 3 years of operations",
+      "Secure, scalable digital infrastructure with encryption, tokenisation and RBI-compliant cybersecurity",
+      "Non-bank PPI issuers must maintain an escrow account with a scheduled commercial bank; statutory and internal auditors and annual system audits"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA and AoA",
+      "Net-worth certificate of the company; audited financials",
+      "Board resolution authorising the application; organisational structure and CVs of KMPs",
+      "Detailed business plan; escrow bank confirmation letter",
+      "List of group companies/subsidiaries and proposed partner merchants",
+      "Statutory auditor certificate; technology system architecture; user agreement and privacy policy"
+    ],
+    "process": [
+      "Prepare documents, business plan, compliance policies, IT/audit protocols and the escrow agreement",
+      "Register on the RBI COSMOS portal and create the company profile",
+      "Submit Form A (under the Payment and Settlement Systems Regulations, 2008) with the business plan and KYC/AML policy",
+      "RBI does initial scrutiny of net worth, promoter background, cybersecurity readiness, escrow structure and risk framework",
+      "RBI grants an in-principle approval valid 6 months, during which the applicant hires staff, builds infrastructure and completes compliance",
+      "On meeting the conditions, RBI issues the final authorisation to issue and manage PPIs (valid 5 years)"
+    ],
+    "timeline": "About 6-12 months to final authorisation",
+    "fees": "RBI processing costs + system-audit and professional fees; net worth INR 15 crore (INR 25 crore within 3 years)",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (Master Directions on PPIs)",
+      "KYC tiers: small wallet up to INR 10,000 (no cash-out, 24-month validity); full-KYC wallet up to INR 2 lakh with interoperability",
+      "Apply for renewal at least 3 months before expiry; report any control/ownership change to RBI in advance"
+    ]
+  },
+  {
+    "slug": "fdi-filing-with-rbi",
+    "service": "FDI Filing with RBI",
+    "category": "Regulatory",
+    "whatisit": "The mandatory, time-bound reporting to the RBI under FEMA, 1999 when an Indian company receives Foreign Direct Investment or when shares are transferred between residents and non-residents - primarily the Entity Master Form (EMF), the Advance Reporting Form/ARF, Form FC-GPR (share allotment), Form FC-TRS (share transfer) and the annual FLA return - filed on the FIRMS/SMF portal through an AD bank.",
+    "eligibility": [
+      "Any Indian company (or LLP/other entity) that receives FDI, issues equity/convertible instruments to non-residents, or is party to a resident-to-non-resident share transfer",
+      "Investment must be in a permitted sector, within the sectoral cap, and priced per FEMA pricing guidelines"
+    ],
+    "documents": [
+      "Entity Master Form details (registered on the FIRMS portal before receiving FDI)",
+      "Advance Reporting Form with the Foreign Inward Remittance Certificate (FIRC) and the remitting bank's KYC report; board resolution approving the investment",
+      "FC-GPR: Company Secretary certificate, CA / SEBI-registered merchant banker valuation certificate, board resolution, MoA/AoA, list of allottees - filed within 30 days of allotment",
+      "FC-TRS: share purchase agreement / gift deed, transferor/transferee consent, valuation certificate, CA certificate on pricing, FIRC and KYC report",
+      "FLA return: audited/provisional financials showing foreign assets and liabilities as at 31 March"
+    ],
+    "process": [
+      "Register the entity on the RBI FIRMS portal by filing the Entity Master Form (before any FDI is received)",
+      "On receipt of funds, file the Advance Reporting Form (ARF) with the FIRC and KYC report within 30 days",
+      "Allot shares within 60 days of receipt and file Form FC-GPR on the Single Master Form within 30 days of allotment, with the CS and valuation certificates",
+      "For a resident-non-resident share transfer, file Form FC-TRS within 60 days with the SPA, valuation and CA certificate",
+      "The AD bank verifies and forwards the forms to the RBI; obtain the acknowledgement / Unique Identification Number",
+      "File the annual FLA return by 15 July each year"
+    ],
+    "timeline": "EMF before FDI; ARF within 30 days of receipt; FC-GPR within 30 days of allotment; FC-TRS within 60 days; FLA by 15 July",
+    "fees": "Professional fee per filing; late submission fee (LSF) for delayed forms",
+    "otherdetails": [
+      "Regulators: RBI (FEMA) and DPIIT (FDI Policy)",
+      "Instruments treated as FDI: equity shares, CCPS, CCDs, share warrants (18-month), DPIIT-startup convertible notes; optionally/non-convertible debentures are debt, not FDI",
+      "Non-reporting attracts penalties and compounding under FEMA and can block future fundraising"
+    ]
+  },
+  {
+    "slug": "fla-return-filing",
+    "service": "FLA Return Filing (Foreign Liabilities and Assets)",
+    "category": "Regulatory",
+    "whatisit": "The mandatory annual return under FEMA, 1999 filed with the RBI on the FLAIR portal by every Indian entity that has received FDI, made overseas direct investment (ODI), or has outstanding external borrowings as at 31 March - reporting foreign equity, foreign assets, foreign loans and other cross-border positions so the RBI can monitor India's external-sector exposure.",
+    "eligibility": [
+      "Indian companies with any foreign equity participation (past or present) as at 31 March",
+      "Companies with JVs / wholly-owned subsidiaries abroad; NBFCs/financial institutions with foreign equity or external borrowings",
+      "Companies with External Commercial Borrowings; LLPs, partnership firms, AIFs and SEBI-registered entities with foreign investment",
+      "Not required if the entity has no outstanding foreign assets or liabilities as at 31 March (e.g. FDI fully divested before year-end)"
+    ],
+    "documents": [
+      "Audited financial statements as at 31 March (or provisional, to be revised once audited)",
+      "Details of foreign equity holders and shareholding pattern",
+      "Details of overseas investments (JV/WOS), foreign assets and immovable property abroad",
+      "Details of external borrowings / ECBs and other foreign liabilities",
+      "FLAIR portal login credentials / entity registration"
+    ],
+    "process": [
+      "Register the entity on the RBI FLAIR portal (first-time filers)",
+      "Compile foreign liabilities (FDI, loans, borrowings) and foreign assets (ODI, JV/WOS, property) as at 31 March",
+      "Fill the FLA return in the FLAIR system using audited figures (or provisional, then revise by end-September)",
+      "Submit electronically and download the acknowledgement",
+      "File a revised return once audited accounts are finalised, if provisional data was used"
+    ],
+    "timeline": "By 15 July each year for the previous financial year (revised return by 30 September if provisional data was used)",
+    "fees": "No government fee; professional fee for preparation; Late Submission Fee INR 7,500 per late return plus FEMA penalties for continued default",
+    "otherdetails": [
+      "Regulator: Reserve Bank of India (FEMA, 1999)",
+      "Penalties: up to 300% of the amount for quantifiable contravention, up to INR 2,00,000 for non-quantifiable, INR 5,000/day for a continuing default; compounding available",
+      "Separate from, and in addition to, FC-GPR/FC-TRS reporting"
+    ]
+  },
+  {
+    "slug": "insurance-company-license",
+    "service": "Insurance Company License",
+    "category": "Regulatory",
+    "whatisit": "Registration with the Insurance Regulatory and Development Authority of India (IRDAI) to carry on insurance business - life, general, health or reinsurance - under the Insurance Act, 1938 and IRDAI (Registration of Indian Insurance Companies) Regulations. The applicant must be a public limited company with a minimum paid-up capital of INR 100 crore (INR 200 crore for a reinsurer).",
+    "eligibility": [
+      "A public limited company incorporated under the Companies Act (name to include 'Insurance Company')",
+      "Minimum paid-up equity capital of INR 100 crore (life/general/health) or INR 200 crore (reinsurance)",
+      "No insurance-licence application rejected in the previous 5 years",
+      "Promoters and directors meet IRDAI 'fit and proper' criteria; foreign investment within the sectoral cap"
+    ],
+    "documents": [
+      "Form IRDA/R1 (requisition for registration) with directors' and KMP details",
+      "Certified MoA and AoA (with insurance objects)",
+      "Proof of paid-up capital (INR 100 crore / INR 200 crore)",
+      "'Fit and proper' certifications for promoters and directors",
+      "Details of infrastructure, IT systems, actuarial and accounting capability",
+      "Form IRDA/R2 with product details, organisational structure and 5-year business plan (after in-principle approval)"
+    ],
+    "process": [
+      "Incorporate a public limited company with insurance objects and raise the minimum paid-up capital",
+      "Submit Form IRDA/R1 (digitally signed with DSC) with the MoA/AoA, capital proof, director details and 'fit and proper' certifications",
+      "IRDAI reviews and, if satisfied, grants in-principle approval to proceed",
+      "Submit Form IRDA/R2 with product details, actuarial/accounting capability and organisational structure",
+      "IRDAI assesses eligibility, management and financial soundness, and whether registration serves the public interest",
+      "IRDAI issues the Certificate of Registration in Form IRDA/R3; commence business within 12 months and renew the registration annually (apply by 31 December)"
+    ],
+    "timeline": "Roughly 12-24 months",
+    "fees": "Very substantial - INR 100/200 crore capital plus application and advisory costs; annual renewal fee",
+    "otherdetails": [
+      "Regulator: IRDAI (Insurance Act, 1938)",
+      "Registration lapses if business does not commence within 12 months (extendable up to 12 months for genuine reasons)",
+      "Ongoing: solvency margin, product filing, public-disclosure, IRDAI inspections and policyholder-protection compliance"
+    ]
+  },
+  {
+    "slug": "insurance-web-aggregator-license",
+    "service": "Insurance Web Aggregator License",
+    "category": "Regulatory",
+    "whatisit": "IRDAI registration to operate a website/app that displays and compares insurance products of multiple insurers and facilitates their online sale, under the IRDAI (Insurance Web Aggregators) Regulations. Registration is granted in Form E and is valid for 3 years, renewable.",
+    "eligibility": [
+      "A private limited company or LLP registered in India (with insurance web-aggregation objects)",
+      "Minimum net worth of INR 25 lakh",
+      "Directors/KMPs meet the IRDAI 'fit and proper' criteria; a qualified and trained Principal Officer",
+      "Compliant website and IT infrastructure"
+    ],
+    "documents": [
+      "Certificate of Incorporation, MoA & AoA (or LLP agreement); company PAN (attested)",
+      "Details and identity proof of directors/partners",
+      "Net-worth certificate from a CA (>= INR 25 lakh); shareholding pattern; audited financials for the last 3 years (or latest for a new company)",
+      "Detailed business plan; IT infrastructure details; organisational chart",
+      "Website preview, hosting details and content-responsibility details",
+      "Form A application and non-refundable fee"
+    ],
+    "process": [
+      "Incorporate a private limited company or LLP with web-aggregation objects and net worth of INR 25 lakh",
+      "Appoint a qualified Principal Officer (insurance training/exam) and build a compliant website and IT setup",
+      "File Form A with the IRDAI with the incorporation certificate, PAN, business plan, net-worth certificate and website details, and pay the non-refundable fee of INR 10,000 + taxes",
+      "IRDAI reviews the application in the interest of consumers and may seek clarifications",
+      "IRDAI grants the Insurance Web Aggregator licence in Form E (valid 3 years)",
+      "Apply for renewal in Form F at least 30 days before expiry with the renewal fee of INR 25,000 + taxes"
+    ],
+    "timeline": "Roughly 2-4 months",
+    "fees": "Application fee INR 10,000 + taxes; renewal fee INR 25,000 + taxes; professional fee; net worth INR 25 lakh",
+    "otherdetails": [
+      "Regulator: IRDAI",
+      "Web aggregators earn a capped commission/fee on policies sold through the platform",
+      "Ongoing: lead-management and outsourcing norms, telemarketing rules, and IRDAI reporting"
+    ]
+  },
+  {
+    "slug": "insurance-broker-license",
+    "service": "Insurance Broker License",
+    "category": "Regulatory",
+    "whatisit": "IRDAI registration to act as an insurance broker - an intermediary that represents the client (not a single insurer), advises on risk and cover, places business with multiple insurers, and assists with claims - under the IRDAI (Insurance Brokers) Regulations. Categories: direct broker, reinsurance broker and composite broker. Registration is issued in Form J (Certificate of Registration).",
+    "eligibility": [
+      "Entity: a company under the Companies Act, 2013, a co-operative society, or an LLP (not a foreign LLP or non-resident company); individuals as approved",
+      "Minimum net worth / capital: direct broker INR 75 lakh; reinsurance broker INR 4 crore; composite broker INR 5 crore (with a deposit of 10% of the minimum capital)",
+      "A qualified, trained Principal Officer and at least the prescribed number of qualified persons handling broking business",
+      "Directors/partners and Principal Officer meet the 'fit and proper' criteria"
+    ],
+    "documents": [
+      "Schedule I - Form B application stating the broker category (direct/reinsurance/composite)",
+      "MoA and AoA with insurance broking as a main object",
+      "Proof of payment of the applicable fee",
+      "'Fit and proper' declaration (Form G) for the Principal Officer and directors/partners",
+      "Details of owners, partners, sponsors and KMPs (no disqualifications)",
+      "List of qualified persons with their qualifications; current bank account details; balance sheet",
+      "Details of infrastructure, IT tools, office space and staff"
+    ],
+    "process": [
+      "Incorporate the eligible entity, meet the net-worth requirement and appoint a qualified Principal Officer",
+      "File Schedule I - Form B with the IRDAI specifying the broker category, with the documents and fee",
+      "IRDAI verifies the documents and may seek further details within 30 days",
+      "IRDAI grants in-principle approval",
+      "Pay the licence fee and complete the remaining compliance (deposit, professional indemnity insurance)",
+      "IRDAI issues the Certificate of Registration in Form J (valid 3 years, renewable)"
+    ],
+    "timeline": "Typically 3-6 months",
+    "fees": "Application and licence fees per category + professional fee; net worth INR 75 lakh / INR 4 crore / INR 5 crore by category, plus a deposit and professional indemnity cover",
+    "otherdetails": [
+      "Regulator: IRDAI",
+      "Brokers must hold professional indemnity insurance and cannot place more than a prescribed share of business with a single insurer",
+      "Ongoing: commission caps, capital adequacy, and IRDAI returns and inspections"
+    ]
+  },
+  {
+    "slug": "insurance-surveyors-and-loss-assessors-registration",
+    "service": "Insurance Surveyors and Loss Assessors Registration",
+    "category": "Regulatory",
+    "whatisit": "IRDAI registration (individual or corporate) as a Surveyor and Loss Assessor - a licensed professional who inspects, investigates and assesses losses and quantifies claims for general-insurance policies (fire, marine, motor, engineering, miscellaneous), acting as an independent intermediary between insurer and policyholder.",
+    "eligibility": [
+      "Individual: 21+ years; a relevant degree/diploma (e.g. engineering, or a Licentiate/Associateship/Fellowship of the Insurance Institute of India); membership of a recognised body (IIISLA/ICAI/ICSI/IIRM); at least 12 months of training in survey/loss assessment; pass the Surveyors' Examination of the Insurance Institute of India",
+      "Corporate: an LLP or company where the partners/directors are qualified surveyors and the firm has the required infrastructure",
+      "Categorisation by department (fire, marine, motor, etc.) and by claim value (Licentiate/Associate/Fellow)"
+    ],
+    "documents": [
+      "Identity proof - Aadhaar, passport or voter ID",
+      "Educational certificates and mark sheets; membership certificate of a recognised institute",
+      "Experience/training certificate for the 12-month practical training",
+      "Certificate of passing the Surveyor Examination of the Insurance Institute of India",
+      "Duly completed IRDAI application form; recent passport-size photographs",
+      "For corporate applicants: Certificate of Incorporation / LLP agreement, MoA/AoA and board resolution"
+    ],
+    "process": [
+      "Complete the eligibility requirements - degree/diploma, institute membership, 12-month training and the Surveyors' Examination",
+      "Gather identity, educational, training and examination certificates",
+      "File the application with the IRDAI (on the IRDAI/IIISLA portal) selecting the department(s) and category",
+      "IRDAI verifies qualifications, training and examination and may conduct an interview",
+      "IRDAI grants the Certificate of Registration (Surveyor and Loss Assessor licence), valid for the prescribed period and renewable",
+      "Renew on time and complete continuing-professional-development requirements"
+    ],
+    "timeline": "Driven by completion of training and the examination; registration in a few weeks to months thereafter",
+    "fees": "IRDAI application/registration fee + institute exam/training costs + professional fee",
+    "otherdetails": [
+      "Regulator: IRDAI (Insurance Act, 1938; IRDAI (Insurance Surveyors and Loss Assessors) Regulations)",
+      "IIISLA is the professional body for surveyors; a survey report is mandatory for general-insurance claims above a threshold",
+      "Categories restrict the claim value a surveyor can handle until upgraded"
+    ]
+  },
+  {
+    "slug": "insurance-marketing-firm-registration",
+    "service": "Insurance Marketing Firm Registration",
+    "category": "Regulatory",
+    "whatisit": "IRDAI registration as an Insurance Marketing Firm (IMF) - an entity licensed to solicit and procure insurance products of up to two life, two general and two health insurers within a defined area, and to distribute other financial products (mutual funds, pension products, etc.) through licensed personnel. Governed by the IRDAI (Registration of Insurance Marketing Firms) Regulations.",
+    "eligibility": [
+      "A private limited company (Companies Act, 2013), an LLP (LLP Act, 2008), a co-operative society, or another IRDAI-approved form",
+      "Minimum net worth of INR 10 lakh",
+      "A qualified Principal Officer with the prescribed insurance training and examination",
+      "Insurance Sales Persons (ISPs) and Financial Service Executives (FSEs) with the required qualifications"
+    ],
+    "documents": [
+      "Application form IRDA/IMF/REG/001, duly signed",
+      "Certificate of Incorporation / partnership deed / LLP agreement; MoA and AoA",
+      "Company PAN and GSTIN certificate; proof of registered-office address",
+      "PAN, identity and address proof of directors/partners",
+      "Principal Officer's educational and professional credentials and insurance training/examination certificates",
+      "Audited financial statements for the last 3 years; personnel details and IT infrastructure details"
+    ],
+    "process": [
+      "Incorporate the eligible entity with net worth of INR 10 lakh and obtain DSC for the authorised signatories",
+      "Appoint a qualified Principal Officer and engage qualified ISPs/FSEs",
+      "File the application form IRDA/IMF/REG/001 with the IRDAI with the incorporation documents, PAN/GST, Principal Officer credentials, financials and infrastructure details, and the fee",
+      "IRDAI reviews the application and may seek clarifications",
+      "IRDAI grants the IMF Certificate of Registration for the specified area and validity (3 years, renewable)",
+      "Commence solicitation within the tie-up limits (two insurers per line of business) and file IRDAI returns"
+    ],
+    "timeline": "Roughly 4-6 weeks",
+    "fees": "IRDAI application/registration fee + professional fee; net worth INR 10 lakh",
+    "otherdetails": [
+      "Regulator: IRDAI",
+      "An IMF operates within a defined geographical area and limited insurer tie-ups, distinguishing it from a broker",
+      "Ongoing: persistency and grievance norms, ISP/FSE training and IRDAI reporting"
+    ]
+  },
+  {
+    "slug": "insurance-self-network-platform-isnp",
+    "service": "Insurance Self Network Platform (ISNP)",
+    "category": "Regulatory",
+    "whatisit": "IRDAI permission for an insurer or insurance intermediary to set up its own e-commerce platform (website/app) to solicit, sell and service insurance online - covering proposal/quote, KYC, payment, policy issuance, endorsements and claims - under the IRDAI Guidelines on Insurance e-commerce. The ISNP applicant must already hold a valid IRDAI licence (insurer, agent, broker, web aggregator, IMF).",
+    "eligibility": [
+      "An IRDAI-registered insurer or insurance intermediary (broker, corporate agent, web aggregator, IMF)",
+      "A corporate body (for intermediaries) with the Certificate of Incorporation and governing documents",
+      "Adequate technology infrastructure, data-management systems and security controls",
+      "A designated nodal officer to manage ISNP operations"
+    ],
+    "documents": [
+      "ISNP application form (from the IRDAI website), duly signed",
+      "Copy of the current IRDAI licence appropriate to the intermediary type",
+      "Certificate of Incorporation and MoA/AoA (for corporate entities)",
+      "Audited financial statements and KYC of key management personnel (compliance documentation)",
+      "IT infrastructure details - servers, data-management systems, security measures",
+      "Nodal officer details and contact information"
+    ],
+    "process": [
+      "Ensure the entity holds a valid IRDAI licence (insurer/intermediary)",
+      "Build the e-commerce platform meeting IRDAI's technical and data-security requirements",
+      "Submit the ISNP application to the IRDAI with the licence copy, incorporation documents, IT details and nodal officer information",
+      "IRDAI reviews the application and infrastructure",
+      "IRDAI grants permission to operate the ISNP",
+      "Operate the platform for policy issuance, servicing and claims, and comply with periodic audits and reporting"
+    ],
+    "timeline": "Roughly 4-8 weeks",
+    "fees": "IRDAI processing costs + professional fee",
+    "otherdetails": [
+      "Regulator: IRDAI",
+      "An ISNP lets an intermediary transact the full policy lifecycle online rather than through paper/offline processes",
+      "Registered ISNPs can integrate with web-aggregator platforms for compare-and-buy journeys"
+    ]
+  }
+]

@@ -1,0 +1,720 @@
+[
+  {
+    "slug": "private-limited-company-registration",
+    "service": "Private Limited Company Registration",
+    "category": "Startup",
+    "whatisit": "The legal incorporation of a company under the Companies Act, 2013 as a separate legal entity distinct from its shareholders and directors (Section 2(68)). It restricts share transfer, caps members at 200, and bars any public invitation to subscribe to securities. Minimum 2 directors (one resident in India) and 2 shareholders; no mandatory minimum paid-up capital; name must end with 'Private Limited'. It is the structure most preferred by startups and growth businesses because it can raise equity/VC funding and offers limited liability and perpetual succession.",
+    "eligibility": [
+      "Minimum 2 directors and 2 shareholders (maximum 200 members); an individual can be both",
+      "At least one director must be resident in India (stayed >= 182 days in the previous FY)",
+      "No statutory minimum capital",
+      "Registered office address in India",
+      "NRIs / foreign nationals and foreign companies can be shareholders/directors (documents notarised & apostilled; FEMA compliance)"
+    ],
+    "documents": [
+      "PAN card of all Indian directors/shareholders (mandatory); passport for foreign nationals (mandatory)",
+      "Address proof of directors/shareholders - any one, not older than 2 months: Aadhaar, Voter ID, Driving Licence, Passport, bank statement, utility bill",
+      "Residential proof - bank statement with full address or rent agreement (not older than 2 months)",
+      "Recent passport-size colour photograph of every director/shareholder",
+      "Registered office proof - latest utility bill / property tax receipt (< 2 months), plus ownership deed or rent agreement",
+      "No Objection Certificate (NOC) from the owner of the registered-office premises",
+      "Digital Signature Certificate (DSC) for each proposed director/subscriber",
+      "Director Identification Number (DIN) - applied within SPICe+ if not already held",
+      "Memorandum of Association (MoA) and Articles of Association (AoA)",
+      "Form INC-9 (declaration by subscribers/first directors) and Form DIR-2 (consent to act as director)",
+      "Board resolution / name-authorisation resolution where a body corporate is a subscriber",
+      "For foreign nationals/NRIs: valid passport, notarised & apostilled address proof, photograph, email & mobile, India office proof"
+    ],
+    "process": [
+      "Obtain Digital Signature Certificate (DSC) for all proposed directors/subscribers (approx. 1-2 days)",
+      "Reserve the company name via SPICe+ Part A on the MCA portal (1-2 days); DIN is applied within SPICe+ Part B if not held",
+      "Draft the MoA and AoA defining objects and internal governance",
+      "File the integrated SPICe+ (INC-32) form with linked AGILE-PRO, INC-9 and DIR-2 - PAN, TAN, EPFO, ESIC, profession tax and bank account are applied for in the same form",
+      "Registrar of Companies (RoC) verifies the application and issues the Certificate of Incorporation with CIN, PAN and TAN (about day 7-15)",
+      "Post-incorporation: file INC-20A (commencement of business) after depositing subscription capital, appoint the first auditor, and start ROC compliance"
+    ],
+    "timeline": "7-10 working days typical (subject to MCA approval)",
+    "fees": "Kanakkupillai packages: Basic approx. INR 4,372, Essential approx. INR 6,022, Advance approx. INR 21,614 - plus GST and government fees / stamp duty",
+    "otherdetails": [
+      "Regulator: Ministry of Corporate Affairs (MCA) / Registrar of Companies",
+      "Benefits: limited liability, separate legal entity, perpetual succession, easier equity fundraising, higher credibility with banks/investors, FDI-friendly",
+      "Sub-types by member liability: company limited by shares (most common), company limited by guarantee, unlimited company",
+      "Ongoing compliance: board meetings, statutory registers, annual audit, AOC-4 and MGT-7/7A filing, DIR-3 KYC, income-tax return, DPT-3",
+      "OPC is an alternative for solo founders; LLP for those wanting lighter compliance",
+      "Common rejection causes: wrong/old address proof, name conflicting with an existing company or trademark, incomplete director KYC"
+    ]
+  },
+  {
+    "slug": "limited-liability-partnership",
+    "service": "LLP Registration Online",
+    "category": "Startup",
+    "whatisit": "Incorporation of a Limited Liability Partnership under the LLP Act, 2008 (administered by MCA on the V3 portal). An LLP is a separate legal entity with perpetual succession that blends partnership flexibility with company-style limited liability - each partner's liability is limited to their agreed capital contribution (Sections 3, 26-27). It must have at least 2 designated partners, one resident in India, and is governed internally by a registered LLP Agreement. On incorporation the LLP gets a 7-character LLP Identification Number (LLPIN).",
+    "eligibility": [
+      "Minimum 2 partners; no maximum",
+      "At least 2 designated partners, of whom at least one is resident in India; designated partners must be 18+ and competent to contract",
+      "No minimum capital contribution - partners decide the amount",
+      "Indian citizens, NRIs, foreign nationals and bodies corporate (companies/LLPs) can be partners subject to FEMA/KYC",
+      "Best fit: consultants, professional (CA/CS/law) firms, IT/software, agencies, family/small businesses, bootstrapped startups not raising equity"
+    ],
+    "documents": [
+      "PAN card of all Indian partners (mandatory)",
+      "Identity proof of partners - Voter ID, Passport, Driving Licence or Aadhaar",
+      "Address proof of partners - latest bank statement, rent/lease agreement or utility bill (< 2 months)",
+      "Passport-size photograph of each partner; contact details, qualification and occupation",
+      "Digital Signature Certificate (DSC) for partners",
+      "DIN / Designated Partner Identification Number (DPIN)",
+      "Foreign partners: passport (mandatory) plus overseas address & residential proof, notarised/apostilled",
+      "Proposed LLP name and main business activity/objective",
+      "Registered office proof - electricity bill / property tax receipt / rent or lease agreement (latest, < 2 months)",
+      "NOC from the landlord if the office is rented",
+      "LLP Agreement, subscriber sheet and official LLP email ID"
+    ],
+    "process": [
+      "Obtain Digital Signature Certificate (DSC) for all partners (1-2 days)",
+      "Apply for DPIN / DIN for the designated partners",
+      "Reserve a unique name through RUN-LLP on the MCA portal (1-3 days)",
+      "File the FiLLiP incorporation form with partner details, registered office, ID/address proof (RoC verification 3-5 days)",
+      "Registrar issues the Certificate of Incorporation with LLPIN (1-2 days)",
+      "File the LLP Agreement in Form 3 within 30 days of incorporation; apply for PAN and TAN"
+    ],
+    "timeline": "7-10 working days for incorporation; LLP Agreement (Form 3) within 30 days",
+    "fees": "Kanakkupillai packages: Basic approx. INR 4,558, Essential approx. INR 6,022, Advance approx. INR 19,919 - plus GST, MCA fees and state stamp duty on the LLP Agreement",
+    "otherdetails": [
+      "Regulator: MCA / Registrar of Companies (LLP Act, 2008 and LLP Rules, 2009 as amended in 2021)",
+      "Benefits: limited liability, separate legal entity, perpetual succession, low compliance, no dividend distribution tax on profit share, can bid for tenders and take MSME/Udyam registration",
+      "Audit only required if annual turnover exceeds INR 40 lakh or contribution exceeds INR 25 lakh",
+      "Annual compliance: Form 11 (annual return, by 30 May), Form 8 (statement of account & solvency, by 30 October), income-tax return, DIR-3 KYC",
+      "2026 ROC restructuring means several states now have multiple RoCs - confirm jurisdiction before filing"
+    ]
+  },
+  {
+    "slug": "one-person-company-registration",
+    "service": "One Person Company (OPC) Registration",
+    "category": "Startup",
+    "whatisit": "Incorporation under the Companies Act, 2013 of a company with a single shareholder who is also the sole director, with a mandatory nominee for succession on the owner's death or incapacity. It gives a solo entrepreneur limited liability and a separate legal identity with lighter compliance than a private limited company - a middle path between sole proprietorship and Pvt Ltd.",
+    "eligibility": [
+      "The sole member/director must be a natural person, an Indian citizen and resident in India",
+      "Minimum 18 years of age",
+      "Must appoint a nominee (also an Indian resident individual) who consents in Form INC-3",
+      "One person can incorporate only one OPC and be nominee in only one OPC",
+      "Mandatory conversion to private limited if paid-up capital exceeds INR 50 lakh or average annual turnover exceeds INR 2 crore"
+    ],
+    "documents": [
+      "PAN card of the director (mandatory for Indian nationals); Aadhaar or passport",
+      "Address proof of the director - any one, not older than 2 months: Aadhaar, Driving Licence, Passport, bank statement, utility bill",
+      "Registered office proof - utility bill (electricity/water/gas), plus rent agreement (if rented) or ownership proof",
+      "No Objection Certificate (NOC) from the property owner",
+      "Recent passport-size photograph of the director",
+      "Digital Signature Certificate (DSC) and Director Identification Number (DIN)",
+      "Nominee's PAN, Aadhaar and consent in Form INC-3",
+      "MoA and AoA"
+    ],
+    "process": [
+      "Obtain Digital Signature Certificate (DSC) from a certifying authority",
+      "Obtain Director Identification Number (DIN) via SPICe+",
+      "Reserve the company name on the MCA portal (must be unique and not infringe a trademark)",
+      "Draft the MoA (objects - cannot be amended post-incorporation) and AoA (internal rules)",
+      "File the SPICe+ incorporation documents with the RoC along with director ID/address proof, registered-office proof and director consent; nominee consent in INC-3",
+      "RoC verifies and issues the Certificate of Incorporation; PAN and TAN are allotted",
+      "Open a company bank account and file INC-20A commencement declaration"
+    ],
+    "timeline": "7-10 working days (subject to MCA approval)",
+    "fees": "Kanakkupillai packages: Basic approx. INR 4,372, Essential approx. INR 6,022, Advance approx. INR 21,614 - plus GST and government fees",
+    "otherdetails": [
+      "Regulator: MCA / Registrar of Companies",
+      "Benefits: limited liability, separate legal entity, perpetual succession via nominee, moderate compliance, easier bank finance than a proprietorship",
+      "Limitations: only one shareholder and one director, cannot raise equity from the public/VCs, must appoint a nominee, mandatory conversion above the capital/turnover thresholds",
+      "Annual compliance: AOC-4, MGT-7A, one board meeting per half-year, statutory audit, income-tax return, DIR-3 KYC"
+    ]
+  },
+  {
+    "slug": "partnership-firm-registration",
+    "service": "Partnership Firm Registration",
+    "category": "Startup",
+    "whatisit": "Formation of a firm where two or more persons agree to carry on a business as co-owners and share profits and losses, governed by the Indian Partnership Act, 1932 and formalised through a partnership deed. Registration with the Registrar of Firms is optional but strongly recommended - under Section 69, an unregistered firm cannot sue the firm/partners or third parties to enforce contractual rights. A partnership firm is not a separate legal entity and partners have unlimited joint and several liability.",
+    "eligibility": [
+      "Minimum 2 partners; maximum 50",
+      "Partners must be 18+, of sound mind and not disqualified from contracting",
+      "The business purpose must be lawful",
+      "A written partnership deed agreed without duress",
+      "Indians and NRIs can be partners (NRI partners subject to FEMA)"
+    ],
+    "documents": [
+      "PAN card of every partner (mandatory)",
+      "Identity proof of each partner - Aadhaar / Voter ID / Passport / Driving Licence",
+      "Address proof of each partner - bank statement, utility bill or passport (not older than 2-3 months)",
+      "Passport-size photographs and contact details (mobile & email) of partners",
+      "For an NRI partner: passport and overseas address proof",
+      "Partnership Deed signed by all partners (on stamp paper, notarised)",
+      "Proof of business/registered address - electricity bill / property tax receipt / utility bill",
+      "Rental agreement if the premises are rented, plus NOC from the property owner",
+      "Firm name and business-activity details"
+    ],
+    "process": [
+      "Choose a unique firm name that does not infringe a trademark or use prohibited/government-suggestive words",
+      "Prepare the Partnership Deed - partners, capital, profit-sharing ratio, roles/duties, admission/retirement, dispute resolution",
+      "Execute the deed on stamp paper of the value prescribed by the state and have all partners sign; get it notarised",
+      "File the application (Form 1 / state-specific form) with the Registrar of Firms of the state, with the deed, affidavit and prescribed fee",
+      "Registrar verifies the application and records the firm in the Register of Firms",
+      "Collect the Registration Certificate; then obtain firm PAN, open a current account and register for GST if applicable"
+    ],
+    "timeline": "About 7-10 working days (varies by state Registrar of Firms)",
+    "fees": "Kanakkupillai fee from approx. INR 3,135 (excl. GST); state stamp duty on the deed varies",
+    "otherdetails": [
+      "Regulator: Registrar of Firms of the relevant state (Indian Partnership Act, 1932)",
+      "Benefits of registering: right to sue/enforce contracts, better credibility, easier bank current account and credit, clearly defined roles, easy conversion to LLP/company later",
+      "Post-registration compliance: ITR-5 every year, GST returns if registered, books of account, profession tax (state), TDS if applicable",
+      "Choose LLP instead for limited liability; choose Pvt Ltd for equity fundraising"
+    ]
+  },
+  {
+    "slug": "sole-proprietorship-registration",
+    "service": "Sole Proprietorship Registration",
+    "category": "Startup",
+    "whatisit": "The simplest business form in India - owned and run by one individual with no legal distinction between owner and business. There is no single incorporation; the proprietorship is 'registered' through a bundle of registrations such as PAN, GST, MSME/Udyam, Shop & Establishment and a bank current account. The proprietor has unlimited liability and business income is taxed as personal income.",
+    "eligibility": [
+      "Applicant must be an individual and an Indian citizen",
+      "Valid PAN in the proprietor's name",
+      "A valid business address in India",
+      "The business activity must be legal and permitted"
+    ],
+    "documents": [
+      "Proprietor's PAN card, Aadhaar card and passport-size photograph",
+      "Business address proof - electricity/water bill or property tax receipt",
+      "Rental agreement if the premises are rented, plus NOC from the property owner",
+      "Business name and activity details; bank account details",
+      "GST registration documents (if applicable)",
+      "Shop & Establishment registration documents (if applicable)",
+      "Trade / municipal licence depending on the business type",
+      "MSME (Udyam) registration"
+    ],
+    "process": [
+      "Business consultation and setup planning - confirm proprietorship is suitable and identify which registrations are needed",
+      "Collect and verify the owner's ID, address and business documents",
+      "Apply for the required registrations - PAN (if not held), GST (if applicable), MSME/Udyam, Shop & Establishment licence",
+      "Submit the applications to the relevant authorities and follow up / respond to queries",
+      "Receive the certificates/acknowledgements and open a current bank account in the business name"
+    ],
+    "timeline": "3-5 working days (document prep 1-2 days, processing 2-3 days)",
+    "fees": "Kanakkupillai packages: Basic (GST only) approx. INR 1,499, Essential approx. INR 9,899, Advance approx. INR 14,899 - government fees included as stated",
+    "otherdetails": [
+      "No separate legal entity, no perpetual succession, unlimited personal liability",
+      "Best for freelancers, small traders, home-based/online businesses, first-time founders testing an idea",
+      "Compliance: annual ITR on the proprietor's PAN (presumptive taxation under 44AD/44ADA/44AE available), advance tax if liability > INR 10,000, GST returns if registered, TDS and shop-licence renewals if applicable",
+      "Move to OPC/LLP/Pvt Ltd when you need liability protection, a separate identity or outside funding"
+    ]
+  },
+  {
+    "slug": "indian-subsidiary-registration",
+    "service": "Indian Subsidiary Company Registration",
+    "category": "Startup",
+    "whatisit": "Incorporation in India (usually as a private limited company) of an entity in which a foreign or Indian parent company holds more than 50% of the share capital or controls the board. Governed by the Companies Act, 2013 and, for foreign investment, the Foreign Exchange Management Act (FEMA). It is a separate legal entity that gives the parent full operational control and market access while limiting the parent's liability to its investment.",
+    "eligibility": [
+      "Parent (foreign or Indian) holds > 50% shareholding / board control",
+      "Usually incorporated as a private limited company (min. 2 directors, 2 shareholders)",
+      "At least one director must be resident in India; other directors may be foreign nationals",
+      "Lawful business purpose permitted under Indian law",
+      "Foreign investment must comply with FEMA and the applicable FDI route (automatic or government)"
+    ],
+    "documents": [
+      "Foreign parent: Certificate of Incorporation; board resolution authorising the Indian subsidiary; registered-office address proof (lease + recent utility bill/bank statement); its MoA & AoA",
+      "Foreign directors: passport (identity proof) and address proof - notarised & apostilled",
+      "Indian directors: government photo ID (passport/voter ID) and residential address proof (utility bill/bank statement/lease)",
+      "DSC and DIN for all directors; photographs of directors",
+      "Proposed subsidiary name for MCA approval",
+      "Registered office address proof in India (utility bill or lease agreement) and NOC from owner",
+      "Proposed MoA and AoA, declarations/affidavits by first subscribers and officers, declaration of interest in other entities"
+    ],
+    "process": [
+      "Obtain DSC and DIN for all directors",
+      "Apply for name approval from MCA (SPICe+ Part A) - must not conflict with an existing company or trademark",
+      "Draft MoA and AoA; obtain the parent-company board resolution authorising incorporation",
+      "File the incorporation forms online via the MCA portal - SPICe+ (INC-32), DIR-12 (directors), INC-22 (registered office) - signed with DSC",
+      "RoC reviews and issues the Certificate of Incorporation",
+      "Apply for PAN, TAN and GST (if applicable)",
+      "Open an Indian bank account operated by the authorised signatories/directors; complete FEMA reporting (FC-GPR) for share allotment"
+    ],
+    "timeline": "10-15 working days (DSC/DIN 1-2 days, name approval 2-3 days, filing & approval 5-10 days)",
+    "fees": "Varies with authorised capital, government filing fees, professional charges and compliance scope (not fixed on the page)",
+    "otherdetails": [
+      "Regulators: MCA / RoC and RBI (FEMA); corporate tax 25% for turnover up to INR 400 crore, otherwise 30%",
+      "Benefits: separate legal entity, limited parent liability, full FDI-permitted ownership, ability to raise local and foreign capital, dividend repatriation to the parent",
+      "Tax features: carry-forward of business losses up to 8 years, R&D deduction under Section 35(2AB), depreciation on Indian assets, DTAA relief on capital gains",
+      "Post-incorporation compliance: annual MCA filings (AOC-4, MGT-7), board meetings, statutory audit, FLA return, transfer-pricing documentation for related-party transactions"
+    ]
+  },
+  {
+    "slug": "startup-india-registration",
+    "service": "Startup India Registration (DPIIT Recognition)",
+    "category": "Startup",
+    "whatisit": "Recognition of an eligible new business as a 'startup' under the Government of India's Startup India scheme (launched 2016), administered by DPIIT. Recognition unlocks a 3-year income-tax holiday (Section 80-IAC), angel-tax and capital-gains exemptions, self-certification under labour/environment laws, faster and cheaper patent/trademark prosecution, access to the Fund of Funds, and easier public procurement.",
+    "eligibility": [
+      "Incorporated/registered as a Private Limited Company, One Person Company, LLP or a registered Partnership Firm",
+      "Not more than 10 years old from the date of incorporation/registration",
+      "Annual turnover has not exceeded INR 100 crore in any financial year since incorporation",
+      "Working on innovation, development or improvement of products/services/processes, or a scalable model with high potential for employment or wealth creation",
+      "Not formed by splitting up or reconstructing an existing business"
+    ],
+    "documents": [
+      "Business plan describing innovation, scalability and market potential",
+      "PAN, Aadhaar and passport of every founder/director/partner, with passport-size photographs and address proof",
+      "Digital Signature Certificate (DSC) of the authorised signatory",
+      "Certificate of Incorporation (company/LLP) or Certificate of Registration (partnership firm)",
+      "Business PAN and bank account number",
+      "Proof of funding from investors (if any)",
+      "Letter of authorisation from the authorised representative",
+      "Supporting pitch material - video, website link or PowerPoint about the startup"
+    ],
+    "process": [
+      "Choose and set up an eligible business structure (Pvt Ltd, OPC, LLP or registered Partnership Firm)",
+      "Complete MCA registration - DSC, DIN and name approval - and obtain the entity's PAN and TAN",
+      "Verify the DPIIT eligibility criteria (age, turnover, innovation, non-reconstruction)",
+      "Create a profile on the Startup India portal and file the recognition application with the incorporation certificate, entity details and a write-up on innovation/scalability",
+      "DPIIT reviews the application and issues the Certificate of Recognition (with a DPIIT number)",
+      "Optionally apply separately to the Inter-Ministerial Board for the Section 80-IAC tax exemption"
+    ],
+    "timeline": "Recognition typically in 3-5 working days after a complete application",
+    "fees": "Kanakkupillai service fee approx. INR 4,152 (excl. GST); no government fee for DPIIT recognition",
+    "otherdetails": [
+      "Benefits: 3-year income-tax exemption (80-IAC), angel-tax exemption (Section 56(2)(viib)), capital-gains exemptions, 80% patent-fee and 50% trademark-fee rebate with fast-tracking, self-certification of 9 labour & 3 environment laws, easier winding up, no prior-experience/turnover criteria in government tenders, Fund of Funds access",
+      "Recognition is separate from the 80-IAC tax-holiday approval, which needs a further application",
+      "DPIIT recognition must be maintained - breaching turnover/age limits ends the benefits"
+    ]
+  },
+  {
+    "slug": "section-8-company",
+    "service": "Section 8 Company Registration",
+    "category": "Startup",
+    "whatisit": "Incorporation of a non-profit company under Section 8 of the Companies Act, 2013 to promote charitable objects - education, social welfare, environment, science, sport, art, religion, charity etc. Profits cannot be distributed to members and must be reinvested in the objects. It gets a licence from the Central Government (Registrar), enjoys limited liability, a separate legal entity and perpetual succession, and does not use 'Limited'/'Private Limited' in its name.",
+    "eligibility": [
+      "No minimum share capital",
+      "Object must be a permitted non-profit/charitable purpose",
+      "No distribution of profits or dividends to members - surplus reinvested in objects",
+      "Minimum 2 directors for a private Section 8 company (3 for a public one); at least one director resident in India",
+      "A practising CA/CS/CMA must certify that the MoA/AoA comply with Section 8"
+    ],
+    "documents": [
+      "Directors: Aadhaar, PAN (passport for foreign nationals), recent photographs, DSC and DIN",
+      "Shareholders/subscribers: Aadhaar, PAN/passport, photographs, INC-15 declaration",
+      "Company: registered office address proof, utility bill and NOC from owner",
+      "Memorandum (Form INC-13) and Articles of Association",
+      "Form INC-12 (application for the Section 8 licence)",
+      "INC-14 (declaration by a practising professional) and INC-15 (declaration by each subscriber)",
+      "DIR-2 (director consent), INC-9 (subscriber/director declaration)",
+      "Estimated statement of income & expenditure for the next 3 years and the projects/works planned",
+      "Name reservation certificate"
+    ],
+    "process": [
+      "Obtain DSC for all proposed directors",
+      "Apply for DIN (in SPICe+/DIR-3) for directors",
+      "Reserve the name (SPICe+ Part A) using words such as 'Foundation', 'Association', 'Council' - reserved for 20 days",
+      "File Form INC-12 with INC-13 (MoA), INC-14, INC-15 and the 3-year projections to obtain the Section 8 licence",
+      "On licence approval, file SPICe+ (INC-32) with e-MoA (INC-13) and e-AoA plus AGILE-PRO (INC-35)",
+      "RoC verifies and issues the Certificate of Incorporation",
+      "Apply for PAN and TAN; open a bank account; then apply for 12A and 80G (and CSR-1, FCRA if needed)"
+    ],
+    "timeline": "Roughly 15-30 working days including the Section 8 licence step",
+    "fees": "Government filing fees plus professional charges (not a fixed figure on the page)",
+    "otherdetails": [
+      "Regulator: MCA / RoC (Central Government licence under Section 8)",
+      "Benefits: tax exemptions with 12A, donor deduction with 80G, higher credibility than a trust/society, structured governance, perpetual succession, eligible for CSR and government grants",
+      "Alternatives for non-profits: Trust (Indian Trusts Act, 1882) or Society (Societies Registration Act, 1860)",
+      "Ongoing compliance: AOC-4, MGT-7, board meetings, statutory audit, ITR-7, and renewal of 12A/80G"
+    ]
+  },
+  {
+    "slug": "ngo-registration",
+    "service": "NGO Registration Online",
+    "category": "Startup",
+    "whatisit": "Registration of a non-governmental, non-profit organisation working for public welfare (education, healthcare, environment, rural development, advocacy). In India an NGO can be set up under one of three legal structures: a Trust (Indian Trusts Act, 1882 / state trust laws), a Society (Societies Registration Act, 1860) or a Section 8 Company (Companies Act, 2013). Registration gives legal recognition, credibility and access to grants, donations and tax exemptions; income cannot be distributed and must be reinvested in the objects.",
+    "eligibility": [
+      "Trust: minimum 2 trustees (no upper limit), at least one resident in India",
+      "Society: minimum 7 members with a common lawful non-profit objective",
+      "Section 8 Company: minimum 2 directors (private) or 3 (public)",
+      "Objects must be lawful and not against public policy or the Emblems and Names Act, 1950"
+    ],
+    "documents": [
+      "Identity proof of members/trustees/directors - Aadhaar, PAN, Passport or Voter ID",
+      "Address proof - electricity bill, rent agreement, and NOC from the landlord",
+      "Passport-size photographs",
+      "Signed governing document - Trust Deed, or MoA & Rules (society), or MoA & AoA (Section 8)",
+      "For Section 8: DSC and DIN for all directors, declaration of charitable objects, office utility bill and owner NOC",
+      "Trust: Trust Deed on stamp paper, sub-registrar application form, settlor/trustee affidavit",
+      "Society: Form I application, MoA, President/Secretary affidavit",
+      "Section 8: SPICe+ Part A & B, INC-13, INC-31/AoA, INC-14, INC-15, DIR-2, INC-9"
+    ],
+    "process": [
+      "Choose the legal structure - Trust, Society or Section 8 Company",
+      "Get name approval - unique, not infringing a trademark or the Emblems and Names Act, 1950",
+      "Assemble the founding team - trustees (trust), 7+ members (society) or 2-3 directors (Section 8)",
+      "Draft the governing document - Trust Deed / Society MoA & Rules / Section 8 MoA & AoA",
+      "File the application - trust deed & affidavits with the sub-registrar (pay stamp duty); Form I & MoA with the Registrar of Societies; INC-12 then SPICe+ with the RoC for Section 8",
+      "Receive the registration certificate / Certificate of Incorporation",
+      "Apply for PAN, TAN, bank account, and then 12A / 80G (and CSR-1, FCRA if required)"
+    ],
+    "timeline": "Trust/Society approx. 10-20 days; Section 8 approx. 15-30 days (state-dependent)",
+    "fees": "Stamp duty (trust deed) plus government and professional fees; varies by state and structure",
+    "otherdetails": [
+      "Trust - registered with the Sub-Registrar; Society - Registrar of Societies; Section 8 - Registrar of Companies",
+      "Section 8 offers the strongest governance and credibility; a Trust is the simplest; a Society suits membership-driven bodies",
+      "Post-registration: 12A (income-tax exemption), 80G (donor deduction), annual ITR-7, audited accounts, and activity/annual filings with the relevant registrar"
+    ]
+  },
+  {
+    "slug": "trust-registration",
+    "service": "Trust Registration",
+    "category": "Startup",
+    "whatisit": "Registration of a trust - a fiduciary arrangement under the Indian Trusts Act, 1882 (private trusts) or state public-trust laws in which a settlor transfers property to trustees to hold and manage for the benefit of beneficiaries or a charitable purpose. The trust deed is executed on non-judicial stamp paper and registered with the Sub-Registrar of Assurances. Registration gives legal recognition, lets the trust own property and contract, and is a pre-condition for 12A/80G tax benefits.",
+    "eligibility": [
+      "At least two persons to form the trust; at least one trustee resident in India",
+      "The trust's objects must be lawful and not against public policy",
+      "All parties must be legally competent and not disqualified",
+      "A professionally drafted trust deed reflecting the parties' intent",
+      "Trustees must act in the beneficiaries' best interests"
+    ],
+    "documents": [
+      "Self-attested Aadhaar / Voter ID / Passport of the settlor and every trustee",
+      "PAN card of the settlor and trustees",
+      "Recent passport-size photographs of the settlor and trustees",
+      "Address proof of the trust's registered office; NOC from the landlord if rented",
+      "Memorandum of Association of the trust",
+      "Written consent of each trustee to act",
+      "Affidavit as to authenticity of the documents and a declaration of legal compliance",
+      "Trust Deed on non-judicial stamp paper (stamp duty varies by state - e.g. ~8% of property value in Delhi, ~2% in Maharashtra) stating name, office, settlor/trustee/beneficiary details, objects, trust property, rules, trustee powers, meeting quorum, appointment/removal and tenure of trustees"
+    ],
+    "process": [
+      "Choose the trust name (must comply with the Emblems and Names Act, 1950 and the Trade Marks Act, 1999)",
+      "Draft the MoA and the Trust Deed setting out objects, trustee duties and how beneficiaries benefit",
+      "Register the Trust Deed at the Sub-Registrar office with ID/address proof and photos of settlor and trustees and office-address proof - settlor and two witnesses must be present",
+      "Sub-Registrar verifies and registers the deed and returns a certified copy",
+      "Apply for the trust's PAN and TAN on the income-tax portal",
+      "Open a bank account in the trust's name",
+      "Apply for 12A and 80G registration (and CSR-1 / FCRA if applicable)"
+    ],
+    "timeline": "Approximately 10-15 working days (varies by state Sub-Registrar)",
+    "fees": "State stamp duty on the trust deed plus registration and professional fees",
+    "otherdetails": [
+      "Registering authority: Sub-Registrar of Assurances (Indian Trusts Act, 1882 / state public-trust Acts)",
+      "Benefits: legal recognition, ability to own property and contract, donor confidence, eligibility for 12A/80G and grants, perpetual existence",
+      "Ongoing compliance: 12A/80G upkeep, annual ITR-7, audited accounts, records of donations and expenditure, and state charity-commissioner filings where applicable"
+    ]
+  },
+  {
+    "slug": "society-registration",
+    "service": "Society Registration",
+    "category": "Startup",
+    "whatisit": "Registration of a membership-based non-profit association under the Societies Registration Act, 1860 (with state amendments) formed to promote charitable, cultural, educational, scientific or social objectives. A registered society is a legal entity that can contract, hold property, operate a bank account and receive institutional funding, with collective decision-making by a governing body.",
+    "eligibility": [
+      "Minimum 7 members (some states require more for state-level societies)",
+      "Members may be Indian citizens or foreign nationals",
+      "Members share a common lawful non-profit objective and are competent to contract",
+      "Registered within the jurisdiction of the appropriate Registrar of Societies"
+    ],
+    "documents": [
+      "Passport-size colour photograph and PAN card copy of each member",
+      "Address proof of members - telephone bill, gas bill, electricity bill or bank statement (any one)",
+      "Identity proof of members - Passport, Voter ID or Driving Licence (any one)",
+      "Signed Memorandum of Association (MoA) and Rules & By-laws",
+      "Affidavit from the President/Secretary",
+      "Registered office proof - telephone/electricity/water bill",
+      "No Objection Certificate (NOC) from the office premises owner",
+      "Rent agreement (if applicable)"
+    ],
+    "process": [
+      "Prepare and organise all member and society documents",
+      "Select a society name that reflects the objects and is not identical to an existing society, trademark or name in use",
+      "Draft the Memorandum of Association setting out the objects and governance framework",
+      "Draft the Rules & Regulations (quorum, duties of President/Secretary/Treasurer) - signed by at least three governing-body members",
+      "Submit the application to the Registrar of Societies with the signed MoA, Rules, affidavits and KYC of members/office-bearers",
+      "Registrar scrutinises the application (may seek clarifications) and issues the Certificate of Registration"
+    ],
+    "timeline": "Varies by state - e.g. Tamil Nadu can take over a month",
+    "fees": "State registration fee plus professional charges",
+    "otherdetails": [
+      "Registering authority: Registrar of Societies of the state",
+      "Types: charitable, educational, cultural, religious and social-welfare societies",
+      "Ongoing compliance: annual list of governing-body members and financial statements to the Registrar, updated member records, 12A/80G, ITR-7, books of account and audit above prescribed limits",
+      "A society suits membership-driven bodies; a trust is simpler; a Section 8 company gives the most structured governance"
+    ]
+  },
+  {
+    "slug": "uae-business-registration",
+    "service": "UAE / Dubai Business Registration",
+    "category": "Startup",
+    "whatisit": "Company formation in the United Arab Emirates - on the Mainland (licensed by the emirate's Department of Economic Development), in a Free Zone (100% foreign ownership, profit repatriation, no import/export duty), or Offshore. Used by Indian and other foreign entrepreneurs to access Middle East / Africa / South Asia markets with a low-tax environment (no personal income tax; corporate tax applies from 2023 above thresholds).",
+    "eligibility": [
+      "Choice of jurisdiction (Mainland / Free Zone / Offshore) driven by activity, ownership and market-access needs",
+      "Mainland LLCs may require a local partner/service agent; Free Zones allow 100% foreign ownership",
+      "Permitted business activities defined by the licensing authority",
+      "Physical office / flexi-desk or Ejari tenancy as required by the jurisdiction"
+    ],
+    "documents": [
+      "Passport-size photographs of owners, directors, managers and shareholders",
+      "Shareholders' resolution or board resolution",
+      "Trade name reservation certificate",
+      "Proof of registered-office address - office lease agreement or Ejari",
+      "Local partner or service agent details (for Mainland structures that need one)",
+      "No Objection Certificate (NOC) from an existing sponsor, where applicable",
+      "Detailed description of the proposed business activities",
+      "Bank reference letters and other supporting documents"
+    ],
+    "process": [
+      "Choose the business type and jurisdiction (Mainland, Free Zone or Offshore) based on capital, shareholders and activity",
+      "Reserve the trade name (unique, not offensive, reflecting the activity)",
+      "Obtain initial approval and, where required, external/government approvals for the activity",
+      "Sign the MoA / lease (Ejari) and submit incorporation documents to the licensing authority",
+      "Pay fees and receive the trade licence, establishment card and, where applicable, the Chamber of Commerce registration",
+      "Apply for investor/employee visas and open a corporate bank account"
+    ],
+    "timeline": "Typically 1-3 weeks depending on jurisdiction and activity approvals",
+    "fees": "Depends on jurisdiction, activity, visa quota and office type (quoted case-by-case)",
+    "otherdetails": [
+      "Mainland: trade anywhere in the UAE and with government; Free Zone: 100% ownership but trade within the zone/abroad (a local distributor for onshore trade); Offshore: holding/asset structures, no UAE visa",
+      "Benefits: strategic location, no personal income tax, full profit repatriation, strong infrastructure, government SME support programmes",
+      "Post-setup: corporate tax registration (9% above AED 375,000 from 2023), VAT registration if turnover exceeds AED 375,000, economic-substance and UBO filings, annual licence renewal"
+    ]
+  },
+  {
+    "slug": "public-limited-company",
+    "service": "Public Limited Company Registration",
+    "category": "Startup",
+    "whatisit": "Incorporation under the Companies Act, 2013 of a company that can offer its shares to the public to raise capital, with limited liability, free transferability of shares, perpetual succession and stricter regulation than a private limited company. Requires a minimum of 3 directors and 7 shareholders with no upper limit on members.",
+    "eligibility": [
+      "Minimum 3 directors (7 members/shareholders); no maximum members",
+      "At least one director resident in India",
+      "Registered office in India",
+      "Name must end with 'Limited'",
+      "Higher governance obligations - board committees, more disclosures - than a Pvt Ltd"
+    ],
+    "documents": [
+      "PAN card of directors and shareholders; passport and nationality proof for foreign nationals",
+      "Identity proof - Passport / Driving Licence / Voter ID",
+      "Address proof of directors and shareholders - electricity bill, phone bill or bank statement, not older than 2 months",
+      "Two passport-size photographs of each director",
+      "Registered office proof - latest utility bill, plus rent agreement/conveyance with rent receipts",
+      "NOC from the landlord",
+      "Digital Signature Certificate (DSC) for directors",
+      "Foreign director papers: notarised (Commonwealth), notarised & apostilled (Hague Convention country) or notarised & consularised (others)",
+      "MoA and AoA (e-MoA / e-AoA)"
+    ],
+    "process": [
+      "Apply for the DSC of the proposed directors",
+      "Obtain Director Identification Number (DIN)",
+      "Apply for company name reservation (SPICe+ Part A)",
+      "Obtain any sector approvals required from other authorities",
+      "Draft MoA, AoA and other documents and file SPICe+ with e-MoA and e-AoA with the Registrar of Companies (minimum 7 subscribers, 3 directors)",
+      "Apply for PAN and TAN along with the incorporation forms",
+      "Receive the Certificate of Incorporation; then file INC-20A and, if capital is raised from the public, comply with prospectus/SEBI requirements"
+    ],
+    "timeline": "About 10-15 working days for incorporation (listing is a separate, longer process)",
+    "fees": "Government fees, professional charges and stamp duty vary with authorised capital",
+    "otherdetails": [
+      "Regulator: MCA / RoC (and SEBI + stock exchange if it lists)",
+      "Benefits: large-scale capital raising, share liquidity/transferability, higher borrowing capacity, strong investor perception",
+      "Trade-offs: minimum 3 directors and 7 members, heavier compliance and disclosure, prospectus rules for public offers",
+      "Can be formed fresh or by converting an existing private limited company"
+    ]
+  },
+  {
+    "slug": "producer-company",
+    "service": "Producer Company Registration",
+    "category": "Startup",
+    "whatisit": "Incorporation under the Companies Act, 2013 (Producer Company provisions) of a body owned by primary producers - farmers, agriculturists, producer institutions - to collectively carry on production, harvesting, procurement, marketing, processing or export of their produce. It combines cooperative principles with company-style professional management and limited liability.",
+    "eligibility": [
+      "Minimum 10 individual producer members, or 2 or more producer institutions, or a combination",
+      "Minimum 5 directors",
+      "Minimum authorised share capital of INR 5 lakh",
+      "Name must end with 'Producer Company Limited'",
+      "Registered office address to be provided at filing; compliance with the Companies Act, 2013"
+    ],
+    "documents": [
+      "Memorandum of Association (MoA) and Articles of Association (AoA)",
+      "PAN and TAN of the company",
+      "Consent of directors in Form DIR-2 and specimen signatures",
+      "Identity proof of all members and directors - PAN, passport, voter ID",
+      "Address proof of directors/members",
+      "Registered office address proof - utility bill or rental agreement",
+      "DSC and DIN for the proposed directors"
+    ],
+    "process": [
+      "Obtain DSC and DIN for the proposed directors",
+      "Apply for name reservation ending in 'Producer Company Limited' with the RoC",
+      "Draft the MoA and AoA setting out the producer objects and governance",
+      "File the incorporation application online via the MCA portal with member/director KYC, office proof and declarations (document, photo and phone verification)",
+      "RoC verifies and issues the Certificate of Incorporation",
+      "Apply for PAN, TAN and a bank account; begin statutory compliance"
+    ],
+    "timeline": "Roughly 15-20 working days",
+    "fees": "Government fees and professional charges depending on authorised capital (min. INR 5 lakh capital)",
+    "otherdetails": [
+      "Regulator: MCA / RoC",
+      "Benefits: limited liability for members, tax benefits, access to institutional finance and government schemes, pooling of resources and better market access for farmers",
+      "Types by activity: production, marketing, processing, banking/credit, technical services",
+      "Ongoing compliance: annual general meeting, board meetings, financial reporting, ITR and MCA annual filings"
+    ]
+  },
+  {
+    "slug": "branch-office-registration",
+    "service": "Branch Office Registration (Foreign Company)",
+    "category": "Startup",
+    "whatisit": "Setting up a Branch Office in India of a company incorporated outside India. A branch office is an extension of the foreign parent (not a separate legal entity), operates under the parent's name, and may carry on RBI-approved commercial activities such as export/import of goods, professional/consultancy services, research, technical support and representing the parent. Governed by FEMA, the Companies Act, 2013 and the Income-tax Act, and set up with RBI approval (through an AD Category-I bank) followed by RoC registration.",
+    "eligibility": [
+      "Applicant must be a body corporate incorporated outside India (not a sole proprietor)",
+      "Profit-making track record in the immediately preceding 5 financial years in the home country",
+      "Net worth of at least USD 100,000 (paid-up capital + free reserves, per latest audited balance sheet)",
+      "If net worth/profit is short, a Letter of Comfort from a qualifying parent is required",
+      "Activity must fall under 100% automatic-route FDI (else prior RBI/Government approval); security clearance for entities from certain countries"
+    ],
+    "documents": [
+      "Form FNC (RBI application) submitted via an AD Category-I bank",
+      "Board resolution of the parent approving the India branch office",
+      "Certificate of Incorporation of the parent - notarised and apostilled",
+      "Parent's MoA and AoA - notarised and apostilled",
+      "Audited financial statements of the parent for the last 5 financial years",
+      "Net-worth certificate from a CA / CPA",
+      "KYC of the authorised signatory (passport, photograph, address proof)",
+      "Details and passport copies of the parent's directors/key executives",
+      "Letter of Comfort (if applicable)",
+      "Power of Attorney / board resolution in favour of the local authorised representative",
+      "Description of the proposed activity and proof of registered office in India (lease + utility bill)",
+      "For RoC: RBI approval letter, Form FC-1, notarised & apostilled charter documents, list of directors"
+    ],
+    "process": [
+      "Appoint an India-resident authorised representative and obtain their DSC and DIN",
+      "Submit Form FNC with supporting documents to an AD Category-I bank, which does KYC with the parent's home banker and forwards it to RBI",
+      "RBI (or the AD bank on RBI's behalf) approves and issues a Unique Identification Number (UIN), usually valid ~6 months",
+      "Within 30 days of RBI approval, register the branch with the RoC by filing Form FC-1 on the MCA portal with the charter documents and director list",
+      "Obtain PAN, TAN and GST registration; open a bank account and start operations within the permitted scope",
+      "File annual activity certificate, audited accounts and FEMA/RBI returns"
+    ],
+    "timeline": "Approximately 6-8 weeks (RBI/AD-bank approval is the main variable)",
+    "fees": "Professional and government charges quoted case-by-case",
+    "otherdetails": [
+      "Regulators: RBI (FEMA) and MCA / RoC",
+      "A branch office may remit profits abroad (after tax) but cannot do manufacturing directly (only in an SEZ) or retail trading",
+      "Alternatives: Liaison Office (representation only, no income) or Indian Subsidiary (separate legal entity, widest scope)",
+      "Annual compliance: Annual Activity Certificate from a CA, audited financials, income-tax return, FEMA filings"
+    ]
+  },
+  {
+    "slug": "liaison-office-registration-india",
+    "service": "Liaison Office Registration in India",
+    "category": "Startup",
+    "whatisit": "Setting up a Liaison Office (Representative Office) in India of a foreign company. A liaison office is a non-commercial extension of the parent that may only represent the parent, promote its business, facilitate export/import and technical/financial collaboration, and act as a communication channel. It cannot undertake any commercial or revenue-earning activity and is funded entirely by inward remittances from the parent. Set up with prior RBI approval (via an AD Category-I bank) and registered with the RoC.",
+    "eligibility": [
+      "Parent must have a profitable track record for the immediately preceding 3 financial years in its home country",
+      "Net worth of the parent at least USD 50,000 (latest audited financial statements)",
+      "Prior approval of the Reserve Bank of India is mandatory",
+      "Activities strictly limited to those permitted by RBI (no commercial activity)",
+      "FEMA compliance; extra approvals for defence, telecom, banking etc."
+    ],
+    "documents": [
+      "Certificate of Incorporation of the parent company (notarised/apostilled)",
+      "Audited financial statements of the parent for the last 3 years",
+      "Board resolution of the parent approving the India liaison office",
+      "MoA and AoA of the parent",
+      "Banker's report on the parent's creditworthiness from its home banker",
+      "Detailed description of the activities the liaison office will undertake",
+      "Letter of authorisation appointing the Authorised Representative / signatory",
+      "Registered office address proof of the proposed liaison office",
+      "Form FNC",
+      "Identity proof of the authorised signatory (passport / government ID)",
+      "Notarised Power of Attorney in favour of the authorised representative",
+      "Tax identification documents and any sector-specific approvals"
+    ],
+    "process": [
+      "Appoint an authorised representative in India and prepare the parent's notarised/apostilled documents",
+      "File Form FNC with an AD Category-I bank with the parent's audited accounts, banker's report and activity plan",
+      "The AD bank runs KYC and forwards the application to RBI",
+      "RBI grants approval and a Unique Identification Number (UIN)",
+      "Register the liaison office with the Registrar of Companies (Form FC-1) within 30 days",
+      "Obtain PAN, TAN and open a bank account funded only by inward remittances",
+      "File the Annual Activity Certificate and FEMA returns each year"
+    ],
+    "timeline": "Approximately 6-8 weeks",
+    "fees": "Professional and government charges quoted case-by-case",
+    "otherdetails": [
+      "Regulators: RBI (FEMA) and MCA / RoC",
+      "Permitted approval period is typically 3 years, renewable; no income may be earned in India",
+      "Choose a Branch Office for permitted commercial activity, or a Subsidiary for full operations",
+      "Annual compliance: Annual Activity Certificate from a CA, income-tax return, FEMA filings; closure also needs RBI/AD-bank sign-off"
+    ]
+  },
+  {
+    "slug": "project-office-registration",
+    "service": "Project Office Registration",
+    "category": "Startup",
+    "whatisit": "Setting up a Project Office in India by a foreign company that has secured a contract to execute a specific project (typically infrastructure or turnkey) in India. It is a temporary place of business tied to that project, registered with the RBI and the RoC, and permitted to carry out only activities relating to the project.",
+    "eligibility": [
+      "The foreign company must have a contract to execute a project in India",
+      "The project is funded by inward remittance from abroad, or by a bilateral/multilateral International Financing Agency, or",
+      "The project is cleared by an appropriate Indian authority and financed by a term loan from an Indian bank / Public Financial Institution",
+      "Entry via the Reserve Bank route (activity under 100% automatic FDI) or the Government route (otherwise)"
+    ],
+    "documents": [
+      "Certificate of Incorporation of the parent company",
+      "Parent's MoA and AoA attested by the Indian Embassy or a Notary Public in the home country",
+      "Latest audited balance sheet of the applicant company",
+      "Letter of authority from the parent appointing the local representative",
+      "Board resolution of the parent expressing intent to set up the project office",
+      "Letter/authorisation from the Indian bank or financing institution",
+      "Documentary proof of project funding (foreign inward remittance or term loan) and the project banker's report",
+      "Full details of the project-office business activities",
+      "Residence proof and passport copy of the authorised person",
+      "Undertaking to open a bank account in an Indian bank",
+      "For RoC: RBI permission, parent's MoA/AoA, notarised Certificate of Incorporation, attested Power of Attorney, details of the parent's directors"
+    ],
+    "process": [
+      "Confirm the project is approved by the relevant Indian authority and a formal project contract is in place",
+      "File the application with an AD Category-I bank with the project agreement and funding undertaking",
+      "AD bank / RBI reviews and grants approval (Reserve Bank route or Government route depending on the sector)",
+      "Register the project office with the Registrar of Companies and the local police",
+      "Obtain PAN, TAN and GST; open the project bank account",
+      "On project completion, remit the surplus and close the office with RBI/AD-bank approval"
+    ],
+    "timeline": "Approximately 4-8 weeks depending on the route and sector",
+    "fees": "Professional and government charges quoted case-by-case",
+    "otherdetails": [
+      "Regulators: RBI (FEMA) and MCA / RoC; local police registration also required",
+      "Scope is confined to the specific project; the office is wound up once the project ends",
+      "Annual compliance: Annual Activity Certificate, audited project accounts, income-tax return and FEMA filings"
+    ]
+  },
+  {
+    "slug": "franchise-business-registration",
+    "service": "Franchise Business Registration",
+    "category": "Startup",
+    "whatisit": "The legal and procedural set-up of a franchise business in India, where a franchisor licenses a franchisee to operate under its brand, trademarks and business system for a fee/royalty. There is no single 'franchise registration' statute in India; instead it involves forming the franchisee entity, registering the franchisor's trademark, and drafting and executing a comprehensive Franchise Agreement, plus the usual tax and sector licences.",
+    "eligibility": [
+      "Franchisee chooses a business structure - sole proprietorship, partnership, LLP or private limited company",
+      "Franchisor should own or have applied for trademark registration of the brand",
+      "Both parties enter a written Franchise Agreement setting territory, fees, term and obligations",
+      "Sector licences (e.g. FSSAI for food) obtained as applicable"
+    ],
+    "documents": [
+      "Franchise Agreement (duly signed)",
+      "PAN card and Aadhaar card of the franchisee",
+      "Proof of address - rent agreement or utility bill",
+      "Company/Business registration certificate of the franchisee",
+      "Trademark registration certificate of the franchisor",
+      "GST registration certificate",
+      "Sector licences such as FSSAI (if applicable)",
+      "Bank account details and financial statements (if seeking finance)"
+    ],
+    "process": [
+      "Form the franchisee legal entity (proprietorship / partnership / LLP / private limited company)",
+      "Franchisor completes trademark registration under the Trade Marks Act, 1999 to protect the brand",
+      "Draft and sign the Franchise Agreement covering territory & exclusivity, franchise fee & royalties, term & renewal, franchisee and franchisor obligations, confidentiality/IP, termination and transfer/exit",
+      "Obtain GST registration and any sector licences (FSSAI, trade licence, etc.)",
+      "Set up operations - premises, staff, training, local marketing - per the franchisor's system",
+      "Comply with ongoing reporting, audits and royalty payments under the agreement"
+    ],
+    "timeline": "Driven by entity formation and trademark timelines (a few weeks for the entity; trademark registration takes months)",
+    "fees": "Depends on entity type, trademark filing and agreement drafting scope",
+    "otherdetails": [
+      "No franchise-specific regulator; governed by contract law, the Trade Marks Act, 1999, tax laws and sector regulators",
+      "The Franchise Agreement is the core document - carefully negotiate territory, fees, term, termination and IP clauses",
+      "India has ~4,600 active franchisors and ~200,000 outlets across food, retail, education and services"
+    ]
+  }
+]

@@ -1,0 +1,146 @@
+﻿Overview
+Reasons
+Documents
+Process
+Timeline
+FAQ's
+Amend an LLP Agreement in India
+Amending an LLP Agreement in India is regulated by the Limited Liability Partnership Act, 2008. An LLP Agreement is the foundational document that defines the roles, responsibilities, capital contributions, profit sharing, governance, and dispute resolution rules of partners. Whenever there is a change in the partnership structure or an operational change, such as admitting or retiring a partner, altering capital or profit ratios, shifting business objectives, relocating the registered office, or rebranding, these changes must be incorporated into the LLP Agreement. The Supplementary Deed is filed online with the Ministry of Corporate Affairs within 30 days of the amendment. After obtaining MCA approval, the LLP must update its internal registers and notify banks, tax departments, and licensing agencies to ensure that the PAN, TAN, GST, and other records remain consistent.
+What is an LLP Agreement?
+An LLP Agreement is a contractual document executed between all the partners of an LLP. The Constitution of the LLP governs the mutual rights, duties, responsibilities, and obligations of the partners and the LLP.
+Section 23(1) of the LLP Act, 2008 mandates that an agreement between the partners shall govern the mutual rights and duties of partners and the LLP. In the absence of such an agreement, Schedule I of the LLP Act applies as a default set of provisions.
+The LLP agreement includes:
+- Name of the LLP and its business objectives
+- Details of partners and designated partners
+- Capital contributions by each partner
+- Profit-sharing ratios
+- Governance and decision-making rules
+- Provisions for admission, resignation, retirement, or expulsion of a partner
+- Dispute resolution mechanism
+- Rights, duties, and liabilities of the partners
+- Indemnity, confidentiality, non-compete, and force majeure clauses
+What is an Amendment in the LLP Agreement?
+Amendment of an LLP Agreement is an event-based compliance required when there are changes in partners, capital, or business structure, and it is separate from annual LLP compliances such as Form 8 and Form 11.
+Legal Framework Governing the Amendment of the LLP
+To implement any amendment in the LLP agreement, specific forms must be filed with the MCA.
+- Form 3 : To report the content of the LLP agreement and any changes made to it.
+- Form 4 : To notify the appointment, cessation, or change of details of designated or other partners.
+- Form 5 : To report a change in the name of the LLP.
+- Form 15 : To report a change in the registered office address of the LLP
+May 05, 2026
+Reasons for Amendment in LLP Agreement
+LLP agreement can be amended due to several reasons, such as:
+1. Admission of a New Partner
+An amendment is required when admitting a new partner, which requires updating partner details by adding the new partner to the LLP . The LLP agreement must be revised to incorporate:
+- The name and details of the incoming partner
+- The capital contributed by them
+- Their share in profits and losses
+- Their role and responsibilities in the LLP
+- Any special rights or restrictions applicable to them
+2. Resignation, Retirement, or Death of a Partner
+When an existing partner leaves the LLP either voluntarily or due to death or incapacity, the LLP Agreement must be amended to reflect the changes in the composition of the partnership. Indemnity and liability clauses are amended to protect the LLP and remaining partners while defining the new responsibilities.
+3. Changes in capital contribution
+There may be an increase or decrease in the financial contribution by the partners in the LLP. Any change in the capital contribution directly impacts the voting rights, profit or loss sharing ratios, and liability of the partners. Thus, an amendment records:
+- Revised contribution by each partner
+- Updated total capital of the LLP
+- Pro-rata changes in other rights and obligations
+NOTE: Capital increment attracts stamp duty under applicable State Stamp Acts, which must be paid before filing Form 3.
+4. Reallocation of profit-sharing ratios
+Profit and loss sharing ratios are not necessarily linked to capital contributions and may be mutually decided by the partners, and they can be amended due to:
+- Change in partners' roles or responsibilities
+- Reward for business development efforts
+- Internal restructuring or exit of a partner
+- Agreement to reflect sweat equity contributions
+The LLP Agreement needs to be amended to incorporate all the changes
+5. Changes in the business activities of the firm
+The original LLP Agreement outlines the primary and ancillary business activities conducted by the LLP. There may be diversification or a shift in the core business operations of the LLP, for example:
+- A consultancy LLP may expand into IT services
+- A real estate LLP may include interior design or home financing
+In such cases, the agreement must be amended to:
+- Include or modify the object clause
+- Reflect industry-specific regulation, if it exists
+- Clarify the roles of partners in the new business arrangement
+6. Change of registered office address
+If the original address of the LLP changes, whether within the same city, to another state, or to a new premise, the agreement must be amended to incorporate the latest changes.
+NOTE: When there is a change in the registered office address of the LLP, Form 15 needs to be filed with the RoC within 30 days of the change.
+7. Change in the LLP's name
+If the LLP undergoes rebranding or changes its legal name, the LLP agreement must be amended to reflect the change.
+8. Alteration in the rights and duties of partners
+In an LLP, the rights and duties of each partner may evolve. These rights and obligations, whether related to signing authority, operational control, or strategic decision-making, are clearly defined in the LLP agreement to prevent misunderstandings or power imbalances.
+Changes in the following responsibilities often lead to such amendments:
+- Right to manage specific functions (finance, legal, HR, etc.)
+- Access to books of accounts and internal reports
+- Obligations towards third-party contracts or compliance
+- Allocation of authority to bind the LLP legally
+- Limitations on liability or indemnity protections
+Without a properly updated agreement, the LLP may expose itself to legal disputes, operational delays, or even regulatory risks, especially if decisions are later challenged by creditors, auditors, or other partners. Hence, any change in the functional role of a partner or redistribution of control should always be documented through a supplementary deed and reported to the ROC.
+9. Any modification in clauses relating to governance, decision-making, or dispute resolution
+There may be a change in the voting thresholds, introduction of structured escalation mechanisms, adoption of electronic or hybrid meetings of partners, a change in jurisdiction for resolving legal disputes, or introduction of deadlock resolution clauses in the LLP.
+It is pertinent to note that these changes are not merely administrative; instead, they directly affect how decisions are made and how internal disagreements are settled. The LLP agreement must be amended to reflect these changes.
+Documents Required for Amending the LLP Agreement
+You need the following documents to amend the LLP Agreement
+- Original LLP agreement
+- Supplementary agreement, i.e., an amendment deed
+- Resolution passed by partners
+- Consent letters (for new or resigning partners)
+- Identity and address proof of partners
+- PAN, Aadhaar, or DIN (as applicable)
+- Digital Signature Certificates (DSC)
+- Stamp paper of appropriate value
+Procedure for Amending LLP Agreement (Step-by-Step)
+Below is a detailed step-by-step procedure for amending LLP agreement
+01
+Internal Review and Identification
+The first step is to review the current LLP agreement and identify the specific clauses that require amendment. This can include changes in capital, profit-sharing arrangements, business activities, and partner details, among others.
+02
+Obtain Consent from Partners
+A meeting of all partners should be convened to discuss the proposed changes. A resolution must be passed with the consent of all partners or as per the voting structure specified in the existing LLP Agreement.
+03
+Draft a New LLP Agreement
+An amendment deed (new agreement) should be drafted to reflect the changes. This must be printed on non-judicial stamp paper of appropriate value, depending on the nature and magnitude of the changes, and in accordance with the applicable State Stamp Act.
+<
+04
+Execute the Agreement
+The amended agreement must be duly signed by all partners and witnessed, just like the original agreement. If the changes include the addition of a new partner, their signature must also be included.
+05
+File Required Forms with MCA
+The next step is to file the necessary forms online via the MCA portal:
+- Form 3 : This is the primary form for reporting amendments to the LLP agreement. It must be filed within 30 days from the date of execution of the amended deed. The form must be digitally signed by a designated partner and certified by a practising Chartered Accountant, Company Secretary, or Cost Accountant.
+- Form 4 : This is filed in case there is a change in the composition of partners, whether it's an addition, cessation, or modification of designation. Consent of the incoming partner and details of the outgoing partner must be submitted along with identity proofs and Digital Signature Certificates (DSC).
+- Form 5 : Required when there is a change in the LLP's name. A name reservation generally precedes this through the RUN-LLP service on the MCA portal .
+- Form 15 : Used to notify of a change in the registered office address. It must also be filed within 30 days of such a change.
+06
+Pay the Applicable Fees
+The government fees vary depending on the LLP's contribution. Additional late filing fees of INR 100 per day are applicable for delays beyond the 30-day window.
+07
+Record and Communicate the Changes
+After filing the required form and approval from the MCA, the LLP should update all its internal records and statutory registers, and communicate the change to banks, vendors, clients, and tax departments as necessary. PAN, TAN, GST.
+Timelines for Changing LLP Agreements
+The LLP Act prescribes that all changes made to the LLP agreement must be filed within 30 days of execution. Delayed filings incur penalties of INR 100 per day, with no upper limit, until rectified.
+Consequences of Non-Compliance
+Failure to report changes in the LLP agreement within the prescribed timeframe may result in:
+- Penalty of INR 100 per day for each day of delay in filing, with no upper limit.
+- Disqualification of designated partners in the case of repeated or prolonged default.
+- Unregistered changes may be legally unenforceable in disputes or audits.
+- May result in delays or denial of other registrations such as GST, IEC, and FSSAI.
+- Continuous default can lead to the striking off of an LLP under Section 75 of the LLP Act, 2008.
+- Rejection of future filings if previous amendments are not updated.
+- Damages reputation and trustworthiness among clients, investors, and authorities.
+Checklist for Filing an LLP Agreement Change
+A quick checklist-style section that summarises:
+- Draft amended agreement
+- Obtain partner consent
+- Prepare a resolution
+- Execute on the stamp paper
+- File Form 3 (and Form 4/5/15, if applicable)
+- Pay the correct fees and stamp duty
+- Keep an acknowledgement for records
+Why Choose Kanakkupillai for your LLP Amendments?
+When it comes to amending your LLP agreement, you need precision and compliance. At Kanakkupillai , we combine accuracy with dependable service to ensure that your amendment process is smooth, error-free, and fully compliant with MCA regulations. We provide:
+- Comprehensive, End-to-End Assistance: From drafting resolutions and supplementary agreements to managing e-filing of Forms 3, 4, 5, or 15, we take care of the entire amendment cycle so you can focus on your business.
+- Clear, Honest Pricing: We offer transparent, all-inclusive pricing. You will receive a detailed quotation with an upfront price free from hidden fees or last-minute surprises.
+- Timely and Accurate Filing: Our internal review protocols ensure that documents are filed correctly, well within timelines, and approved without unnecessary delays or resubmissions.
+- Single Point of Contact: We believe in timely clearing of your doubts and questions; therefore, every client is assigned a dedicated relationship manager who is your go-to person for updates, clarifications, and support throughout the process.
+- Post-Filing Guidance: We don't stop at filing your supplementary deed. We assist you in updating PAN, TAN, GST , bank details, and any other linked registrations to reflect the amended agreement.
+- Proven Track Record of Excellence: Trusted by thousands of entrepreneurs, professionals, and firms across India, Kanakkupillai is known for reliability, integrity, and prompt service in corporate compliance matters.
+

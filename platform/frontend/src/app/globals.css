@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens.
+ *
+ * One brand ("Ink teal" + "Marigold" accent), two surfaces:
+ *   [data-surface="portal"]  customer portal – warm paper background, roomy, rounded, larger type
+ *   [data-surface="work"]    staff workspace – cool neutral, compact, tighter radius, smaller type
+ * Each surface has light and dark values; status tones are shared.
+ */
+
+:root {
+  /* Tells the browser which native controls to draw (scrollbars, date pickers, autofill) */
+  color-scheme: light;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --brand: oklch(0.47 0.085 196);         /* ink teal */
+  --brand-strong: oklch(0.38 0.075 198);
+  --marigold: oklch(0.8 0.15 75);
+
+  --background: oklch(0.985 0.004 90);
+  --foreground: oklch(0.22 0.02 230);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.99 0.005 190);
+  --secondary: oklch(0.955 0.012 195);
+  --secondary-foreground: oklch(0.3 0.05 200);
+  --muted: oklch(0.96 0.006 220);
+  --muted-foreground: oklch(0.5 0.02 230);
+  --accent: oklch(0.95 0.025 190);
+  --accent-foreground: oklch(0.3 0.06 198);
+  --destructive: oklch(0.56 0.2 25);
+  --border: oklch(0.91 0.008 220);
+  --input: oklch(0.89 0.01 220);
+  --ring: oklch(0.6 0.09 196);
+  --radius: 0.75rem;
+
+  --sidebar: oklch(0.975 0.006 220);
+  --sidebar-foreground: var(--foreground);
+  /* Work sidebar chrome. The default sidebar is dark, so these are translucent whites. */
+  --sidebar-hover: oklch(1 0 0 / 6%);
+  --sidebar-chip: oklch(1 0 0 / 10%);
+  --sidebar-chip-foreground: currentColor;
+  --sidebar-active: oklch(1 0 0 / 12%);
+  --sidebar-active-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-logo: oklch(1 0 0 / 10%);
+
+  /* Page backdrop and card lift: off in the default theme, used by the Midnight theme. */
+  --canvas: none;
+  --card-shadow: none;
+
+  /* status tones: bg / fg / dot */
+  --tone-info-bg: oklch(0.95 0.03 230);
+  --tone-info-fg: oklch(0.42 0.11 245);
+  --tone-action-bg: oklch(0.96 0.06 80);
+  --tone-action-fg: oklch(0.47 0.12 60);
+  --tone-success-bg: oklch(0.95 0.05 155);
+  --tone-success-fg: oklch(0.43 0.1 155);
+  --tone-danger-bg: oklch(0.95 0.04 25);
+  --tone-danger-fg: oklch(0.5 0.17 25);
+  --tone-muted-bg: oklch(0.95 0.005 230);
+  --tone-muted-fg: oklch(0.5 0.015 230);
+  --tone-violet-bg: oklch(0.95 0.035 300);
+  --tone-violet-fg: oklch(0.45 0.14 300);
+
+  --chart-1: var(--brand);
+  --chart-2: oklch(0.72 0.14 75);
+  --chart-3: oklch(0.6 0.13 250);
+  --chart-4: oklch(0.65 0.15 25);
+  --chart-5: oklch(0.65 0.1 155);
+}
+
+/* --- Portal: warm paper, generous ----------------------------------------- */
+[data-surface="portal"] {
+  --background: oklch(0.982 0.008 85);
+  --card: oklch(1 0.002 85);
+  --muted: oklch(0.962 0.01 85);
+  --border: oklch(0.9 0.012 85);
+  --input: oklch(0.88 0.014 85);
+  --secondary: oklch(0.95 0.02 190);
+  --radius: 1rem;
+  font-size: 15.5px;
+}
+
+/* --- Work: cool neutral, compact ------------------------------------------- */
+[data-surface="work"] {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --background: oklch(0.982 0.003 240);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.965 0.004 240);
+  --border: oklch(0.915 0.006 240);
+  --input: oklch(0.89 0.008 240);
+  --sidebar: oklch(0.24 0.03 215);
+  --sidebar-foreground: oklch(0.9 0.015 200);
+  --radius: 0.5rem;
+  font-size: 13.5px;
+}
+
+.dark,
+.dark [data-surface] {
+  color-scheme: dark;
+  --background: oklch(0.17 0.012 230);
+  --foreground: oklch(0.94 0.008 220);
+  --card: oklch(0.21 0.014 230);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.23 0.014 230);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.7 0.1 190);
+  --primary-foreground: oklch(0.18 0.03 210);
+  --secondary: oklch(0.27 0.03 200);
+  --secondary-foreground: oklch(0.9 0.03 190);
+  --muted: oklch(0.25 0.012 230);
+  --muted-foreground: oklch(0.68 0.015 230);
+  --accent: oklch(0.28 0.03 200);
+  --accent-foreground: oklch(0.92 0.03 190);
+  --border: oklch(0.3 0.014 230);
+  --input: oklch(0.34 0.014 230);
+  --ring: oklch(0.6 0.09 196);
+  --sidebar: oklch(0.15 0.014 225);
+  --sidebar-foreground: oklch(0.88 0.01 220);
+
+  --tone-info-bg: oklch(0.3 0.06 245);
+  --tone-info-fg: oklch(0.82 0.08 240);
+  --tone-action-bg: oklch(0.32 0.06 70);
+  --tone-action-fg: oklch(0.86 0.12 80);
+  --tone-success-bg: oklch(0.3 0.06 155);
+  --tone-success-fg: oklch(0.82 0.1 155);
+  --tone-danger-bg: oklch(0.32 0.08 25);
+  --tone-danger-fg: oklch(0.8 0.12 25);
+  --tone-muted-bg: oklch(0.28 0.01 230);
+  --tone-muted-fg: oklch(0.72 0.01 230);
+  --tone-violet-bg: oklch(0.3 0.06 300);
+  --tone-violet-fg: oklch(0.82 0.1 300);
+}
+
+/*
+ * --- Theme: Midnight (html[data-theme="crm"]) ----------------------------------
+ * Taken from the CRMpulse blue-glass palette (C:\dev\crm frontend/src/app/theme.css):
+ *   midnight #052870 = brand / primary     ink #0b1a3a = text, dark bands
+ *   deep #0042b7 = links, focus, info      cyan #00a0e4 = highlight (takes the marigold slot)
+ *   canvas #f6f8fc with soft radial washes, white cards with a faint blue lift.
+ * Only colours change; each surface keeps its own type size and radius.
+ * The theme is off by default ("Teal"); the account menu switches it (lib/ui-theme.ts).
+ */
+[data-theme="crm"]:not(.dark),
+[data-theme="crm"]:not(.dark) [data-surface] {
+  --brand: #052870;
+  --brand-strong: #0b1a3a;
+  --marigold: #00a0e4;
+
+  --background: #f6f8fc;
+  --foreground: #0b1a3a;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --primary: #052870;
+  --primary-foreground: #ffffff;
+  --secondary: #dfeaff;
+  --secondary-foreground: #052870;
+  --muted: #eef2f9;
+  --muted-foreground: #65686a;
+  --accent: #e8f0fc;
+  --accent-foreground: #052870;
+  --destructive: #bf3e2a;
+  --border: #e3e9f3;
+  --input: #dbe3ef;
+  --ring: #0042b7;
+
+  /* Light frosted sidebar with a solid midnight pill for the selected item */
+  --sidebar: color-mix(in srgb, #ffffff 62%, transparent);
+  --sidebar-foreground: #252728;
+  --sidebar-hover: #e8f0fc;
+  --sidebar-chip: #dfeaff;
+  --sidebar-chip-foreground: #052870;
+  --sidebar-active: #052870;
+  --sidebar-active-foreground: #ffffff;
+  --sidebar-border: #e3e9f3;
+  --sidebar-logo: #052870;
+
+  --canvas:
+    radial-gradient(900px 520px at 88% -8%, #e6f0ff 0%, transparent 62%),
+    radial-gradient(760px 480px at 18% -6%, #eaf7ff 0%, transparent 60%),
+    radial-gradient(900px 700px at 70% 105%, #efefff 0%, transparent 60%),
+    linear-gradient(180deg, #f9fbfe 0%, #f6f8fc 100%);
+  --card-shadow: 0 1px 2px rgba(11, 26, 58, 0.04), 0 10px 30px rgba(0, 66, 183, 0.06);
+
+  --tone-info-bg: #dfeaff;
+  --tone-info-fg: #0042b7;
+  --tone-action-bg: #faf3e6;
+  --tone-action-fg: #94600f;
+  --tone-success-bg: #eef4f0;
+  --tone-success-fg: #1f5a35;
+  --tone-danger-bg: #fbefec;
+  --tone-danger-fg: #bf3e2a;
+  --tone-muted-bg: #eef2f9;
+  --tone-muted-fg: #65686a;
+  --tone-violet-bg: #e8e6fb;
+  --tone-violet-fg: #5b4bd6;
+
+  --chart-1: #052870;
+  --chart-2: #00a0e4;
+  --chart-3: #5a86c9;
+  --chart-4: #e07b39;
+  --chart-5: #1f7a45;
+}
+
+/* Midnight, dark mode: the CRM has no dark palette, so this one is derived (deep navy, cyan primary).
+   Anything not set here falls through to the default dark values above. */
+[data-theme="crm"].dark,
+[data-theme="crm"].dark [data-surface] {
+  --brand: oklch(0.72 0.13 238);
+  --brand-strong: oklch(0.2 0.06 262);
+  --marigold: #00a0e4;
+
+  --background: oklch(0.16 0.03 262);
+  --foreground: oklch(0.95 0.01 250);
+  --card: oklch(0.2 0.035 262);
+  --popover: oklch(0.22 0.035 262);
+  --primary: oklch(0.72 0.13 238);
+  --primary-foreground: oklch(0.17 0.04 262);
+  --secondary: oklch(0.27 0.05 262);
+  --secondary-foreground: oklch(0.9 0.04 245);
+  --muted: oklch(0.24 0.03 262);
+  --muted-foreground: oklch(0.7 0.02 255);
+  --accent: oklch(0.28 0.05 262);
+  --accent-foreground: oklch(0.92 0.04 245);
+  --border: oklch(0.3 0.035 262);
+  --input: oklch(0.34 0.035 262);
+  --ring: oklch(0.65 0.14 245);
+
+  --sidebar: oklch(0.13 0.035 262);
+  --sidebar-foreground: oklch(0.88 0.02 250);
+  --sidebar-hover: oklch(1 0 0 / 6%);
+  --sidebar-chip: oklch(1 0 0 / 10%);
+  --sidebar-chip-foreground: currentColor;
+  --sidebar-active: oklch(0.72 0.13 238);
+  --sidebar-active-foreground: oklch(0.17 0.04 262);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-logo: oklch(1 0 0 / 10%);
+
+  --canvas: none;
+  --card-shadow: none;
+
+  --tone-info-bg: oklch(0.3 0.08 255);
+  --tone-info-fg: oklch(0.84 0.08 245);
+
+  --chart-1: oklch(0.72 0.13 238);
+  --chart-2: oklch(0.8 0.12 220);
+  --chart-3: oklch(0.62 0.1 260);
+  --chart-4: oklch(0.7 0.15 50);
+  --chart-5: oklch(0.7 0.12 155);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-chip: var(--sidebar-chip);
+  --color-sidebar-chip-foreground: var(--sidebar-chip-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-logo: var(--sidebar-logo);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-marigold: var(--marigold);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  [data-surface="work"] {
+    font-feature-settings: "cv11", "ss01";
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Page backdrop: a no-op in the default theme, the Midnight theme's soft blue washes otherwise */
+@utility bg-canvas {
+  background-image: var(--canvas);
+  background-attachment: fixed;
+}
+
+/* Tone utility classes (status chips, banners) */
+@utility tone-info {
+  background-color: var(--tone-info-bg);
+  color: var(--tone-info-fg);
+}
+@utility tone-action {
+  background-color: var(--tone-action-bg);
+  color: var(--tone-action-fg);
+}
+@utility tone-success {
+  background-color: var(--tone-success-bg);
+  color: var(--tone-success-fg);
+}
+@utility tone-danger {
+  background-color: var(--tone-danger-bg);
+  color: var(--tone-danger-fg);
+}
+@utility tone-muted {
+  background-color: var(--tone-muted-bg);
+  color: var(--tone-muted-fg);
+}
+@utility tone-violet {
+  background-color: var(--tone-violet-bg);
+  color: var(--tone-violet-fg);
+}

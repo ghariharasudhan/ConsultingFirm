@@ -1,0 +1,549 @@
+[
+  {
+    "slug": "founders-agreement",
+    "service": "Founders Agreement",
+    "category": "Legal Drafting",
+    "whatisit": "A legally binding contract among the co-founders of a startup that defines equity split, roles and responsibilities, vesting, decision-making, IP assignment, confidentiality, transfer restrictions and exit/dispute-resolution terms. India has no dedicated law for it - it is enforceable under the Indian Contract Act, 1872 and can be a standalone document, embedded in the Articles of Association, or read with the Shareholders' Agreement.",
+    "eligibility": [
+      "Two or more co-founders of a business (planned or incorporated as a Pvt Ltd, LLP or partnership)",
+      "Parties must be competent to contract; consideration and lawful object required"
+    ],
+    "documents": [
+      "Details of the founders - names, addresses, roles (CEO/COO/CTO/CMO/CFO)",
+      "Proposed equity split and basis (cash, sweat equity, IP, experience)",
+      "Vesting schedule terms (e.g. 4-year vesting with a 1-year cliff)",
+      "Details of any IP contributed by founders",
+      "Company structure / incorporation details (if incorporated)",
+      "Preferred dispute-resolution mechanism (mediation/arbitration) and governing law"
+    ],
+    "process": [
+      "Confirm the business structure and each founder's role",
+      "Agree the equity split, vesting schedule and treatment of sweat equity/IP",
+      "Draft the agreement with the key clauses - equity ownership, vesting, roles, decision-making/reserved matters, IP assignment, confidentiality, non-compete, transfer restrictions, founder exit (good/bad leaver), dispute resolution and governing law",
+      "Circulate for founder review and negotiate open points",
+      "Execute the agreement (signed, witnessed; stamp duty as per state) - before or soon after incorporation",
+      "Align the Articles of Association / Shareholders' Agreement with its terms"
+    ],
+    "timeline": "Typically 3-7 working days for drafting and finalisation",
+    "fees": "Drafting fee based on complexity",
+    "otherdetails": [
+      "Legal basis: Indian Contract Act, 1872 (no standalone franchise/founders law)",
+      "Common mistakes: no vesting, vague equity basis, missing IP assignment, no deadlock/exit mechanism",
+      "Investors expect a sound founders' agreement before funding"
+    ]
+  },
+  {
+    "slug": "shareholders-agreement",
+    "service": "Shareholders Agreement (SHA)",
+    "category": "Legal Drafting",
+    "whatisit": "A contract among a company's shareholders governing post-investment governance - board composition and reserved matters, transfer restrictions (ROFR/ROFO, tag-along, drag-along), anti-dilution, information and exit rights, minority protection, dividend policy and deadlock resolution. It supplements the Articles of Association but cannot override the Companies Act, 2013.",
+    "eligibility": [
+      "Shareholders of a private limited company, JV, family business or investor-backed company",
+      "Enforceable to the extent it does not conflict with the Companies Act, 2013, SEBI (for listed entities) or FEMA (for foreign investors)"
+    ],
+    "documents": [
+      "Details of all shareholders (founders, investors, ESOP trust) and their shareholding",
+      "Cap table and the company's MoA and AoA",
+      "Investment/term-sheet details (valuation, instrument, tranche conditions)",
+      "Proposed board structure and list of reserved/affirmative-vote matters",
+      "Agreed transfer, anti-dilution, exit and dividend terms",
+      "Dispute-resolution mechanism and governing law"
+    ],
+    "process": [
+      "Map the shareholders, their holdings and the commercial deal (term sheet)",
+      "Agree governance - board seats, quorum, reserved matters, information rights",
+      "Agree share-transfer regime - lock-in, ROFR/ROFO, tag-along, drag-along",
+      "Draft the SHA with anti-dilution, exit (IPO/strategic sale/buy-back), non-compete, confidentiality and deadlock clauses",
+      "Negotiate and finalise with all parties; align amendments to the AoA",
+      "Execute (signed, witnessed, stamped) and file AoA amendments with the ROC where needed"
+    ],
+    "timeline": "About 1-2 weeks including negotiation",
+    "fees": "Drafting/negotiation fee by deal complexity",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872, Companies Act 2013, SEBI (listed), FEMA (foreign investors)",
+      "Distinct from a Share Purchase / Subscription Agreement (which effect the share transaction)",
+      "The AoA should incorporate SHA terms for enforceability against the company"
+    ]
+  },
+  {
+    "slug": "share-purchase-agreement",
+    "service": "Share Purchase Agreement (SPA)",
+    "category": "Legal Drafting",
+    "whatisit": "A contract for the sale and purchase of existing shares of a company between a seller and a buyer, used in M&A, secondary sales and investment exits. It covers the sale mechanics, price and payment, conditions precedent, representations and warranties, indemnities, covenants, closing deliverables, non-compete/non-solicit and dispute resolution. Distinct from a Share Subscription Agreement (which is for new shares).",
+    "eligibility": [
+      "Seller (existing shareholder) and buyer of shares in a company",
+      "Compliance with the Companies Act, FEMA (if a non-resident is a party), SEBI/SCRA (listed/certain transactions), the Income-tax Act and state stamp duty"
+    ],
+    "documents": [
+      "Details of the seller, buyer and the target company; number and class of shares",
+      "Agreed price, payment structure and escrow/holdback terms",
+      "Due-diligence findings and the disclosure letter",
+      "Target company MoA/AoA, cap table and share certificates",
+      "Board and shareholder resolutions approving the transfer; SH-4 transfer deeds",
+      "Regulatory approvals (RBI/CCI) where applicable; valuation certificate"
+    ],
+    "process": [
+      "Conduct due diligence on the target and its shares (title, encumbrances, litigation)",
+      "Negotiate the term sheet - price, structure, conditions precedent, warranties, indemnity cap and survival",
+      "Draft the SPA with sale mechanics, R&W, covenants, conditions precedent, closing actions, indemnity and dispute-resolution clauses",
+      "Prepare the disclosure letter and closing checklist",
+      "Satisfy conditions precedent (approvals, consents); execute the SPA (stamped)",
+      "Complete closing - execute SH-4, pay stamp duty, board approval, update the register of members, deliver share certificates and FC-TRS filing if applicable"
+    ],
+    "timeline": "Days for drafting; the overall deal often runs several weeks",
+    "fees": "Drafting/negotiation fee by deal size and complexity",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872, Companies Act 2013, SCRA/SEBI, Income-tax Act, FEMA, state Stamp Acts",
+      "Common mistakes: weak warranties, ignoring the AoA/ROFR, no conditions precedent, inadequate indemnity and post-closing obligations",
+      "Stamp duty on SH-4 is 0.015% of consideration"
+    ]
+  },
+  {
+    "slug": "non-disclosure-agreement",
+    "service": "Non-Disclosure Agreement (NDA)",
+    "category": "Legal Drafting",
+    "whatisit": "A contract that restricts the disclosure and use of confidential information shared between parties. It can be unilateral (one discloser), bilateral/mutual, or multilateral, and typically defines confidential information, the permitted purpose, the receiving party's obligations, exclusions (public domain, independently developed), the confidentiality period, return/destruction of materials, remedies and jurisdiction.",
+    "eligibility": [
+      "Any parties about to share sensitive information - with investors, employees, freelancers, vendors, M&A counterparties, R&D collaborators or licensees",
+      "Parties competent to contract"
+    ],
+    "documents": [
+      "Full legal names, entity type and registered addresses of the disclosing and receiving parties",
+      "Description of the confidential information / categories to be protected",
+      "The specific purpose for which the information may be used",
+      "Desired confidentiality period (during and after the term)",
+      "Exclusions to be carved out (public domain, prior knowledge, third-party, legally compelled disclosure)",
+      "Governing law and dispute-resolution preference"
+    ],
+    "process": [
+      "Identify the parties, the information to be protected and the purpose",
+      "Choose the NDA type - unilateral, mutual or multilateral",
+      "Draft with the key clauses - definitions, purpose, obligations of the receiving party, exclusions, term/survival, return or destruction, remedies (injunction), governing law and jurisdiction",
+      "Circulate for review and negotiate carve-outs and the confidentiality period",
+      "Execute (signed by authorised signatories; stamp duty per state)"
+    ],
+    "timeline": "1-3 working days",
+    "fees": "Drafting fee per NDA",
+    "otherdetails": [
+      "Legal basis: Indian Contract Act, 1872 (and trade-secret common law - India has no dedicated trade-secrets statute)",
+      "Common mistakes: vague definitions, no stated purpose, no post-term duration, missing remedies/jurisdiction, no return/destruction clause",
+      "Often paired with an employment/consultancy contract's confidentiality clause"
+    ]
+  },
+  {
+    "slug": "service-level-agreement",
+    "service": "Service Level Agreement (SLA)",
+    "category": "Legal Drafting",
+    "whatisit": "A contract between a service provider and a client defining the service scope, performance metrics (uptime, response/resolution times, error rates), responsibilities, service credits/penalties for non-performance, reporting, IP ownership, payment terms, exclusions, termination and dispute resolution. It can be standalone, an annexure to a contract, or part of a Master Service Agreement.",
+    "eligibility": [
+      "Any service provider-client relationship - IT/SaaS, logistics, staffing, BPO, professional services",
+      "Parties competent to contract"
+    ],
+    "documents": [
+      "Details of the service provider and client",
+      "Description of the services and deliverables to be covered",
+      "Target performance metrics - uptime, response/resolution times, quality thresholds",
+      "Service credit / penalty regime and escalation matrix",
+      "Fees, invoicing and payment schedule; IP ownership position",
+      "Term, exclusions/limitations, termination triggers and governing law"
+    ],
+    "process": [
+      "Define the services, deliverables and measurable performance metrics",
+      "Agree the service-credit/penalty structure, reporting cadence and escalation path",
+      "Draft with clauses - definitions, responsibilities of each party, IP, payment terms, service levels and remedies, exclusions, confidentiality, limitation of liability, termination, dispute resolution and governing law",
+      "Attach service-level tables and reporting templates as schedules",
+      "Review, negotiate and execute (as standalone, MSA annexure or contract schedule; stamp duty per state)"
+    ],
+    "timeline": "3-7 working days depending on the metrics involved",
+    "fees": "Drafting fee by scope",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872, IT Act 2000, Consumer Protection Act 2019, Arbitration and Conciliation Act 1996, state Stamp Acts",
+      "Types: customer-based, service-based and multi-level SLAs",
+      "Common mistakes: vague service definitions, no measurable KPIs, no exclusions, missing escalation path and jurisdiction"
+    ]
+  },
+  {
+    "slug": "franchise-agreement",
+    "service": "Franchise Agreement",
+    "category": "Legal Drafting",
+    "whatisit": "A contract by which a franchisor licenses a franchisee to operate a business using its brand, trademarks, systems and know-how, in return for a franchise fee and royalties. It covers territory and exclusivity, fees, term and renewal, franchisor and franchisee obligations, brand and quality standards, IP protection, confidentiality/non-compete, termination and transfer, dispute resolution and force majeure. India has no dedicated franchise law.",
+    "eligibility": [
+      "A franchisor with an established brand (ideally a registered trademark) and an operating system",
+      "A franchisee (individual or entity) taking the franchise for a defined territory",
+      "Cross-border franchising also engages FEMA and withholding-tax rules"
+    ],
+    "documents": [
+      "Franchisor and franchisee details and business background",
+      "Trademark registration/application details and brand assets",
+      "Commercial terms - franchise fee, royalty %, marketing contribution, term and renewal",
+      "Territory and exclusivity map; operations manual / SOPs",
+      "Training and support scope; performance standards and reporting",
+      "Governing law, arbitration seat and dispute-resolution mechanism"
+    ],
+    "process": [
+      "Confirm the franchisor's IP position (trademark) and finalise the commercial model",
+      "Agree territory, fees, term, renewal, obligations and quality standards",
+      "Draft the agreement with clauses - grant and territory, fees and royalties, franchisor/franchisee obligations, IP licence and protection, confidentiality/non-compete, term/renewal, termination and post-termination obligations, transfer/exit, indemnity, force majeure, governing law and dispute resolution",
+      "Attach the operations manual and schedules",
+      "Negotiate, execute (stamped) and register the trademark licence with the Trade Marks Registry where a registered-user recordal is desired"
+    ],
+    "timeline": "About 1-2 weeks for drafting and negotiation",
+    "fees": "Drafting fee by network complexity and sector",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872, Trade Marks Act 1999, Consumer Protection Act 2019, GST/FEMA for cross-border",
+      "Common mistakes: no IP protection, vague quality standards, weak termination and post-term non-compete, no exit/transfer mechanism",
+      "Industry-specific drafting (F&B, education, retail, healthcare) matters"
+    ]
+  },
+  {
+    "slug": "vendor-agreement-drafting",
+    "service": "Vendor Agreement Drafting",
+    "category": "Legal Drafting",
+    "whatisit": "A contract between a business and a supplier or service provider setting out the scope of goods/services, pricing, delivery timelines and quality standards, payment terms, warranties, confidentiality, liability and indemnity, IP, termination and dispute resolution. Types include a goods supply agreement, service agreement and master vendor agreement.",
+    "eligibility": [
+      "Both parties competent to contract (18+, sound mind); the vendor must have a valid business registration and GST registration (if turnover crosses the threshold)",
+      "The signatory must be authorised to contract on behalf of the organisation; the vendor must not be blacklisted or under legal restriction"
+    ],
+    "documents": [
+      "Details of the business and the vendor; authorised-signatory details",
+      "Scope of goods/services, specifications and service levels",
+      "Pricing, payment schedule and invoicing terms",
+      "Delivery timelines, acceptance criteria and quality/warranty terms",
+      "Vendor's GST registration and business licence details",
+      "Preferred dispute-resolution mechanism and governing law"
+    ],
+    "process": [
+      "Define the goods/services, specifications, quantities and service levels",
+      "Agree pricing, payment terms, delivery schedule and quality/warranty standards",
+      "Draft with clauses - scope, price and payment, delivery and acceptance, warranties, confidentiality, IP, limitation of liability and indemnity, term and termination, remedies for breach, dispute resolution and governing law",
+      "Add SLAs, price lists and specifications as schedules",
+      "Negotiate and execute (stamped as per state)"
+    ],
+    "timeline": "3-7 working days",
+    "fees": "Drafting fee by scope",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872, Sale of Goods Act 1930, GST Act 2017, Consumer Protection Act 2019, Companies Act 2013",
+      "Remedies for vendor breach: negotiation, damages, specific performance, termination, arbitration/mediation, suit, blacklisting",
+      "Common mistakes: no clear specifications/SLA, weak liability caps, no exit rights"
+    ]
+  },
+  {
+    "slug": "consultancy-agreement-drafting",
+    "service": "Consultancy Agreement Drafting",
+    "category": "Legal Drafting",
+    "whatisit": "A contract between a consultant (advocate, CA, CS, technical or management consultant) and a client that sets the scope of services, deliverables, timelines, fees and payment terms, IP ownership of work product, confidentiality, non-solicitation, independent-contractor status, liability, termination and dispute resolution.",
+    "eligibility": [
+      "A consultant/professional and a client engaging them for defined services",
+      "Parties competent to contract; consultant to hold any required professional registration/licence"
+    ],
+    "documents": [
+      "Details of the consultant and client",
+      "Detailed scope of services and deliverables",
+      "Timelines/milestones and fee structure (fixed / hourly / milestone / retainer)",
+      "IP ownership position for the work product",
+      "Confidentiality and non-solicitation requirements",
+      "Governing law and dispute-resolution preference"
+    ],
+    "process": [
+      "Define the scope of services, deliverables and milestones",
+      "Agree the fee model, payment schedule, expenses and taxes (GST/TDS)",
+      "Draft with clauses - scope, fees and payment, timelines, IP assignment/licence, confidentiality, non-solicitation, independent-contractor status, limitation of liability, term and termination, and dispute resolution",
+      "Review with the client, finalise and execute (stamped per state)"
+    ],
+    "timeline": "2-5 working days",
+    "fees": "Drafting fee by scope",
+    "otherdetails": [
+      "Legal basis: Indian Contract Act, 1872",
+      "Clarifies IP ownership and confidentiality - key for advisory/technical engagements",
+      "India's consultancy market has grown to roughly USD 24 billion"
+    ]
+  },
+  {
+    "slug": "loan-agreement-format",
+    "service": "Loan Agreement Format / Drafting",
+    "category": "Legal Drafting",
+    "whatisit": "A written contract between a lender and a borrower recording the loan amount and purpose, interest rate, repayment schedule, security/collateral, covenants and financial reporting, events of default, acceleration and enforcement rights, governing law and signatures. Types include secured, unsecured, term, revolving and business loan agreements; a promissory note is a related instrument.",
+    "eligibility": [
+      "A lender and a borrower, both competent to contract",
+      "For NBFC/bank lending, RBI norms apply; a registered charge is created for secured loans"
+    ],
+    "documents": [
+      "Full names and addresses of the lender and borrower (and guarantor, if any)",
+      "Loan amount, purpose and disbursement mechanism",
+      "Interest rate (fixed/floating), computation basis and repayment schedule",
+      "Details of security/collateral (property, shares, personal guarantee)",
+      "Any financial covenants and reporting requirements",
+      "Governing law and dispute-resolution mechanism"
+    ],
+    "process": [
+      "Agree the commercial terms - amount, tenure, interest, repayment, security",
+      "Draft with clauses - parties, loan and purpose, interest and repayment, prepayment, security and creation of charge, representations and covenants, events of default and acceleration, indemnity, governing law and signatures",
+      "For secured loans, prepare the security documents (mortgage/hypothecation/pledge) and, for companies, file the charge with the ROC (CHG-1)",
+      "Execute on appropriate stamp paper (stamp duty varies by state and by whether secured); register where the law requires (e.g. mortgage of immovable property)"
+    ],
+    "timeline": "2-5 working days for the agreement; longer with security creation",
+    "fees": "Drafting fee + stamp duty + (for secured loans) registration and ROC charge-filing costs",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872; Transfer of Property Act 1882 (mortgages); Companies Act 2013 (charge registration); Negotiable Instruments Act 1881 (promissory notes); RBI norms for regulated lenders",
+      "A promissory note is a simpler unconditional promise to pay a fixed sum",
+      "Common mistakes: vague repayment terms, no default/acceleration clause, unstamped/unregistered security"
+    ]
+  },
+  {
+    "slug": "investment-agreement-format",
+    "service": "Investment Agreement Format / Drafting",
+    "category": "Legal Drafting",
+    "whatisit": "A contract between an investor and a company (used in angel, VC and PE deals) recording the investment amount, the instrument (equity shares, CCPS, CCDs, convertible notes/SAFE), pre/post-money valuation, use of funds, investor rights - board representation, information rights, anti-dilution, liquidation preference, ROFR/tag/drag, redemption - conditions precedent, warranties and dispute resolution. Often accompanied by a Shareholders' Agreement.",
+    "eligibility": [
+      "A company raising capital and one or more investors",
+      "Compliance with the Companies Act (share allotment - PAS-3), FEMA/FC-GPR (for foreign investors) and pricing/valuation rules; DPIIT recognition for convertible notes"
+    ],
+    "documents": [
+      "Details of the company and investor(s); cap table and MoA/AoA",
+      "Term sheet - amount, instrument, valuation, tranche conditions",
+      "Use-of-funds plan and financial model/projections",
+      "Proposed investor rights (board seat, information, anti-dilution, liquidation preference, exit)",
+      "Valuation certificate (CA / merchant banker) and board/shareholder resolutions",
+      "Conditions precedent and dispute-resolution mechanism"
+    ],
+    "process": [
+      "Agree the term sheet - amount, instrument, valuation, key investor rights",
+      "Complete due diligence and finalise the disclosure schedule",
+      "Draft the investment agreement (and SHA) with clauses - subscription mechanics, conditions precedent, representations and warranties, board and information rights, anti-dilution, liquidation preference, transfer restrictions (ROFR/tag/drag), redemption, termination and dispute resolution",
+      "Obtain the valuation certificate and pass board/shareholder resolutions",
+      "Execute (stamped); allot shares and file PAS-3 within 30 days; file FC-GPR for foreign investment within 30 days"
+    ],
+    "timeline": "Days for drafting; the funding round typically runs weeks",
+    "fees": "Drafting/negotiation fee by round size and complexity",
+    "otherdetails": [
+      "Legal framework: Indian Contract Act 1872, Companies Act 2013, FEMA (foreign investors), SEBI (AIF/PE), Income-tax Act",
+      "Key elements: valuation, instrument, anti-dilution, board representation, information and redemption rights, exit and dispute resolution",
+      "Convertible notes can be issued only by DPIIT-recognised startups to foreign investors"
+    ]
+  },
+  {
+    "slug": "memorandum-of-understanding",
+    "service": "Memorandum of Understanding (MOU)",
+    "category": "Legal Drafting",
+    "whatisit": "A formal document recording the intention and understanding of two or more parties to collaborate, before a binding contract is signed. It sets out the purpose, scope of the proposed cooperation, roles, timelines, and which parts (if any) are binding (e.g. confidentiality, exclusivity). Whether it is legally enforceable depends on whether the elements of a valid contract under Section 10 of the Indian Contract Act, 1872 are met and the parties intended to be bound.",
+    "eligibility": [
+      "Two or more parties intending to collaborate - businesses, institutions, government bodies, NGOs",
+      "Parties competent to contract; lawful object and consideration where a binding effect is intended"
+    ],
+    "documents": [
+      "Details of each party (name, legal status, address, points of contact)",
+      "Statement of the shared purpose and objectives",
+      "Description and scope of the services/cooperation contemplated",
+      "Roles and responsibilities of each party",
+      "Duration of the understanding and which clauses are binding vs. non-binding",
+      "Governing law and dispute-resolution preference"
+    ],
+    "process": [
+      "Agree the purpose, scope of cooperation and each party's role",
+      "Decide which provisions are intended to be binding (confidentiality, exclusivity, costs) and which are aspirational",
+      "Draft with clauses - parties, purpose and scope, roles and responsibilities, term, binding/non-binding statement, confidentiality, costs, governing law and dispute resolution",
+      "Circulate for review and finalise",
+      "Execute by authorised signatories (stamp duty as applicable if binding obligations are created)"
+    ],
+    "timeline": "1-4 working days",
+    "fees": "Drafting fee per MOU",
+    "otherdetails": [
+      "Legal basis: Section 10 of the Indian Contract Act, 1872",
+      "An MOU is often a precursor to a definitive agreement; state clearly what is binding",
+      "Distinct from a full contract - understanding the difference guides which document to use"
+    ]
+  },
+  {
+    "slug": "employment-agreement-format",
+    "service": "Employment Agreement Format / Drafting",
+    "category": "Legal Drafting",
+    "whatisit": "A written contract between an employer and an employee setting out the job title and duties, compensation and benefits, working hours and location, probation, leave, confidentiality, IP assignment, non-compete/non-solicitation, notice period and termination, and dispute resolution. It gives both parties legal protection and clarity and should comply with applicable labour laws.",
+    "eligibility": [
+      "An employer and an employee (parties competent to contract)",
+      "Terms must comply with applicable labour laws (Shops & Establishments, wage, PF/ESI, the new Labour Codes)"
+    ],
+    "documents": [
+      "Details of the employer and employee",
+      "Job title, reporting line and detailed description of duties",
+      "Compensation structure, pay frequency, bonuses and benefits",
+      "Working hours, location and any flexibility; probation period",
+      "Leave policy; confidentiality, IP-assignment and restrictive-covenant requirements",
+      "Notice period, termination grounds and governing law"
+    ],
+    "process": [
+      "Define the role, reporting line and detailed duties",
+      "Set out compensation, pay schedule, benefits and probation",
+      "Specify working conditions - hours, location, availability",
+      "Add legal clauses - confidentiality, IP assignment, non-compete/non-solicit (reasonable and enforceable), leave, notice and termination, governing law",
+      "Review for labour-law compliance, both parties review, and execute (stamped per state); retain signed copies"
+    ],
+    "timeline": "2-5 working days",
+    "fees": "Drafting fee (template + customisation)",
+    "otherdetails": [
+      "Legal basis: Indian Contract Act 1872 and applicable labour laws/Codes",
+      "Types: written, at-will (US concept), verbal (hard to prove), implied",
+      "Often preceded by an offer letter and followed by an appointment letter"
+    ]
+  },
+  {
+    "slug": "employment-offer-letter",
+    "service": "Employment Offer Letter",
+    "category": "Legal Drafting",
+    "whatisit": "A formal letter from an employer to a selected candidate confirming the offer of employment - position, compensation and bonus opportunity, benefits, start date and key conditions (background check, notice, at-will/probation) - with an acknowledgement for the candidate to sign to accept. It is the legal basis of the engagement, later formalised by an appointment letter and/or employment agreement.",
+    "eligibility": [
+      "An employer making a job offer to a candidate",
+      "Terms should be consistent with the eventual employment agreement and labour-law requirements"
+    ],
+    "documents": [
+      "Candidate details and position offered",
+      "Compensation, bonus/incentive structure and benefit plans",
+      "Proposed start date and place of work",
+      "Conditions of the offer (background verification, documents, probation, notice)",
+      "Acknowledgement/acceptance format for the candidate to sign"
+    ],
+    "process": [
+      "Draft the opening paragraph and state the position offered",
+      "Set out compensation, bonus opportunity and benefit plans",
+      "State the start date, location and any conditions (verification, documents, probation)",
+      "Include an acknowledgement block for the candidate to sign and return one copy",
+      "Issue the letter (often as a password-protected PDF); on acceptance, proceed to the appointment letter / employment agreement and onboarding"
+    ],
+    "timeline": "1-2 working days",
+    "fees": "Drafting fee (letter format + customisation)",
+    "otherdetails": [
+      "An offer letter differs from an appointment letter - the appointment letter is issued when the employee joins and carries the full terms",
+      "Payroll setup (salary structure, PF/ESI, TDS) should be aligned from day one",
+      "Getting the documents legally reviewed before issue reduces later disputes"
+    ]
+  },
+  {
+    "slug": "resignation-letter",
+    "service": "Resignation Letter",
+    "category": "Legal Drafting",
+    "whatisit": "A short, formal letter by which an employee notifies the employer of their decision to leave, stating the last working day (per the notice period), optionally the reason, and a note of thanks - to maintain a professional exit and a positive record. Directors and LLP partners must also complete separate statutory filings (DIR-11/DIR-12; LLP Form 4).",
+    "eligibility": [
+      "Any employee, director or partner wishing to resign",
+      "Notice period as per the employment contract / LLP agreement / Companies Act (for directors)"
+    ],
+    "documents": [
+      "Employee name, address and the addressee's name, title and organisation",
+      "Intended last working day (calculated from the notice period)",
+      "Reason for leaving (optional)",
+      "Details of pending projects / handover notes",
+      "For directors/partners: DIN/DPIN and company/LLP details for the statutory filing"
+    ],
+    "process": [
+      "Open with a friendly but formal statement of resignation and the last working day",
+      "Optionally state the reason for leaving",
+      "Offer assistance with transition/handover and thank the employer",
+      "Close courteously and sign",
+      "Submit to the manager/HR; for a director, also file DIR-11 and the company files DIR-12; for an LLP partner, file Form 4; complete full-and-final settlement and exit formalities"
+    ],
+    "timeline": "Same day drafting; notice period per contract",
+    "fees": "Nominal drafting fee (letter format)",
+    "otherdetails": [
+      "A director's resignation takes effect on receipt by the company or the date stated, whichever is later (Section 168)",
+      "Full-and-final settlement, leave encashment and tax on exit dues are handled via payroll",
+      "Keep a copy of the signed, acknowledged letter"
+    ]
+  },
+  {
+    "slug": "rental-agreement-format",
+    "service": "Rental Agreement Format / Drafting",
+    "category": "Legal Drafting",
+    "whatisit": "A legally binding contract between a property owner (landlord) and a tenant setting out the rent, security deposit, lease/licence period (commonly 11 months), permitted use, maintenance responsibilities, escalation, lock-in, notice and termination, and dispute resolution. It is executed on stamp paper and, for terms of 12 months or more, must be registered.",
+    "eligibility": [
+      "A landlord (owner) and a tenant, both competent to contract",
+      "Registration mandatory for a lease of 12 months or more; the 11-month term is used to avoid compulsory registration"
+    ],
+    "documents": [
+      "Details of the landlord and tenant and identity proofs (Aadhaar/PAN)",
+      "Property details - address, type, size, furnishings",
+      "Rent, payment frequency, security deposit and escalation terms",
+      "Term, lock-in period and notice period",
+      "Maintenance/utility responsibilities and permitted use",
+      "Two witnesses; NOC from society (if applicable) and a recent utility bill"
+    ],
+    "process": [
+      "Agree the commercial terms - rent, deposit, term, escalation, lock-in, notice",
+      "Draft with clauses - parties, property description, rent and deposit, term and renewal, maintenance and utilities, permitted use, restrictions, termination and dispute resolution",
+      "Print on stamp paper of the value prescribed by the state and have both parties and two witnesses sign",
+      "For a 12-month+ lease, register the agreement at the Sub-Registrar's office; for an 11-month agreement, notarisation is common",
+      "Provide executed copies to both parties"
+    ],
+    "timeline": "1-3 working days (plus registration time if applicable)",
+    "fees": "Drafting fee + stamp duty (state-dependent) + registration/notary charges",
+    "otherdetails": [
+      "Legal framework: Registration Act 1908, Transfer of Property Act 1882, state Rent Control / Tenancy Acts",
+      "The 11-month term keeps registration optional in most states",
+      "Common mistakes: no lock-in/notice clause, unclear deposit-refund terms, unstamped agreement"
+    ]
+  },
+  {
+    "slug": "gift-deed-registration",
+    "service": "Gift Deed Registration",
+    "category": "Legal Drafting",
+    "whatisit": "Drafting and registration of a gift deed - a document by which a donor voluntarily transfers ownership of movable or immovable property (or intangible assets) to a donee without consideration, under Section 122 of the Transfer of Property Act, 1882. For immovable property the deed must be registered under the Registration Act, 1908 with stamp duty paid on the property's market value; the donee must accept the gift during the donor's lifetime.",
+    "eligibility": [
+      "Donor: 18+, of sound mind, legal owner of the property, acting of free will (no coercion/fraud/undue influence)",
+      "Donee: any person or entity (a minor's guardian accepts on their behalf); acceptance during the donor's lifetime",
+      "At least two witnesses (18+, sound mind) present at execution and registration"
+    ],
+    "documents": [
+      "Drafted gift deed on stamp paper",
+      "Identity proof of donor and donee (Aadhaar, PAN, passport)",
+      "Property documents - prior sale deed / registry, property tax receipts",
+      "Passport-size photographs of donor and donee",
+      "Two witnesses with ID proofs",
+      "Encumbrance certificate (immovable property); society NOC (if applicable); recent electricity/water bill"
+    ],
+    "process": [
+      "Draft the gift deed - donor and donee details, relationship, accurate property description, declaration of voluntary transfer without consideration, acceptance clause, signatures of both parties and two witnesses",
+      "Assess the stamp duty payable (based on the property's market value; concessional rates often apply for close relatives, varying by state)",
+      "Pay stamp duty and registration charges (online or at the Sub-Registrar office)",
+      "Both donor and donee (with two witnesses and IDs) visit the jurisdictional Sub-Registrar's office",
+      "Execute and register the deed - biometric/photo capture; the Sub-Registrar registers it and returns the registered deed",
+      "Mutate the property records into the donee's name"
+    ],
+    "timeline": "Drafting 1-3 days; registration typically completed on the appointment day",
+    "fees": "Drafting fee + state stamp duty (market-value-based; concessions for relatives) + registration charges",
+    "otherdetails": [
+      "Legal framework: Transfer of Property Act 1882 (Section 122), Registration Act 1908, state Stamp Acts",
+      "Tax: a gift of property from a non-relative above INR 50,000 in value is taxable in the donee's hands; gifts between specified relatives are exempt",
+      "A registered gift is generally irrevocable unless a revocation clause was agreed or it is set aside for fraud/coercion"
+    ]
+  },
+  {
+    "slug": "brand-name-registration",
+    "service": "Brand Name Registration",
+    "category": "Legal Drafting",
+    "whatisit": "Registering a business's brand name as a trademark (wordmark) under the Trade Marks Act, 1999 to obtain the exclusive right to use the name for the relevant goods/services and to stop competitors using an identical or confusingly similar name. Valid for 10 years and renewable indefinitely; a registered name can be licensed, franchised or assigned and supports international filings.",
+    "eligibility": [
+      "Any individual, startup, proprietor, partnership, LLP, company or NGO",
+      "The name must be distinctive and not identical/confusingly similar to an existing mark, not generic/descriptive, not offensive or misleading, and not restricted under the Emblems and Names (Prevention of Improper Use) Act, 1950"
+    ],
+    "documents": [
+      "Identity proof of the applicant (Aadhaar, PAN, passport, voter ID or driving licence)",
+      "Address proof of the applicant",
+      "Certificate of Incorporation (company/LLP) or partnership deed (firm)",
+      "Logo of the brand (optional but recommended)",
+      "Power of Attorney (Form TM-48) if filed through an agent",
+      "Signed application with the goods/services description and Nice class"
+    ],
+    "process": [
+      "Conduct a trademark search on the IP India portal to confirm the name is available",
+      "Select the correct Nice class(es) (1-45) for the goods/services",
+      "File the trademark application (Form TM-A) with the CGPDTM, online or offline",
+      "The examiner reviews the application and issues an Examination Report; file a reply to any objection",
+      "On acceptance, the name is published in the Trade Marks Journal for a 4-month opposition window",
+      "If unopposed (or opposition is decided in the applicant's favour), the Registration Certificate is issued; renew every 10 years"
+    ],
+    "timeline": "6-24 months (faster via the expedited route)",
+    "fees": "Government fee INR 4,500 per class (individual/startup/MSME) or INR 9,000 per class (others) + professional fee",
+    "otherdetails": [
+      "Regulator: Controller General of Patents, Designs and Trade Marks",
+      "Same substance as a wordmark trademark registration; can be paired with logo (device) and copyright registration",
+      "A registered brand name is an assignable, licensable business asset and a basis for Madrid Protocol filings"
+    ]
+  }
+]

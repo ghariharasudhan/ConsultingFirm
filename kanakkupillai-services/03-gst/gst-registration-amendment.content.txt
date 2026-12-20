@@ -1,0 +1,81 @@
+﻿Overview
+Eligibility
+Documents
+Process
+Why Choose Us
+FAQ's
+GST Registration Amendment
+The introduction of GST in India's tax system has been a game-changer in the Indian tax regime, eliminating the old multi-layered tax system. GST registration is a post-business registration compliance for business entities registered in India. There are circumstances, such as the expansion or relocation of a business, a change in ownership or management of the company, a change in the business name, etc., that require an amendment to the GST Registration. A timely amendment in the GST registration helps you stay compliant with laws, maintain credibility and transparency in the business, and avoid disruption in business activities. GST can be amended by filing Form GST REG-14 online on the GST portal.
+What is GST Registration Amendment?
+The GST Registration Amendment refers to the process through which a taxpayer updates or corrects the details provided during their initial GST registration. This process is crucial for maintaining compliance with GST regulations and ensuring that your business operates without any legal issues. GST registration can be amended due to one of the following reasons:
+- Business Expansion or Relocation: As your business grows, you may need to relocate or expand your operations. Any changes in your business premises require an update in your GST records.
+- Change in Ownership or management of the business: Changes in management, ownership structure, or partnership arrangements require updating the existing GST Registration number to reflect the current status.
+- Correction of Error (if any): If any mistake, such as an incorrect PAN, wrong address, or other clerical error, occurs during the initial registration process, a timely amendment is required to rectify these errors.
+- Business Name Changes: If your company rebrands or changes its name, a GST registration update is also necessary to prevent inconsistencies and possible legal problems.
+Why is GST Registration Amendment Important?
+A correct GST registration helps in avoiding penalties and fines and builds trust with your customers, suppliers, regulatory authorities, and investors. Amendment in GST registration helps in:
+- Ensure Compliance with Law: Accurate GST registration ensures your business meets all legal requirements and reduces the risk of fines or legal issues.
+- Build Trust and Credibility: Up-to-date GST records reflect the transparency and reliability of the business, which builds confidence and trust among customers, suppliers, and investors.
+- Prevent Operational Disruptions: Regularly updating your GST registration helps avoid delays in refunds and complications in filing returns, and thus ensures smooth business operations.
+- Maximising Tax Benefits: Correct GST details enable you to fully utilise available tax credits and claim refunds (ITC).
+- Ready for Audit: Accurate records of the business prepare your business for any audits and reduce the chance of unexpected complications during inspection.
+- Improve Financial Planning: GST records help with financial planning for the business, which in the future will aid in better budgeting, forecasting, and strategic decision-making.
+May 05, 2026
+Eligibility for Amendment in GST Registration
+- Must have an existing GST Registration: The applicant must already hold a valid GST registration.
+- Active Business Operation: Your business should be operational and compliant with existing GST rules.
+- Change in Business Details: The amendment is applicable if you need to update changes in business particulars, such as the name, address, legal structure, authorised signatories, or bank details.
+- Compliant with Regulation: The applicant must stay compliant with the existing GST rules and regulations. Make sure that your existing GST returns and records are up to date.
+Documents Required to Amend Your GST Registration
+You need the following documents to amend your GST Registration:
+1. For a Change in Business Name:
+- A board resolution or an affidavit that confirms the new name.
+- An updated certificate of incorporation (if applicable).
+2. For a Change in Business Address:
+- Documents like a recent property tax receipt, municipal khata copy, or an electricity bill.
+- A valid rent/lease agreement along with a document showing the landlord's proof of ownership.
+- A consent letter with a supporting document (like an electricity bill) may also be required.
+3. For a Change in Key Personnel (e.g., Addition/Removal of Partners or Directors):
+- A board resolution or partnership deed reflecting the change.
+- Identity and address proofs such as PAN card, Aadhaar card, or passport-sized photographs of the new or existing person.
+- An appointment letter for the newly designated authorised signatory.
+4. For Updating Bank Account Details:
+- A cancelled cheque, bank statement, or passbook copy showing the correct bank details along with the IFSC code.
+GST Registration Amendment Process
+We have designed a streamlined, hassle-free process for GST registration amendment that
+01
+Identify What Needs to Change
+The first step in the GST registration amendment is to identify the changes you need to make to GST registration.
+02
+Log In to the GST Portal
+Open your desired web browser, go to www.gst.gov.in , and log in using your username and password.
+03
+Choose the Right Option
+Once you log in, decide whether your change is a major one, such as a new business name or address, or a minor one, such as merely updating a phone number.
+- For significant changes (called core fields), go to the Services Tab > Registration > Amendment of Registration Core Fields.
+- For minor changes (non-core fields), choose Services > Registration > Amendment of Registration Non-Core Fields.
+04
+Fill Out the Amendment Form
+Fill out the GST REG-14 form, update the details that have changed, and explain why you're making the change.
+05
+Upload Supporting Documents
+Attach the supporting documents that show the change has been approved.
+06
+Sign the Form Digitally
+Sign the form using a Digital Signature Certificate (DSC) or an Electronic Verification Code (EVC).
+07
+Submit and Get Your Reference Number
+After you submit the form, you'll receive an Application Reference Number (ARN) on your registered email or phone.
+08
+Wait for the Approval
+A tax officer will review your form and the attached documents. If everything is in order, the changes will be approved automatically after this period.
+09
+Download the Updated Certificate
+Once your form is approved, log back into your GST portal dashboard to download your updated GST registration certificate.
+Why Choose Kanakkupillai?
+Choosing our GST Registration Amendment Service brings numerous benefits to your business, ensuring that you stay compliant and efficient. Here are some key advantages:
+- Our Expertise: Our experienced team knows GST rules inside out and handles even tricky amendments accurately to ensure a smooth process.
+- Save Time and Money: Working on the GST portal can be confusing and slow. We manage the whole process for you from preparing the documents to filing the form, saving time and avoiding costly mistakes.
+- Tailored to Your Business: We understand that every business is unique. Therefore, we customise our services to meet your specific needs, whether you're a small start-up or a large enterprise.
+- Keeping You Compliant: Accurate GST records are key to avoiding audits and penalties. We ensure your details are up-to-date, reducing risks and giving you peace of mind.
+

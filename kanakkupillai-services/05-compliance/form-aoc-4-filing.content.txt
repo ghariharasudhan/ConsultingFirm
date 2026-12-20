@@ -1,0 +1,197 @@
+﻿Overview
+Applicability
+Documents
+Due Date
+FAQ's
+Form AOC-4 Filing Online
+Form AOC-4 is an essential annual compliance requirement under the Companies Act, 2013, for all companies registered in India. It is used to file the company's financial statements, including the Balance Sheet, Profit and Loss Account, Auditor's Report, and Board's Report, with the Registrar of Companies (ROC). The purpose of this filing is to ensure financial transparency, statutory compliance, and proper disclosure of the company's financial performance. Depending on the nature of the company, different forms such as AOC-4 CFS, AOC-4 XBRL, and AOC-4 NBFC (Ind AS) may be applicable. The due date for filing is within 30 days of the Annual General Meeting (AGM); penalties and late fees apply for delays. The AOC-4 form includes the audited financials, related party transaction details, CSR report, and other disclosures, which are attached.
+What is Form AOC-4?
+The term AOC stands for Accounts of the Company. The Form AOC-4 is a mandatory annual return form used by companies to file their financial statements, the Board's report, the auditor's report, and other related documents with the MCA.
+Legal Provision
+Section 137 of the Companies Act, 2013 mandates that every company registered in India, including Public Limited Companies, Private Limited Companies, One Person Company, Small Companies, Nidhi Company, file a copy of its financial statements with the Registrar of Companies (ROC). These financial statements must be duly adopted at the Annual General Meeting (AGM) before filing.
+Rule 12 of the Companies (Accounts) Rules, 2014, operationalises the filing requirement laid down in Section 137 by prescribing the forms and procedural framework for submitting financial statements to the Registrar. As per this rule, every company must file its financial statements, including all relevant documents such as the Board's Report, Auditor's Report, and consolidated financial statements (where applicable), in the e-Form AOC-4. In cases where the company has one or more subsidiaries or associate companies, the financial details of those entities must be attached to Form AOC-1.
+Purpose of Filing AOC-4 Form
+- To ensure statutory compliance with Section 137 of the Companies Act, 2013.
+- To comply with regulatory audit and financial reporting standards, especially for companies that fall under the Ind AS or XBRL filing mandates.
+- To disclose critical financial information, such as related party transactions, CSR spending, and loans or investments made by the company
+- To provide an accurate and fair view of the financial position and performance of the company during the financial year.
+- To maintain financial transparency and accountability in the operations of the company by disclosing its profit/loss, assets, liabilities, and cash flow.
+- To report consolidated financial statements in cases where a company has one or more subsidiaries or associates.
+- To avoid legal consequences and penalties.
+Apr 22, 2026
+Applicability of Form AOC-4
+- Applicable to all companies registered under the Companies Act, 2013, including private limited, public limited, Section 8, and one-person companies (OPCs).
+- Companies with subsidiaries or associates must also file Form AOC-4 CFS (Consolidated Financial Statements), in addition to the regular AOC-4.
+- XBRL filing mandatory for:
+- Listed companies
+- Unlisted public companies with a paid-up capital of more than or equal to INR 5 crores
+- Companies with an annual turnover of more than or equal to INR 100 crore
+These must file Form AOC-4 XBRL instead of the standard form.
+Form Type
+Applicability
+AOC-4
+Not all companies are covered under the other types.
+AOC-4 CFS
+Companies with subsidiaries
+AOC-4 XBRL
+Listed companies and those meeting XBRL thresholds
+AOC-4 NBFC (Ind AS)
+Specific to NBFCs, the following Ind AS
+AOC-4 CFS:
+Form AOC-4 CFS is used by companies that are required to file consolidated financial statements under Section 129(3) of the Companies Act, 2013 . This form is mandatory when a company has one or more subsidiaries, associate companies, or joint ventures and needs to consolidate the financial position and performance of all such entities along with its own.
+AOC-4 XBRL:
+Form AOC-4 XBRL is applicable to specific classes of companies that are required to file their financial statements in XBRL (eXtensible Business Reporting Language) format. This includes listed companies, companies with a paid-up share capital of INR 5 crore or more, or those with an annual turnover of INR 100 crore or more.
+AOC-4 NBFC (Ind AS):
+Form AOC-4 NBFC (Ind AS) is specifically designed for Non-Banking Financial Companies (NBFCs) that prepare their financial statements according to Indian Accounting Standards (Ind AS) as notified by the Ministry of Corporate Affairs. This form captures disclosures and reporting elements unique to NBFCs, including financial instruments, regulatory compliance, and industry-specific ratios.
+Documents Required for Filing Form AOC-4
+The following documents will be attached to the form AOC-4:
+1. Audited Financial Statement
+- Balance Sheet
+- Profit and Loss Account
+- Cash Flow Statement is required for all companies except OPCs and Small Companies.
+- Statement of changes in equity of the company
+- Notes to Accounts
+2. Board's Report that gives details about the company's performance, risk management, and other disclosures.
+3. Auditor Report
+4. Statement of Subsidiaries in Form AOC-1 (if the company has a subsidiary)
+5. Corporate Social Responsibility (CSR) Report
+6. Secretarial Audit Report
+7. Details of Related Party Transactions
+Contents of the AOC-4 Form
+1. General Information of the Company
+- Corporate Identity Number (CIN)
+- Name of the company
+- Registered office address
+- Email ID of the company
+- Financial year for which the return is being filed
+- Date of the Board meeting in which the financial statements were approved
+- Date of the Annual General Meeting (AGM), if held
+2. Nature of Financial Statements Filed
+- Whether financial statements are consolidated or standalone
+- Whether the company is a subsidiary of any other company
+- Details of holding company, if applicable
+3. Details of the Auditor
+- Name of the statutory auditor or audit firm
+- Membership number of the auditor
+- Firm registration number
+- PAN of the auditor
+- Auditor's address, email ID, and phone number
+- Period of appointment (from and to dates)
+- Whether the auditor's report is qualified or unqualified
+4. Financial Parameters
+The form includes numeric data fields for the following financial elements extracted from the financial statements:
+- Share capital (authorised, issued, subscribed, and paid-up)
+- Reserves and surplus
+- Non-current liabilities (e.g., long-term borrowings)
+- Current liabilities (e.g., trade payables, other current liabilities)
+- Non-current assets (e.g., fixed assets, capital work-in-progress)
+- Current assets (e.g., inventories, cash, and cash equivalents)
+- Revenue from operations
+- Other income
+- Total expenses
+- Profit before and after tax
+- Earnings per share (basic and diluted)
+- Net worth of the company
+- Depreciation and amortisation expense
+5. Disclosure of Consolidated Financial Statements (if applicable)
+- CIN and the name of each subsidiary or associate company
+- % of shareholding in the subsidiary
+- Reporting period of the subsidiary (same or different)
+- Reasons for not consolidating any entity, if applicable
+6. Corporate Social Responsibility (CSR) Disclosure
+- Whether the provisions of Section 135 (CSR applicability) are applicable
+- Amount required to be spent
+- Amount actually spent
+- Manner in which the amount has been spent (detailed activity-wise disclosure)
+- Reasons for not spending (if applicable)
+7. Details of Key Managerial Personnel (KMP)
+- Names and DINs of the directors, MD, WTD, CFO, and CS
+- Date of appointment or resignation during the year
+8. Details of Board Meetings
+- Total number of Board meetings held during the financial year
+- Dates of meetings athe nd number of directors present at each
+9. Details of AGM
+- Whether the AGM was held
+- Date of AGM
+- Whether RoC granted the extension of AGM
+- If not held, the reasons for non-conduct of AGM
+10. Auditor's Report
+- Whether the auditor's report is qualified or unqualified
+- Details of qualifications or adverse remarks, if any
+- Response from the Board on the qualifications (to be attached)
+11. Details of Directors' Report
+- Whether the Directors' Report is attached
+- Whether the report includes disclosures as per Section 134
+- Whether the Secretarial Audit Report under Section 204 is applicable and attached
+12. Details of Related Party Transactions (RPTs)
+- Names of related parties
+- Nature of the relationship
+- Details and value of transactions
+- Whether the transactions were in the ordinary course of business ot not
+13. Other Regulatory Disclosures (if applicable)
+- Details of frauds reported under Section 143(12) of the Comapanies Act, 2013
+- Details of compounding of offences, penalties, and punishments, if applicable
+- Details of managerial remuneration
+- Any other regulatory or significant disclosures mandated by the Companies Act, 2013
+14. Attachments to the Form
+Mandatory and conditional attachments include:
+- Balance Sheet
+- Statement of Profit and Loss
+- Cash Flow Statement (if applicable)
+- Statement of Changes in Equity (if applicable)
+- Notes to Accounts
+- Auditor's Report
+- Directors' Report
+- Form AOC-1 (for subsidiaries/associates)
+- CSR Report (if applicable)
+- Secretarial Audit Report (if applicable)
+- Statement of facts and reasons for delay in holding AGM (if applicable)
+- Optional attachments as deemed necessary
+15. Verification and Certification
+- A declaration by a director or manager confirming accuracy
+- Certification by a Chartered Accountant/Company Secretary/Cost Accountant in practice
+- Digital signature of both the director and the professional
+Due Date and Penalty for Form AOC-4 Filing
+Category of Company
+Due Date for Filing AOC-4
+Late Filing Fee (MCA Fee)
+Statutory Penalty (Under Section 137(3)) of the Companies Act, 2013
+Private Limited Companies, Public Limited Companies, Section 8 Companies (Non-Profit Organizations), Limited by Guarantee Companies (other than OPCs), Companies Limited by Shares (other than OPCs) (hereinafter referred to as General Companies)
+Within 30 days from the date of the Annual General Meeting (AGM)
+INR 100 per day of delay (no upper limit)
+Company: INR 10,000 in case of continuing failure + INR 100/day, Maximum Penalty up to INR 2,00,000 Officer: INR 10,000 + INR 100/day Maximum Penalty up to INR 50,000
+One Person Company (OPC)
+Within 180 days from the end of the financial year
+INR 100 per day of delay (no upper limit)
+Same as above
+Companies are not holding AGMs.
+Within 30 days from the due date of AGM (AGM default is a separate offence)
+INR 100 per day of delay (no upper limit)
+Same as above (plus penalty for not holding AGM under Section 96 of the Companies Act, 2013)
+Companies filing Consolidated FS (AOC-4 CFS)
+Same as applicable to General Companies
+INR 100 per day of delay
+Same as above
+Companies under XBRL mandate (AOC-4 XBRL)
+Same as applicable to General Companies
+INR 100 per day of delay
+Same as above
+Common Mistakes to Avoid
+- Using the wrong version of the form (e.g., AOC-4 instead of AOC-4 XBRL or AOC-4 CFS).
+- Failing to attach mandatory documents like the Board's Report and the Auditor's Report.
+- Submitting financial statements that are not duly signed or approved by the Board.
+- Entering incorrect financial year or company details in the form.
+- Not filing consolidated financial statements when required under the law.
+- Uploading scanned documents that are password-protected or unreadable.
+Why Choose Kanakkupillai for Form AOC-4 Filing?
+Filing form AOC-4 is a mandatory requirement for all registered companies under the Companies Act, 2013. Kanakkupillai ensures your filing is accurate, timely, and fully compliant with the Companies Act, 2013. We provide:
+- Expert Guidance: Our team of professionals provides step-by-step assistance throughout the filing process.
+- Complete Filing Support: We manage the entire filing process, from gathering necessary data and documents to submitting them to the Ministry of Corporate Affairs (MCA).
+- Accuracy and Compliance: We ensure that all financial statements and related documents meet the statutory requirements.
+- Timely Filing: Kanakkupillai prioritises deadlines to help you avoid penalties associated with late submissions.
+- Customised Solutions: We tailor our services to meet the specific needs of your company, whether it's a private limited company , a public limited company, or a one-person company .
+- Affordable Pricing: Our transparent pricing structure ensures you receive quality services without hidden costs.
+- Confidentiality and Data Protection : Your data is handled with the highest level of care and secured using best-in-class data protection protocols.
+- Dedicated Advisor and Prompt Support: You receive a dedicated compliance team that keeps you informed throughout the process and is available to answer your questions and resolve doubts.
+- Trusted by 25,000+ Clients: Our services are trusted by thousands of businesses across sectors for accurate, timely, and professional compliance support.
+

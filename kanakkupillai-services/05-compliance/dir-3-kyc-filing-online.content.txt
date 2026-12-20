@@ -1,0 +1,83 @@
+﻿Overview
+Benefits
+Documents
+Process
+Due Date
+FAQ's
+Form DIR-3 KYC: Essential Compliance for Company Directors
+With the introduction of the 2026 KYC reforms, the MCA has improved the compliance structure related to the KYC Filing. Previously, Company Directors were required to complete the filing every year with little or no changes to their information, which created duplicate filings and an excessive compliance burden. The newly defined Compliance framework is aimed at simplifying the compliance requirements while continuing to require directors to provide accurate information for the verification of their Director Identification Number (DIN).
+The new Compliance system reflects an evolution away from periodic Compliance and toward event-based Compliance for Directors; directors will experience decreased administrative burden while continuing to be responsible for ensuring that their Director Identification Number (DIN) contains accurate data. The new framework is particularly beneficial for Corporations because it leads to better governance and improved adherence to law regarding regulatory compliance.
+Kanakkupillai stands out as a reliable partner for DIR-3 KYC Filing by offering streamlined, end-to-end compliance support tailored to directors and businesses. With evolving MCA regulations and the shift to a revised KYC framework, staying compliant can be challenging, especially for companies managing multiple DIN holders. Kanakkupillai simplifies this process through structured workflows, expert oversight, and technology-driven solutions.
+What is DIR-3 KYC Filing?
+The filing of DIR 3 KYC is a statutory requirement for directors to confirm and amend their personal information held by the MCA. This is primarily to verify their identity, so that the government can keep an up-to-date, accurate and reliable database of people who are directors in companies through the MCA database.
+As part of this filing, directors must provide the following details: DIN, PAN number, email address, phone number, and residential address. The primary purpose of DIR 3 KYC is to reduce potential duplicates/fraudulent records for directors, thereby enabling the MCA to create a more transparent corporate environment. The MCA mandates periodic verification of the particulars provided by a director as per their requirements so that each DIN is linked to an actual, identifiable individual. This is critical in preventing the establishment of 'shell' companies, fraudulent transactions, and abuses of the corporate structure.
+DIR-3 KYC New Rules 2026
+The DIR-3 KYC New Rules 2026 mark a major shift in corporate compliance in India. The most significant aspect of this new KYC process is an annual filing requirement to a triennial (every three years), reducing the burden of the need for repetitive yearly filings and compliance for all directors and companies
+The directors are to submit the DIR-3 KYC form every three years to the Ministry of Corporate Affairs by the 30th June following the completion date of this three-year cycle. For example, if a Company and the Director submitted the DIR-3 KYC form for the financial year 2025 to 2026, then the next time would be submitted no later than 30th June 2028 and so on.
+Also important has been the transition from the two-form system to just One Unified Form called "DIR-3 KYC Web" - this has simplified the DIR-3 KYC filing process and thereby decreased the number of errors associated with the DIR-3 KYC filing system. Under the new regulations, any changes to personal information, such as mobile number, e-mail address, residential address, etc., must be updated within 30 days, which will provide for real-time, accurate data.
+The new KYC submission is aligned with the improvement of the level of professional certification, as it requires that a Director or Company employs a CA or CS or CMA who must attest to the content of each submission along with signing it digitally therefore creating a more efficient, cost-effective, and focused on providing good governance - therefore receiving all of the benefits of the transitional "New DIR-3 KYC."
+Who Needs to File DIR-3 KYC?
+The filing of DIR-3 KYC is compulsory for all current holders of the director identification number, or DIN, as mandated under the Companies Act of 2013. This includes directors of both private and public companies, as well as persons who have been allocated a DIN under the Limited Liability Partnerships Act, 2008. This requirement applies to persons who both actively manage or not currently manage a corporation, or who have been disqualified from acting as a director.
+The consequences of not filing DIR-3 KYC filing will result in the deactivation of the directors, thus preventing his/her ability to perform as a director in any corporation. As well, a new DIN holder is required to complete the DIR-3 KYC filing and must do so within the specified time limits. The objective of the MCA is to establish that every director's identification number in their records corresponds to a person who is knowable or traceable. Therefore, DIR-3 KYC Filing is universally applicable to all directors and is the fundamental compliance obligation of all directors. Directors of all types of business entities - including those from a LLP Registration setup - who hold a DIN are equally required to complete the annual KYC filing.
+May 11, 2026
+DIR-3 KYC New Rules' Benefits
+- Lower Regulation Compliance Costs: The ability to now file every three years, versus annually, saves both time and money.
+- Ease of Doing Business: A simplified filing process with fewer required filings.
+- Reduced Professional and Administrative Costs: Decrease in costs associated with professional preparation of filings and administrative duties involved in maintaining compliance.
+- Timely Event Updates: Improving the accuracy of real-time event updates.
+- Single Form System: Elimination of conflicting filings amongst multiple forms.
+- Improved Data Integrity: All updated and verified records will now be included in the Ministry of Corporate Affairs (MCA).
+- Enhanced Governance: Enhanced transparency and accountability in "business" dealings.
+- Reduced Risk of Error: Filing mistakes are less likely to occur due to the ease of the new system.
+- Continuity of Operations: An active Director Identification Number (DIN) will enable the continued operation of the entity.
+- Increased Confidence in the Regulatory Authority: Increased trust and credibility with all governmental entities, and that of investors and the public.
+Documents Required for DIR-3 KYC Filing
+- PAN Card (mandatory for Indian directors)
+- Aadhaar Card / Passport
+- Address Proof (bank statement/utility bill)
+- Passport-size photograph
+- Mobile number (for OTP verification)
+- Email ID (for OTP verification)
+- Digital Signature Certificate (DSC)
+- Professional certification (CA/CS/CMA)
+DIR-3 KYC Filing Online
+Services
+Step-by-Step DIR-3 KYC Filing Process
+The DIR-3 KYC filing process is conducted online through the MCA portal and has been streamlined for ease and efficiency. Follow the steps below:
+01
+Access the MCA Portal
+Visit the MCA portal and log in using your credentials. Navigate to the DIR-3 KYC Web form section.
+02
+Enter DIN Details
+Input your DIN. The system will fetch existing details for verification.
+03
+Fill Personal Information
+Provide details such as full name, PAN, date of birth, nationality, and residential address accurately.
+04
+Verify Contact Details via OTP
+Enter your mobile number and email ID. Verify both using OTP authentication to confirm active contact details.
+05
+Upload Documents
+Attach required documents such as PAN, address proof, and identity proof as per MCA guidelines.
+06
+Affix Digital Signature (DSC)
+Sign the form using your Digital Signature Certificate to authenticate the filing.
+07
+Professional Certification
+Get the form certified by a practicing CA/CS/CMA for legal validation.
+08
+Submit the Form
+Review all details carefully and submit the form online.
+Due Date & Penalties
+Under the revised DIR-3 KYC framework, filing is now required once every 3 years instead of annually, reducing repetitive compliance.
+- Due Date: 30 June after completion of the 3-year cycle
+- 30-Day Rule: Any change in details must be updated within 30 days
+- Non-Compliance: If your DIN has already been deactivated due to non-filing, you can opt for DIN Reactivation Online to restore it by paying the prescribed penalty.
+- Penalty: INR 5,000 for reactivation and loss of signing authority
+- Impact: Directors cannot file returns or participate in company decisions
+Why Choose Kanakkupillai for DIR-3 KYC Filing?
+Kanakkupillai is an established partner for DIR-3 KYC Filing, as we offer a full-service compliance solution to both directors and companies. Due to the changes being implemented by the MCA and the creation of an updated KYC framework, compliance can be difficult for all companies, especially those with several DIN holders. Kanakkupillai provides a simple solution for this issue by establishing workflows, applying a combination of professional expertise and utilising technology-based solutions.
+Our team at Kanakkupillai will ensure that all documentation is completed correctly, verified correctly, and submitted on time to decrease the likelihood of rejection or a fine being incurred against the filing. They will handle all aspects of the filing, including collecting the necessary information, facilitating Digital Signature Certificates (DSC) and professional certification after the filing is received by the MCA. All of these components of the filing process are extremely important; without the accurate record of information about a company's directors being filed with the MCA, the company's transparency and level of exposure to fraud will be increased.
+Another significant benefit offered by Kanakkupillai is its proactive compliance management. They provide compliance alerts for timelines and updates to directors in a timely manner so the directors can avoid losing their DIN and incurring fines. Additionally, their extensive experience with MCA filings allows them to complete requests from the MCA more quickly than others and with a higher rate of accuracy than others.
+In addition to the advantages of expert, efficient and accurate services, all customers receive individualised assistance, which eliminates frustrations and increases the likelihood of successful completion of the filing process. With regard to outsourcing compliance, businesses are able to focus on their core businesses while remaining compliant with governmental regulations.
+

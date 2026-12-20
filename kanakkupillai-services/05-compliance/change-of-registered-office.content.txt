@@ -1,0 +1,168 @@
+﻿Overview
+Types
+Documents
+Process
+Timeline
+FAQ's
+Change in Registered Office Address of a Company in India
+Changing a company's registered office address in India involves legal procedures mandated by the Companies Act, 2013. The registered office is the official location where government notices and communications are sent, and any change requires careful compliance. There are four primary types of changes: within the same city, from one city to another within the same state, from one ROC jurisdiction to another within the state, and from one state to another. Each type has distinct procedures, documentation requirements, and approvals. For instance, changes within the same city require only a board resolution, whereas interstate changes necessitate approval from the central government and amendments to the Memorandum of Association (MoA). Failure to comply within the specified timelines can result in fines ranging from INR 1,000 per day to INR 25 lakhs, depending on the nature of the change.
+Memorandum of Association (MoA)
+The Memorandum of Association (MoA) is the heart and soul of the Pvt Registration Service , which outlines its constitution. It serves as a charter for the company, defining the fundamental conditions under which it operates. The Memorandum of Association of a company includes the following clauses:
+1. Name Clause:
+- It specifies the name of the company.
+- For a public limited company, the word "Limited" must be used at the end.
+- For a private limited company, the name must end with "Private Limited."
+2. Registered Office Clause:
+It mentions the state in which the company's registered office is located, which helps in determining the jurisdiction of the Registrar of Companies (ROC).
+3. Objects Clause:
+- This clause states the main objectives for which the company is incorporated.
+- It includes incidental or ancillary objects that support the main objectives.
+- Helps in defining the scope of activities the company can legally undertake.
+4. Liability Clause:
+- It defines the extent of liability of the members of the company.
+- In companies limited by shares, liability is limited to the unpaid amount on shares held.
+- In companies limited by guarantee, liability is limited to the amount members undertake to contribute if the company is wound up.
+5. Capital Clause:
+- This clause specifies the company's authorised share capital.
+- It includes details about the division of capital into shares of fixed denominations.
+6. Association or Subscription Clause:
+- This clause contains subscribers' declarations to form the company.
+- It states its intention to acquire shares and become a part of the company.
+7. Nomination Clause (for One Person Company):
+- This clause is mandatory for One Person Companies (OPCs) only.
+- It mentions the nominee who will take over in case of the sole member's death or incapacity.
+What is the Registered Clause in the MOA of a Company?
+The Registered Clause in the Memorandum of Association (MOA) of a company refers to the clause that specifies the location of the company's registered office. This clause is one of the mandatory parts of the MOA as prescribed under Section 4(1)(a)(ii) of the Companies Act, 2013. This clause specifies the name of the state in which the registered office is located.
+Purpose and Importance:
+- The Registered Clause clearly states the state in which the registered office of the company is situated.
+- It establishes the jurisdiction of the Regional Director, Registrar of Companies (ROC), and other authorities related to the company.
+- This clause also determines the legal venue for all official communications, notices, and service of documents.
+- The registered office is the official address where the company's statutory records (such as registers of members, directors, etc.) are kept and made available for inspection
+Legal Implications:
+Under Section 12 of the Companies Act, 2013 , every company must have a registered office within 15 days of incorporation. The Registered Office Clause in the Memorandum of Association (MOA) must align with the actual registered office address filed with the Registrar of Companies. If the company shifts to a different state, any change in the registered office address may require alteration of this clause.
+May 05, 2026
+Types of Change in Registered Office Address
+There are four primary types of changes:
+- Within the same city, town, or village: This type of change occurs when the registered office is relocated within the same city, town, or village. This is the simplest form of address change as it does not alter the jurisdiction of the Registrar of Companies (ROC). Since the company remains within the same local limits, there is no need to alter the Memorandum of Association (MOA).
+- From one city, town, or village to another within the same state and ROC jurisdiction : This involves relocating the registered office from one city, town, or village to another within the same state and ROC jurisdiction. Though the ROC jurisdiction remains unchanged, this type of move requires more formalities than the first type
+- From one ROC jurisdiction to another within the same state : This type of change occurs when a company relocates its registered office from one ROC jurisdiction to another within the same state. Since this type of change involves a shift in ROC jurisdiction, the company must obtain approval from the Regional Director (RD).
+- From one state to another: This is the most complex change, when the registered office is relocated from one state to another. This involves MOA Amendment to reflect the new state and obtaining approval from the Central Government.
+Documents Required for Changing the Address of a Company
+Type of Change
+Documents Required
+1. Within the same city/town/village
+- Board Resolution approving the change
+- Proof of the new address, such as a Rent Agreement/Lease Deed
+- Utility bill, such as electricity bills, not older than 2 months
+- NOC from the property owner
+- Form INC-22
+2. From one city/town/village to another within the same state and ROC jurisdiction
+- Board Resolution
+- Special Resolution passed in the General Meeting
+- Amended MOA (if applicable)
+- Proof of the new address, such as a Rent Agreement/Lease Deed
+- Utility bill, such as electricity bills, not older than 2 months
+- NOC from the property owner
+- Form MGT-14 for filing Special Resolution
+- Form INC-22
+- Photograph of the DSC affixing director inside and outside the company premises, along with the GPS location of the company (it shall be attached in the form INC-22)
+3. From one ROC jurisdiction to another within the same state
+- Board Resolution
+- Special Resolution passed in the General Meeting
+- Application to the Regional Director (RD) through Form INC-23
+- Copy of amended MOA
+- Proof of the new address
+- Utility bill, such as electricity bills, not older than 2 months
+- NOC from the property owner
+- Form MGT-14
+- Form INC-28
+- Form INC-22
+- Photograph of the DSC affixing director inside and outside the company premises, along with the GPS location of the company (it shall be attached in the form INC-22)
+4. From one state to another
+- Board Resolution
+- Special Resolution passed in the General Meeting
+- Approval from the Central Government (Form INC-23)
+- Amended MOA
+- Certified copy of minutes of the General Meeting
+- Proof of the new address
+- Utility bill (not older than 2 months)
+- NOC from the property owner
+- Form MGT-14
+- Advertisement in the Form INC-26
+- Form INC-28
+- Form INC-22
+- Photograph of the DSC affixing director inside and outside the company premises, along with the GPS location of the company (it shall be attached in the form INC-22)
+Online Procedure for Changing the Registered Office Address
+Changing the address for each type of company is different for every kind of company:
+1. Change within the same city/town/village
+- Step 1: Board Resolution : Convene a board meeting to pass a resolution approving the change.
+- Step 2: File the Form INC-22: File the Form INC-22 within 30 days from the resolution date and attach the Board resolution, address proof (rent agreement/lease deed), utility bill, and NOC from the owner.
+2. Change within the same state but from one city/town/village to another
+Step 1: Board Meeting : Pass a resolution for the proposed change and issue a notice to call and conduct a general meeting to obtain the consent of members to approve the change in the registered address of the company.
+Step 2: Special Resolution in a General Meeting : Obtain shareholder approval through a special resolution with 75% votes.
+Step 3: File MGT-14: File the Form MGT-14 with the ROC within 30 days of passing the Special Resolution and attach the following documents with the form:
+- Certified copy of the Board Resolution approving a change in the registered office
+- Notice for the General Meeting along with an Explanatory Statement
+- Certified copy of the Special Resolution
+Step 4: File INC-22: File MGT-14 and INC-22 with the ROC within 30 days of changing the registered address of the company, and attach the following documents:
+- Certified copy of the Board Resolution approving a change in the registered office
+- Proof of the proposed registered office address or a copy of utility bills not longer than two months
+- Proof that the company is permitted to use the address as its registered office.
+3. Change from one ROC jurisdiction to another within the same state
+Step 1: Board Meeting and Special Resolution: Convene a board meeting and conduct a general meeting to obtain the consent of members to approve the change in the registered address of the company.
+Step 2: Special Resolution in a General Meeting : Obtain shareholder approval through a special resolution with 75% votes.
+Step 3: File MGT-14: File the Form MGT-14 with the ROC within 30 days of passing the Special Resolution and attach the following documents with the form:
+- Certified copy of the Board Resolution approving a change in the registered office
+- Notice for the General Meeting along with an Explanatory Statement
+- Certified copy of the Special Resolution
+- Amended copy of the Memorandum of Association
+Step 4: File INC-23: File the form INC-23 with the ROC within 30 days of changing the registered address of the company and attach the following documents:
+- Certified copy of the Board Resolution approving a change in the registered office
+- Certified copy of the special resolution approving the amendment or change
+- Amended copy of the Memorandum of Association
+- Minutes of the general meeting
+- A declaration by the key managerial personnel or any two directors authorised by the board of directors that the company has not made any default in payment to its workmen
+- Declaration not to seek to change any jurisdiction of the code where cases of prosecution are pending
+- Acknowledged copy of intimation to the Chief Secretary of the state as to the proposed shifting and declaration that the interest of employees is not adversely affected due to the proposed shifting of the office address
+Step 5: File INC-28: File the Form INC-28 with the ROC and attach the following documents:
+- Copy of the order of the court, NCLT, or order by any other competent authority.
+- Amended copy of the Memorandum of Association
+Step 6: File INC-22: File the form INC-22 with the ROC within 30 days of changing the registered address of the company and attach the following documents:
+- Certified copy of the Board Resolution approving a change in the registered office
+- Certified copy of the special resolution approving the amendment or change
+- Amended copy of the Memorandum of Association
+- Proof of the proposed Registered Office Address of the Company
+- Proof that the company is permitted to use the address as its registered office.
+4. Change from one state to another
+Step 1: Board Meeting: Hold a board meeting to approve the following:
+- The proposed place for the change of registered office is under the jurisdiction of a different ROC.
+- Notice for the general meeting.
+- Advertisement to be published for the change of the address of the registered office
+- List of creditors and debenture holders
+Step 2: Special Resolution: Hold a general meeting to pass a special resolution approving the new address as the registered office.
+Step 3: File MGT-14: File the Form MGT-14 with the ROC within 30 days of passing the Special Resolution and attach the following documents with the form:
+- Certified copy of the Board Resolution approving a change in the registered office
+- Notice for the General Meeting along with an Explanatory Statement
+- Certified copy of the Special Resolution
+- Amended copy of the Memorandum of Association
+Step 4: Advertise the change of registered office address in the Form-26 within 30 days of filing Form INC-23.
+Step 5: File INC-23: File the Form INC-23 with the ROC within 30 days of passing the Special Resolution and attach the following documents:
+- Certified copy of the Board Resolution
+- Certified copy of the Special Resolution approving the alteration
+- Amended copy of the Memorandum of Association
+- Minutes of the General Meeting
+- A declaration by the key managerial personnel or any two directors authorised by the board of directors that the company has not made any default in payment to its workers.
+- A declaration by the key managerial personnel or any two directors authorised by the board of directors that the company has either:
+- Consent of the creditors for the proposed shifting OR
+- The company has paid its dues
+- Declaration not to seek any change in the jurisdiction of the court where cases for prosecution against the company are pending
+- Acknowledged copy of intimation to the Chief Secretary of the state government on the Union Territory where the registered office of the company is located
+- Advertisement in the Form INC-26
+- List of creditors and debenture holders
+- A declaration signed by the Company Secretary of the company, two directors of the company (one of them must be the managing director), stating that no employee shall be retrenched as a consequence of the shifting of the registered office of the company from one state to another state
+- A declaration by the complete Company Secretary of the company, two directors of the company (one of them must be the managing director), stating that they have made a full inquiry into the affairs of the company and have concluded that the list of creditors is correct and there are no debts or claims against the company to their knowledge.
+Step 6: File INC-28: File the Form INC-28 with the ROC and attach the following documents:
+- Copy of the order of the court, NCLT, or order by any other competent authority.
+- Amended copy of the Memorandum of Association
+Step 7: File INC-22: File the form INC-22 with the ROC within 30 days of changing the registered address of the company and attach the following documents:
+- Certified copy of the Board Resolution approving a change in the registered o

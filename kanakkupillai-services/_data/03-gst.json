@@ -1,0 +1,541 @@
+[
+  {
+    "slug": "online-gst-registration",
+    "service": "GST Registration Online",
+    "category": "GST",
+    "whatisit": "Registration under the Goods and Services Tax law (CGST Act, 2017) that gives a business a 15-digit GST Identification Number (GSTIN), allowing it to legally collect GST, pass on and claim Input Tax Credit, and file GST returns. GST subsumed excise, service tax, VAT, octroi and entry tax; it is levied as CGST+SGST (intra-state), IGST (inter-state/import/export) or UTGST.",
+    "eligibility": [
+      "Mandatory when aggregate turnover exceeds INR 40 lakh for goods / INR 20 lakh for services (INR 20 lakh / INR 10 lakh in special-category states)",
+      "Mandatory regardless of turnover for: inter-state suppliers, e-commerce operators and sellers on platforms, casual taxable persons, non-resident taxable persons, persons liable under reverse charge, input service distributors, TDS/TCS deductors, agents",
+      "Voluntary registration is allowed"
+    ],
+    "documents": [
+      "Proprietorship: PAN & Aadhaar of proprietor, business address proof (electricity bill/rent agreement), bank proof & cancelled cheque",
+      "Partnership/LLP: PAN of the firm/LLP, partnership deed/LLP agreement, partners' Aadhaar, principal-place-of-business proof, bank proof",
+      "Company: Certificate of Incorporation, company PAN, MoA & AoA, principal-place-of-business proof, directors' PAN & Aadhaar, bank proof, DSC",
+      "Trust/Society/NGO: registration certificate, entity PAN, place-of-business proof, bank proof, DSC of authorised signatory",
+      "Foreigner / NRTP: PAN or passport, proof of temporary place of business in India, bank proof"
+    ],
+    "process": [
+      "Prepare PAN, Aadhaar, address proof, bank proof and entity-specific documents",
+      "Create an account on gst.gov.in (Part A of REG-01) using PAN, email and mobile - get a Temporary Reference Number",
+      "Fill Part B of Form GST REG-01 - business name, trade name, address, bank details, authorised signatories, HSN/SAC",
+      "Upload the supporting documents and, where required, complete Aadhaar authentication",
+      "Submit; an Application Reference Number (ARN) is generated for tracking",
+      "GST officer verifies (low-risk applications may be auto-approved in ~3 days); respond to any query via REG-03/REG-04",
+      "GSTIN and the GST Registration Certificate (REG-06) are issued; begin filing returns"
+    ],
+    "timeline": "About 2-7 working days (subject to Aadhaar authentication and officer verification)",
+    "fees": "No government fee; Kanakkupillai packages from about INR 1,499",
+    "otherdetails": [
+      "Regulator: GST Council / CBIC and state tax departments",
+      "Post-registration: file GSTR-1 and GSTR-3B (monthly or quarterly under QRMP), GSTR-9 annually; issue tax invoices; maintain records",
+      "On cancellation, GSTR-10 final return must be filed",
+      "Composition scheme available for small taxpayers (turnover up to INR 1.5 crore) with lower rates and quarterly CMP-08"
+    ]
+  },
+  {
+    "slug": "gst-advisory-services",
+    "service": "GST Advisory Services",
+    "category": "GST",
+    "whatisit": "Ongoing professional consulting to help a business interpret and comply with GST law - registration guidance, correct classification and rates, Input Tax Credit optimisation, transaction structuring, reconciliation, handling of audits and notices, and keeping up with frequent amendments. It is advisory rather than a one-time filing.",
+    "eligibility": [
+      "Any GST-registered business, or a business assessing whether/where it must register",
+      "Particularly useful for multi-state operations, exporters/importers, e-commerce, reverse-charge and OIDAR businesses"
+    ],
+    "documents": [
+      "PAN of the business and GST registration certificate",
+      "Other business registration proofs (Incorporation certificate, LLP agreement, partnership deed)",
+      "Financial records - balance sheet, P&L, purchase and sales registers, invoices",
+      "Records of GST transactions - sales, purchases, ITC, debit/credit notes",
+      "Proof of business address (and of additional places of business)",
+      "ID documents and photographs of owner/partners/authorised signatories",
+      "IEC (for importers/exporters); extra documents for reverse-charge or OIDAR businesses"
+    ],
+    "process": [
+      "Share business registration, financial and GST transaction records with the advisor",
+      "Advisor reviews the current GST position - registrations, filings, ITC, classification, exposure",
+      "Advice on registration requirements, rate/classification, ITC eligibility and transaction structuring",
+      "Assistance with return filing, reconciliation (GSTR-2B vs books), refunds and annual return",
+      "Support in responding to audits, scrutiny and notices",
+      "Periodic updates as the law changes"
+    ],
+    "timeline": "Ongoing / retainer engagement",
+    "fees": "Quoted as a retainer or per-assignment fee",
+    "otherdetails": [
+      "Benefits: time saving, reduced legal risk, better cash flow through correct ITC, readiness for audits",
+      "A GST advisor is typically a CA/CS or a specialist with hands-on GST compliance experience",
+      "Complements (not replaces) GST return filing and GST audit services"
+    ]
+  },
+  {
+    "slug": "gst-notice-reply",
+    "service": "GST Notice Reply",
+    "category": "GST",
+    "whatisit": "Preparation and filing of a formal reply to a notice issued by the GST department for discrepancies or non-compliance - return mismatches, ITC issues, non/short payment of tax, non-filing, scrutiny (ASMT-10), show-cause (DRC-01), audit (ADT-01), investigation (RVN-01), or intended cancellation (REG-17). Notices carry a response deadline (usually 7-30 days) and an incorrect or late reply can lead to penalty, interest, demand or cancellation.",
+    "eligibility": [
+      "Any GST-registered taxpayer who has received a notice",
+      "Response must be filed within the deadline stated in the notice"
+    ],
+    "documents": [
+      "Copy of the GST notice received",
+      "GST registration certificate and login credentials",
+      "The GST returns and reconciliations relevant to the issue (GSTR-1, 3B, 2B, 9)",
+      "Sales and purchase invoices, e-way bills, debit/credit notes",
+      "Books of account, bank statements and tax payment challans (DRC-03 if any)",
+      "Any contracts/agreements or correspondence supporting the taxpayer's position"
+    ],
+    "process": [
+      "Read the notice carefully - identify the section, the issue, the tax period and the reply deadline",
+      "Gather the returns, invoices, reconciliations and payment records relevant to the point raised",
+      "Analyse the alleged discrepancy and determine the correct legal position",
+      "Draft a point-wise reply with supporting annexures; pay tax/interest via DRC-03 where a shortfall is accepted",
+      "File the reply on the GST portal (e.g. in Form ASMT-11, DRC-06 or REG-18) within the deadline, signed with DSC/EVC",
+      "Attend a personal hearing if granted and track the order"
+    ],
+    "timeline": "Driven by the notice deadline (typically 7-30 days)",
+    "fees": "Professional fee based on complexity",
+    "otherdetails": [
+      "Common notice forms: ASMT-10 (scrutiny), DRC-01/DRC-01A (demand/SCN), ADT-01 (audit), RVN-01 (investigation), REG-17 (cancellation SCN), CMP-05",
+      "Non-response can escalate to ex-parte demand, penalty up to 100% of tax (fraud cases), or registration cancellation",
+      "Keep both physical and electronic records for future defence"
+    ]
+  },
+  {
+    "slug": "gst-revocation-online",
+    "service": "GST Revocation Online",
+    "category": "GST",
+    "whatisit": "The process of restoring a GST registration that the tax authorities have cancelled (suo motu), by filing Form GST REG-21. It applies only where the department cancelled the registration (e.g. for non-filing) and the taxpayer wants it reinstated - it is distinct from voluntary cancellation.",
+    "eligibility": [
+      "The GST registration must have been cancelled by the authorities (not voluntarily surrendered)",
+      "Application must be made within the prescribed time (30 days of the cancellation order, extendable by the officer/appellate authority; the window has been widened by later amendments)",
+      "All pending returns must be filed and outstanding tax, interest and late fees paid before/with the application"
+    ],
+    "documents": [
+      "Form GST REG-21 (application for revocation)",
+      "Copy of the GST registration certificate",
+      "Copy of the cancellation order/notice issued by the department",
+      "Proof that all pending returns are filed and dues (tax, interest, late fee) paid",
+      "Written reasons why cancellation should be revoked and evidence the business is still active",
+      "Authorisation letter if filed by a representative"
+    ],
+    "process": [
+      "File all outstanding GST returns and clear tax, interest and late fees",
+      "Log in to the GST portal > Services > Registration > Application for Revocation of Cancellation",
+      "Fill Form GST REG-21 stating the grounds for revocation and attach supporting documents",
+      "Submit with DSC/EVC",
+      "The officer reviews; if satisfied, passes a revocation order in Form GST REG-22 (usually within 30 days); may issue REG-23 seeking clarification, to be answered in REG-24",
+      "On approval, the GSTIN is reactivated"
+    ],
+    "timeline": "Officer decision generally within 30 days of a complete application",
+    "fees": "No government fee (dues/late fees payable separately); Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: GST department (CGST/SGST)",
+      "If REG-21 is rejected, the remedy is an appeal in Form APL-01",
+      "For a business that genuinely wants to close, GST cancellation (REG-16) + GSTR-10 is the correct route, not revocation"
+    ]
+  },
+  {
+    "slug": "gst-registration-for-foreigners",
+    "service": "GST Registration for Foreigners (Non-Resident Taxable Person)",
+    "category": "GST",
+    "whatisit": "GST registration for a foreign business supplying goods or services in India without a fixed place of business - classified as a Non-Resident Taxable Person (NRTP, Form GST REG-09) or, for digital service providers, an OIDAR provider (Form GST REG-10). Registration is mandatory before commencing supply, and an advance deposit of estimated tax is required. A registered representative in India must be appointed.",
+    "eligibility": [
+      "Any foreign entity/individual making taxable supplies of goods or services in India without a permanent establishment - registration is mandatory regardless of turnover",
+      "OIDAR providers supplying digital services to non-taxable Indian recipients",
+      "Exemptions: foreign diplomatic missions, consulates and UN bodies; foreign companies operating through an Indian subsidiary register the subsidiary instead"
+    ],
+    "documents": [
+      "Passport copy of the individual (notarised and apostilled)",
+      "Certificate of Incorporation issued by the home country's authority (for companies)",
+      "Home-country Tax Identification Number (TIN) or equivalent",
+      "Foreign business licence / government-issued proof of existence; MoA & AoA",
+      "Address proof - Indian office lease/utility bill, or overseas HQ address proof",
+      "Bank account details - Indian bank statement or foreign bank details; cancelled cheque or bank certificate",
+      "Appointment letter for an India-resident authorised signatory; that person's PAN, Aadhaar and DSC"
+    ],
+    "process": [
+      "Determine the category - NRTP (REG-09) or OIDAR (REG-10)",
+      "Appoint an India-resident authorised representative / GST advisor to handle filings and correspondence",
+      "Assemble the passport/incorporation certificate, TIN, bank details, address proof and authorisation letter",
+      "File the application on gst.gov.in at least 5 days before commencing business; a Temporary Reference Number is generated",
+      "Pay the advance tax based on the estimated liability for the registration period (credited to the electronic cash ledger)",
+      "GST officer verifies and issues the GSTIN (initially valid for the period requested, up to 90 days, extendable)"
+    ],
+    "timeline": "Apply at least 5 days before starting business; GSTIN typically issued within a few working days",
+    "fees": "Advance tax deposit (estimated liability) + Kanakkupillai service charge",
+    "otherdetails": [
+      "NRTP registration is valid for the period sought (max 90 days) and can be extended in Form REG-11 with further advance tax",
+      "NRTP files GSTR-5 (OIDAR files GSTR-5A) monthly",
+      "An authorised signatory resident in India is mandatory"
+    ]
+  },
+  {
+    "slug": "gst-registration-amendment",
+    "service": "GST Registration Amendment",
+    "category": "GST",
+    "whatisit": "Updating the details in an existing GST registration by filing Form GST REG-14 - for changes such as business name, principal or additional place of business, addition/removal of partners or directors/authorised signatories, or bank account details. 'Core field' changes need officer approval; 'non-core field' changes are auto-approved.",
+    "eligibility": [
+      "Must hold a valid, active GST registration",
+      "Business should be operational and compliant (returns and records up to date)",
+      "There is an actual change in business particulars - name, address, constitution, signatories or bank details"
+    ],
+    "documents": [
+      "Change of business name: board resolution or affidavit confirming the new name; updated Certificate of Incorporation (if applicable)",
+      "Change of address: recent property tax receipt / municipal khata / electricity bill; valid rent or lease agreement with owner's ownership proof; consent letter with a supporting bill where premises are shared",
+      "Change of partners/directors/authorised signatory: board resolution or amended partnership deed; PAN, Aadhaar and photo of the person; appointment letter for the new authorised signatory",
+      "Change of bank details: cancelled cheque, bank statement or passbook copy showing account number and IFSC"
+    ],
+    "process": [
+      "Identify exactly which fields need to change (core vs non-core)",
+      "Log in to gst.gov.in and go to Services > Registration > Amendment of Registration (Core or Non-Core Fields)",
+      "Edit the relevant fields and upload the supporting documents",
+      "Submit Form GST REG-14 with DSC/EVC",
+      "Core-field changes: officer verifies and approves in Form REG-15 (may seek clarification in REG-03); non-core changes are auto-approved",
+      "Amended certificate is available for download"
+    ],
+    "timeline": "Non-core: near-immediate; core: usually within 15 working days",
+    "fees": "No government fee; Kanakkupillai service charge",
+    "otherdetails": [
+      "A change in PAN or a change of state means a fresh registration, not an amendment",
+      "Amendment should be filed within 15 days of the change",
+      "Keeps records consistent for ITC, refunds and audits"
+    ]
+  },
+  {
+    "slug": "virtual-office",
+    "service": "Virtual Office Setup for GST Registration",
+    "category": "GST",
+    "whatisit": "A legally usable commercial business address provided by an authorised service provider, supported by the documentation (rent/leave-and-licence agreement, NOC, utility bill) that GST and the Companies Act require for a principal or additional place of business - without renting physical office space. Widely used by service businesses expanding into new states for state-wise GST registration.",
+    "eligibility": [
+      "Startups and early-stage businesses minimising overheads",
+      "Freelancers, consultants, advisory firms, e-commerce sellers, IT/software providers, digital agencies, online educators",
+      "Foreign companies establishing an India presence; businesses expanding into new states",
+      "Not suitable where physical operations are needed (manufacturing, retail)"
+    ],
+    "documents": [
+      "Leave-and-licence / rent agreement for the virtual office address",
+      "No Objection Certificate (NOC) from the address provider/owner",
+      "Latest utility bill of the premises",
+      "Business KYC - PAN, Certificate of Incorporation/partnership deed, authorised signatory ID",
+      "Board resolution / authorisation to use the address (for companies)"
+    ],
+    "process": [
+      "Choose the state/city and a compliant commercial virtual office address",
+      "The provider issues the rent/leave-and-licence agreement, NOC and a recent utility bill in the required format",
+      "Use this documentation as the principal or additional place of business in the GST registration (REG-01) or GST amendment (REG-14)",
+      "Handle GST field verification (physical/e-verification) using the provider's support",
+      "Use the same address for MCA/ROC correspondence and statutory notices where applicable"
+    ],
+    "timeline": "Address documentation usually issued within 1-3 working days; then follows the GST registration timeline",
+    "fees": "Annual virtual-office subscription + Kanakkupillai service charge",
+    "otherdetails": [
+      "Accepted for GST registration, additional place of business, company/LLP/OPC/partnership registration and ROC/GST correspondence",
+      "Some GST officers scrutinise virtual offices closely - complete documentation and cooperation at field verification is important",
+      "Section 8 company use may need regulatory approval"
+    ]
+  },
+  {
+    "slug": "gst-registration-cancel",
+    "service": "GST Registration Cancellation",
+    "category": "GST",
+    "whatisit": "Voluntarily deactivating a GST registration when the business has ceased, changed constitution, fallen below the threshold or no longer needs to be registered, by filing Form GST REG-16. It also covers cancellation applied for by a legal heir. After cancellation the final return GSTR-10 must be filed and unused ITC / stock tax must be reversed.",
+    "eligibility": [
+      "Business has permanently ceased operations",
+      "Change in constitution requiring a new PAN/registration",
+      "Turnover has fallen below the registration threshold and the person is not otherwise mandatorily registrable",
+      "Voluntary decision to stop operating under GST; legal heir of a deceased sole proprietor"
+    ],
+    "documents": [
+      "Copy of the GST registration certificate",
+      "Form GST REG-16 (application for cancellation)",
+      "Proof of business closure / cessation",
+      "Business PAN card",
+      "Bank account statement showing the business is inactive",
+      "Details of closing stock and unused Input Tax Credit",
+      "Proof of de-registration from EPFO/ESIC etc. where applicable",
+      "Proof of payment of all GST dues (tax, interest, penalty) and cancellation of linked e-way bills"
+    ],
+    "process": [
+      "Stop all business operations and clear pending GST dues (tax, interest, late fees)",
+      "File all outstanding GST returns up to the date of cancellation",
+      "Log in to gst.gov.in > Services > Registration > Application for Cancellation of Registration",
+      "Fill Form GST REG-16 - reason, effective date, closing stock and ITC/tax payable details",
+      "Submit with DSC/EVC; the officer reviews and, if satisfied, issues the cancellation order in Form GST REG-19 (generally within 30 days)",
+      "File the final return GSTR-10 within 3 months of the cancellation/order date"
+    ],
+    "timeline": "Officer order usually within 30 days; GSTR-10 within 3 months thereafter",
+    "fees": "No government fee (dues payable separately); Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: GST department",
+      "Failure to file GSTR-10 attracts a late fee (INR 200/day, capped) and a demand notice under Section 46",
+      "If the department itself cancels for non-compliance, the taxpayer can seek revocation (REG-21)"
+    ]
+  },
+  {
+    "slug": "gst-return-filing",
+    "service": "GST Return Filing Online (Monthly / Quarterly / Annual)",
+    "category": "GST",
+    "whatisit": "The periodic filing of GST returns reporting outward supplies, inward supplies, tax liability and Input Tax Credit. Regular taxpayers file GSTR-1 (sales) and GSTR-3B (summary) monthly, or quarterly under the QRMP scheme, plus GSTR-9 annually; composition dealers file CMP-08 quarterly and GSTR-4 annually. Even nil periods must be filed.",
+    "eligibility": [
+      "All GST-registered persons (regular, composition, casual, non-resident, ISD, TDS/TCS) for every tax period until the GSTIN is cancelled",
+      "Return type depends on registration type and turnover (QRMP option for turnover up to INR 5 crore)"
+    ],
+    "documents": [
+      "GSTIN and registration details",
+      "Sales invoices for the period (outward supplies)",
+      "Purchase invoices and expense bills (for ITC)",
+      "ITC support - invoices, debit/credit notes, payment records; GSTR-2B for reconciliation",
+      "Bank statements",
+      "Previous GST returns for reconciliation and carry-forward"
+    ],
+    "process": [
+      "Gather sales invoices, purchase invoices, bank statements and payment receipts",
+      "Choose the correct return form (GSTR-1, GSTR-3B, GSTR-4, GSTR-5, GSTR-9)",
+      "Log in to gst.gov.in and enter/upload outward supply data in GSTR-1",
+      "Reconcile purchases and ITC against GSTR-2B",
+      "Prepare GSTR-3B - summary of liability and ITC; pay any tax due via the cash/credit ledger",
+      "Submit and file with DSC/EVC; download the acknowledgement (ARN)"
+    ],
+    "timeline": "Recurring - GSTR-1 by the 11th, GSTR-3B by the 20th/22nd/24th of the following month (QRMP quarterly), GSTR-9 by 31 December of the next FY",
+    "fees": "Kanakkupillai plans from about INR 999 per period / bundled annual packages",
+    "otherdetails": [
+      "Late filing attracts a late fee (INR 20-50/day, capped) and interest at 18% p.a. on tax paid late",
+      "Nil returns are mandatory for periods with no activity",
+      "GSTR-9C (reconciliation, self-certified) applies above INR 5 crore turnover"
+    ]
+  },
+  {
+    "slug": "gst-lut",
+    "service": "GST LUT Filing (Letter of Undertaking)",
+    "category": "GST",
+    "whatisit": "Filing a Letter of Undertaking in Form GST RFD-11 that lets an exporter supply goods/services abroad or to an SEZ without paying IGST upfront (treated as zero-rated supply under Section 16 of the IGST Act and Rule 96A). It removes the cash-flow burden of paying IGST and waiting for a refund. An LUT is valid for one financial year and must be filed afresh each year.",
+    "eligibility": [
+      "GST-registered exporter of goods and/or services, or a supplier to SEZ units/developers",
+      "Not prosecuted for tax evasion exceeding INR 2.5 crore under the CGST/IGST Act or earlier laws",
+      "No pending tax liabilities and GST returns filed up to date",
+      "Casual taxable persons and non-resident taxable persons are not eligible (they must furnish a bank guarantee)"
+    ],
+    "documents": [
+      "GST registration certificate",
+      "PAN card of the applicant entity",
+      "LUT cover letter / request letter signed by the authorised person",
+      "Bank details - cancelled cheque or bank statement",
+      "Form GST RFD-11 (from the portal)",
+      "IEC copy",
+      "Authorisation letter / board resolution / partnership deed authorising the signatory",
+      "Self-declaration of GST compliance and no outstanding dues"
+    ],
+    "process": [
+      "Log in to gst.gov.in > Services > User Services > Furnish Letter of Undertaking (LUT)",
+      "Select the financial year for which the LUT is being filed",
+      "Fill Form GST RFD-11 and accept the standard declarations (compliance with export conditions, no IGST payment)",
+      "Enter two independent witnesses' details",
+      "Verify the authorised signatory details",
+      "Submit using DSC (companies/LLPs) or EVC; download the acknowledgement with the ARN"
+    ],
+    "timeline": "Usually accepted immediately on submission (online, no physical documents)",
+    "fees": "No government fee; nominal Kanakkupillai service charge",
+    "otherdetails": [
+      "Valid only for the financial year of filing - must be renewed at the start of each year",
+      "Without a valid LUT, exports must be made on payment of IGST and refund claimed later",
+      "Governed by Notification 37/2017-Central Tax and Rule 96A"
+    ]
+  },
+  {
+    "slug": "lut-renewal",
+    "service": "LUT Renewal",
+    "category": "GST",
+    "whatisit": "The re-filing of the Letter of Undertaking (Form GST RFD-11) at the start of every financial year, so an exporter can continue to make zero-rated supplies without paying IGST. An LUT is valid only for the year it is filed; a lapsed LUT forces exports on payment of IGST until renewed.",
+    "eligibility": [
+      "Active GST registration and exporter status (physical exports, digital service exports or cross-border services)",
+      "Not prosecuted for tax evasion above INR 2.5 crore",
+      "All GST returns (GSTR-1, GSTR-3B) filed up to date",
+      "Application filed and verified by an authorised signatory registered on the portal (DSC or EVC)"
+    ],
+    "documents": [
+      "GSTIN of the exporter",
+      "Legal name of the business as per GST registration",
+      "Registered address of the business",
+      "Financial year for which renewal is sought",
+      "Authorised signatory details",
+      "Active DSC or EVC access",
+      "Previous LUT reference number (if available) - no physical documents are uploaded"
+    ],
+    "process": [
+      "Log in to the GST portal with valid credentials",
+      "Go to Services > User Services > Furnish Letter of Undertaking (LUT)",
+      "Select the new financial year",
+      "Accept the declarations in Form GST RFD-11",
+      "Verify the authorised signatory details",
+      "Submit using DSC or EVC and download the acknowledgement"
+    ],
+    "timeline": "Immediate (fully online, paperless)",
+    "fees": "No government fee; nominal Kanakkupillai service charge",
+    "otherdetails": [
+      "File at the beginning of every financial year before making zero-rated supplies",
+      "Benefits: no IGST blockage, better cash flow, no refund paperwork, uninterrupted exports",
+      "Statutory basis: Section 16 IGST Act read with Rule 96A CGST Rules"
+    ]
+  },
+  {
+    "slug": "gst-software",
+    "service": "GST Invoicing and Filing Software (GBooks.io)",
+    "category": "GST",
+    "whatisit": "A cloud accounting and GST-compliance platform (GBooks.io, by Govche Technologies) that automates GST-compliant invoicing, expense and transaction recording, real-time bookkeeping, and preparation/filing of GST returns, with alerts for regulatory changes and dedicated support. Offered in Starter, Professional and Enterprise plans.",
+    "eligibility": [
+      "Any GST-registered business - freelancers and small businesses (Starter), growing businesses (Professional), large/high-volume organisations (Enterprise)",
+      "Requires an active GSTIN to file returns through the platform"
+    ],
+    "documents": [
+      "GSTIN and GST portal credentials",
+      "Product/service master data and price list",
+      "Customer and supplier details",
+      "Bank account details for reconciliation"
+    ],
+    "process": [
+      "Register the business on GBooks.io using a mobile number or Google account",
+      "Set up product/service and customer details",
+      "Generate GST-compliant invoices; sales and purchases sync automatically to the books",
+      "At period end, the software consolidates transactions and prepares the GST return form",
+      "Review and file the return; use ongoing monitoring, alerts and support"
+    ],
+    "timeline": "Immediate onboarding; returns prepared each tax period",
+    "fees": "Subscription by plan - Starter / Professional / Enterprise (pricing on request)",
+    "otherdetails": [
+      "Reduces manual calculation errors and missed deadlines",
+      "Enterprise plan offers custom integrations and a dedicated account manager",
+      "Complements professional GST return-filing and advisory services"
+    ]
+  },
+  {
+    "slug": "gstr-10-return-filing",
+    "service": "GSTR-10 Return Filing (Final Return)",
+    "category": "GST",
+    "whatisit": "The final GST return under Section 45 of the CGST Act and Rule 81, filed by a taxpayer whose GST registration has been cancelled or surrendered. It declares closing stock of inputs, semi-finished and finished goods and the Input Tax Credit on that stock, and the reversal of unutilised ITC (via Form DRC-03). It must be filed within 3 months of the cancellation date or the cancellation order, whichever is later.",
+    "eligibility": [
+      "Any taxpayer who voluntarily surrendered GST registration (regular, composition or casual)",
+      "Any taxpayer whose registration was cancelled by the department",
+      "Not required from Input Service Distributors, composition taxpayers (who file GSTR-4), non-resident taxable persons, and TDS/TCS deductors"
+    ],
+    "documents": [
+      "GST registration cancellation order",
+      "ITC ledger (state and central)",
+      "Purchase invoices and purchase register",
+      "Tax payment challans / DRC-03 proof",
+      "Stock inventory report with valuation (HSN-wise)",
+      "CA / Cost Accountant certificate (for stock/ITC certification where required)",
+      "Authorised signatory details and DSC or EVC access"
+    ],
+    "process": [
+      "Log in to gst.gov.in > Services > Returns > Final Return (GSTR-10)",
+      "Enter the cancellation basis (voluntary or authority-initiated) and effective date (auto-filled after cancellation)",
+      "Part B: enter HSN-wise closing stock - description, HSN, quantity, taxable value",
+      "Part C: record ITC claimed, split into CGST and SGST/UTGST",
+      "Part D: compute ITC to be reversed on closing stock and pay via Form DRC-03",
+      "Part E: verify and file with Aadhaar EVC or DSC; pay any liability from the cash/credit ledger",
+      "Download the acknowledgement / reference number"
+    ],
+    "timeline": "Must be filed within 3 months of cancellation/cancellation order (whichever is later)",
+    "fees": "Late fee INR 100/day CGST + INR 100/day SGST (capped at INR 10,000 total); Kanakkupillai service charge",
+    "otherdetails": [
+      "Even a nil final return must be filed",
+      "Non-filing leads to a demand notice under Section 46 and problems obtaining a fresh registration",
+      "Statutory basis: Section 45 CGST Act, Rule 81 CGST Rules"
+    ]
+  },
+  {
+    "slug": "gst-annual-return-filing",
+    "service": "GST Annual Return Filing (GSTR-9 / GSTR-9C)",
+    "category": "GST",
+    "whatisit": "The yearly consolidated GST return - GSTR-9 - summarising all outward and inward supplies, taxes paid, ITC and adjustments for a financial year, reconciled with the monthly/quarterly returns and the books. Taxpayers with turnover above INR 5 crore also file GSTR-9C, a self-certified reconciliation statement aligning the audited financials with GSTR-9. Due by 31 December of the following financial year.",
+    "eligibility": [
+      "GSTR-9: all regular GST-registered taxpayers (including SEZ units/developers and those who moved from composition), unless specifically exempt (turnover up to INR 2 crore - optional)",
+      "GSTR-9C: taxpayers with aggregate turnover above INR 5 crore in the FY",
+      "Composition dealers file GSTR-9A (where applicable)"
+    ],
+    "documents": [
+      "GST registration certificate",
+      "GSTR-1, GSTR-2A/2B and GSTR-3B for all periods of the year",
+      "All sales and purchase invoices and bills",
+      "Reconciliation statements (returns vs books)",
+      "Audited financial statements - balance sheet, P&L, cash flow"
+    ],
+    "process": [
+      "Compile invoices, bank statements, tax payment details and the monthly/quarterly returns",
+      "Reconcile the books of account with GSTR-1 and GSTR-3B and identify differences",
+      "Determine the correct annual tax liability and ITC",
+      "Fill Form GSTR-9 with supplier, sales, tax and ITC details (and GSTR-9C, reconciled and certified by a CA, if turnover > INR 5 crore)",
+      "Review all figures against books, returns and financial statements",
+      "Submit on the GST portal and download the acknowledgement"
+    ],
+    "timeline": "Due by 31 December following the end of the financial year",
+    "fees": "Late fee (INR 100/day CGST + INR 100/day SGST, capped by turnover slab); Kanakkupillai fee from about INR 5,000",
+    "otherdetails": [
+      "Additional tax found during reconciliation can be paid via DRC-03",
+      "GSTR-9 once filed cannot be revised - accuracy of reconciliation is critical",
+      "Governed by the CGST/SGST/IGST Acts"
+    ]
+  },
+  {
+    "slug": "gst-nil-return-filing",
+    "service": "GST Nil Return Filing",
+    "category": "GST",
+    "whatisit": "Filing a GST return for a tax period in which the taxpayer had no outward supplies, no taxable inward supplies, no ITC claimed and no tax liability. Filing is still mandatory - GSTR-3B, GSTR-1, CMP-08 and GSTR-4 all have a nil-return option (often by SMS/OTP for GSTR-3B and GSTR-1). Non-filing attracts late fees and can lead to portal restrictions and cancellation.",
+    "eligibility": [
+      "Any GST-registered person with no business activity in a tax period - proprietorships, SMEs, startups, e-commerce sellers, professionals, composition taxpayers, casual taxpayers, temporarily inactive businesses",
+      "Obligation continues until the GSTIN is formally cancelled"
+    ],
+    "documents": [
+      "GSTIN and GST portal credentials (or registered mobile for SMS filing)",
+      "Confirmation that there were no sales, purchases, ITC or tax liability in the period"
+    ],
+    "process": [
+      "Log in to gst.gov.in (or use the SMS facility for GSTR-3B/GSTR-1)",
+      "Select the relevant return (GSTR-3B, GSTR-1, CMP-08 or GSTR-4) and tax period",
+      "Confirm the nil declaration - no outward/inward supplies, no ITC, no liability",
+      "File with DSC/EVC (or OTP for SMS filing) and download the acknowledgement"
+    ],
+    "timeline": "Same due dates as the corresponding regular return",
+    "fees": "Nominal Kanakkupillai service charge per period; nil GSTR-3B/GSTR-1 late fee is INR 20/day if filed late",
+    "otherdetails": [
+      "Persistent non-filing of nil returns can trigger suspension/cancellation of registration",
+      "SMS-based nil filing available for GSTR-3B and GSTR-1 for eligible taxpayers"
+    ]
+  },
+  {
+    "slug": "gst-audit",
+    "service": "GST Audit",
+    "category": "GST",
+    "whatisit": "Examination of a registered person's returns, records and documents to verify declared turnover, taxes paid, refunds claimed, ITC availed and compliance with GST law (Section 2(13) CGST Act). The mandatory CA/CMA statutory audit above INR 2 crore was removed in 2021; now taxpayers above INR 5 crore self-certify GSTR-9C, and the department can conduct a departmental audit (Section 65) or a special audit (Section 66); businesses may also commission a voluntary audit.",
+    "eligibility": [
+      "GSTR-9C self-certification: aggregate turnover above INR 5 crore",
+      "Departmental audit (Section 65): any registered person selected by the Commissioner",
+      "Special audit (Section 66): directed by the Assistant Commissioner (with Commissioner approval) where declared value or ITC appears incorrect or the case is complex - conducted by a CA/CMA nominated by the department",
+      "Voluntary audit: optional, for assurance and risk reduction"
+    ],
+    "documents": [
+      "GST returns for the period - GSTR-1, GSTR-3B, GSTR-9",
+      "Books of account, ledgers, trial balance and audited financial statements",
+      "Sales and purchase invoices, e-invoices and e-way bills",
+      "ITC register and reconciliation with GSTR-2B",
+      "Tax payment challans and refund records",
+      "Contracts, agreements and other supporting documents requested by the officer"
+    ],
+    "process": [
+      "Departmental audit: officer issues Form GST ADT-01 with at least 15 working days' notice",
+      "Audit conducted at the taxpayer's premises or the department office; completed within 3 months (extendable to 6 with Commissioner's approval)",
+      "Officers verify returns, tax payments, ITC claims, e-invoices and books",
+      "Findings issued in Form GST ADT-02; discrepancies lead to proceedings under Section 73 (non-fraud) or Section 74 (fraud)",
+      "Special audit: Commissioner nominates a CA/CMA, direction issued in Form GST ADT-03, report within 90 days (extendable), report in Form ADT-04",
+      "Respond to any Show Cause Notice with a GST notice reply"
+    ],
+    "timeline": "Departmental audit within 3 months (extendable to 6); special audit within 90 days (extendable by 90)",
+    "fees": "Professional fee for audit preparation/representation; special-audit auditor is paid by the Commissioner",
+    "otherdetails": [
+      "Section 73 - lower penalty for non-fraud; Section 74 - up to 100% penalty for fraud/evasion",
+      "Serious cases can lead to prosecution or registration cancellation",
+      "A pre-audit internal review (GST audit checklist) helps close gaps before the department's audit"
+    ]
+  }
+]

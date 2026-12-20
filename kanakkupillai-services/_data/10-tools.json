@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "company-search",
+    "service": "Company Name Search",
+    "category": "Tools",
+    "whatisit": "A free online tool to check whether a proposed company name is available for registration in India. It searches the MCA company/LLP database, trademark records and domain registries and, if the name is taken, shows the existing entity's details (status, share capital, address, contact); if unavailable, Kanakkupillai's team suggests compliant alternatives.",
+    "eligibility": [
+      "Anyone planning to register a company/LLP and finalise a name",
+      "The name must be unique, not identical/similar to an existing company or registered trademark, and not use restricted words"
+    ],
+    "documents": [
+      "The desired business name (one or more variations)"
+    ],
+    "process": [
+      "Enter the desired business name(s) into the tool",
+      "Run the search - it checks MCA business-registration databases, trademark records and domain registries",
+      "Review the instant result showing whether the name is available or already in use (with the existing company's details if taken)",
+      "If unavailable, use the suggested alternatives / expert guidance to modify the name (add a word, use a synonym, include a location/industry term)",
+      "Also cross-check the shortlisted name against registered trademarks before filing SPICe+ Part A"
+    ],
+    "timeline": "Instant",
+    "fees": "Free tool",
+    "otherdetails": [
+      "Data sources: MCA (Registrar of Companies), IP India trademark register, domain registries",
+      "A prior name check avoids post-registration rebranding, delays and possible legal action for similarity",
+      "Final name approval is still granted by the MCA via SPICe+ Part A / RUN"
+    ]
+  },
+  {
+    "slug": "trademark-search",
+    "service": "Trademark Name Search",
+    "category": "Tools",
+    "whatisit": "A free online tool to check whether a proposed brand name, logo, slogan or product name is identical or confusingly similar to an existing trademark before filing. It surfaces matching published records with their class, application number, filing date, proprietor, status and objection-risk analysis, helping build a stronger filing strategy.",
+    "eligibility": [
+      "Anyone planning to apply for a trademark / brand-name registration",
+      "Best done for each relevant Nice class of goods/services"
+    ],
+    "documents": [
+      "The proposed brand name / mark",
+      "The intended goods/services (to identify the class)"
+    ],
+    "process": [
+      "Enter the proposed trademark name and submit the search",
+      "Review the matching trademark records - class, application number, filing date, proprietor and status",
+      "Check the objection/opposition-risk analysis for phonetically or visually similar marks in related classes",
+      "Confirm the correct Nice class for the actual business activity (e.g. Class 9 software, Class 35 marketplace/advertising, Class 36 finance/payments, Class 42 SaaS)",
+      "Use the findings to refine the mark or class before filing Form TM-A"
+    ],
+    "timeline": "Instant",
+    "fees": "Free tool",
+    "otherdetails": [
+      "Data source: IP India trademark register (published records)",
+      "A prior search reduces the chance of Examination-Report objections and third-party opposition",
+      "Unpublished/recently filed applications may not appear"
+    ]
+  },
+  {
+    "slug": "trademark-class-search",
+    "service": "Trademark Class Search",
+    "category": "Tools",
+    "whatisit": "A free reference tool to identify the correct Nice Classification class(es) for a trademark. The Nice system (followed in India) groups goods and services into 45 classes - 1-34 for goods and 35-45 for services. Choosing the right class(es) is essential because trademark rights are enforceable only within the registered class.",
+    "eligibility": [
+      "Anyone preparing a trademark application who needs to select the class",
+      "A single application can cover multiple classes (multiclass) if the brand spans several types of goods/services"
+    ],
+    "documents": [
+      "A clear description of the goods and/or services the brand offers"
+    ],
+    "process": [
+      "Describe the product or service (or enter a keyword) in the tool",
+      "Review the matching Nice class(es) and their scope",
+      "Identify all relevant classes - e.g. e-commerce/retail typically needs Class 35 in addition to the class of the actual products; a software company may need both Class 9 (downloadable software) and Class 42 (SaaS/development)",
+      "Note the government fee per class (lower for individuals/startups/MSMEs) and decide on a single-class or multiclass application",
+      "Use the selected class(es) in Form TM-A"
+    ],
+    "timeline": "Instant",
+    "fees": "Free tool (trademark government fee is per class on filing)",
+    "otherdetails": [
+      "45 classes total under the Nice Classification (1-34 goods, 35-45 services)",
+      "Filing in the wrong class leaves the brand unprotected in its real category and needs a fresh application or extra fees to fix",
+      "India permits multiclass applications under a single application number"
+    ]
+  },
+  {
+    "slug": "free-gst-calculator",
+    "service": "GST Calculator",
+    "category": "Tools",
+    "whatisit": "A free online calculator that computes GST on a transaction from the net (or gross) amount and the applicable GST rate (0%, 0.25%, 3%, 5%, 12%, 18%, 28%), splitting it into CGST + SGST/UTGST (intra-state) or IGST (inter-state), and returning the tax amount and the gross/net price.",
+    "eligibility": [
+      "Any business, professional or consumer needing to compute GST on a supply",
+      "Rate is determined by the HSN/SAC code of the goods or services"
+    ],
+    "documents": [
+      "The net (or gross) amount of the supply",
+      "The applicable GST rate",
+      "Whether the supply is intra-state (CGST+SGST) or inter-state (IGST)"
+    ],
+    "process": [
+      "Enter the net price (or the gross price to work backwards) of the goods/services",
+      "Select the applicable GST rate slab",
+      "The tool computes the GST amount and the gross/net price",
+      "It splits the GST into CGST + SGST (intra-state) or shows IGST (inter-state)",
+      "Use the result for invoicing, quoting or reconciliation"
+    ],
+    "timeline": "Instant",
+    "fees": "Free tool",
+    "otherdetails": [
+      "GST types: CGST (Centre), SGST (State), UTGST (UT), IGST (inter-state and imports)",
+      "The HSN code (4-8 digits) determines the correct rate for a product",
+      "Not a substitute for professional advice on classification, exemptions or reverse charge"
+    ]
+  },
+  {
+    "slug": "hra-calculator",
+    "service": "HRA Calculator",
+    "category": "Tools",
+    "whatisit": "A free online calculator that computes the tax-exempt portion of House Rent Allowance under Section 10(13A) of the Income-tax Act, given basic salary, DA, HRA received, rent paid and whether the residence is in a metro or non-metro city. The exemption is the least of: actual HRA received; rent paid minus 10% of salary; 50% of salary (metro) or 40% (non-metro).",
+    "eligibility": [
+      "Salaried employees who receive HRA as part of their salary and live in rented accommodation",
+      "Rent paid must exceed 10% of salary; cannot claim if living in own house or (generally) rent-free with parents",
+      "HRA exemption is available only under the old tax regime"
+    ],
+    "documents": [
+      "Basic salary (and dearness allowance, if part of retirement benefits)",
+      "HRA received",
+      "Total rent paid for the year",
+      "City type - metro or non-metro",
+      "Landlord's PAN (needed if annual rent exceeds INR 1 lakh) and rent receipts / rent agreement (as proof for the ITR)"
+    ],
+    "process": [
+      "Enter basic salary, DA (optional), HRA received and total rent paid (monthly or yearly)",
+      "Select metro or non-metro city",
+      "The tool computes the exempt HRA and the taxable HRA (least of the three statutory limits)",
+      "Optionally select a tax slab to see the tax on the taxable HRA",
+      "Report the HRA exemption correctly while filing the ITR; keep rent receipts and the landlord's PAN as proof"
+    ],
+    "timeline": "Instant",
+    "fees": "Free tool",
+    "otherdetails": [
+      "Statutory basis: Section 10(13A) and Rule 2A of the Income-tax Rules",
+      "HRA exemption and home-loan interest deduction can be claimed together in genuine cases (e.g. renting in one city, owning in another)",
+      "Available only under the old regime; the new regime does not allow the HRA exemption"
+    ]
+  },
+  {
+    "slug": "hsn-calculator",
+    "service": "HSN Code Finder",
+    "category": "Tools",
+    "whatisit": "A free online tool to find the Harmonised System of Nomenclature (HSN) code for a product from its description, or to look up the description for a given HSN code. HSN codes (6-8 digits, used by 200+ countries) classify goods for GST rate determination, customs clearance and trade documentation.",
+    "eligibility": [
+      "Any business dealing in goods that needs the correct HSN code for GST invoicing, returns or customs",
+      "Service providers use SAC codes instead"
+    ],
+    "documents": [
+      "A description of the product (and, ideally, its composition and intended use), or an existing HSN code to decode"
+    ],
+    "process": [
+      "Open the HSN Code Finder",
+      "Enter the product description (or the HSN code to look up)",
+      "Select the closest category/heading from the results",
+      "Review the generated HSN code and confirm it matches the product's characteristics and use",
+      "Use the code on GST invoices, in GSTR-1 and for customs/shipping documentation"
+    ],
+    "timeline": "Instant",
+    "fees": "Free tool",
+    "otherdetails": [
+      "HSN reporting on invoices is mandatory above prescribed turnover thresholds (4/6/8 digits by turnover and transaction type)",
+      "The HSN code determines the GST rate for a product",
+      "For ambiguous or high-value classifications, confirm with a tax professional or seek an advance ruling"
+    ]
+  }
+]

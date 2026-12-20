@@ -1,0 +1,118 @@
+﻿Overview
+Components
+Objectives
+Process
+Due Date
+FAQ's
+Overview of Tax Audit
+The Indian government mandates various audits under different laws, such as company audits, statutory audits, cost audits, and stock audits. Similarly, under the Income Tax Act, 1961, businesses and professionals must undergo a Tax Audit if their annual gross turnover or receipts exceed a specified limit. A tax audit conducted by a practising chartered accountant (CA) ensures that financial records comply with tax laws and that income, deductions, and other tax-related aspects are reported accurately. It helps verify whether taxpayers have maintained proper books of accounts and followed income tax regulations.
+The main purpose of a tax audit is to simplify the process of income computation while filing tax returns and to prevent tax evasion by ensuring transparency. Under Section 44AB of the Income Tax Act, 1961, a tax audit is mandatory for businesses and professionals exceeding the prescribed turnover or income threshold. Taxpayers can benefit from the presumptive taxation scheme under Section 44AD and 44ADA of the Income Tax Act, 1961 . Not conducting an Income Tax Audit leads to harsh penalties.
+In this guide, we shall understand a Tax Audit, its main objectives, the scope of the tax audit, its eligibility, and much more.
+What is a Tax Audit?
+In simple language, a Tax Audit is a thorough review of businesses' and professionals' financial records from a tax perspective. It ensures compliance with tax laws and minimises the risk of errors or discrepancies in tax filings. As per Section 44AB of the Income Tax Act, 1961, if a business or profession crosses the specified turnover or income limit, a tax audit is mandatory.
+Who Conducts Tax Audits?
+In India, a Tax audit is conducted by a practising Chartered Accountant (CA). One CA can do a maximum of 60 Tax Audits in a year.
+Scope of Tax Audit
+Financial statements, tax returns, and supporting documents are part of the scope of an income tax audit in India.
+- Financial Statements include balance sheets, cash flow statements, and profit & loss statements, all of which are prepared as part of professional Accounting Services .
+- Tax Returns include income, expenses, deductions, and tax payments declared therein.
+Supporting Documents include invoices, receipts, contracts, and other documents that support the financial statements.
+Vaishnavi B
+- Chartered Accountant
+May 08, 2026
+Components of Turnover for Tax Audit
+Included in Turnover:
+- Sales of goods or services (total revenue).
+- Duty drawbacks (incentives for exports).
+- Foreign exchange gains (for exporters).
+- Money lending interest income (if part of the business).
+Excluded from Turnover:
+- Sale of fixed assets (land, machinery, etc.).
+- Investment income (capital gains, dividends).
+- Rental income (unless rental business).
+- Reimbursements from clients (not revenue).
+Presumptive Taxation Scheme
+Under Sections 44AD and 44ADA of the Income Tax Act, 1961, certain business entities and professionals with a particular threshold income are exempted from undergoing tax audits:
+Section 44AD:
+- Small businesses run by individuals, Hindu Undivided Families (HUFs), and partnership firms (but not LLPs), with an annual turnover of up to INR 2 crore (INR 3 crore if most transactions are digital).
+- Businesses don't need to keep detailed accounts or do a tax audit. The government presumes 8% of the annual turnover as the business profit, and you pay tax on this. If most payments are digital, only 6% is considered profit.
+- Once you opt for this scheme, you have to continue using it for 5 years. If you don't, you can't use it again for the next 5 years.
+- Income Tax Returns shall be filed using ITR-4.
+Section 44ADA:
+- Professionals like doctors, lawyers, chartered accountants, etc., with annual gross receipts of up to INR 50 lakhs
+- 50% of the receipts are presumed to be income, and the rest are treated as expenses. There is no need to keep detailed accounts or audits.
+- Income Tax Returns shall be filed using ITR-4.
+Objectives of Tax Audit
+The objective of the Tax Audit is to ensure:
+- The taxpayer stays compliant with all tax laws of the nation, i.e., they complete income tax filing accurately and on time.
+- To detect that there is no tax evasion and fraud
+- Review the taxpayer's financial statement and check whether it is correct or not.
+- Educate the taxpayer about their obligation to pay taxes and comply with the tax laws.
+Entities Subject to Tax Audit
+Under Section 44AB of the Income Tax Act, 1961, the following entities are required to undergo a tax audit:
+- Individuals/Proprietorships: If total sales, turnover, or gross receipts exceed INR 1 crore in a financial year.
+- Professionals (who may also need professional tax registration online ): If gross receipts exceed INR 50 lakhs in a financial year.
+- If the profit of your business is less than 6% to 8% of turnover.
+- If your cash receipts or payments exceed 5% of the total, tax audits apply even if turnover is below INR 1 crore.
+- Partnership Firms: Subject to the same thresholds as businesses and professionals.
+- Companies: Regardless of turnover, companies are required to have their accounts audited under the Companies Act 2013
+- Hindu Undivided Families (HUFs): If turnover criteria are met.
+- Association of Persons (AOPs) and Body of Individuals (BOIs): If turnover criteria are met.
+- Local Authorities and Trusts: Subject to specific conditions under the Income Tax Act.
+Process of Income Tax Audit
+Following are the steps to file a tax audit in India
+01
+Appoint a Chartered Accountant (CA)
+The taxpayer must appoint an authorised CA to conduct the tax audit. The CA will review financial statements, verify records, and check whether all tax-related requirements are met.
+02
+Preparing the Audit Report
+After completing the audit, the CA prepares the tax audit report in the required format:
+- Form 3CA: This form is used when the taxpayer has already been required to get an audit done under another law, such as the Companies Act, 2013, and other applicable laws.
+- Form 3CB: This form is used when the taxpayer does not have any other audit requirement apart from the tax audit. In other words, if the taxpayer is not audited under any other law (like the Companies Act), then Form 3CB will be used to submit the tax audit report.
+- Form 3CD: This form is the detailed statement containing tax-related financial information regarding the taxpayers financials, including tax-related data. It is attached to Form 3CA or Form 3CB. It contains:
+- A breakdown of income and deductions
+- Specific details about business expenses
+- Information about assets and liabilities
+- Compliance with tax laws, including GST, advance tax, and TDS (Tax Deducted at Source)
+- Particulars of any other tax-related obligations the taxpayer has.
+- Form 3CE: This form is furnished when Non-residents and foreign companies receive royalties or fees for technical services from the Indian government.
+03
+CA Uploads the Audit Report Online
+The CA logs into the Income Tax e-filing portal ( www.incometax.gov.in ) and uploads the tax audit report using a Digital Signature Certificate (DSC).
+Components of a Tax Audit Report:
+- Audit Opinion: In the report, the auditor gives its opinion on whether the financial statements are in accordance with the prescribed accounting standards and tax laws.
+- Taxable Income : A detailed breakdown of the business's and professions income and taxable profit.
+- Compliance : An assessment of whether the taxpayer has complied with tax laws, such as GST, income tax, and other applicable regulations.
+- Statement of Assets and Liabilities : This includes information about the taxpayer's assets, liabilities, and net worth, which forms a key part of financial report preparation .
+- Other Disclosures : Any specific points or discrepancies noted by the auditor during the review.
+04
+Taxpayer Reviews & Approves the Report
+Once the CA submits the report, the taxpayer must log into their e-filing account to review it. They can:
+- Accept the report - If everything is correct, the taxpayer approves the report, and the process is completed.
+- Reject the report - If there are errors, the taxpayer can reject it, and the CA will need to make corrections and re-upload it.
+Due Date for Filing the Tax Audit Report
+The tax audit report must be submitted on or before 30 th September of the relevant assessment year. This is the same deadline as the ITR filing for businesses and professionals required to get a tax audit.
+What Happens If You Miss the Deadline?
+If the tax audit report is not submitted on time, the taxpayer may face:
+- A penalty of 0.5% of total sales, turnover, or gross receipts up to a maximum of INR 1,50,000.
+- The ITR may not be accepted, leading to additional scrutiny from tax authorities.
+- Penalty may be levied under Section 271B of the Income Tax Act, 1961, in case of the following circumstances:
+- Natural Calamity
+- Tax Auditor Resigns and consequent delay
+- A key employee or an accountant resigns
+- Strikes, Lock-Outs, or any other labour problems for an extended time.
+- Death or physical inability of the partners in charge of accounts
+Why is Timely Submission Important?
+Submitting the tax audit report on time ensures:
+✔ Smooth ITR filing without issues.
+✔ Avoidance of penalties and legal trouble.
+✔ Compliance with tax laws, reducing the chances of scrutiny.
+Why Choose Kankkupillai?
+At Kankkupillai, we make tax audits simple and stress-free. Here's why you should choose us:
+- Expertise: Our team of experienced Chartered Accountants (CAs) are well aware of the ins and outs of tax laws, so we ensure your audit is done accurately and efficiently.
+- Personalized Service: We take the time to understand your unique business or profession and provide tailored solutions that suit your needs.
+- Transparent Process: We explain every step of the audit clearly so you'll know exactly what's happening with your financial records and tax obligations.
+- Timely Filing: We help you meet all deadlines and avoid penalties by ensuring your tax audit report is filed on time.
+- Minimized Risk: Our thorough audits help identify any mistakes or discrepancies that reduce the chance of tax issues or penalties in the future.
+- Best Advice: Beyond the tax audit, we offer expert advice on how to improve your tax situation, save money, and stay compliant with the tax laws.
+

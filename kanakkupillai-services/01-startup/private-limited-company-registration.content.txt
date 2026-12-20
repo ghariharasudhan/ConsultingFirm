@@ -1,0 +1,207 @@
+﻿Overview
+Benefits
+Documents
+Process
+Compliance
+FAQ's
+Overview of Private Limited Company Registration
+Private Limited Company Registration is the legal process of incorporating a company under the Companies Act, 2013. It requires at least two directors and two shareholders and includes DSC, DIN, name approval, SPICe+ filing, PAN, TAN and Certificate of Incorporation. Most registrations are completed within 7-10 working days.
+A Private Limited Company is one of the most preferred business structures in India, especially for startups and growing businesses, due to its ability to raise funding, ensure business continuity, and maintain professional credibility.
+The registration process involves obtaining Digital Signature Certificates (DSC), Director Identification Numbers (DIN), name approval from the Ministry of Corporate Affairs (MCA), and filing incorporation documents such as the Memorandum of Association (MoA) and Articles of Association (AoA).
+Kanakkupillai simplifies the Company Registration in India process through a fully online workflow - from obtaining Digital Signature Certificates (DSC) and Director Identification Numbers (DIN) to securing PAN, TAN, and the Certificate of Incorporation, all managed by experienced compliance experts.
+As a Chennai-headquartered firm with hands-on RoC filing experience, we also assist founders directly with private limited company registration in Chennai , offering faster local document verification and in-person consultation where needed.
+What is a Private Limited Company Registration?
+A Private Limited Company under Section 2(68) of the Companies Act, 2013 , is defined as a company which:
+- Restricts the right to transfer its shares;
+- Limits the number of its members to 200
+- Prohibits any invitation to the public to subscribe to its securities.
+A Private Limited Company is a separate legal entity, distinct from its shareholders and directors. The company has the right to own property, enter into contracts, incur liabilities, and sue or be sued in its own name.
+Key Characteristics:
+- Limited liability: Shareholders have limited liability only up to the value of their shares.
+- Members: A minimum of 2 shareholders and 2 directors, with a maximum of 200 members.
+- Eligible for investment: Funds can be raised through private equity, venture capital, and share issues.
+- Name: The company's name must end with "Private Limited", e.g., XYZ Energies Private Limited.
+- Mandatory registration: The company shall be registered with the MCA under the Companies Act, 2013.
+- Minimum capital requirement: There is no mandatory minimum paid-up capital requirement.
+- Compliance: A private limited company shall comply with statutory obligations, including holding regular board meetings, maintaining proper books of account, undergoing annual audits, and filing annual returns and financial statements with the RoC.
+Types of Private Limited Company Based on Member Liability
+While a Private Limited Company is itself a distinct business structure under the Companies Act, 2013, companies in India, including private companies, can be further classified based on the liability of their members into three categories:
+1. Company Limited by Shares
+This is the most common form of private limited company in India. In a company limited by shares, the liability of shareholders is restricted to the unpaid amount on the shares held by them. If the company faces financial difficulties or is wound up, shareholders are not personally liable beyond their agreed contribution. Most startups, SMEs, and growing businesses choose this structure because it offers limited liability protection and easier fundraising opportunities.
+2. Company Limited by Guarantee
+In a company limited by guarantee, members agree to contribute a predetermined amount toward the company's liabilities in the event of winding up. Such companies are generally formed for non-profit, charitable, educational, social, or professional objectives rather than commercial profit. The liability of members is limited to the guarantee amount specified in the Memorandum of Association.
+3. Unlimited Company
+An unlimited company does not place any limit on the liability of its members. If the company cannot meet its financial obligations, members may be personally responsible for settling debts. Although legally recognised under Indian law, this structure is rarely used, as it does not provide the liability protection that most business owners seek.
+Kalaivani R
+- Business Advisor
+Jul 24, 2026
+Eligibility Criteria for Private Limited Company Registration
+Feature
+Details
+Minimum Directors
+2
+Shareholders
+2-200
+Time Required
+7-10 working days
+Minimum Capital
+No statutory minimum
+Regulatory Authority
+MCA & ROC
+Best Suited For
+Startups, SMEs, Fundraising & Scalable Businesses
+Who Should Choose a Private Limited Company
+A Private Limited Company is suitable for:
+- Startups planning external funding
+- Businesses aiming for long-term scalability
+- Technology, manufacturing, and service enterprises
+- Founders seeking limited liability and formal governance
+- Companies anticipating mergers, acquisitions, or foreign investment.
+Solo entrepreneurs or single founders who are not yet ready for a two-director structure may consider OPC Registration as a stepping stone before scaling to a Private Limited Company. Entrepreneurs who prefer a more flexible structure with fewer compliance requirements may want to explore LLP registration as an alternative before deciding. Founders incorporating specifically within Tamil Nadu can also refer to our state-focused guide to private limited company registration in Tamil Nadu for local RoC timelines and documentation nuances.
+Can an NRI or Foreign National Register a Private Limited Company in India?
+Yes. An NRI or foreign national can register a Private Limited Company in India, making it one of the most preferred routes for foreign investment and market entry. The process for foreign national company registration in India is largely similar to that for Indian residents, with certain additional compliance requirements.
+Foreign shareholders and directors must provide duly notarised and apostilled copies of identity and address proof if the documents are executed outside India. An apostille certifies the authenticity of such documents for use in India.
+A key requirement: every Private Limited Company must have at least one director who is a resident of India, meaning a person who has stayed in India for a total period of not less than 182 days during the financial year, as per the Companies Act, 2013.
+Foreign-owned companies must also comply with applicable FEMA (Foreign Exchange Management Act) regulations and Reserve Bank of India reporting requirements where foreign investment is involved. Depending on the business sector, FDI approval norms may also apply.
+Benefits of Private Limited Company Registration
+1. Limited Liability Protection:
+Shareholders' liability is restricted only to the extent of unpaid share capital. Personal assets are protected from business liabilities, except in cases involving fraud, misrepresentation, or statutory violations.
+2. Separate Legal Personality:
+The company exists independently of its owners, ensuring continuity and stability in business operations.
+3. Ease of Fundraising and Investment:
+Registered Private Limited Companies are also eligible to apply for Startup India Registration , which unlocks tax exemptions, self-certification benefits, and government funding opportunities.
+4. Enhanced Credibility:
+Incorporation under the MCA enhances credibility with banks, government authorities, vendors, and clients. Many licences, tenders, and contracts mandate a corporate entity.
+5. Perpetual Succession:
+The company continues to exist irrespective of changes in shareholding or management.
+6. Structured Governance and Transparency:
+Mandatory board meetings, statutory audits, and disclosure requirements promote accountability and good corporate governance.
+Private Limited vs LLP vs Proprietorship: Which Business Structure Should You Register in India (2026)?
+Choosing the right business structure is the most consequential legal decision for any entrepreneur. The comparison below covers liability protection, compliance burden, tax treatment, funding eligibility, etc. These are the factors that matter most when deciding between a Private Limited Company, LLP and Sole Proprietorship in India.
+Feature
+Private Limited Company
+Sole Proprietorship
+Limited Liability Partnership
+Legal Status
+Separate legal entity
+Not a separate legal entity
+Separate legal entity
+Liability Protection
+Shareholders' liability is limited to the share capital invested.
+Unlimited liability - the Owner is personally liable for all business debts
+Partners' liability is limited to their agreed contributions.
+Ease of Access to Funding
+Strong - can issue equity and raise capital via shares.
+None - cannot issue shares or attract equity investments.
+Limited - cannot issue equity; investors may be reluctant.
+Perpetual Succession
+Yes
+No
+Yes
+Tax Treatment
+Corporate tax regime
+Personal tax rates
+Partnership-like tax but certain exemptions; taxed at 30% + surcharge.
+Ownership Transferability
+Easier -transferability via shares.
+Difficult - business is tied to one owner.
+Possible but contractual; not via shares.
+Suitability for Scale & Growth
+Best suited for startups and high-growth businesses.
+Limited is suited for micro/solo ventures.
+Good for small to medium professional ventures.
+Regulatory Recognition
+Governed by the Companies Act, 2013
+Not governed by central corporate law.
+Governed by the Limited Liability Partnership Act, 2008.
+Investor and Market Credibility
+High corporate structure boosts professional image.
+Lower - informal, not recognised as a corporate entity.
+Moderate - more credible than proprietorship but less than Private Limited.
+Check Your Company Name Availability Online – Free Tool
+Documents Required for Private Limited Company Registration
+The following documents are necessary for private limited company registration in India under the SPICe+ (INC-32) form:
+1. Identity proof of directors and shareholders
+- PAN Card - Mandatory for all Indian nationals
+- Passport - Mandatory for foreign nationals
+2. Address proof of directors and shareholders
+(Any one of the following, not older than 2 months)
+- Aadhaar Card
+- Voter ID Card
+- Driving Licence
+- Passport
+- Bank Statement (with recent transactions)
+- Utility Bill (electricity, water, or gas bill)
+3. Residential proof
+(Any one of the following, not older than 2 months)
+- Bank Statement with full residential address
+- Rent Agreement (if applicable)
+4. Passport-size photographs
+- Recent colour photograph of all directors and shareholders (JPEG or passport standard)
+5. Registered office address proof
+- Utility Bill - Electricity bill, gas bill, water bill, or property tax receipt (not older than 2 months)
+- Ownership Document - If the property is owned by a director or shareholder (sale deed or title document)
+- Rent Agreement - If the office is rented
+- No Objection Certificate (NOC) - From the owner of the premises, permitting the company to use the address
+6. Digital Signature Certificate (DSC)
+7. Director Identification Number (DIN)
+8. Memorandum of Association (MoA)
+9. Articles of Association (AoA)
+10. Declaration by Directors and Subscribers
+- Form INC-9: Declaration by subscribers and directors confirming they are not convicted or disqualified under the Companies Act
+- Form DIR-2: Consent to act as a director
+11. Board Resolution (if applicable)
+12. Resolution for Name Authorisation (if applicable)
+13. Additional Details Required for Foreign Nationals/NRIs
+- Valid passport (mandatory)
+- Notarised and apostilled address proof
+- Passport-sized photograph
+- Email ID and mobile number
+- Proof of registered office in India
+Our experts frequently encounter delays due to incorrect address proof, trademark conflicts in company names, and incomplete director documentation. Reviewing these before filing helps avoid MCA resubmissions.
+Private Limited Company Registration
+Services
+Andaman and Nicobar Islands
+Related Guides
+ROC Filing Due Dates 2026: A Complete Compliance Guide for Indian Companies
+How to Save Tax in a Private Limited Company in India?
+What is the Cost to Register a Private Limited Company in India?
+Advantages of Private Limited Company Registration in Chennai
+Why Private Limited Company Registration is the Best Choice for Startups?
+Private Limited Company Registration Process Online in India
+The registration process for a private limited company is straightforward but requires compliance with several legal and procedural requirements under the Companies Act, 2013. Below are the step-by-step processes involved:
+01
+Obtaining a Digital Signature Certificate and a Director Identification Number
+Before a company can be registered, the directors (proposed Private Limited Company) must provide two important documents under the law:
+- Digital Signature Certificate (DSC) - This document will allow directors to electronically sign documents while registering the company.
+- Director Identification Number (DIN) - Under Section 153 of the Companies Act, 2013, all directors of a company must obtain a DIN, a unique identification number issued by the Ministry of Corporate Affairs (MCA).
+02
+Reserve the Company Name
+The second step is to reserve the business name of a company, which must be new and distinctive and should also not violate any registered trademarks, and reflect the nature of the predominant business activity of the company.
+03
+Draft a Memorandum of Association and Articles of Association
+The drafting and filing of both the MOA and AoA are essential for registering a company.
+- MOA: The Memorandum of Association sets out the primary objectives/purpose, activity, and area of business for an entity that has been created under the Companies Act. It establishes what legal activities a company may engage in.
+- AoA: The Articles of Association set forth how the Company and its shareholders/directors will manage its day-to-day operations, including all of the rights, obligations, and responsibilities.
+04
+Submission of documents with Registrar of Corporations
+Once you have prepared and signed the AOA and MOA, you must file them, along with the filing fee and any supporting documentation, as applicable.
+05
+Obtain a Certificate of Incorporation
+Once the ROC verifies that all the documents are correct and comply with the established standards, a Certificate of Incorporation will be issued by the ROC.
+Register Your Company Online with Our Expert Support.
+From Name Approval to Incorporation - Everything Handled in One Place.
+Register Pvt Ltd Today
+Time Required to Register a Pvt Ltd Company in India
+Stage
+Steps Involved
+Estimated Time
+Preparation
+Obtain DSC, MCA login, and gather docs
+2-3 days
+Name Reservation
+Submit name proposals
+1-2 days
+Incorporation Filing
+File SPICe+, AGILE-PRO, MoA/AoA
+5

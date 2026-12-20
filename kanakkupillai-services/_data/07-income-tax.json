@@ -1,0 +1,547 @@
+[
+  {
+    "slug": "income-tax-return-filing",
+    "service": "Income Tax Return Filing Online",
+    "category": "Income Tax",
+    "whatisit": "CA-assisted preparation and electronic filing of an income-tax return (ITR) with the Income Tax Department, reporting income from all sources (salary, house property, business/profession, capital gains, other sources), deductions and taxes paid, for a financial year, under the Income-tax Act, 1961. The right ITR form (ITR-1 to ITR-7) is chosen based on the taxpayer's category and income.",
+    "eligibility": [
+      "Mandatory if total income exceeds the basic exemption limit (INR 3 lakh new regime; INR 2.5/3/5 lakh old regime by age)",
+      "Also mandatory on other triggers - foreign assets/income, high-value transactions, business turnover thresholds, being a company/firm/LLP, claiming a refund, carrying forward losses",
+      "Voluntary filing is allowed and useful as income proof"
+    ],
+    "documents": [
+      "PAN card and Aadhaar (linked)",
+      "Bank account details and statements; Form 26AS / AIS (TDS, advance tax, tax credits)",
+      "Form 16 and salary slips (salaried); business/professional P&L and financial statements",
+      "Interest certificates from banks/post offices",
+      "Section 80C proofs (ELSS, PPF, LIC, tax-saving FD), 80D health insurance receipts, home-loan interest certificate, 80G donation receipts",
+      "Capital gains statements; rent receipts / rental agreement"
+    ],
+    "process": [
+      "Gather income, investment and tax-payment documents",
+      "Register/login on the Income Tax e-filing portal (incometax.gov.in)",
+      "Select the correct ITR form for the taxpayer category and income sources",
+      "Enter income from all heads and eligible deductions (80C, 80D, etc.); pick old vs new regime",
+      "Reconcile TDS/advance tax with Form 26AS/AIS; the portal computes tax payable or refund",
+      "Review and submit the return",
+      "E-verify within 30 days (Aadhaar OTP, net banking, bank/demat EVC, or signed ITR-V to CPC Bengaluru)"
+    ],
+    "timeline": "Filing window opens in April; due 31 July (non-audit), 31 October (audit), 30 November (transfer pricing); belated/revised by 31 December of the AY; ITR-U up to 24 months after the AY",
+    "fees": "Kanakkupillai plans roughly INR 1,000-7,626 by complexity; late-filing fee under Section 234F (INR 1,000-5,000) if filed after the due date",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Benefits: refund of excess TDS, income proof for loans/visas, carry-forward of losses, avoids scrutiny and penalties/interest (234A/234F)",
+      "New tax regime is the default from AY 2024-25; the old regime must be opted in"
+    ]
+  },
+  {
+    "slug": "tds-return",
+    "service": "TDS Return Filing",
+    "category": "Income Tax",
+    "whatisit": "The quarterly statement a deductor files with the Income Tax Department reporting tax deducted at source on payments such as salary, interest, rent, professional fees, commission and payments to non-residents - filed in Form 24Q (salary), 26Q (other resident payments), 27Q (non-resident payments) or 27EQ (TCS). It enables the deductee to claim credit for the TDS in Form 26AS. A TAN is mandatory.",
+    "eligibility": [
+      "Any person/entity that deducts TDS - employers, businesses, banks, government bodies, corporations",
+      "Must hold a valid TAN",
+      "Filing is quarterly (four times a year)"
+    ],
+    "documents": [
+      "PAN of the deductor and of every deductee",
+      "TAN of the deductor",
+      "TDS payment challans (and 26QB/26QC for property/rent)",
+      "Bank account details of the deductor",
+      "Details of amount paid, nature of payment and payee",
+      "Form 16/16A already issued (for reference); previous TDS returns (for corrections)",
+      "DSC of the authorised signatory; the relevant quarterly form (24Q/26Q/27Q/27EQ)"
+    ],
+    "process": [
+      "Reconcile the TDS deducted and deposited for the quarter, challan-wise and deductee-wise",
+      "Prepare the return file (FVU) using the RPU utility or filing software for the applicable form",
+      "Validate the file with the File Validation Utility",
+      "Log in to the Income Tax e-filing portal (or upload via TIN-FC), go to the TDS return section, enter TAN/PAN",
+      "Upload the validated file, sign with DSC/EVC and submit",
+      "Download the acknowledgement (token/receipt number); issue Form 16/16A to deductees"
+    ],
+    "timeline": "Quarterly - Q1 by 31 July, Q2 by 31 October, Q3 by 31 January, Q4 by 31 May",
+    "fees": "Professional fee per return; late-filing fee INR 200/day under Section 234E (capped at the TDS amount); penalty INR 10,000-1,00,000 under Section 271H",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "TDS must first be deposited monthly (generally by the 7th of the next month)",
+      "Errors/mismatches lead to notices and denial of credit to deductees; corrections filed via correction statements"
+    ]
+  },
+  {
+    "slug": "pf-return-filing",
+    "service": "PF Return Filing",
+    "category": "Income Tax",
+    "whatisit": "The monthly filing by an EPFO-registered employer of the Electronic Challan-cum-Return (ECR) on the EPFO portal, reporting the provident-fund contributions of the employer (12%) and employees (12% of basic + DA) along with EPS and EDLI and administrative charges. Non-filing attracts damages and interest under the Employees' Provident Funds and Miscellaneous Provisions Act, 1952.",
+    "eligibility": [
+      "Establishments with 20 or more employees (mandatory EPFO registration), and voluntarily registered establishments",
+      "Applies to private firms, public sector enterprises and non-profits",
+      "Employer must file the ECR every month"
+    ],
+    "documents": [
+      "PF Registration Certificate (establishment code)",
+      "Universal Account Numbers (UAN) of employees",
+      "Salary registers / payslips (basic + DA components)",
+      "Electronic challan copies for the financial year",
+      "Employee PF account statements",
+      "Nomination Form 2 and joining/exit details of employees"
+    ],
+    "process": [
+      "Log in to the EPFO employer portal (unifiedportal-emp.epfindia.gov.in)",
+      "Compute each employee's and the employer's contribution, EPS, EDLI and admin charges for the month",
+      "Go to the ECR section and upload the ECR text file with employee-wise wage and contribution details",
+      "Verify the ECR and generate the challan (system totals employee + employer share)",
+      "Pay the challan online via net banking before the due date",
+      "Upload/finalise the return; download the acknowledgement and maintain records"
+    ],
+    "timeline": "Monthly - ECR and payment by the 15th of the following month",
+    "fees": "Professional fee per month; damages 5-25% p.a. (by delay period) plus 12% p.a. interest on late payment",
+    "otherdetails": [
+      "Regulator: Employees' Provident Fund Organisation (EPFO)",
+      "Interest on the EPF balance is tax-free within limits and withdrawable per scheme rules",
+      "Annual returns (Form 3A/6A) have largely been subsumed into the monthly ECR"
+    ]
+  },
+  {
+    "slug": "esi-return-filing",
+    "service": "ESI Return Filing",
+    "category": "Income Tax",
+    "whatisit": "The half-yearly filing by an ESIC-registered employer of employee and employer ESI contributions (employer 3.25%, employee 0.75% of wages) via the ESIC portal, under the Employees' State Insurance Act, 1948, so covered employees can access ESI medical and cash benefits. Contributions are deposited monthly and the return is filed twice a year.",
+    "eligibility": [
+      "Factories/establishments with 10 or more employees (20 in some states) where employees earn up to INR 21,000/month (INR 25,000 for employees with disability)",
+      "All employees earning up to INR 21,000/month are covered",
+      "Employer files two half-yearly returns"
+    ],
+    "documents": [
+      "ESIC registration (17-digit employer code)",
+      "Attendance register and register of wages",
+      "Register of Form 6, inspection book and register of accidents",
+      "Monthly challans of previous ESI contributions",
+      "List of employees with monthly wages and ESIC/IP numbers",
+      "List of directors/partners/owners; business PAN and address proof; bank records"
+    ],
+    "process": [
+      "Log in to the ESIC portal (esic.gov.in)",
+      "Update employee details - add new joiners, remove exits, verify wages and IP numbers",
+      "Upload attendance and wage registers and previous challans for the period",
+      "Compute contributions (employer 3.25%, employee 0.75% of gross wages) and cross-check totals",
+      "Generate the challan and pay via net banking / NEFT / RTGS / UPI",
+      "Submit the half-yearly ESI return (with DSC where required) and download the acknowledgement"
+    ],
+    "timeline": "Contribution payment by the 15th of the following month; half-yearly returns - April-September by 11 November, October-March by 11 May",
+    "fees": "Professional fee per filing; 12% p.a. interest on late contributions; penalty INR 5,000-25,000 for non-filing",
+    "otherdetails": [
+      "Regulator: Employees' State Insurance Corporation (ESIC)",
+      "Benefits to employees: medical care from day one, sickness/maternity/disablement/dependant benefits, funeral expenses",
+      "Common errors: wrong employee data, not updating joiners/exits, contribution miscalculation"
+    ]
+  },
+  {
+    "slug": "pt-return-filing",
+    "service": "PT Return Filing (Professional Tax)",
+    "category": "Income Tax",
+    "whatisit": "Filing of the periodic Professional Tax return with the state commercial-tax/PT authority - by an employer (holding a PTRC) reporting PT deducted from employees' salaries, and by a self-employed professional/business (holding a PTEC) on their own account. Rates, slabs, forms and frequency vary by state; the constitutional cap is INR 2,500 per person per year.",
+    "eligibility": [
+      "Employers must file PT returns for employees earning above the state threshold (commonly ~INR 7,500/month)",
+      "Self-employed professionals (doctors, lawyers, CAs, architects, consultants) above the state income limit",
+      "Not applicable in states/UTs that do not levy PT"
+    ],
+    "documents": [
+      "PTRC (employer) and/or PTEC (self-employed) registration certificate",
+      "Salary slips / payroll register showing PT deducted per employee (employer)",
+      "Form 16 / income statement; PT payment challans/receipts",
+      "For self-employed: P&L statement / ITR, bank statements, business registration and GST details",
+      "Employee details - name, designation, salary, PT deducted"
+    ],
+    "process": [
+      "Ensure PT registration (PTRC / PTEC) is in place with the state",
+      "Gather salary/payroll data (employer) or income details (self-employed) for the period",
+      "Compute the PT due per the state slab (monthly for employees; annual for self-employed)",
+      "Log in to the state PT portal and file the return (monthly/quarterly/annual as the state prescribes)",
+      "Pay the PT online and attach the challan",
+      "Download the acknowledgement"
+    ],
+    "timeline": "State-specific - typically monthly or annual returns; PT deducted must be deposited by the state's due date",
+    "fees": "Professional fee per filing; state interest/penalty for late payment or filing",
+    "otherdetails": [
+      "Regulator: state commercial tax / municipal authority",
+      "West Bengal was the first state to levy PT (1950); rates differ widely by state",
+      "Employer must both deduct PT and file returns on the employees' behalf"
+    ]
+  },
+  {
+    "slug": "income-tax-notice-reply",
+    "service": "Income Tax Notice Reply",
+    "category": "Income Tax",
+    "whatisit": "Professional preparation and filing of a response to a notice from the Income Tax Department - e.g. Section 139(9) defective return, 143(1) intimation, 142(1) inquiry, 143(2) scrutiny, 148 reassessment, 245 adjustment of refund, 156 demand, or penalty notices (234F, 271(1)(c), 271B). Each notice states a deadline; an incorrect or late reply can lead to additions, penalties, interest and further proceedings.",
+    "eligibility": [
+      "Any taxpayer who has received an income-tax notice",
+      "Response to be filed within the deadline stated in the notice (extension can be sought in advance)"
+    ],
+    "documents": [
+      "Copy of the notice received",
+      "The ITR filed and its acknowledgement for the relevant year",
+      "Form 26AS / AIS / TIS",
+      "Bank statements, TDS certificates, income proof",
+      "Investment and deduction proofs; tax payment challans",
+      "Books of account and supporting invoices/agreements where a business is involved"
+    ],
+    "process": [
+      "Read the notice carefully - identify the section, the reason, the assessment year and the reply deadline",
+      "Verify the notice details (name, PAN, figures) and flag any error to the department",
+      "Gather the supporting documents relevant to the point raised",
+      "Draft a clear, point-wise reply with annexures; where applicable file a revised/updated return",
+      "Respond online through the e-filing / e-Proceedings portal (or as the notice directs) before the deadline",
+      "Pay any admitted tax/interest and keep the challan; retain copies of the whole submission"
+    ],
+    "timeline": "Driven by the notice deadline (often 15-30 days)",
+    "fees": "Professional fee by notice type and complexity",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Ignoring a notice can lead to best-judgement assessment, penalty and prosecution",
+      "Faceless assessment/appeal means most responses are filed and heard electronically"
+    ]
+  },
+  {
+    "slug": "tan-registration-online",
+    "service": "TAN Registration Online",
+    "category": "Income Tax",
+    "whatisit": "Obtaining a Tax Deduction and Collection Account Number - a 10-digit alphanumeric number issued by the Income Tax Department (via Protean/NSDL) that every person deducting TDS or collecting TCS must quote on challans, TDS/TCS returns and TDS certificates. Applied for in Form 49B online or through a TIN-FC. A PAN is a prerequisite.",
+    "eligibility": [
+      "Any person or entity liable to deduct TDS or collect TCS - companies, firms, LLPs, proprietors, trusts, government bodies, individuals paying rent/professional fees above thresholds",
+      "One TAN per deductor per location"
+    ],
+    "documents": [
+      "Name and address of the applicant and entity type",
+      "PAN of the applicant",
+      "Contact details (email, mobile)",
+      "Authorised signatory details (for entities)",
+      "Certificate of Incorporation / partnership deed for corporate/firm applicants (for reference)"
+    ],
+    "process": [
+      "Go to the Protean/NSDL TIN portal and select 'Online Application for TAN (Form 49B)' and the correct category of deductor",
+      "Fill Form 49B with entity type, PAN, address and business details",
+      "Pay the application fee (INR 77 = INR 65 + 18% GST) by card / net banking / DD / cheque",
+      "On submission a 14-digit acknowledgement number is generated",
+      "Print, sign and send the acknowledgement to the NSDL e-Governance office (or apply through a TIN-FC)",
+      "TAN is allotted after verification and communicated; track status with the acknowledgement number"
+    ],
+    "timeline": "Usually 7-15 working days",
+    "fees": "Government fee INR 77 + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Not quoting TAN attracts a penalty of INR 10,000 under Section 272BB; TDS returns cannot be filed without it",
+      "A cancelled/unused TAN can be reactivated by a written request with supporting documents"
+    ]
+  },
+  {
+    "slug": "business-tax-filing",
+    "service": "Business Tax Filing",
+    "category": "Income Tax",
+    "whatisit": "End-to-end tax compliance for a business - income-tax return (ITR-3/5/6 depending on entity), GST returns, TDS returns, advance tax, and (where applicable) tax audit - under the Income-tax Act, 1961 and the GST Act, 2017. Applies to proprietorships, partnerships, LLPs, and private/public limited companies.",
+    "eligibility": [
+      "Every business entity - sole proprietorship, partnership, LLP, private/public limited company",
+      "Income-tax return is mandatory regardless of profit/loss; GST filing once registered; tax audit if turnover exceeds the Section 44AB limits"
+    ],
+    "documents": [
+      "PAN of the entity; GST registration and TAN (if applicable)",
+      "Books of account, ledgers and trial balance",
+      "Audited financial statements (balance sheet, P&L) where audit applies",
+      "Sales and purchase invoices, bank statements",
+      "Form 26AS / AIS; TDS challans and returns; advance-tax challans",
+      "Investment/expense proofs and depreciation schedule"
+    ],
+    "process": [
+      "Ensure PAN, TAN and GST registration are in place and books are maintained",
+      "Compute income, apply deductions and determine tax liability under the applicable regime/rate",
+      "Get a tax audit done (Form 3CA/3CB + 3CD) if turnover/receipts cross the Section 44AB limit",
+      "File the applicable ITR (ITR-3 proprietor, ITR-5 firm/LLP, ITR-6 company) on the e-filing portal",
+      "File GST returns (GSTR-1, GSTR-3B, GSTR-9) and TDS returns within their due dates",
+      "Pay advance tax in instalments and any self-assessment tax; e-verify and retain records"
+    ],
+    "timeline": "ITR by 31 July (non-audit) / 31 October (audit); GST monthly/quarterly + annual; advance tax quarterly; TDS quarterly",
+    "fees": "Professional fee by entity type and scope; late-filing fees and interest for missed deadlines",
+    "otherdetails": [
+      "Regulators: Income Tax Department and GST authorities",
+      "Company tax rates: 25%/22%/15% concessional options or 30%; firms/LLPs 30% + surcharge",
+      "Timely filing aids loan approvals, credibility and refund/ITC claims"
+    ]
+  },
+  {
+    "slug": "itr-1-form-filing",
+    "service": "ITR-1 (Sahaj) Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-1 (Sahaj) - the simplest income-tax return for a resident individual with total income up to INR 50 lakh from salary/pension, one house property, and other sources (interest, dividend), plus agricultural income up to INR 5,000.",
+    "eligibility": [
+      "Resident individual with total income up to INR 50 lakh",
+      "Income only from salary/pension, one house property, and other sources; agricultural income up to INR 5,000",
+      "Not eligible: income from business/profession, capital gains, more than one house property, foreign assets/income, being a company director or holding unlisted equity shares"
+    ],
+    "documents": [
+      "PAN and Aadhaar (linked); bank account details",
+      "Form 16 and salary slips; Form 26AS / AIS",
+      "Interest income certificates (savings, FD, RD)",
+      "Section 80C proofs (LIC, PPF, EPF, ELSS, NSC, 5-year FD), 80D health insurance receipts",
+      "Home-loan interest certificate; 80E education-loan interest certificate",
+      "Rent receipts (for HRA) if not submitted to the employer"
+    ],
+    "process": [
+      "Collect the salary, interest and deduction documents",
+      "Log in to the Income Tax e-filing portal and choose 'File Income Tax Return' > ITR-1 for the assessment year",
+      "Verify the pre-filled data (salary, TDS, interest) against Form 16 / 26AS / AIS",
+      "Enter income, choose old vs new regime, and claim deductions (80C, 80D, etc.)",
+      "The portal computes tax payable/refund; pay any balance tax",
+      "Submit and e-verify within 30 days"
+    ],
+    "timeline": "Due 31 July of the assessment year (non-audit); belated/revised by 31 December",
+    "fees": "Kanakkupillai plan from ~INR 1,000; Section 234F late fee (INR 1,000/5,000) if late",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Benefits: refund claims, income proof for loans/visas, carry-forward of losses, avoids scrutiny",
+      "Choosing the wrong ITR form can make the return defective (Section 139(9))"
+    ]
+  },
+  {
+    "slug": "itr-2-form-filing",
+    "service": "ITR-2 Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-2 - the return for individuals and HUFs who do NOT have income from business or profession but do have income from salary/pension, more than one house property, capital gains, foreign income/assets, or agricultural income above INR 5,000. Also used by NRIs and company directors within its scope.",
+    "eligibility": [
+      "Individuals and HUFs with no business/professional income",
+      "Have capital gains, more than one house property, foreign income/assets, or agricultural income above INR 5,000",
+      "Company directors and holders of unlisted equity shares (who cannot use ITR-1)",
+      "Not eligible: those with business/professional income or income from a partnership firm (use ITR-3)"
+    ],
+    "documents": [
+      "PAN and Aadhaar; bank account details",
+      "Form 16 (salary), Form 16A (TDS on interest), Form 26AS / AIS",
+      "Bank statements for interest computation",
+      "Capital gains statements (broker/mutual fund/property sale) and cost/indexation details",
+      "Property documents and rent details for house property income",
+      "Foreign income/asset details, Tax Residency Certificate and Schedule FSI data (if applicable)",
+      "Investment and deduction proofs (80C, 80D, 24(b), etc.), rent receipts"
+    ],
+    "process": [
+      "Collect income, capital gains and deduction documents",
+      "Log in to the e-filing portal and select ITR-2 for the assessment year",
+      "Verify pre-filled data and enter salary, house property, capital gains and other-source income",
+      "Report foreign income/assets in Schedule FA / FSI and claim DTAA relief where applicable",
+      "Declare deductions and exemptions; the portal computes the tax liability",
+      "Pay any tax due, submit the return and e-verify (Aadhaar OTP / net banking / ITR-V to CPC)"
+    ],
+    "timeline": "Due 31 July (non-audit); belated/revised by 31 December of the AY",
+    "fees": "Kanakkupillai plan (higher than ITR-1 due to capital gains/foreign schedules); Section 234F late fee if applicable",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Non-disclosure of foreign assets attracts penalty under the Black Money Act",
+      "Overseas remittances may require Form 15CA/15CB"
+    ]
+  },
+  {
+    "slug": "itr-3-form-filing",
+    "service": "ITR-3 Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-3 - the return for individuals and HUFs who have income from a proprietary business or profession (trading, manufacturing, services, freelancing, doctors, lawyers, consultants), and may also have salary, house property, capital gains, foreign income and other-source income. Requires books of account and a P&L/balance sheet, and a tax audit above the Section 44AB thresholds.",
+    "eligibility": [
+      "Individuals and HUFs carrying on a proprietary business or profession (not opting for presumptive taxation via ITR-4)",
+      "Partners in a firm receiving remuneration/interest/share of profit",
+      "Those with capital gains, F&O/speculative income, crypto (VDA) gains, or foreign assets alongside business income"
+    ],
+    "documents": [
+      "PAN, Aadhaar, bank account details",
+      "Profit & Loss Account and Balance Sheet (business owners)",
+      "Form 16 / 16A and Form 26AS / AIS",
+      "Capital gains statements (shares, mutual funds, property); crypto/VDA transaction records",
+      "Rental income documents; depreciation schedule for business assets",
+      "Investment and deduction proofs (80C, 80D, 80E, 80G, 24(b)); tax audit report (Form 3CA/3CB + 3CD) if applicable"
+    ],
+    "process": [
+      "Finalise the books - P&L, balance sheet, and (if applicable) get the tax audit done",
+      "Log in to the e-filing portal and select ITR-3 for the assessment year",
+      "Enter general information, residential status, and choose old vs new regime",
+      "Report business/professional income (turnover, profit, activity), capital gains and crypto (VDA schedule)",
+      "Declare depreciation and deductions (80C, 80D, 80E, 80G)",
+      "Compute and pay tax, submit and e-verify within 30 days"
+    ],
+    "timeline": "Due 31 July (non-audit) or 31 October (audit); belated/revised by 31 December of the AY",
+    "fees": "Kanakkupillai plans roughly INR 5,000-10,000+ by complexity; late fee under Section 234F if applicable",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Tax audit under Section 44AB applies above INR 1 crore turnover (INR 10 crore with <=5% cash) or INR 50 lakh professional receipts",
+      "Books of account must be maintained under Section 44AA"
+    ]
+  },
+  {
+    "slug": "itr-4-form-filing",
+    "service": "ITR-4 (Sugam) Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-4 (Sugam) - a simplified return for resident individuals, HUFs and firms (excluding LLPs) who opt for the presumptive taxation scheme under Sections 44AD (small business), 44ADA (professionals) or 44AE (goods carriage), with total income up to INR 50 lakh. Presumptive income is declared as a fixed percentage of turnover/receipts, avoiding detailed books.",
+    "eligibility": [
+      "Resident individual, HUF or firm (not LLP) opting for presumptive taxation",
+      "Business turnover up to INR 2 crore (44AD) or professional receipts up to INR 50 lakh (44ADA); goods-carriage owners (44AE)",
+      "May also have salary/pension, one house property, other-source income and agricultural income up to INR 5,000",
+      "Not eligible: capital gains, foreign assets/income, F&O/speculative business, more than one house property, being a company director/unlisted shareholder"
+    ],
+    "documents": [
+      "PAN and Aadhaar; bank account details",
+      "Form 16, Form 16A, Form 26AS / AIS",
+      "Bank statements; turnover / gross receipts records (cash vs digital split)",
+      "Housing-loan interest certificates; rental agreement and rent receipts",
+      "Donation receipts; investment premium receipts (LIC, ULIP, etc.)"
+    ],
+    "process": [
+      "Log in to the Income Tax e-filing portal; first-time users link PAN with DOB and OTP",
+      "Select 'File Income Tax Return' > the assessment year > ITR-4",
+      "Fill general information; choose original/revised and old vs new regime",
+      "Enter turnover/gross receipts and declare presumptive income (8% cash / 6% digital under 44AD; 50% under 44ADA; slab-based under 44AE)",
+      "Add other income (salary, one house property, interest) and deductions; the portal computes tax",
+      "Pay any tax due, submit and e-verify"
+    ],
+    "timeline": "Due 31 July of the assessment year; belated/revised by 31 December",
+    "fees": "Kanakkupillai plan from ~INR 5,000; Section 234F late fee if applicable",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Opting out of 44AD after opting in bars re-entry for 5 years and may trigger a tax audit",
+      "No need to maintain detailed books or get an audit if presumptive income is declared correctly"
+    ]
+  },
+  {
+    "slug": "itr-5-form-filing",
+    "service": "ITR-5 Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-5 - the return for firms, LLPs, Associations of Persons (AOPs), Bodies of Individuals (BOIs), artificial juridical persons, business trusts, investment funds, estates and non-charitable trusts. It requires full disclosure of income under all heads with financial statements and (where applicable) audited accounts, across ~40 schedules.",
+    "eligibility": [
+      "Partnership firms and LLPs",
+      "AOPs and BOIs, artificial juridical persons",
+      "Non-charitable/private trusts, business trusts, investment funds, estates of the deceased/insolvent, co-operative societies (some) and local authorities",
+      "Not for individuals/HUFs, companies (ITR-6), or entities that must file ITR-7"
+    ],
+    "documents": [
+      "Entity PAN; Aadhaar of individuals in an AOP/BOI; bank account details",
+      "Profit & Loss Account, Balance Sheet and audited financial statements (if applicable)",
+      "Form 26AS and AIS; GST details",
+      "Invoices, receipts, rental agreements, investment proofs, housing-loan interest and donation receipts",
+      "Partner/member details, capital accounts and profit-sharing ratios",
+      "Depreciation schedules and details for the relevant schedules (HP, BP, CG, OS, etc.)"
+    ],
+    "process": [
+      "Confirm ITR-5 is the correct form; finalise (and audit, if required) the financial statements",
+      "Log in to the e-filing portal and select ITR-5 for the assessment year",
+      "Fill general information - entity name, PAN, address, nature of entity, original/revised, tax regime",
+      "Populate each income-head schedule (house property, business, capital gains, other sources) and depreciation schedules",
+      "Claim deductions (80C/80D/80E/80G/24(b)) with proofs; the portal computes tax; pay any dues (ITNS 280)",
+      "Review, submit and e-verify within 30 days; track any refund"
+    ],
+    "timeline": "Due 31 July (non-audit) or 31 October (audit) of the assessment year; TP cases 30 November",
+    "fees": "Professional fee by entity complexity; Section 234F late fee if applicable",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "LLPs must file this alongside MCA Forms 8 and 11",
+      "Firms/LLPs are taxed at 30% + surcharge + cess"
+    ]
+  },
+  {
+    "slug": "itr-6-form-filing",
+    "service": "ITR-6 Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-6 - the income-tax return for companies (domestic and other corporate bodies) that do NOT claim exemption under Section 11 (charitable/religious). It requires comprehensive disclosure of all income heads with audited financial statements, and is filed only electronically with a DSC.",
+    "eligibility": [
+      "All companies registered under the Companies Act (private, public, OPC) not claiming Section 11 exemption",
+      "Certain other corporate bodies not eligible for ITR-7 or simpler returns",
+      "Not for companies claiming Section 11 exemption (they file ITR-7)"
+    ],
+    "documents": [
+      "Company PAN; bank account details",
+      "Audited Profit & Loss Account, Balance Sheet and tax audit report",
+      "Form 26AS and AIS",
+      "Invoices, receipts, rental agreements, investment proofs, housing-loan interest and donation receipts",
+      "Details of directors, shareholding, related-party transactions and MAT/AMT computation",
+      "DSC of the authorised director"
+    ],
+    "process": [
+      "Complete the statutory audit and tax audit; finalise the audited financials",
+      "Log in to the e-filing portal with the company PAN and select ITR-6 for the assessment year (download the utility if used)",
+      "Fill general information; choose original/revised and the applicable tax regime/rate (e.g. 115BAA/115BAB)",
+      "Report income under each head - business/professional, salary/remuneration, capital gains, other income - with schedules",
+      "Claim deductions (80C group as applicable, 80G, 24(b), etc.) and compute MAT if relevant",
+      "Compute tax, pay dues (ITNS 280), submit and verify with DSC (mandatory for companies)"
+    ],
+    "timeline": "Due 31 October of the assessment year for audit cases (31 July for the rare non-audit company); TP cases 30 November",
+    "fees": "Professional fee by company size and complexity; Section 234F late fee and 234A/B/C interest for delay",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Filed alongside MCA annual filings (AOC-4, MGT-7), ADT-1 and DIR-3 KYC",
+      "Verification is only by DSC for companies"
+    ]
+  },
+  {
+    "slug": "itr-7-form-filing",
+    "service": "ITR-7 Form Filing",
+    "category": "Income Tax",
+    "whatisit": "Filing of ITR-7 - the return for entities required to file under Sections 139(4A)/(4B)/(4C)/(4D) - charitable/religious trusts and institutions (Sections 11, 12, 10(23C)), political parties, research associations, news agencies, educational and medical institutions, and specified funds - which must file returns even though their income may be exempt, disclosing income, donations and application of funds.",
+    "eligibility": [
+      "Trusts/institutions claiming exemption under Sections 11 and 12 (12A/12AB registered)",
+      "Political parties (Section 13A)",
+      "Research associations, news agencies, hospitals, educational institutions and specified funds (Sections 10(21), 10(22B), 10(23A), 10(23C), etc.)",
+      "Entities under Section 139(4A)/(4B)/(4C)/(4D)"
+    ],
+    "documents": [
+      "Entity PAN and registration certificates (12A/12AB, 80G, FCRA, society/trust registration)",
+      "Audited Profit & Loss / Income & Expenditure Account and Balance Sheet (Form 10B/10BB audit report)",
+      "Form 26AS and AIS",
+      "Donation receipts with donor details; Form 10BD donation statement",
+      "Statements of application of income to charitable/religious purposes; expenditure records",
+      "DSC (for entities requiring audit) or EVC/Aadhaar OTP"
+    ],
+    "process": [
+      "Complete the audit (Form 10B / 10BB) and finalise the income & expenditure statement and balance sheet",
+      "Log in to the e-filing portal with the entity PAN; e-File > Income Tax Returns > File Income Tax Return",
+      "Select the assessment year, 'Online' mode, status 'Others', and choose ITR-7",
+      "Fill general information and specify the sections under which the return is filed and exemption claimed",
+      "Report all income (voluntary contributions, grants, other receipts) and the application of income to objects",
+      "Complete the balance-sheet details, validate, preview, submit and e-verify (DSC/EVC/Aadhaar OTP)"
+    ],
+    "timeline": "Due 31 October (audit cases) of the assessment year; 31 July for non-audit; Form 10B/10BB audit report due one month before the ITR due date",
+    "fees": "Professional fee by entity complexity; Section 234F late fee if applicable",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT)",
+      "Registration under 12A/12AB is a prerequisite for claiming 11/12 exemption; 85% of income must be applied to objects",
+      "Filed with Form 10BD (donations) and, where relevant, Form 9A/10 for accumulation"
+    ]
+  },
+  {
+    "slug": "15ca-and-15cb-filing",
+    "service": "15CA and 15CB Filing",
+    "category": "Income Tax",
+    "whatisit": "The compliance for a foreign remittance from India under Section 195 of the Income-tax Act, 1961. Form 15CA is a declaration by the remitter about the taxability of the payment to a non-resident (Parts A-D by amount and taxability); Form 15CB is a Chartered Accountant's certificate verifying the TDS position and DTAA applicability, required (with Part C of 15CA) where taxable remittances exceed INR 5 lakh in the financial year.",
+    "eligibility": [
+      "Any resident (individual or entity) making a payment to a non-resident or foreign company",
+      "Part A: total remittance up to INR 5 lakh in the FY; Part B: above INR 5 lakh with an AO order under 195(2)/(3)/197; Part C: above INR 5 lakh with a CA's 15CB; Part D: payment not taxable",
+      "Form 15CB (CA certificate) needed for taxable remittances above INR 5 lakh"
+    ],
+    "documents": [
+      "Remitter: name, address, PAN, TAN (if applicable), DSC/EVC, bank account and BSR code details",
+      "Remittee: name, full address, country of residence, Tax Residency Certificate (for DTAA benefit), Form 10F",
+      "Purpose and nature of the remittance; amount in INR and foreign currency; proposed remittance date",
+      "Invoice or agreement for the payment",
+      "AO order/certificate under 195(2)/(3)/197 for Part B",
+      "CA's membership number and firm details for Form 15CB"
+    ],
+    "process": [
+      "Determine the taxability of the remittance and the applicable 15CA Part (A/B/C/D)",
+      "For Part C: the remitter adds the CA as an authorised representative on the e-filing portal; the CA files Form 15CB certifying the TDS/DTAA position",
+      "The remitter logs in to the e-filing portal > e-File > Income Tax Forms > Form 15CA and selects the correct Part",
+      "Fill remitter and remittee details, purpose, amount and proposed date (link the 15CB acknowledgement for Part C)",
+      "Verify with DSC/EVC and submit; note the acknowledgement/transaction ID",
+      "Provide the 15CA/15CB acknowledgements to the authorised dealer bank to process the remittance"
+    ],
+    "timeline": "Filed before the remittance is made; usually completed in 1-2 working days",
+    "fees": "CA certification fee for 15CB + service fee for 15CA filing",
+    "otherdetails": [
+      "Regulator: Income Tax Department (CBDT); the AD bank enforces the requirement",
+      "Certain payments in the specified list (Rule 37BB) are exempt from 15CA/15CB",
+      "Incorrect filing can lead to penalty under Section 271-I (INR 1,00,000) and remittance delays"
+    ]
+  }
+]

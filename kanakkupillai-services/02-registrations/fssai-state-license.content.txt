@@ -1,0 +1,233 @@
+﻿Overview
+Types
+Documents
+Process
+Compliance
+FAQ's
+FSSAI State License-Quick Overview
+Get a quick overview of FSSAI State License eligibility, fees, documents, validity, application process and key updates.
+Particulars
+Details
+What is FSSAI State License?
+A food safety licence for eligible food businesses operating under the State License category.
+Turnover Eligibility
+TGenerally more than INR 1.5 crore and up to INR 50 crore annually from 1 April 2026, subject to business activity and applicable criteria.
+Application Portal
+FoSCoS (Food Safety Compliance System)
+Issuing Authority
+State Food Safety Department / Licensing Authority
+Application Form
+Form B
+Validity
+TFSSAI introduced perpetual validity for registrations and licences, subject to applicable compliance and regulatory conditions.
+Government Fee
+Varies depending on the type of food business and licence category.
+Main Documents
+ID/address proof, business premises proof, business details, food product/activity details and other documents applicable to the business.
+Application Process
+Apply online through FoSCoS &rarr; Select State License &rarr; Submit details and documents &rarr; Pay applicable fee &rarr; Verification/inspection, where required &rarr; Licence issuance.
+Annual Compliance
+Applicable businesses must meet required food-safety and reporting obligations and keep licence details updated.
+Modification
+Licence details should be modified when there are relevant changes to the business, premises, products or other registered information.
+Who Needs It?
+Food businesses that fall within the State License category based on turnover, business activity and applicable FSSAI criteria.
+Key 2026 Update
+Revised turnover thresholds and the shift towards perpetual FSSAI licence validity from 1 April 2026.
+Penalty for Non-Compliance
+Operating without the required FSSAI licence or violating food-safety requirements may attract penalties and regulatory action.
+FSSAI State License in India:
+Running a food business comes with more than just managing customers, suppliers and daily operations. You also need to make sure your business meets the food-safety requirements that apply to your activity and scale. For many growing food businesses, that means obtaining an FSSAI State License. From 1 April 2026, FSSAI introduced revised turnover thresholds and major changes to the licensing framework. Under the new threshold structure, eligible food businesses with an annual turnover of more than INR 1.5 crore and up to INR 50 crore generally fall within the State License category, subject to the specific nature of the business and applicable licensing criteria.
+One of the biggest changes in 2026 is the move towards perpetual validity of FSSAI registrations and licences. This changes the way businesses need to think about the traditional "FSSAI renewal" process. Instead of simply waiting for an expiry date, food business operators should focus on keeping their licence details accurate, completing applicable compliance requirements and making timely modifications when their business changes. In this guide, we explain FSSAI State License eligibility, documents, government fees, application process through FoSCoS, validity, modification, annual compliance, penalties, common mistakes and the latest 2026 FSSAI updates. Whether you are starting a new food business or already operating with an FSSAI licence, this guide will help you understand what the current rules mean for your business.
+What Is an FSSAI State License?
+An FSSAI State License is a food safety license issued by the State Licensing Authority of the state where a food business operates. It certifies that a food business meets the hygiene, safety, and quality standards laid down under the Food Safety and Standards Act, 2006, and the FSS Licensing and Registration Regulations, 2011.
+It sits in the middle tier of India's three-tier FSSAI licensing structure - between the low-cost FSSAI Registration for very small operators and the Central License required for large or multi-state businesses. Since the 2026 amendment, the State License applies to food businesses with an annual turnover of above Rs. 1.5 crore and up to Rs. 50 crore, operating within a single state.
+Who Needs an FSSAI State License?
+You are required to apply for a State License if your business falls into any of these categories and crosses the Rs. 1.5 crore turnover mark:
+- Medium-scale food manufacturers, processors, packers, and re-packers
+- Food storage units, warehouses, and cold-chain facilities
+- Food transporters and distributors operating within one state
+- Restaurants, catering businesses, and cloud kitchens with significant turnover
+- Wholesalers, retail chains, and food marketing companies
+- Hotels, dhabas, and clubs serving food at scale
+- Importers and exporters operating strictly within a single state's supply chain
+If your turnover is below Rs. 1.5 crore, Basic Registration is enough. If it exceeds Rs. 50 crore, or your business operates in more than one state, you need a Central License instead.
+Aug 25, 2026
+FSSAI Registration vs. FSSAI License: Comparison for 2026
+The most common confusion among new food entrepreneurs is the difference between FSSAI 'Registration' and an FSSAI 'License' . Here's a clear side-by-side comparison based on the revised 2026 turnover thresholds:
+Parameter
+FSSAI Registration
+FSSAI State License
+FSSAI Central License
+Applicable Turnover
+Up to Rs. 1.5 crore
+Rs. 1.5 crore - Rs. 50 crore
+Above Rs. 50 crore
+Issuing Authority
+Registering Authority (District)
+State Licensing Authority
+FSSAI Head/Regional Office
+Business Scope
+Petty / very small FBOs
+Single-state, medium operations
+Multi-state / large operations
+Application Form
+Form A
+Form B
+Govt. Fee (per year)
+Rs. 100
+Rs. 2,000 - Rs. 5,000
+Rs. 7,500
+Validity (2026 onward)
+Perpetual
+Inspection
+Rarely required
+Risk-based, often required
+Risk-based, mandatory for high-risk units
+Key 2026 takeaway: Every category above now carries perpetual (lifetime) validity once issued on or after 1 April 2026 - a major shift from the earlier 1-5-year renewal cycle . More on this in the regulatory update section below.
+Types of FSSAI License in India
+1. Basic FSSAI Registration
+Designed for petty food business operators - small manufacturers, home-based food sellers, hawkers, and businesses with an annual turnover up to Rs. 1.5 crore (revised from Rs. 12 lakh in the 2026 amendment). It is the simplest and cheapest form of FSSAI compliance, costing just Rs. 100 per year of validity.
+- Small retailers and grocery shops selling food items
+- Home kitchens, tiffin services, and petty manufacturers
+- Small-scale food vendors, hawkers, and temporary stall owners
+- Cottage industry food units
+2. FSSAI State License
+For medium-scale food businesses with turnover between Rs. 1.5 crore and Rs. 50 crore , operating within a single state. This is the license this guide focuses on - covering manufacturers, processors, transporters, distributors, and mid-sized restaurant or catering businesses. Government fees range from Rs. 2,000 to Rs. 5,000 per year, depending on the sub-category and production capacity.
+3. FSSAI Central License
+Mandatory for businesses with turnover above Rs. 50 crore , or operating in more than one state, or engaged in import/export, e-commerce food aggregation, or operating at airports, seaports, and railway premises. The government fee is a flat Rs. 7,500 per year.
+FSSAI License Fees & Cost in India (2026)
+FSSAI fees have two components: the government fee ( paid to FoSCoS/FSSAI directly ) and, if you use a consultant, a professional service fee. Here is the updated 2026 government fee structure:
+License Type
+Govt. Fee (per year)
+Validity
+Typical Applicant
+Basic Registration
+Rs. 100
+Perpetual (new applications)
+Turnover up to Rs. 1.5 crore
+State License
+Rs. 2,000 - Rs. 5,000
+Perpetual (new applications)
+Turnover Rs. 1.5cr - Rs. 50cr
+Central License
+Rs. 7,500
+Perpetual (new applications)
+Turnover above Rs. 50 crore
+Modification (Form C)
+Rs. 1,000 approx
+One-time
+Change in category,layout, or products
+Late Fee (legacy licenses)
+Rs. 100 per day
+Until renewal filed
+Licenses issued before 1 April 2026
+Documents Required for FSSAI State License
+General & Mandatory Documents
+- Form-B application, duly filled and signed in duplicate
+- Photo ID and address proof of proprietor/partners/directors (Aadhaar, PAN, Passport, Voter ID)
+- List of directors/partners/proprietor/trustees with full address and contact details
+- Proof of possession of premises - rent agreement, electricity bill, or sale deed
+For Manufacturing / Processing Units
+- Blueprint or layout plan of the processing unit
+- List of machinery and equipment with installed capacity
+- Water testing report from a recognised laboratory
+- List of food categories intended to be manufactured
+- Food Safety Management System (FSMS) plan or certificate
+- Authority letter nominating a responsible person
+For Specific Categories
+- Source of milk plan (for dairy units)
+- Source of meat certificate (for meat processing units)
+- Pesticide residue report of water (where applicable)
+- Recall plan, where applicable
+Entity-Specific Documents
+- Proprietorship: self-declaration or affidavit
+- Partnership firm: partnership deed
+- Company: Certificate of Incorporation, MoA, Board Resolution, Form IX
+- Society/Trust: registration certificate and list of executive members
+- Cooperative society certificate, if applicable
+For Hotels,Transporters & Special Cases
+- Ministry of Tourism certificate (HRACC), for hotels
+- Vehicle count or turnover proof, for transporters
+- Declaration form for Delhi and Himachal Pradesh applicants
+- NOC from the municipality or local body
+- NOC and license copy from the manufacturer, where relevant
+Step-by-Step Process to Apply for FSSAI State License Online
+The entire FSSAI licensing procedure runs through the Food Safety Compliance System (FoSCoS) portal. Here's the complete process:
+01
+Register on the FoSCoS Portal
+Visit the official FoSCoS website, create an account with your email ID and mobile number, and verify your credentials via OTP.
+02
+Choose the Correct License Type
+Log in, select 'Apply for License/Registration', and choose the 'State License' option based on your turnover and business activity.
+03
+Fill Form B Completely
+Enter details about your business type, premises, food products, ownership structure, and the responsible person.
+04
+Upload Required Documents
+Attach all mandatory and category-specific documents listed above in the prescribed formats.
+05
+Pay the License Fee
+Pay online via net banking, credit/debit card, or UPI, based on the fee slab applicable to your business.
+05
+Application Review & Inspection
+The State Licensing Authority reviews your application and may schedule a risk-based, on-site inspection before approval.
+06
+Receive Your License Certificate
+On approval, you receive a 14-digit FSSAI license number and an electronic certificate - perpetual in validity for applications filed after 1 April 2026.
+FSSAI License for Different Businesses
+The category and fee slab under a State License can vary depending on the nature of your business. Here's how it typically applies:
+Business Type
+Typical License Category
+Key Requirement
+Restaurants & cloud kitchens
+State License
+FSMS plan, kitchen layout, water report
+Food manufacturers/processors
+State License
+Machinery list, product category list
+Distributors & wholesalers
+State License
+Storage facility proof, turnover documents
+Transporters
+State License
+Vehicle count, refrigeration proof (if applicable)
+Hotels & catering businesses
+State License
+HRACC certificate, staff hygiene records
+Dairy & meat units
+State License
+Source of milk/meat certification
+E-commerce food sellers (single state)
+State License
+Warehouse and packaging compliance
+Common Mistakes While Applying for an FSSAI License
+- Applying for the wrong license category - choosing Basic Registration or Central License instead of the correct State License based on turnover
+- Submitting an incomplete Form B or mismatched signatory details across documents
+- Uploading low-resolution or unclear scanned documents that get rejected during scrutiny
+- Ignoring the water testing report requirement for manufacturing units
+- Delaying the annual fee payment or return filing - this now triggers automatic suspension under the 2026 rules
+- Not updating the license after a change in premises, ownership, or product category
+- Assuming the license is transferable when changing business ownership
+- Missing the inspection appointment or being unprepared for a site visit
+- Not maintaining the FSSAI logo and license number display at the business premises
+- Underestimating processing time and applying too close to a business launch date
+FSSAI State License Renewal
+Prior to the 2026 amendment, an FSSAI State License was valid for 1 to 5 years , chosen at the time of application, and had to be renewed at least 30 days before expiry. Under the FSSAI Amendment Regulations, 2026 (notified 10 March 2026, effective 1 April 2026) , all new licenses and registrations now carry perpetual validity - there is no fixed expiry date and no periodic renewal requirement.
+FSSAI State License Validity
+- Licenses issued on or after 1 April 2026 are valid perpetually, subject to continued compliance.
+- Licenses issued before 1 April 2026 continue under their original validity period until their next renewal, after which the perpetual regime applies.
+- Perpetual validity does not remove ongoing obligations - annual fee payment and return filing remain mandatory.
+- A missed annual fee payment or return filing triggers automatic suspension of the license until dues and penalties are cleared.
+Annual Returns for Manufacturers and Importers
+Manufacturers, importers, and certain other categories of FBOs are required to file an Annual Return (Form D1/D2, as applicable) each year, typically by 31 May , covering the food products handled and quantities processed in the preceding financial year. Late filing attracts a penalty of Rs. 100 per day from the due date. Under the 2026 rules, repeated non-filing can lead to automatic suspension of the license, not just a monetary penalty.
+Non-Renewal / Non-Compliance Consequences
+- Automatic suspension of the FSSAI license for missed fee payment or return filing
+- Late fee of Rs. 100 per day for licenses still under the legacy renewal system
+- Fines up to Rs. 5 lakh under the Food Safety and Standards Act, 2006 , for operating without a valid license
+- Imprisonment of up to 6 months, or both fine and imprisonment, in serious cases
+- Closure of business premises until compliance is restored
+- Seizure and destruction of food products found during inspection of a non-compliant unit
+- Loss of consumer trust, delisting from food aggregator platforms (Swiggy, Zomato, Amazon), and reputational damage
+What Is the Role of the Food Safety and Standards Authority of India?
+The Food Safety and Standards Authority of India

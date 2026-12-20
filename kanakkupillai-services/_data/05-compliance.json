@@ -1,0 +1,1288 @@
+[
+  {
+    "slug": "annual-compliance-of-a-private-limited-company",
+    "service": "Annual Compliance for Private Limited Company",
+    "category": "Compliance",
+    "whatisit": "The bundle of mandatory yearly filings every private limited company must complete under the Companies Act, 2013 and tax laws, regardless of whether it did business - ROC filings (AOC-4 financial statements, MGT-7/7A annual return), board meetings and statutory registers, DIR-3 KYC, income-tax return (ITR-6), and GST/TDS filings where applicable. Non-compliance leads to per-day penalties, director disqualification and possible strike-off.",
+    "eligibility": [
+      "Every company incorporated under the Companies Act, 2013 (active, dormant or non-operational)",
+      "Filings apply even with nil business activity"
+    ],
+    "documents": [
+      "Certificate of Incorporation",
+      "PAN and TAN of the company",
+      "Financial statements - Balance Sheet and Profit & Loss Account",
+      "Bank statements and transaction records",
+      "Details of directors and shareholders",
+      "Previous year's compliance filings"
+    ],
+    "process": [
+      "Compliance assessment - review current status, activities and applicable filings",
+      "Document collection and verification - financials, bank records, director details",
+      "Preparation/review of the Balance Sheet, P&L and statutory records; hold the AGM to adopt accounts",
+      "Appoint/ratify the auditor (ADT-1) and file ROC forms - AOC-4 (financials) and MGT-7 / MGT-7A (annual return)",
+      "Prepare and file the income-tax return (ITR-6) and complete DIR-3 KYC for directors",
+      "Deliver filing acknowledgements and a compliance report"
+    ],
+    "timeline": "AGM within 6 months of FY end; AOC-4 within 30 days of AGM; MGT-7 within 60 days of AGM; whole cycle handled in ~8-13 working days",
+    "fees": "Kanakkupillai packages roughly INR 12,203 / 15,592 / 24,067 + government fees; ROC late fee INR 100/day per form",
+    "otherdetails": [
+      "Regulators: MCA/ROC, Income Tax Department, GST and labour departments",
+      "Also covers DPT-3, MSME-1, board's report, and auditor appointment",
+      "Persistent default can lead to director disqualification under Section 164(2) and company strike-off"
+    ]
+  },
+  {
+    "slug": "annual-filing-for-llp",
+    "service": "Annual Filing for LLP",
+    "category": "Compliance",
+    "whatisit": "The two mandatory yearly ROC filings for every LLP under the LLP Act, 2008 - Form 11 (Annual Return: partners, contribution and management summary) and Form 8 (Statement of Account & Solvency: financials and a solvency declaration). Both must be filed every financial year even if the LLP had no business, plus the LLP's income-tax return (ITR-5) and DIR-3 KYC for designated partners.",
+    "eligibility": [
+      "Every LLP registered in India - active, newly registered, zero turnover or dormant",
+      "Form 8 audit required only if turnover exceeds INR 40 lakh or contribution exceeds INR 25 lakh"
+    ],
+    "documents": [
+      "LLP Incorporation Certificate and LLPIN",
+      "PAN of the LLP",
+      "Financial statements - P&L and balance sheet for the FY",
+      "Bank statements",
+      "Details of all partners and designated partners and any changes during the year",
+      "Capital contribution details of each partner",
+      "DSC of designated partners"
+    ],
+    "process": [
+      "Collect the incorporation certificate, PAN, bank statements, partner and contribution details",
+      "Prepare the LLP's financial statements for the year",
+      "Fill Form 11 (partner/management details) and Form 8 (statement of account and solvency)",
+      "Designated partners digitally sign both forms; Form 8 (and Form 11 above certain thresholds) is also certified by a CA/CS/CMA",
+      "Submit electronically on the MCA portal with the applicable filing fee",
+      "Receive the ROC filing acknowledgement"
+    ],
+    "timeline": "Form 11 by 30 May; Form 8 by 30 October each year (for FY ending 31 March)",
+    "fees": "Government filing fees by contribution slab; late fee INR 100/day per form (no cap) - plus Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "Common mistakes: missing the 30 May Form 11 deadline, wrong partner/contribution details, expired DSC, LLP agreement changes not updated",
+      "Continued non-filing leads to penalties, partner disqualification and possible strike-off"
+    ]
+  },
+  {
+    "slug": "section-8-company-compliance",
+    "service": "Section 8 Company Compliance",
+    "category": "Compliance",
+    "whatisit": "The statutory obligations a Section 8 (non-profit) company must meet under the Companies Act, 2013 to keep its licence and credibility - appointing an auditor, holding board meetings and an AGM, maintaining registers, filing financial statements (AOC-4) and the annual return (MGT-7) with the ROC, income-tax compliance (ITR-7, 12A/80G), DIR-3 KYC, plus event-based filings, and FCRA compliance if foreign contributions are received.",
+    "eligibility": [
+      "Every company licensed under Section 8 of the Companies Act, 2013",
+      "Applies whether or not the company generated income (profits, if any, must be reinvested)"
+    ],
+    "documents": [
+      "Certificate of Incorporation and Section 8 licence",
+      "Financial statements (Balance Sheet, Income & Expenditure)",
+      "Auditor's report and board's report",
+      "Statutory registers and minutes of board/general meetings",
+      "PAN, 12A/80G certificates",
+      "DSC and DIN of directors; FCRA registration/returns if applicable"
+    ],
+    "process": [
+      "Appoint an auditor within 30 days of incorporation; file ADT-1",
+      "Hold the first board meeting within 30 days of incorporation and subsequent meetings at least every 120 days; hold the AGM",
+      "Maintain statutory registers at the registered office",
+      "File the financial statements (AOC-4) within 30 days of the AGM and the annual return (MGT-7) within 60 days of the AGM",
+      "Complete director DIR-3 KYC by 30 September each year",
+      "File ITR-7; if foreign contributions received, hold FCRA registration/prior permission and file the annual FCRA return"
+    ],
+    "timeline": "Recurring - board meetings at least every 120 days, AGM by 30 September, AOC-4 within 30 days and MGT-7 within 60 days of the AGM",
+    "fees": "Government filing fees + professional charges",
+    "otherdetails": [
+      "Regulator: MCA/ROC; Income Tax Department; MHA (FCRA) where applicable",
+      "Common mistakes: missed deadlines, poor record-keeping, too few board meetings, foreign contributions without FCRA, missed director KYC",
+      "Non-compliance risks penalties and licence revocation"
+    ]
+  },
+  {
+    "slug": "annual-compliance-for-one-person-company",
+    "service": "Annual Compliance for One Person Company",
+    "category": "Compliance",
+    "whatisit": "The mandatory yearly filings for an OPC under the Companies Act, 2013 - preparation of financial statements and filing of AOC-4 and the simplified annual return MGT-7A with the ROC, statutory audit, income-tax return, and DIR-3 KYC. An OPC does not need to hold an AGM but must hold at least one board meeting each half of the calendar year.",
+    "eligibility": [
+      "Every OPC registered under the Companies Act, 2013",
+      "Filings are mandatory even with no business activity"
+    ],
+    "documents": [
+      "PAN, CIN and registered office address of the company",
+      "List of business activities carried out during the FY",
+      "Details of the sole shareholder and sole director (with DIN) and shareholding details",
+      "Director's declaration of compliance with the Companies Act, 2013 and disclosure of interest (if any)",
+      "List of securities and any shares/debentures issued during the year",
+      "Financial statements - balance sheet, P&L, and (where required) cash-flow statement",
+      "Director's report signed by the director"
+    ],
+    "process": [
+      "Prepare the OPC's financial statements for the financial year",
+      "Have the accounts audited by a statutory auditor",
+      "File Form AOC-4 (financial statements) within 180 days of the FY end",
+      "File Form MGT-7A (abridged annual return) within 60 days of the notional AGM date",
+      "File the income-tax return; complete DIR-3 KYC for the director"
+    ],
+    "timeline": "AOC-4 within 180 days of FY end; MGT-7A within 60 days of the (deemed) AGM; at least one board meeting per half calendar year",
+    "fees": "Government filing fees + professional charges; ROC late fee INR 100/day per form",
+    "otherdetails": [
+      "Regulator: MCA/ROC and Income Tax Department",
+      "Non-filing can lead to strike-off and director disqualification",
+      "Mandatory conversion to a private limited company if paid-up capital exceeds INR 50 lakh or turnover exceeds INR 2 crore"
+    ]
+  },
+  {
+    "slug": "dir-3-kyc-filing-online",
+    "service": "DIR-3 KYC Filing Online",
+    "category": "Compliance",
+    "whatisit": "The KYC verification every DIN holder must file with the MCA to confirm/update their personal details (DIN, PAN, email, mobile, residential address). Under the 2026 reform it moved from an annual filing to once every 3 years (with a 30-day rule for any change of details). A director who does not file has their DIN deactivated and cannot act as a director.",
+    "eligibility": [
+      "Every individual holding a DIN (allotted under the Companies Act, 2013 or the LLP Act, 2008), whether or not currently acting as a director, including disqualified directors",
+      "New DIN holders must file within the prescribed time"
+    ],
+    "documents": [
+      "PAN card (mandatory for Indian directors)",
+      "Aadhaar card / passport",
+      "Address proof - bank statement or utility bill",
+      "Passport-size photograph",
+      "Personal mobile number and email (for OTP)",
+      "DSC of the director",
+      "Certification by a practising CA/CS/CMA"
+    ],
+    "process": [
+      "Log in to the MCA portal and open the DIR-3 KYC web form (or the e-form for first-time / changed details)",
+      "Enter the DIN - the system fetches existing details",
+      "Fill/verify name, PAN, date of birth, nationality and residential address",
+      "Verify mobile and email via OTP",
+      "Upload PAN, address and identity proof",
+      "Affix the director's DSC and get the form certified by a practising CA/CS/CMA",
+      "Review and submit"
+    ],
+    "timeline": "Due by 30 June after completion of the 3-year cycle; any change in details within 30 days",
+    "fees": "No fee if filed on time; INR 5,000 penalty for reactivation after deactivation",
+    "otherdetails": [
+      "Regulator: MCA",
+      "Non-filing deactivates the DIN - the director cannot file forms or participate in company decisions until reactivated (see DIN Reactivation)",
+      "The 2026 shift to a 3-year cycle reduced repetitive compliance"
+    ]
+  },
+  {
+    "slug": "share-transfer",
+    "service": "Share Transfer",
+    "category": "Compliance",
+    "whatisit": "The process of transferring ownership of a company's shares from a transferor to a transferee, executed through a duly stamped share transfer deed (Form SH-4) and recorded by the board. In a private company, transfers are restricted by the Articles (often with pre-emption rights and board approval); listed-company shares transfer electronically through demat accounts on the exchanges; unlisted shares transfer by private agreement with board approval.",
+    "eligibility": [
+      "The transferor must hold the shares in their own name",
+      "The transfer must comply with the company's Articles of Association (restrictions, pre-emption, board approval in a private company)",
+      "Both parties must be legally competent (18+, sound mind)",
+      "On death - the executor/legal representative can transfer; on insolvency - transfer needs creditor/liquidator approval"
+    ],
+    "documents": [
+      "Share Transfer Deed (Form SH-4), duly stamped",
+      "Original share certificate(s)",
+      "Identity proof of transferor and transferee - PAN, Aadhaar, passport",
+      "Address proof of transferor and transferee - utility bill, bank statement",
+      "Board resolution approving the transfer",
+      "Proof of payment of stamp duty (0.015% of consideration on SH-4)"
+    ],
+    "process": [
+      "Check the Articles for transfer restrictions and offer shares to existing members first where pre-emption applies",
+      "Execute Form SH-4 (signed by transferor and transferee) and pay stamp duty",
+      "Deliver SH-4 with the original share certificate to the company within 60 days of execution",
+      "The board considers and approves the transfer at a board meeting and passes a resolution",
+      "The company endorses the transfer, updates the Register of Members and issues a new/endorsed share certificate within the prescribed time",
+      "For listed shares - place the sell/buy order through a broker; shares move via the depository (NSDL/CDSL)"
+    ],
+    "timeline": "SH-4 to be delivered within 60 days of execution; certificate endorsed within ~1 month of board approval",
+    "fees": "Stamp duty 0.015% of consideration + professional charges",
+    "otherdetails": [
+      "Regulators: Companies Act, 2013, plus SEBI/RBI/stock exchange for listed or FDI-linked transfers",
+      "Penalties apply for refusal to register a valid transfer or failure to issue certificates",
+      "FEMA reporting (FC-TRS) applies where a non-resident is a party"
+    ]
+  },
+  {
+    "slug": "adt-1-filing",
+    "service": "ADT-1 Filing",
+    "category": "Compliance",
+    "whatisit": "The e-form filed with the Registrar of Companies to notify the appointment, re-appointment or removal of the company's statutory auditor, under Section 139 of the Companies Act, 2013 (Rule 4 of the Companies (Audit and Auditors) Rules, 2014). It is a public record and is a prerequisite for a valid auditor appointment; without it the company cannot hold its AGM properly.",
+    "eligibility": [
+      "Every company (private, public, OPC, etc.) that appoints, re-appoints or removes an auditor",
+      "Filed by the company after the appointment is approved at the AGM (or board meeting for the first auditor)"
+    ],
+    "documents": [
+      "Certified true copy of the board/shareholder resolution appointing/re-appointing/removing the auditor",
+      "Written consent letter from the auditor",
+      "Certificate from the auditor that they are eligible and not disqualified under the Companies Act, 2013",
+      "Company details - name, CIN, registered office"
+    ],
+    "process": [
+      "Pass the board resolution proposing the auditor and obtain the auditor's consent and eligibility certificate",
+      "Get the appointment approved by shareholders at the AGM (first auditor: by the board)",
+      "Log in to the MCA portal and open e-Form ADT-1 (or GNL-2/ADT-1 as applicable)",
+      "Enter company and auditor details (membership number, firm registration number, address) and the AGM/board meeting date",
+      "Attach the resolution, consent letter and eligibility certificate; sign with DSC",
+      "Submit and pay the fee within 15 days of the AGM"
+    ],
+    "timeline": "Within 15 days of the AGM (or of the board meeting for the first auditor)",
+    "fees": "Government fee by authorised capital + professional charge; additional fee for late filing",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Statutory auditor is appointed for a 5-year term (ratification not required after the 2018 amendment)",
+      "About 4 lakh+ companies file ADT-1 each year"
+    ]
+  },
+  {
+    "slug": "partnership-firm-compliance",
+    "service": "Partnership Firm Compliance",
+    "category": "Compliance",
+    "whatisit": "The recurring legal and tax obligations of a partnership firm under the Indian Partnership Act, 1932 and tax laws - annual income-tax return (ITR-5, firm taxed at 30% + surcharge/cess), GST registration and returns where applicable, TDS, books of account, professional tax and any industry-specific licences. There are no ROC/MCA annual filings for a general partnership.",
+    "eligibility": [
+      "Every partnership firm (registered or unregistered) carrying on business in India",
+      "GST applies once the turnover threshold is crossed or on inter-state supply; tax audit if turnover exceeds the Section 44AB limits"
+    ],
+    "documents": [
+      "Partnership deed and (if registered) the Registrar of Firms certificate",
+      "Firm PAN",
+      "Books of account, sales and purchase records, bank statements",
+      "GST registration and returns (if applicable)",
+      "TDS challans and returns (if applicable)",
+      "Previous year's ITR"
+    ],
+    "process": [
+      "Maintain books of account and reconcile bank and party balances",
+      "File GST returns (GSTR-1, GSTR-3B) monthly/quarterly where registered",
+      "Deduct and deposit TDS and file quarterly TDS returns where applicable",
+      "Get accounts tax-audited if turnover crosses the Section 44AB threshold",
+      "File the firm's income-tax return (ITR-4 under presumptive taxation, or ITR-5) by the due date",
+      "Pay professional tax and renew industry licences as applicable"
+    ],
+    "timeline": "GST returns monthly/quarterly; ITR by 31 July (non-audit) or 31 October (audit); TDS returns quarterly",
+    "fees": "Professional fee by scope; penalties/interest for late tax and GST filings",
+    "otherdetails": [
+      "Firm income tax: 30% + 12% surcharge if income exceeds INR 1 crore + cess; partners taxed on their share as per slab (share of profit is exempt in partners' hands)",
+      "Non-compliance can lead to fines, tax notices and, in disputes, difficulty enforcing rights (especially if unregistered - Section 69)",
+      "Registration of the firm is recommended for legal enforceability"
+    ]
+  },
+  {
+    "slug": "dpt-3-filing-online",
+    "service": "DPT-3 Filing Online",
+    "category": "Compliance",
+    "whatisit": "An annual return in Form DPT-3 that every company (except government companies) must file with the MCA declaring particulars of deposits and of amounts received that are not treated as deposits (e.g. loans from directors/shareholders, advances) as on 31 March, under Section 73 of the Companies Act, 2013 and the Companies (Acceptance of Deposits) Rules, 2014. Mandatory since 2019, even for companies that have not accepted deposits.",
+    "eligibility": [
+      "Every company - private, public, OPC, Section 8 - that has any outstanding receipt of money or loan (deposit or exempt deposit) as on 31 March",
+      "Companies with nothing outstanding still file a nil DPT-3",
+      "Exempt: government companies and entities covered by Rule 1(3) of the Deposit Rules (banking companies, NBFCs, HFCs, etc.)"
+    ],
+    "documents": [
+      "Board resolution regarding acceptance / non-acceptance of deposits",
+      "Auditor's certificate confirming compliance with the deposit rules",
+      "Latest audited financial statements",
+      "Details of deposits and exempt deposits - amount, number of depositors, interest rate",
+      "List of depositors with names, amounts and identification",
+      "Copy of the trust deed (if deposits are secured), contracts/agreements, and details of liquid assets"
+    ],
+    "process": [
+      "Log in to the MCA portal and open e-Form DPT-3",
+      "Enter company CIN and details of deposits / exempt deposits outstanding as on 31 March",
+      "Declare compliance with the deposit conditions under the Companies Act, 2013",
+      "Attach the board resolution, auditor's certificate and list of depositors",
+      "Calculate and pay the filing fee (by authorised capital - INR 200 to INR 500)",
+      "Submit and save the confirmation receipt"
+    ],
+    "timeline": "Annually by 30 June for the year ended 31 March",
+    "fees": "Government fee INR 200-500 by authorised capital + professional charge; additional fee/penalty for delay",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Non-filing attracts penalties on the company and its officers under the Companies Act",
+      "Directors of such companies should also keep DIR-3 KYC current"
+    ]
+  },
+  {
+    "slug": "sole-proprietorship-compliance",
+    "service": "Sole Proprietorship Compliance",
+    "category": "Compliance",
+    "whatisit": "The ongoing licence, tax and labour obligations of a sole proprietorship - obtaining and renewing the licences relevant to the business (GST, Shop & Establishment, trade licence, FSSAI, professional tax, IEC, MSME), maintaining financial records, filing the proprietor's income-tax return and GST returns, deducting TDS and complying with labour laws if staff are employed. There is no MCA/ROC compliance.",
+    "eligibility": [
+      "Every sole proprietorship carrying on business in India",
+      "GST mandatory if turnover exceeds INR 40 lakh (goods) / INR 20 lakh (services), or on inter-state supply; other licences depend on activity and location"
+    ],
+    "documents": [
+      "Proprietor's PAN and Aadhaar",
+      "Business address proof and licences held (GST, Shop & Establishment, trade licence, FSSAI, professional tax, IEC, Udyam)",
+      "Books of account, sales/purchase records, bank statements",
+      "GST and TDS filings; employee records if staff are hired"
+    ],
+    "process": [
+      "Identify and obtain the licences required for the business type and location",
+      "Maintain books of account and bank records",
+      "File GST returns (GSTR-1, GSTR-3B) if registered",
+      "Deduct/deposit TDS and file quarterly returns if applicable",
+      "File the proprietor's income-tax return on personal PAN (presumptive taxation under 44AD/44ADA available)",
+      "Renew Shop & Establishment / trade / FSSAI licences and pay professional tax as due; comply with PF/ESI if the staff thresholds are met"
+    ],
+    "timeline": "GST returns monthly/quarterly; ITR by 31 July (non-audit); licence renewals per each statute",
+    "fees": "Renewal/government fees per licence + professional charge; penalties for late tax/GST filings",
+    "otherdetails": [
+      "Proprietor has unlimited personal liability; business income is personal income",
+      "Non-compliance can lead to fines, GST/IT notices and licence cancellation",
+      "Move to LLP/company for liability protection and funding"
+    ]
+  },
+  {
+    "slug": "llp-form-11-filing",
+    "service": "LLP Form 11 Filing",
+    "category": "Compliance",
+    "whatisit": "Filing of Form 11, the LLP's Annual Return with the Registrar of Companies under the LLP Act, 2008 - a summary of the LLP's management as on 31 March: partners and designated partners, changes during the year, total contribution received, business classification, FDI details and any penalties. Mandatory for every LLP each year, even with no business.",
+    "eligibility": [
+      "Every LLP registered in India (active, dormant, zero turnover or newly incorporated)",
+      "Filed and digitally signed by a designated partner; certified by a practising CS where contribution exceeds INR 50 lakh or turnover exceeds INR 5 crore"
+    ],
+    "documents": [
+      "LLPIN and LLP name and registered office address",
+      "Details of all partners and designated partners (PAN, DPIN) and changes during the year",
+      "Statement of partner contributions - total cumulative contribution",
+      "Business classification and principal activities",
+      "Details of any penalties or compounding of offences during the year",
+      "DSC of a designated partner"
+    ],
+    "process": [
+      "Log in to the MCA portal and download the latest Form 11 (LLP e-filing)",
+      "Fill LLP information, partner/designated-partner details and any changes, total contribution, business activity and FDI disclosure",
+      "Attach the DSC of a designated partner (and CS certification where thresholds apply)",
+      "Run the pre-scrutiny check and correct any errors",
+      "Upload the form and pay the government filing fee",
+      "Save the acknowledgement"
+    ],
+    "timeline": "By 30 May each year (for FY ending 31 March)",
+    "fees": "Government fee by contribution slab; late fee INR 100/day with no upper limit + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "Filed alongside Form 8 (by 30 October), ITR-5 and DIR-3 KYC",
+      "Persistent default can lead to partner disqualification and strike-off"
+    ]
+  },
+  {
+    "slug": "din-reactivation-online",
+    "service": "DIN Reactivation Online",
+    "category": "Compliance",
+    "whatisit": "Restoring a deactivated Director Identification Number - most commonly deactivated for non-filing of DIR-3 KYC. Reactivation is done by filing the pending DIR-3 KYC on the MCA portal with the prescribed late fee (INR 5,000); on verification the DIN status changes back to 'Activated', restoring the person's ability to act as a director and sign MCA filings.",
+    "eligibility": [
+      "Any individual whose 8-digit DIN has been deactivated (typically for non-filing of DIR-3 KYC)",
+      "DIN is otherwise valid for life; deactivation for director disqualification (Section 164(2)) requires a separate process"
+    ],
+    "documents": [
+      "DSC of the director",
+      "PAN card",
+      "Self-attested Aadhaar / Voter ID / Driving Licence / Passport",
+      "Recent passport-size photograph",
+      "Personal mobile number and email (for OTP)",
+      "CA/CS/CMA certification of the DIR-3 KYC form"
+    ],
+    "process": [
+      "Identify the reason for deactivation (usually non-filing of DIR-3 KYC)",
+      "Gather the DSC, PAN, Aadhaar, photograph, mobile and email",
+      "Complete the DIR-3 KYC form (e-form or web) on the MCA portal, certified by a CA/CS/CMA",
+      "On submission an SRN is generated - pay the 'miscellaneous fee' of INR 5,000",
+      "MCA verifies and changes the DIN status to 'Activated'",
+      "Confirm the reactivated status on the MCA portal"
+    ],
+    "timeline": "Usually a few working days after submission and fee payment",
+    "fees": "INR 5,000 reactivation fee + professional charge",
+    "otherdetails": [
+      "Regulator: MCA",
+      "Common mistakes: wrong personal details, not updating address/mobile/email, missing documents",
+      "Keep DIR-3 KYC current (now once every 3 years) to avoid future deactivation"
+    ]
+  },
+  {
+    "slug": "fssai-annual-return",
+    "service": "FSSAI Annual Return Filing",
+    "category": "Compliance",
+    "whatisit": "The mandatory return (Form D1, and Form D2 half-yearly for milk/milk-products units) that FSSAI-licensed Food Business Operators file on the FoSCoS portal reporting production, sales, imports/exports and operational data for the year. Filing is compulsory for licensed FBOs - including a NIL return for dormant businesses - and returns cannot be revised after submission.",
+    "eligibility": [
+      "Every FBO holding an FSSAI State or Central Licence (manufacturers, importers, etc.)",
+      "Form D1 - annual, by 31 May; Form D2 - half-yearly, for units handling milk and milk products",
+      "Basic Registration holders are generally not required to file (verify per activity)"
+    ],
+    "documents": [
+      "FSSAI licence number and type",
+      "Product-wise production, sales and inventory data for the year",
+      "Import/export details (if any)",
+      "Details of any operational changes",
+      "FoSCoS login credentials and registered mobile/email (for OTP)"
+    ],
+    "process": [
+      "Log in to the FoSCoS portal with the FSSAI licence number / ARN",
+      "Select 'Fill Annual Return' and click Proceed",
+      "Verify identity via OTP sent to the registered mobile and email",
+      "Choose the financial year",
+      "Enter the required data in Form D-1 (production, sales, imports, etc.)",
+      "Review and file the return (or a revised return where allowed); download and save the acknowledgement"
+    ],
+    "timeline": "Form D1 by 31 May for the previous financial year; Form D2 half-yearly",
+    "fees": "No filing fee; late fee INR 100 per day of delay + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: FSSAI (Food Safety and Standards Act, 2006)",
+      "NIL return mandatory even if there was no production/sales",
+      "Returns cannot be revised after submission - verify all data first; errors are handled through the jurisdictional Food Safety Officer"
+    ]
+  },
+  {
+    "slug": "dematerialisation-of-shares",
+    "service": "Dematerialisation of Shares",
+    "category": "Compliance",
+    "whatisit": "Converting a company's physical share certificates into electronic (demat) form held through a depository (NSDL/CDSL) via a Depository Participant, and issuing/transferring securities only in demat form. Under Rule 9A/9B of the Companies (Prospectus and Allotment of Securities) Rules, 2014, this is mandatory for listed companies, unlisted public companies, and now most private companies (except small and government companies).",
+    "eligibility": [
+      "Listed companies - all securities issued/transferred only in demat form",
+      "Unlisted public companies - Rule 9A",
+      "Private companies other than small companies and government companies - Rule 9B",
+      "Shareholders wanting to hold/trade shares electronically"
+    ],
+    "documents": [
+      "Company: board resolution, PAN, MoA & AoA, list of shareholders and holdings, prior year's compliance",
+      "Application to a SEBI-registered Registrar & Transfer Agent (RTA) for ISIN",
+      "Agreements with the RTA and the depository (NSDL/CDSL)",
+      "Shareholder: demat account details, Dematerialisation Request Form (DRF) and original physical share certificates"
+    ],
+    "process": [
+      "Company appoints a SEBI-registered RTA and applies to a depository (NSDL/CDSL) for an ISIN",
+      "Execute the tripartite agreement between the company, RTA and depository",
+      "Inform shareholders to open demat accounts with a Depository Participant",
+      "Shareholder submits the DRF with the physical certificates to their DP",
+      "DP forwards the request to the RTA/company; certificates are verified and defaced/cancelled",
+      "On confirmation, the depository credits the shares to the shareholder's demat account",
+      "Company files the periodic reconciliation of share capital audit report (PAS-6) with the ROC"
+    ],
+    "timeline": "ISIN creation ~2-4 weeks; individual demat requests ~15-30 days",
+    "fees": "RTA and depository fees (setup + annual) + DP charges + professional fee",
+    "otherdetails": [
+      "Legal framework: Depositories Act 1996, SEBI (D&P) Regulations 2018, Companies Act 2013, and MCA/SEBI circulars",
+      "Benefits: no risk of loss/forgery, easy transfer, better governance and investor protection",
+      "PAS-6 half-yearly filing is a related ongoing compliance"
+    ]
+  },
+  {
+    "slug": "form-mgt-7-filing",
+    "service": "Form MGT-7 / MGT-7A Filing",
+    "category": "Compliance",
+    "whatisit": "Filing the company's Annual Return with the Registrar of Companies under Section 92 of the Companies Act, 2013 - a snapshot as at the financial year end of the registered office, principal activities, shareholding pattern, changes in members and directors, indebtedness, meetings held and remuneration. MGT-7 applies to all companies except OPCs and small companies, which file the simplified MGT-7A.",
+    "eligibility": [
+      "MGT-7 - all companies (private, public, Section 8, producer, Nidhi) except OPCs and small companies",
+      "MGT-7A - OPCs and small companies (from FY 2020-21)",
+      "MGT-8 certification by a PCS is additionally required for listed companies and companies with paid-up capital of INR 10 crore+ or turnover of INR 50 crore+"
+    ],
+    "documents": [
+      "List of shareholders and shareholding pattern as at FY end",
+      "Details of directors and key managerial personnel and changes during the year",
+      "Details of meetings of members/board/committees",
+      "Details of indebtedness and remuneration of directors/KMP",
+      "MGT-8 certificate from a PCS (where applicable)",
+      "DSC of a director and, where required, a company secretary"
+    ],
+    "process": [
+      "Compile shareholding, director/KMP, meetings, indebtedness and remuneration data as at 31 March",
+      "Download the latest Form MGT-7 / MGT-7A from the MCA portal",
+      "Enter all required details and attach the list of shareholders and MGT-8 (if applicable)",
+      "Affix the DSC of a director (and CS where required)",
+      "Upload to the MCA portal and pay the filing fee based on share capital",
+      "Note the SRN in the acknowledgement"
+    ],
+    "timeline": "AGM by 30 September; MGT-7 / MGT-7A within 60 days of the AGM",
+    "fees": "Government fee by share capital; late fee INR 100/day + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Penal provisions under Section 92(5) for the company and officers on default",
+      "Common mistakes: using MGT-7 instead of MGT-7A for OPC/small company, outdated shareholding data, missing DSC or attachments"
+    ]
+  },
+  {
+    "slug": "form-aoc-4-filing",
+    "service": "Form AOC-4 Filing",
+    "category": "Compliance",
+    "whatisit": "Filing the company's financial statements with the Registrar of Companies under Section 137 of the Companies Act, 2013 (Rule 12 of the Companies (Accounts) Rules, 2014) - the audited Balance Sheet, Profit & Loss Account, Cash Flow Statement, Board's Report, Auditor's Report and disclosures (related-party transactions, CSR, etc.). Variants include AOC-4 CFS (consolidated), AOC-4 XBRL and AOC-4 NBFC (Ind AS).",
+    "eligibility": [
+      "Every company registered in India - public, private, OPC, small company, Nidhi",
+      "Financial statements must be adopted at the AGM before filing",
+      "AOC-4 XBRL for listed companies, their Indian subsidiaries, and companies with paid-up capital of INR 5 crore+ or turnover of INR 100 crore+"
+    ],
+    "documents": [
+      "Audited Balance Sheet, P&L, Cash Flow Statement (except OPC/small company), Statement of Changes in Equity and Notes to Accounts",
+      "Board's Report",
+      "Auditor's Report",
+      "Statement of subsidiaries in Form AOC-1 (if any)",
+      "CSR report, Secretarial Audit report and related-party transaction details (where applicable)",
+      "DSC of a director and the auditor/CS as applicable"
+    ],
+    "process": [
+      "Finalise and audit the financial statements; adopt them at the AGM",
+      "Prepare the Board's Report and gather AOC-1, CSR and RPT disclosures",
+      "Enter general company data, nature of statements, auditor details and financial parameters in Form AOC-4 (or the XBRL/CFS/NBFC variant)",
+      "Attach the audited financials, Board's and Auditor's reports and other annexures",
+      "Affix DSCs and upload to the MCA portal; pay the fee based on share capital",
+      "Note the SRN in the acknowledgement"
+    ],
+    "timeline": "Within 30 days of the AGM (OPC: within 180 days of FY end)",
+    "fees": "Government fee by share capital; late fee INR 100/day + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Filed alongside MGT-7/7A and ADT-1",
+      "Delay attracts additional fees and can lead to penalties on the company and officers"
+    ]
+  },
+  {
+    "slug": "llp-form-8-filing",
+    "service": "LLP Form 8 Filing",
+    "category": "Compliance",
+    "whatisit": "Filing the LLP's Statement of Account and Solvency (Form 8) with the Registrar of Companies under Section 34(2) of the LLP Act, 2008 (Rule 24 of the LLP Rules, 2009). It contains a solvency declaration (that the LLP can pay its debts) and a summary of the LLP's financials - assets, liabilities, income and expenditure. Signed by two designated partners and certified by a practising CA/CS/CMA.",
+    "eligibility": [
+      "Every LLP registered in India - even with no business activity during the year",
+      "Audit required before filing if turnover exceeds INR 40 lakh or contribution exceeds INR 25 lakh"
+    ],
+    "documents": [
+      "Financial statements - balance sheet and P&L / income & expenditure statement",
+      "Statement of solvency signed by the designated partners",
+      "Details of contingent liabilities (if any) and MSMED Act disclosures",
+      "Audited financial statements and audit report (if audit applies)",
+      "DSC of at least two designated partners and of the certifying CA/CS/CMA",
+      "PAN and LLPIN of the LLP; previous year's Form 8"
+    ],
+    "process": [
+      "Prepare and finalise the balance sheet and P&L; get them approved by the designated partners",
+      "Log in to the MCA portal and download the latest Form 8",
+      "Fill LLP details, the financial summary, the solvency declaration and partner/contribution details",
+      "Attach the balance sheet, P&L, audit report (if any) and MSMED disclosures",
+      "Affix the DSCs of two designated partners and get the form certified by a practising CA/CS/CMA",
+      "Upload the form and pay the government fee based on contribution"
+    ],
+    "timeline": "On or before 30 October each year (for FY ending 31 March)",
+    "fees": "Government fee INR 50-600 by contribution slab; late fee INR 100/day with no upper limit + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "Filed alongside Form 11 (by 30 May), ITR-5 and DIR-3 KYC",
+      "Continued non-filing can lead to legal action against designated partners and strike-off"
+    ]
+  },
+  {
+    "slug": "roc-annual-filing",
+    "service": "ROC Annual Filing",
+    "category": "Compliance",
+    "whatisit": "The end-to-end preparation and filing with the Registrar of Companies of a company's annual statutory forms under the Companies Act, 2013 - primarily ADT-1 (auditor), AOC-4 (financial statements), MGT-7/7A (annual return), and MGT-14/CRA-4 where applicable - after the audit and AGM. It keeps the company in good standing and avoids per-day late fees and penalties.",
+    "eligibility": [
+      "Every company and LLP registered in India with a valid registration and PAN, in good standing with the ROC"
+    ],
+    "documents": [
+      "Audited financial statements (balance sheet, P&L, cash flow)",
+      "Directors' report and auditor's report",
+      "Board resolutions and minutes of the board meetings and AGM",
+      "DSCs of the directors and the certifying professional",
+      "Other forms/documents as required (AOC-1, MGT-8, CRA-4, MGT-14)"
+    ],
+    "process": [
+      "Prepare the audited financial statements and the annual return after the FY end",
+      "Hold board meetings to approve the auditor, board's report and draft financials, then adopt accounts at the AGM",
+      "File the e-forms with the ROC in sequence: ADT-1 (within 15 days of AGM), AOC-4 (within 30 days), MGT-7/7A (within 60 days), MGT-14/CRA-4 where applicable",
+      "Upload the forms with attachments on the MCA portal and generate the SRN",
+      "Pay the filing fees online and retain the challans",
+      "Track the transaction status via the SRN on the MCA portal"
+    ],
+    "timeline": "AGM within 6 months of FY end; AOC-4 within 30 days and MGT-7/7A within 60 days of the AGM",
+    "fees": "Government fees by share capital; ROC late fee INR 100/day per form + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Benefits: good standing, avoids penalties, transparency for lenders and investors",
+      "Errors/delays in MGT-7 in particular attract heavy penalties"
+    ]
+  },
+  {
+    "slug": "add-a-new-partner-in-llp",
+    "service": "Add a New Partner in LLP",
+    "category": "Compliance",
+    "whatisit": "The event-based compliance for admitting a new partner (or designated partner) to an existing LLP - amending the LLP Agreement by a supplementary/accession deed and notifying the MCA within 30 days by filing Form 3 (LLP agreement change) and Form 4 (partner appointment), and updating the partner register.",
+    "eligibility": [
+      "Consent of the existing partners (per the LLP Agreement / by resolution)",
+      "The incoming partner must be competent to contract; a designated partner must be 18+, hold a DPIN and (for at least one) be resident in India",
+      "The LLP must be compliant with its annual filings"
+    ],
+    "documents": [
+      "Board/partners' resolution and consent of the existing partners",
+      "Consent letter / Deed of Accession from the new partner stating role, capital contribution and profit-sharing ratio",
+      "Amended (supplementary) LLP Agreement with the new partner's details",
+      "PAN, Aadhaar and address proof of the new partner; photograph",
+      "DPIN and DSC of the new partner (DPIN applied via DIR-3 if not held)",
+      "Stamp paper of appropriate value for the supplementary deed"
+    ],
+    "process": [
+      "Obtain the written consent of the existing partners (resolution)",
+      "Obtain the new partner's written consent / Deed of Accession setting out contribution and profit share",
+      "Amend the LLP Agreement by a supplementary deed on stamp paper",
+      "Apply for the new partner's DPIN (Form DIR-3) and DSC if not already held",
+      "File Form 3 (change in LLP agreement) and Form 4 (appointment of partner) with the MCA within 30 days, certified by a practising CA/CS/CMA",
+      "Update the LLP's register of partners and notify the bank, GST and other authorities"
+    ],
+    "timeline": "Form 3 and Form 4 within 30 days of the agreement amendment / admission",
+    "fees": "Government fees by contribution slab; late fee INR 100/day + stamp duty + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "Benefits: additional capital, expertise and network; helps meet the minimum two designated-partner requirement",
+      "PAN/GST records should be updated after the change"
+    ]
+  },
+  {
+    "slug": "removal-of-partner-from-llp",
+    "service": "Removal of Partner from LLP",
+    "category": "Compliance",
+    "whatisit": "The event-based compliance for a partner ceasing to be a partner in an LLP - by resignation, retirement, expulsion (per the LLP Agreement), incapacity or death - requiring a resolution/notice, financial settlement with the outgoing partner, amendment of the LLP Agreement, and filing Form 3 and Form 4 with the MCA within 30 days.",
+    "eligibility": [
+      "Grounds and procedure as per the LLP Agreement (breach, misconduct, incapacity, inactivity, mutual agreement) - the LLP Act, 2008 and 2021 amendment apply where the agreement is silent",
+      "A partner cannot simply be expelled unless the agreement expressly allows it",
+      "At least two partners (and two designated partners, one resident) must remain"
+    ],
+    "documents": [
+      "LLP Agreement / partnership deed",
+      "Resolution of the remaining partners for removal, stating reasons",
+      "Consent of the remaining partners (if the agreement requires it)",
+      "Notice of removal served on the outgoing partner (where applicable)",
+      "Form 4 (cessation of partner) and Form 3 (amended LLP agreement)",
+      "Declaration of compliance and, where required, settlement account with the outgoing partner"
+    ],
+    "process": [
+      "Check the LLP Agreement for the grounds and procedure for removal/retirement",
+      "Pass a resolution of the remaining partners recording the removal and reasons; serve notice on the partner where required",
+      "Settle the outgoing partner's capital account, profit share and dues",
+      "Amend the LLP Agreement by a supplementary deed removing the partner",
+      "File Form 4 (cessation) and Form 3 (amended agreement) with the MCA within 30 days, certified by a CA/CS/CMA",
+      "Update the register of partners and notify the bank, GST and other authorities"
+    ],
+    "timeline": "Form 3 and Form 4 within 30 days of cessation",
+    "fees": "Government fees by contribution slab; late fee INR 100/day + stamp duty + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "A resigning partner may also file Form 4 themselves if the LLP does not",
+      "The outgoing partner remains liable for obligations incurred while a partner"
+    ]
+  },
+  {
+    "slug": "event-based-compliances-in-a-company",
+    "service": "Event-Based Compliance for Companies",
+    "category": "Compliance",
+    "whatisit": "The MCA/ROC filings a company must make when a specific corporate event occurs - as distinct from routine annual filings. Examples: appointment/resignation/removal of directors (DIR-12), changes in share capital (SH-7, PAS-3), change of registered office (INC-22/INC-23), name change (INC-24), MOA/AOA amendment (MGT-14), charge creation/modification/satisfaction (CHG-1/CHG-4), allotment of shares, related-party approvals, and auditor changes. Each has its own form and (usually 30-day) deadline.",
+    "eligibility": [
+      "Every company on the occurrence of a triggering event - change in directors, capital, office, name, objects, charges, KMP, auditor, etc.",
+      "Governed by the Companies Act, 2013 and MCA/RBI/SEBI rules"
+    ],
+    "documents": [
+      "Board and/or shareholder resolutions relevant to the event",
+      "Explanatory statement and notice of the general meeting (for special resolutions)",
+      "Amended MOA/AOA where applicable",
+      "Consent letters, declarations and KYC of persons involved",
+      "Supporting proofs (address proof, charge documents, share allotment records) depending on the event",
+      "DSC of the authorised director/CS"
+    ],
+    "process": [
+      "Identify the event and the applicable form(s) and deadline",
+      "Pass the required board resolution (and special/ordinary resolution at a general meeting where needed)",
+      "Prepare the amended constitutional documents and supporting attachments",
+      "File MGT-14 for resolutions requiring it, then the specific e-form (DIR-12, SH-7, INC-22, INC-24, CHG-1, PAS-3, etc.) within the prescribed time",
+      "Pay the filing fee and obtain the SRN",
+      "Update statutory registers and inform stakeholders (bank, GST, licences)"
+    ],
+    "timeline": "Event-specific - most forms within 30 days of the event (some 15 days)",
+    "fees": "Government fees by form and share capital; additional fees/penalties for delay",
+    "otherdetails": [
+      "Regulator: MCA/ROC (and RBI/SEBI for regulated sectors)",
+      "Timely event-based compliance keeps corporate actions valid and avoids penalties",
+      "Common mistakes: missing deadlines, wrong form, filing compounding/condonation without professional assessment"
+    ]
+  },
+  {
+    "slug": "change-in-object-clause",
+    "service": "Change in Object Clause",
+    "category": "Compliance",
+    "whatisit": "Amending the Objects Clause of a company's Memorandum of Association to add, modify or drop main/ancillary business objects, under Section 13 of the Companies Act, 2013. It requires a special resolution of members and filing of Form MGT-14 (and, where the company has unutilised public funds, a newspaper notice and an exit offer to dissenting shareholders).",
+    "eligibility": [
+      "Any company wishing to change its permitted business activities",
+      "Special resolution (75%) of members required",
+      "Sector approvals (RBI/SEBI/IRDAI) needed for regulated activities"
+    ],
+    "documents": [
+      "Board resolution authorising the amendment and the filing",
+      "Notice of the general meeting with an explanatory statement",
+      "Special resolution approving the revised objects clause",
+      "Amended Memorandum of Association",
+      "Form MGT-14 (filed within 30 days of the special resolution)",
+      "Directors' affidavit confirming compliance; proof of fee payment",
+      "Any regulatory approvals (RBI/SEBI) for regulated sectors"
+    ],
+    "process": [
+      "Convene a board meeting to approve the proposed objects change and call an EGM",
+      "Issue the EGM notice with an explanatory statement to members",
+      "Hold the EGM and pass a special resolution amending the Objects Clause",
+      "Where the company has unutilised money raised from the public, publish a newspaper notice (English + vernacular) and provide an exit opportunity to dissenting shareholders",
+      "File Form MGT-14 with the ROC within 30 days with the resolution and amended MoA",
+      "ROC records the change; update all copies of the MoA and inform stakeholders"
+    ],
+    "timeline": "MGT-14 within 30 days of the special resolution; whole process ~10-20 working days",
+    "fees": "Government filing fee by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "The objects clause defines what the company may legally do - operating outside it is ultra vires",
+      "Often done alongside a change of name, capital or registered office as part of a wider MoA amendment"
+    ]
+  },
+  {
+    "slug": "appointment-and-resignation-of-directors",
+    "service": "Appointment and Resignation of Director",
+    "category": "Compliance",
+    "whatisit": "The event-based compliance for a director joining or leaving a company's board under the Companies Act, 2013. Appointment needs a DIN, DSC, consent (DIR-2) and non-disqualification declaration (DIR-8), board/shareholder approval and filing of DIR-12 within 30 days. Resignation (Section 168) takes effect on the later of the date the company receives the notice or the date stated in it; the company files DIR-12 and the director may file DIR-11.",
+    "eligibility": [
+      "Appointee must be 18+, have a DIN and not be disqualified under Section 164",
+      "At least one director must be resident in India; specified companies need an independent/woman director",
+      "Resignation is a director's right by written notice under Section 168"
+    ],
+    "documents": [
+      "Appointment: PAN, identity proof (passport/voter ID/Aadhaar), address proof, photograph, DIN, DSC; Form DIR-2 (consent), Form MBP-1 (disclosure of interest), Form DIR-8 (non-disqualification); board/shareholder resolution; Form DIR-12",
+      "Resignation: resignation letter to the board; board resolution noting it; Form DIR-11 (by the director); Form DIR-12 (by the company); acknowledgement from the ROC",
+      "Foreign nationals: apostilled ID and address proof"
+    ],
+    "process": [
+      "Appointment: obtain DIN (DIR-3) and DSC for the appointee; take DIR-2, MBP-1 and DIR-8; pass a board resolution (and shareholder resolution where the AoA/type requires); file DIR-12 within 30 days; issue an appointment letter; update the register of directors/KMP",
+      "Resignation: the director submits a written notice; the board takes note by resolution; the company files DIR-12 within 30 days; the director may file DIR-11 within 30 days; update the register of directors/KMP"
+    ],
+    "timeline": "DIR-12 within 30 days of appointment/cessation; DIR-11 within 30 days of resignation",
+    "fees": "Government fee by share capital + professional charge; additional fee for late filing",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Types of directors: MD, executive, non-executive, independent, nominee, additional, alternate",
+      "Removal of a director (as opposed to resignation) follows Section 169 - see 'Removal of Director'"
+    ]
+  },
+  {
+    "slug": "change-in-name-clause",
+    "service": "Change in Name Clause",
+    "category": "Compliance",
+    "whatisit": "Amending the Name Clause of the Memorandum of Association to change the company's registered name, under Section 13 of the Companies Act, 2013 - requiring name reservation (RUN), a special resolution, filing of MGT-14 and INC-24, Central Government (RD/ROC) approval, and a fresh Certificate of Incorporation, followed by updating the MoA, AoA and all statutory records and registrations.",
+    "eligibility": [
+      "Any company (rebranding, merger/acquisition, market expansion, avoiding name conflict, or on ROC direction)",
+      "The new name must be available and not undesirable/identical to an existing name or trademark",
+      "Special resolution (75%) of members required"
+    ],
+    "documents": [
+      "Board resolution approving the proposed name and authorising the process",
+      "Special resolution of shareholders approving the name change and consequent MoA/AoA amendments",
+      "Amended Memorandum and Articles of Association",
+      "Notice and explanatory statement; certified minutes of the EGM; attendance sheet",
+      "Directors' affidavit of compliance",
+      "Forms: RUN (name reservation), MGT-14 (special resolution, within 30 days), INC-24 (application for approval of name change)",
+      "DSCs of the directors"
+    ],
+    "process": [
+      "Hold a board meeting to approve the proposed new name and authorise a name-availability check (RUN); call an EGM",
+      "Apply for the new name via RUN and obtain reservation",
+      "Hold the EGM and pass a special resolution for the name change and MoA/AoA amendment",
+      "File Form MGT-14 within 30 days of the resolution",
+      "File Form INC-24 for Central Government approval",
+      "On approval, the ROC issues a fresh Certificate of Incorporation with the new name",
+      "Update the MoA/AoA, PAN, TAN, GST, bank, licences, seals and stationery"
+    ],
+    "timeline": "About 2-4 weeks; MGT-14 within 30 days of the special resolution",
+    "fees": "RUN fee + government filing fees by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC (Central Government)",
+      "The CIN stays the same; only the name changes",
+      "The old name may be used with the new one for a transitional period on documents"
+    ]
+  },
+  {
+    "slug": "remove-directors",
+    "service": "Removal of Director",
+    "category": "Compliance",
+    "whatisit": "The statutory process under Section 169 of the Companies Act, 2013 by which shareholders remove a director before the end of their term by ordinary resolution, after special notice and giving the director an opportunity to be heard. The company then files Form DIR-12 with the ROC within 30 days. (Distinct from a director's voluntary resignation.)",
+    "eligibility": [
+      "Shareholders holding the requisite stake may move a special notice to remove a director",
+      "Cannot be used to remove a director appointed by the Tribunal (Section 242) or, in some cases, a director appointed by proportional representation",
+      "The director must be given a reasonable opportunity of being heard (Section 169)"
+    ],
+    "documents": [
+      "Special notice from the eligible shareholders to remove the director (at least 14 days before the meeting)",
+      "Copy of the special notice served on the director",
+      "Representation letter from the director (if any), to be circulated to members",
+      "Notice of the general meeting with explanatory statement",
+      "Ordinary resolution passed at the general meeting",
+      "Board resolution noting the removal",
+      "Form DIR-12 with attachments; DSC of the authorised signatory"
+    ],
+    "process": [
+      "Eligible shareholders send a special notice of the resolution to remove the director, at least 14 days before the meeting",
+      "The company forwards a copy of the special notice to the director concerned",
+      "The director may submit a written representation, which the company circulates to members (and the director may be heard at the meeting)",
+      "Hold the general meeting and pass an ordinary resolution to remove the director",
+      "Appoint a replacement director at the same meeting if required",
+      "File Form DIR-12 with the ROC within 30 days and update the register of directors/KMP"
+    ],
+    "timeline": "Special notice at least 14 days before the meeting; DIR-12 within 30 days of removal",
+    "fees": "Government fee by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Reasons include disqualification (Section 164), misconduct, conflict of interest, non-compliance or loss of confidence",
+      "A wrongfully removed director may seek relief from the NCLT"
+    ]
+  },
+  {
+    "slug": "change-in-share-capital",
+    "service": "Change in Share Capital",
+    "category": "Compliance",
+    "whatisit": "Event-based compliance when a company alters its authorised, issued or paid-up capital - increasing authorised capital (Section 61, Form SH-7), issuing/allotting shares (rights, bonus, private placement, ESOP - Form PAS-3), reducing capital (Section 66, Tribunal-approved), or buying back shares (Section 68). Each requires board and (usually) shareholder approval and specific ROC filings.",
+    "eligibility": [
+      "Any company altering its capital structure - for expansion, restructuring, fundraising, M&A or shareholder rewards",
+      "The Articles must permit the alteration (amend the AoA first if not)",
+      "Reduction of capital needs NCLT approval; buy-back is capped at 25% of paid-up capital and free reserves with a post buy-back debt-to-equity of 2:1"
+    ],
+    "documents": [
+      "Certified board resolution and, for authorised-capital increase, ordinary resolution at an EGM",
+      "Notice of the EGM with explanatory statement; minutes and attendance sheet",
+      "Altered MoA (Capital Clause) and, if needed, altered AoA",
+      "Form SH-7 (alteration of capital), Form MGT-14 (if AoA/MoA altered by special resolution), Form PAS-3 (return of allotment)",
+      "Proof of stamp duty payment; updated list of shareholders; valuation report / offer letter for private placement",
+      "Regulatory approvals for regulated sectors"
+    ],
+    "process": [
+      "Check the AoA permits the change; amend the AoA (special resolution) if it does not",
+      "Convene a board meeting to approve the change and call an EGM",
+      "Issue the EGM notice at least 21 clear days in advance",
+      "Hold the EGM and pass the required resolution (ordinary for authorised-capital increase; special where the MoA/AoA is altered)",
+      "File Form SH-7 within 30 days (and MGT-14 where applicable) with the altered MoA/AoA, resolutions, EGM notice and minutes",
+      "For allotments, file Form PAS-3 within 30 days of allotment; update the register of members and issue share certificates"
+    ],
+    "timeline": "SH-7 / MGT-14 / PAS-3 within 30 days of the relevant resolution or allotment",
+    "fees": "Government fees by capital slab + stamp duty + professional charge",
+    "otherdetails": [
+      "Legal framework: Sections 61, 64, 66, 68 of the Companies Act, 2013 and the Companies (Share Capital and Debentures) Rules, 2014",
+      "Listed-company buy-backs must also comply with SEBI regulations",
+      "Reduction of capital and some restructurings need NCLT/creditor approval"
+    ]
+  },
+  {
+    "slug": "change-of-registered-office",
+    "service": "Change in Registered Office Address",
+    "category": "Compliance",
+    "whatisit": "The compliance for shifting a company's registered office - the official address for government notices - under Sections 12 and 13 of the Companies Act, 2013. There are four scenarios with escalating requirements: within the same city (board resolution + INC-22); to another city within the same state and ROC (special resolution + MGT-14 + INC-22); to another ROC within the same state (Regional Director approval via INC-23); and from one state to another (Central Government/RD approval + MoA amendment).",
+    "eligibility": [
+      "Any company changing its registered office",
+      "Intra-city: board approval only; inter-city (same state/ROC): special resolution; different ROC (same state): Regional Director approval; interstate: RD approval + MoA amendment + creditor/authority NOCs"
+    ],
+    "documents": [
+      "Board resolution approving the change",
+      "Special resolution passed at a general meeting (for anything beyond an intra-city move)",
+      "Proof of the new address - rent/lease deed, utility bill (< 2 months), NOC from the owner",
+      "Photograph of a director affixing the DSC inside and outside the premises with GPS location (for INC-22)",
+      "Amended MoA (Registered Office Clause) for interstate change",
+      "Forms: INC-22 (notice of new address), MGT-14 (special resolution), INC-23 (RD application), INC-28 (order), and RD/Central Government approval for interstate change"
+    ],
+    "process": [
+      "Same city: pass a board resolution and file Form INC-22 within 30 days with address proof, utility bill and owner NOC",
+      "Different city, same state and ROC: board resolution + special resolution at an EGM + file MGT-14 (within 30 days) then INC-22 (within 30 days)",
+      "Different ROC, same state: board + special resolution, then apply to the Regional Director in Form INC-23; on RD approval file INC-28 and INC-22",
+      "Different state: board + special resolution, amend the MoA, obtain creditor/authority NOCs, apply to the RD/Central Government (INC-23) with newspaper notice; on approval file INC-28 and INC-22"
+    ],
+    "timeline": "MGT-14/INC-22 within 30 days; RD/interstate approvals add several weeks",
+    "fees": "Government fees by scenario and share capital + professional charge; fines from INR 1,000/day up to INR 25 lakh for default",
+    "otherdetails": [
+      "Regulator: MCA/ROC and Regional Director / Central Government for jurisdiction changes",
+      "Interstate change also requires updating PAN, GST and other registrations to the new state",
+      "GPS-tagged photographs of the premises are now mandatory with INC-22"
+    ]
+  },
+  {
+    "slug": "company-name-change",
+    "service": "Company Name Change",
+    "category": "Compliance",
+    "whatisit": "The full process of changing a company's registered name - reserving the new name via RUN, passing a board and special resolution, filing MGT-14 and INC-24 for Central Government approval, obtaining a fresh Certificate of Incorporation, updating the MoA and AoA, and notifying banks, tax authorities and other stakeholders. (The same substance as 'Change in Name Clause', presented as an end-to-end service.)",
+    "eligibility": [
+      "Any company - for rebranding, market expansion, post-merger identity, avoiding name confusion, or shedding outdated branding",
+      "The proposed name must be available and compliant with the naming rules; special resolution (75%) of members required"
+    ],
+    "documents": [
+      "Original address proof of the company",
+      "Certified board resolution approving the proposed name change",
+      "Certified special resolution (75%) approving the name change and MoA/AoA amendments",
+      "Altered MoA and AoA",
+      "Notice and explanatory statement; certified EGM minutes; attendance record",
+      "Directors' affidavit of compliance; DSCs of directors",
+      "Forms: RUN (name reservation), MGT-14 (within 20-30 days of the resolution), INC-24 (Central Government approval)"
+    ],
+    "process": [
+      "Hold a board meeting to approve the proposed name and check availability via RUN",
+      "Reserve the new name through the RUN service",
+      "Hold an EGM and pass a special resolution for the name change and MoA/AoA amendments",
+      "File Form MGT-14 with the ROC within the prescribed time",
+      "File Form INC-24 for Central Government approval of the name change",
+      "On approval, receive a fresh Certificate of Incorporation with the new name",
+      "Update MoA/AoA, PAN, TAN, GST, bank accounts, licences and stationery; inform all stakeholders"
+    ],
+    "timeline": "About 2-4 weeks",
+    "fees": "RUN fee + government filing fees by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC (Central Government)",
+      "The CIN is unchanged; only the name changes",
+      "The former name should be shown alongside the new name on documents for a transitional period"
+    ]
+  },
+  {
+    "slug": "moa-amendment",
+    "service": "MOA Amendment",
+    "category": "Compliance",
+    "whatisit": "Amending any clause of a company's Memorandum of Association - Name, Registered Office, Objects, Liability or Capital clause - under Sections 4, 13 and 61 of the Companies Act, 2013. Each clause has its own approval and filing path (RUN + INC-24 for name, INC-22/INC-23 for office, MGT-14 for objects/liability, SH-7 for capital), but all require board approval and, in most cases, a special resolution and MGT-14.",
+    "eligibility": [
+      "Any company changing its name, registered office, objects, liability of members or authorised capital",
+      "Special resolution (75%) of members for most clause changes; Central Government / RD approval for name and interstate office changes"
+    ],
+    "documents": [
+      "Board resolution proposing the amendment and calling an EGM",
+      "Notice of EGM with explanatory statement; special resolution; certified minutes",
+      "Amended MoA showing the revised clause",
+      "Clause-specific forms: RUN + INC-24 (name), INC-22 / INC-23 / INC-28 (office), MGT-14 (objects/liability/capital-by-special-resolution), SH-7 (capital)",
+      "DSC of the authorised director; regulatory approvals for regulated sectors"
+    ],
+    "process": [
+      "Identify the clause to be amended and the applicable approval/filing route",
+      "Convene a board meeting to approve the proposal and call an EGM (reserve a name via RUN first for a name change)",
+      "Hold the EGM and pass a special resolution approving the amendment",
+      "For an objects change with unutilised public funds, publish a newspaper notice and offer an exit to dissenting shareholders",
+      "File Form MGT-14 within 30 days, followed by the clause-specific form (INC-24 / INC-22 / INC-23 / SH-7)",
+      "On ROC/RD approval, update the MoA and all statutory records and registrations"
+    ],
+    "timeline": "MGT-14 within 30 days of the special resolution; name/interstate-office approvals add weeks",
+    "fees": "Government fees by clause and share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC (and Central Government/RD for name and interstate office changes)",
+      "The MoA is the company's charter - it defines what the company is and can do",
+      "The AoA often needs a parallel amendment (see 'AOA Amendment')"
+    ]
+  },
+  {
+    "slug": "aoa-amendment",
+    "service": "AOA Amendment",
+    "category": "Compliance",
+    "whatisit": "Amending the Articles of Association - the company's internal rulebook governing management, share transfers, board powers, voting, dividends, investor rights and winding-up - under Section 14 of the Companies Act, 2013. Requires a board resolution, a special resolution (75%) of members and filing of Form MGT-14 with the altered AoA within 30 days.",
+    "eligibility": [
+      "Any company - e.g. on conversion of company type, name change, office change, change of objects, adoption of new articles, or to add investor/exit clauses",
+      "Special resolution (75%) of members required; extra approvals for companies under NCLT/SEBI jurisdiction"
+    ],
+    "documents": [
+      "Board resolution proposing the amendment and approving the draft AoA",
+      "Notice of EGM with explanatory statement under Section 102",
+      "Special resolution passed at the EGM",
+      "Draft AoA showing marked changes and a certified copy of the amended AoA",
+      "Form MGT-14; DSC of the authorised director"
+    ],
+    "process": [
+      "Convene a board meeting (at least 7 days' notice) to propose the amendment, approve the draft AoA and fix the EGM",
+      "Issue the EGM notice with an explanatory statement at least 21 days in advance",
+      "Hold the EGM and pass a special resolution (75%) to amend the AoA",
+      "File Form MGT-14 with the ROC within 30 days with the special resolution, explanatory statement and altered AoA",
+      "Obtain any additional approvals (NCLT/SEBI) if applicable",
+      "On ROC approval, adopt the fresh AoA and update statutory records"
+    ],
+    "timeline": "MGT-14 within 30 days of the special resolution",
+    "fees": "Government fee by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "The AoA is a binding contract between the company and its members",
+      "Often amended together with the MoA when the company's structure or objects change"
+    ]
+  },
+  {
+    "slug": "increase-authorized-capital",
+    "service": "Increase Authorized Capital",
+    "category": "Compliance",
+    "whatisit": "Raising the ceiling of share capital a company is permitted to issue, as set in the Capital Clause of its MoA (Section 2(8), Section 61 of the Companies Act, 2013). Needed before a company can issue shares beyond its current authorised limit for fundraising, new investors or acquisitions. Requires an AoA check, board approval, an ordinary resolution at an EGM, and filing of Form SH-7 (and MGT-14 if the AoA/MoA is altered by special resolution) within 30 days, with stamp duty on the increased capital.",
+    "eligibility": [
+      "Any company whose issued/paid-up needs exceed its authorised capital",
+      "The AoA must permit the increase (amend the AoA by special resolution first if it does not)",
+      "Ordinary resolution of members is sufficient for the increase itself"
+    ],
+    "documents": [
+      "Certified board resolution approving the increase and calling an EGM",
+      "Notice of the EGM with explanatory statement; minutes and attendance sheet",
+      "Ordinary resolution (and special resolution if the AoA is amended)",
+      "Altered MoA (Clause V - Capital Clause) and altered AoA (if amended)",
+      "Form SH-7 (notice of alteration of capital) and Form MGT-14 (if applicable)",
+      "Proof of payment of stamp duty on the increased authorised capital; updated shareholder list",
+      "Sector approvals for regulated entities (insurance, NBFC, etc.)"
+    ],
+    "process": [
+      "Verify the AoA permits an increase; if not, pass a special resolution to amend the AoA (Section 14)",
+      "Convene a board meeting to approve the increase and fix the EGM",
+      "Issue the EGM notice at least 21 clear days before the meeting",
+      "Hold the EGM and pass an ordinary resolution to increase the authorised capital and amend the Capital Clause",
+      "File Form SH-7 (and MGT-14 if the AoA was amended) with the ROC within 30 days, with the resolutions, altered MoA/AoA, EGM notice and minutes, and stamp-duty challan",
+      "Update statutory registers, financial records and share certificates as new shares are issued"
+    ],
+    "timeline": "SH-7 within 30 days of the resolution; whole process ~10-15 working days",
+    "fees": "ROC fee on the incremental authorised capital (slab-based) + state stamp duty + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Increasing authorised capital does not by itself raise money - shares must then be allotted (PAS-3)",
+      "Authorised capital > issued > subscribed > paid-up capital"
+    ]
+  },
+  {
+    "slug": "amendment-of-llp-agreement",
+    "service": "Amendment of LLP Agreement",
+    "category": "Compliance",
+    "whatisit": "Modifying the LLP Agreement - the LLP's constitution governing partners' rights, capital, profit-sharing, governance and dispute resolution - by executing a supplementary deed and notifying the MCA within 30 days in Form 3 (and Form 4 for partner changes, Form 5 for name change, Form 15 for registered office). Governed by Section 23(1) of the LLP Act, 2008.",
+    "eligibility": [
+      "Any change in the LLP's partners, capital contribution, profit-sharing ratio, business objects, registered office or name",
+      "Consent of all partners (or as per the voting structure in the existing agreement)"
+    ],
+    "documents": [
+      "Original LLP Agreement",
+      "Supplementary agreement / amendment deed on stamp paper of appropriate value",
+      "Resolution passed by the partners",
+      "Consent letters (for new or resigning partners)",
+      "Identity and address proof of partners; PAN, Aadhaar or DIN as applicable",
+      "DSC of a designated partner and of the certifying CA/CS/CMA"
+    ],
+    "process": [
+      "Review the current LLP Agreement and identify the clauses to be amended",
+      "Convene a meeting of partners and pass a resolution approving the changes",
+      "Draft the amendment deed on appropriate non-judicial stamp paper (per the state Stamp Act)",
+      "Execute the amended agreement - signed by all partners and witnessed (including any new partner)",
+      "File Form 3 (LLP agreement change) with the MCA within 30 days, certified by a CA/CS/CMA; file Form 4 (partner change), Form 5 (name change) or Form 15 (office change) as applicable",
+      "Pay the fee; update internal registers and notify banks, tax departments and licensing agencies (PAN, TAN, GST)"
+    ],
+    "timeline": "Form 3 (and Form 4/5/15) within 30 days of executing the amended deed",
+    "fees": "Government fees by contribution slab + stamp duty; late fee INR 100/day + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "In the absence of an LLP Agreement, Schedule I of the LLP Act applies by default",
+      "Separate from annual LLP compliances (Form 8 and Form 11)"
+    ]
+  },
+  {
+    "slug": "sole-proprietorship-to-private-limited-company",
+    "service": "Conversion of Sole Proprietorship to Private Limited Company",
+    "category": "Compliance",
+    "whatisit": "Transitioning a sole proprietorship into a private limited company by incorporating a new company and transferring the proprietorship's business, assets and liabilities to it via a transfer/takeover agreement. It gives limited liability, a separate legal identity, easier funding and better credibility. Governed by the Companies Act, 2013 and the Income-tax Act, 1961 (which prescribes conditions for tax-neutral transfer).",
+    "eligibility": [
+      "Minimum 2 directors (one can be the sole proprietor) and 2 shareholders; directors must be natural persons, one resident in India",
+      "The sole proprietor must hold at least 50% of the voting power in the new company and be a director",
+      "A registered office address in India; a takeover/transfer agreement between the proprietor and the company",
+      "For income-tax neutrality: all assets and liabilities transferred, proprietor holds >= 50% shares for 5 years, no consideration other than shares"
+    ],
+    "documents": [
+      "PAN and Aadhaar of the proprietor and all directors",
+      "Address proof of the business premises - electricity bill / rent or lease agreement / property documents (< 2 months for utility bills)",
+      "Bank statements of the last 6 months of the proprietorship",
+      "MoA and AoA of the new company; shareholders' agreement",
+      "DIN and DSC of all directors",
+      "GST registration (if applicable) and a transfer deed for assets and liabilities"
+    ],
+    "process": [
+      "Obtain DSC and DIN for the proposed directors",
+      "Reserve the company name via SPICe+ Part A (RUN)",
+      "Draft the MoA (with an object for taking over the proprietorship business) and AoA",
+      "File SPICe+ for incorporation with PAN/TAN application; RoC issues the Certificate of Incorporation",
+      "Execute a takeover/transfer agreement transferring all assets, liabilities and contracts of the proprietorship to the company",
+      "Open the company's bank account; update GST, licences, agreements and stationery in the company's name; surrender the proprietorship's separate registrations"
+    ],
+    "timeline": "About 10-20 working days for incorporation, plus asset-transfer formalities",
+    "fees": "Government incorporation fees + stamp duty on the transfer deed + professional charge (min. paid-up capital commonly kept at INR 1,00,000)",
+    "otherdetails": [
+      "Regulator: MCA/ROC; Income Tax Department for transfer-neutrality conditions",
+      "Benefits: limited liability, separate legal entity, equity fundraising, perpetual succession, better bank finance",
+      "Existing proprietorship contracts should be novated/assigned to the company"
+    ]
+  },
+  {
+    "slug": "conversion-of-private-limited-to-public-limited",
+    "service": "Conversion of Private Limited to Public Limited Company",
+    "category": "Compliance",
+    "whatisit": "Converting a private limited company into a public limited company under Section 18 of the Companies Act, 2013 - to raise capital from the public (IPO), gain credibility, offer share liquidity or meet contract/tender requirements. Requires increasing directors to at least three, removing the private-company restrictions from the AoA, a special resolution, and filing MGT-14 and INC-27, ending with a fresh Certificate of Incorporation.",
+    "eligibility": [
+      "Minimum 3 directors and 7 members after conversion (no maximum members)",
+      "Amend the AoA to remove restrictions on share transfer and the ban on public invitation",
+      "Special resolution (75%) of members; all annual filings up to date",
+      "Name must end with 'Limited'"
+    ],
+    "documents": [
+      "Board resolution approving the conversion and the MoA/AoA alteration and calling an EGM",
+      "Notice of the EGM with explanatory statement under Section 102; minutes of the EGM",
+      "Certified special resolution",
+      "Revised MoA and AoA aligned to a public company",
+      "Form MGT-14 (within 30 days of the EGM) and Form INC-27 (within 15 days of the EGM)",
+      "List of all members with shareholding details",
+      "Directors' declaration of statutory compliance; updated list of directors and shareholders; latest financial statements; consent letters of new directors",
+      "DSCs of the directors"
+    ],
+    "process": [
+      "Hold a board meeting (7 days' notice) to approve the conversion, the MoA/AoA alteration, an increase in directors to at least three, and to fix an EGM",
+      "Issue the EGM notice with explanatory statement at least 21 days in advance to members, directors and auditors",
+      "Hold the EGM and pass special resolutions for conversion and the MoA/AoA alteration; record the minutes",
+      "File Form MGT-14 within 30 days with the special resolution, revised MoA/AoA and EGM notice",
+      "File Form INC-27 within 15 days with the certified MoA/AoA, EGM minutes, shareholder list and directors' declaration",
+      "ROC verifies and issues a fresh Certificate of Incorporation as a public company; update PAN, GST, bank and stationery"
+    ],
+    "timeline": "MGT-14 within 30 days and INC-27 within 15 days of the EGM; overall a few weeks",
+    "fees": "Government filing fees by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC (SEBI + stock exchange for an actual public issue/listing)",
+      "Post-conversion: heavier disclosure and governance (board committees, more filings), no restriction on share transfer",
+      "Listing is a separate, longer process"
+    ]
+  },
+  {
+    "slug": "conversion-of-llp-to-private-company",
+    "service": "Conversion of LLP to Private Limited Company",
+    "category": "Compliance",
+    "whatisit": "Converting an LLP into a private limited company under Section 366 of the Companies Act, 2013 and the LLP Act, 2008 - to get a formal company structure, better access to equity funding and higher credibility while retaining limited liability. Requires partner consent, name approval, a public notice (URC-2), filing Form URC-1 (with FiLLiP), MoA/AoA, and creditor NOCs, ending with a Certificate of Incorporation; the LLP is dissolved from that date.",
+    "eligibility": [
+      "The LLP must have been operational for at least one year",
+      "Unanimous consent of all partners",
+      "All debts, taxes and statutory dues cleared; no pending litigation",
+      "At least 2 shareholders and 2 directors for the new company; DSC and DIN for directors",
+      "Compliance with the capital structure in the new MoA/AoA"
+    ],
+    "documents": [
+      "Form FiLLiP (incorporation) and Form URC-1 (conversion application)",
+      "Original LLP Agreement and incorporation document",
+      "Latest financial statements (balance sheet and P&L) and CA-certified statement of assets and liabilities",
+      "Written consent of all partners to the conversion",
+      "MoA and AoA of the new company (aligned to the Companies Act, 2013)",
+      "Proof of registered office address",
+      "Identity and address proof of all directors/partners",
+      "NOC from all creditors; affidavit from each proposed director of non-disqualification and completeness",
+      "Latest income-tax return of the LLP; newspaper advertisement in Form URC-2"
+    ],
+    "process": [
+      "Obtain unanimous partner consent and clear all dues; ensure no litigation is pending",
+      "Reserve the company name via RUN (reserved 20 days) and obtain DSC/DIN for proposed directors",
+      "Publish a public notice in Form URC-2 in an English and a vernacular newspaper of the district, allowing 21 days for objections",
+      "File Form URC-1 with the RoC with the partner list and contributions, first directors' details, directors' affidavits, LLP agreement, CA-certified statement of assets and liabilities, and latest ITR",
+      "Draft and file the MoA and AoA; obtain NOCs from all creditors",
+      "RoC verifies and issues the Certificate of Incorporation; the LLP is deemed dissolved from that date",
+      "Update records, stationery and statutory registers; inform authorities and stakeholders"
+    ],
+    "timeline": "About 20-40 working days including the 21-day objection window",
+    "fees": "Government incorporation and conversion fees + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "All assets and liabilities of the LLP vest in the company on conversion",
+      "Post-incorporation: maintain company statutory registers and file company annual returns thereafter"
+    ]
+  },
+  {
+    "slug": "conversion-of-opc-into-private-company",
+    "service": "Conversion of OPC into Private Company",
+    "category": "Compliance",
+    "whatisit": "Converting a One Person Company into a private limited company under Section 18 of the Companies Act, 2013 and Rule 6/7 of the Companies (Incorporation) Rules, 2014 - voluntary after 2 years (or immediate/mandatory if paid-up capital exceeds INR 50 lakh or turnover exceeds INR 2 crore). Requires adding at least one more shareholder and director, amending the MoA/AoA, and filing MGT-14 and INC-6.",
+    "eligibility": [
+      "Voluntary conversion after the OPC has been in operation for at least 2 years from incorporation; mandatory (any time) if paid-up capital > INR 50 lakh or average annual turnover > INR 2 crore",
+      "Increase members to at least 2 and directors to at least 2",
+      "Amend the MoA/AoA to a private company structure"
+    ],
+    "documents": [
+      "DSC and DIN of the new director(s)",
+      "Identity proof (Aadhaar/PAN/passport) and address proof of the new director(s) and shareholder(s)",
+      "Form INC-6 (application for conversion) and Form MGT-14 (special resolution)",
+      "New MoA and amended AoA reflecting private-company status",
+      "Certificate of Incorporation of the OPC",
+      "Consent of all directors; statement of company assets and liabilities",
+      "Affidavit that the OPC has been in operation for at least 2 years and meets the criteria (for voluntary conversion)"
+    ],
+    "process": [
+      "Hold a board meeting to approve the conversion, the MoA/AoA amendment and to call an EGM; induct the new member(s)/director(s)",
+      "Pass a special resolution at the EGM approving the conversion",
+      "Obtain DSC and DIN for the new directors",
+      "File Form MGT-14 within 30 days of the special resolution",
+      "File Form INC-6 with the new MoA, amended AoA, consent of directors, statement of assets and liabilities and the affidavit",
+      "RoC verifies and issues a fresh Certificate of Incorporation as a private company; update PAN, GST, bank and stationery"
+    ],
+    "timeline": "MGT-14 within 30 days of the resolution; overall ~2-3 weeks",
+    "fees": "Government filing fees by share capital + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Benefits: easier equity fundraising, up to 200 members, perpetual succession, no nominee requirement",
+      "Post-conversion the company must hold AGMs and follow full private-company compliance"
+    ]
+  },
+  {
+    "slug": "conversion-of-partnership-firm-to-llp",
+    "service": "Conversion of Partnership Firm to LLP",
+    "category": "Compliance",
+    "whatisit": "Converting a partnership firm into an LLP under Section 55 and the Second Schedule of the LLP Act, 2008 - keeping the same partners and business but giving a separate legal identity and limited liability, with lighter compliance than a company. Done by filing Form FiLLiP with Form 17, executing a fresh LLP Agreement (Form 3) and notifying the Registrar of Firms (Form 14); the firm is dissolved from the date of LLP incorporation.",
+    "eligibility": [
+      "All partners of the firm become partners of the LLP (and no one else)",
+      "Unanimous partner consent; the firm's dues cleared and creditor NOCs where there are loans",
+      "Two partners designated as Designated Partners (one resident in India), with DIN/DPIN and DSC",
+      "The firm should ideally be registered under the Indian Partnership Act, 1932"
+    ],
+    "documents": [
+      "Copy of the partnership deed and the Registrar of Firms certificate",
+      "PAN of the firm and latest income-tax returns",
+      "Latest balance sheet and statement of assets and liabilities (not older than 30 days)",
+      "Written consent of all partners to the conversion",
+      "NOC from creditors (where there are outstanding loans)",
+      "Each partner: PAN, Aadhaar + one more address proof, photograph; DSC for designated partners",
+      "Proof of the LLP's registered office (utility bill < 2 months + rent agreement/NOC); draft LLP Agreement"
+    ],
+    "process": [
+      "Partners pass a unanimous resolution for conversion and designate two Designated Partners",
+      "Obtain DSC for designated partners and DIN/DPIN (Form DIR-3) if not held",
+      "Reserve the LLP name via RUN-LLP",
+      "Prepare documents - latest balance sheet (<30 days), partner consents, creditor NOCs, draft LLP Agreement",
+      "File Form FiLLiP with Form 17 (conversion of firm to LLP) on the MCA portal with attachments and fees",
+      "RoC scrutinises and issues the Certificate of Incorporation; the firm is dissolved from that date",
+      "Execute the LLP Agreement on stamp paper within 30 days and file Form 3",
+      "File Form 14 with the Registrar of Firms within 15 days; obtain fresh PAN, TAN, GST for the LLP and notify stakeholders"
+    ],
+    "timeline": "About 15-30 working days to the Certificate of Incorporation; ~6-8 weeks including all post-conversion updates",
+    "fees": "MCA filing fees (FiLLiP, Form 17, Form 3) + stamp duty on the LLP Agreement + professional charge",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008); Registrar of Firms notified via Form 14",
+      "All assets, liabilities and employees of the firm transfer to the LLP",
+      "Post-conversion the LLP files Form 8 and Form 11 annually"
+    ]
+  },
+  {
+    "slug": "private-limited-company-to-one-person-company",
+    "service": "Conversion of Private Limited Company to One Person Company",
+    "category": "Compliance",
+    "whatisit": "Converting a private limited company into a One Person Company under Section 18 of the Companies Act, 2013 and Rule 7 of the Companies (Incorporation) Rules, 2014 - for a single-owner business seeking lighter compliance (no AGM, fewer board meetings, no auditor rotation) and faster decision-making. Requires reducing to one shareholder, appointing a nominee, amending the MoA/AoA and filing MGT-14 and INC-6.",
+    "eligibility": [
+      "Must be a private limited company (not a Section 8 / charitable company)",
+      "Paid-up capital not exceeding INR 50 lakh and average annual turnover not exceeding INR 2 crore",
+      "Only one natural person (Indian citizen, resident >= 120 days in the previous FY) as shareholder post-conversion, not a member/nominee in another OPC",
+      "Written consent (NOC) of all members and creditors; no outstanding defaults in filings; not engaged in NBFC/investment activity"
+    ],
+    "documents": [
+      "Updated MoA and AoA reflecting OPC status",
+      "Board resolution calling the EGM and approving the MoA/AoA changes",
+      "Special resolution passed at the EGM approving the conversion",
+      "Nominee consent in Form INC-3",
+      "List of existing members and creditors with their NOCs",
+      "Latest audited financial statements (Balance Sheet and P&L)",
+      "Minutes of the board meeting and EGM; directors' affidavit (no creditor objection, within financial limits)",
+      "Stamp-duty receipt on the amended MoA/AoA; ID proof of the sole shareholder, nominee and directors",
+      "Forms: MGT-14, INC-3, INC-6, INC-9, DIR-2"
+    ],
+    "process": [
+      "Convene a board meeting (7 days' notice) to approve the conversion, amend the MoA/AoA and call an EGM",
+      "Obtain the NOC / written consent of all members and creditors and the nominee's consent (INC-3)",
+      "Hold the EGM and pass a special resolution for the conversion",
+      "File Form MGT-14 within 30 days of the resolution",
+      "File Form INC-6 (application for conversion) within 6 months of the FY end with the amended MoA/AoA, INC-3, member/creditor list and NOCs, financials and affidavit",
+      "RoC verifies and issues a fresh Certificate of Incorporation as an OPC; update statutory records and registrations"
+    ],
+    "timeline": "MGT-14 within 30 days of the resolution; INC-6 within 6 months of FY end; overall ~2-3 weeks",
+    "fees": "Government filing fees + stamp duty + professional charge",
+    "otherdetails": [
+      "Regulator: MCA/ROC",
+      "Benefits: no AGM, board meetings reduced to one per half year, no auditor rotation, no dividend distribution tax, faster decisions",
+      "If the OPC later crosses the INR 50 lakh capital / INR 2 crore turnover limits, it must convert back to a private company"
+    ]
+  }
+]

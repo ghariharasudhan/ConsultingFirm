@@ -1,0 +1,162 @@
+﻿Overview
+Benefits
+Documents
+Process
+Compliance
+FAQ's
+Overview of Trust Registration in India
+A trust is a legal arrangement in which a person (settlor) transfers assets to another person (trustee) for the benefit of a third party (beneficiary). Trusts are commonly used in India for charitable, religious, and private purposes such as education, healthcare, wealth management, and social welfare.
+Registering a trust provides legal recognition, enhances credibility, and allows the trust to own property, enter into contracts, and avail tax benefits under applicable laws.
+What is a Trust?
+According to Section 3 of the Indian Trusts Act, 1882, a trust is defined as "an obligation annexed to the ownership of property, and arising out of a confidence reposed in and accepted by the owner, or declared and accepted by him, for the benefit of another, or of another and the owner."
+In simple terms, a trust is a legal set up where a person, called the settlor, transfers ownership of certain assets to another person, known as the trustee. The trustee is responsible for managing the assets of the settlor for the benefit and advantage of the third party, known as the beneficiary. The fiduciary relationship between the settlor and the trustee ensures that the trustee cannot use the assets for personal gain but must adhere to the terms set out by the settlor for the welfare of the beneficiary.
+Parties Involved in a Trust
+There are three main parties in a trust: settlor, trustee, and beneficiary.
+1. Settlor/Author/Trustor/Donor:
+- This is a person/entity that creates the trust. They transfer assets to the trustee for the benefit of the beneficiary by determining the terms and conditions of the trust. The settlor decides the distribution and regulation of the trust's assets.
+2. Trustee:
+- The person or organisation in charge of holding and overseeing the assets and property of the settlor or trustor is known as the trustee. The trustee has a fiduciary duty to scrupulously follow the provisions set forth by the settlor and act in the beneficiaries' best interests.
+3. Beneficiary:
+- Beneficiaries are those who benefit from the trust. They have the right to take advantage of the assets as outlined in the trust agreement. Depending on the purpose of the trust, beneficiaries can be individuals, organizations, or even the public at large.
+Legal Framework Governing Trusts in India
+Trusts in India are regulated under a combination of central and state laws, depending on their structure and purpose.
+1. Indian Trusts Act, 1882
+- Governs private trusts, including their creation, management, and administration.
+2. State-Specific Trust Laws
+- Public charitable and religious trusts are governed by state-level trust regulations.
+3. Income Tax Act, 1961
+- Registered trusts can avail tax exemptions under Sections 12A and 80G, subject to compliance.
+Types of Trust in India
+In India, trusts are primarily classified into two main categories: private Trusts and Public trusts.
+1. Public Trust:
+A public charitable trust and a religious trust are created for the benefit of the general public or a specific group of individuals. The state-specific legislation(s) governs the public trusts. The public trust can be divided into two main categories:
+- Public Charitable Trusts: These trusts are formed to promote societal activities such as poverty alleviation, education, medical relief, and other public-benefit initiatives, similar to entities formed through NGO registration online .
+- Public Religious Trusts: These trusts are established to advance and support religious activities, including the maintenance of places of worship, religious education, and ceremonies.
+2. Private Trust:
+A private trust is established with the aim of providing benefits to specific individuals or groups of individuals. Private Trusts have clear and identifiable beneficiaries. The Indian Trusts Act, 1882, governs the operations and administration of private trusts. Private trusts can be divided into two main categories:
+- Private Specific Trusts: These trusts are also known as fixed or non-discretionary trusts, as they specify the exact distributions to beneficiaries. The trustee has no role in deciding the allocation of assets or income to the beneficiary.
+- Private Discretionary Trusts: In these trusts, trustees have the discretion to decide how and when to distribute income or assets to beneficiaries.
+3. Public-cum-Private Trust
+A Public-cum-Private Trust serves two purposes. It is the most versatile kind of trust in India as the income it generates can be used for both public and private reasons. It provides benefits to the general public and the remainder to specific individuals or families. The governance and tax implications of such trusts depend on the proportion of public versus private benefits.
+May 08, 2026
+Eligibility Criteria for Trust Registration
+The below-mentioned criteria must be met to register a trust in India:
+- At least two individuals must form a trust, and at least one trustee should be a resident of India.
+- The objectives of the trust must be lawful and should not violate any existing laws in India.
+- All individuals involved in the trust's formation must be legally competent and not disqualified under any prevailing laws of the nation.
+- The Trust formation must not harm the public interest or violate any law of the nation.
+- Trust activities should not cause any harm to individuals.
+- Trust Activities must adhere to the memorandum of the Trust.
+- The trust deed must be professionally drafted & reflect the interest of the parties.
+- The trustee must act in the best interests of the beneficiaries.
+Who Can Create a Trust
+Any person or entity capable of entering into a contract can create a trust in accordance with Section 7 of the Indian Trusts Act, 1882 , including:
+- Individuals
+- Partnership firms
+- Associations of persons (AOPs)
+- Companies or corporate entities
+Advantages of Trust Registration
+Registered Trust has several benefits, such as:
+- A registered trust gains legal status, enabling it to enter into contracts, own property, and initiate legal proceedings in its own name, much like entities formed through Section 8 company registration .
+- Registered trusts can avail of tax benefits in the Income Tax Act of 1961 after obtaining 12AA registration and complying with applicable tax provisions.
+- A registered trust enjoys continuity irrespective of changes in trustees or management.
+- Registered tax boosts credibility of trust among donors, beneficiaries, and the public.
+- Registration of trust safeguards the interest of the settlor and the beneficiary.
+Documents Required for Trust Registration in India
+To register a private trust in India, you need the following documents:
+- For verification purposes, a self-attested copy of the settlor and trustee's Aadhar card, voter ID card, or passport will be required.
+- PAN card of the settlor and trustee
+- Recent passport-sized photographs of the settlor and trustees
+- Address Proof of the Trust's Registered Office. If the property is rented, a No-Objection Certificate (NOC) from the landlord
+- Memorandum of Association (MoA) of the trust
+- Written consent from each trustee showing its willingness to act as a trustee in a trust
+- Affidavit showing the authenticity of the documents submitted
+- Declarations to confirm that the trust adheres to the laws of the nation
+Trust Deed
+It is a legal document that establishes a trust and governs its operation. It is the backbone of the trust that governs its operations. The trust deed is executed on non-judicial stamp paper. The stamp duty varies by state; for example, in Delhi, it is 8% of the value of the trust's property, while in Maharashtra, it is 2%. The trust deed should include the following details:
+- Name of the Trust
+- Registered office address of the trust
+- Details of Settlor, trustee, and beneficiary
+- Objectives of the trust
+- Trust Property
+- Rules and Regulations governing trust
+- Powers of Trustees
+- Quorum for Meetings in Trust
+- Appointment and removal of trustee
+- Tenure of the trustee
+Process of Trust Registration in India
+01
+Choose the Name of Trust
+The first step is to select an appropriate name for the trust. The name must not be prohibited by the Trade Marks Act, 1999, or any other law of the nation and must strictly comply with the provisions of the Emblems and Names Act, 1950.
+- Trust
+- Society
+- Section 8 Company under the Companies Act, 2013
+02
+Draft MOA and Trust Deed
+The Memorandum of Association (MoA) defines the relationship between the trustee and the trust. It also establishes the purpose for which the Trust is formed. Such memorandum of association shall contain the names, addresses, occupations, and signatures of all members, and the trust deed is the main agreement containing the rules and regulations of the trust. It includes the duties and responsibilities of the trustee and the procedure of benefitting the beneficiary.
+03
+Register the Trust Deed
+After drafting the trust deed, the next step is to register your trust deed at the sub-registrar office with the following:
+- The Trust Deed
+- Identity and Address Proofs of the Settlor and Trustees
+- Passport-sized Photographs of the Settlor and Trustees
+- Proof of the Trust's Registered Office Address
+Please Note: The Settlor and at least two witnesses must be present during registration. After verifying all the details of the trust, the Sub-Registrar will register the Trust Deed and return a certified copy.
+04
+Obtain the Trust Registration Certificate
+Once the registrar reviews and verifies the submitted documents and is satisfied with their authenticity and compliance with legal requirements, the trust is officially registered. The registrar will issue a Trust Registration Certificate.
+05
+Obtain PAN and TAN for the Trust
+Apply for a Permanent Account Number (PAN) and Tax Deduction and Collection Account Number (TAN) for the trust at the Income Tax Department online portal .
+06
+Open a Bank Account
+With the PAN, open a bank account in the trust's name to manage its funds and financial activities.
+07
+Apply for 12A and 80G Registrations (if applicable)
+To avail tax exemptions and allow donors to claim deductions in their income tax return, apply for 12A and 80G registrations under the Income Tax Act, 1961.
+Compliance Requirements for Trust in India
+After registration, a trust must comply with various legal, financial, and regulatory requirements to maintain its validity, retain tax benefits, and operate without penalties.
+Income Tax Compliance (12A & 80G)
+To avail tax exemptions and donor benefits, trusts must:
+- Apply for 12A Registration to claim income tax exemption
+- Apply for 80G Certification to allow donors to claim tax deductions
+- File annual Income Tax Returns (ITR-7)
+- Maintain proper records of donations, income, and expenses
+Accounting and Audit Requirements
+- Maintain proper books of accounts, including receipts, payments, and financial statements
+- Prepare annual financial statements (Income & Expenditure, Balance Sheet)
+- Conduct audit if income exceeds the prescribed limit under the Income Tax Act
+Trust-Specific Operational Compliance
+- Conduct regular trustee meetings
+- Maintain minutes of meetings and resolutions
+- Ensure funds are used strictly as per the objectives defined in the trust deed
+- Avoid diversion of funds for personal use
+Registration and Reporting Compliance (State-Level)
+Depending on the state:
+- Submit annual reports (if required by state trust authorities)
+- Update changes in trustees or registered office
+- Maintain trust register and records
+FCRA Compliance (For Foreign Donations)
+If the trust receives foreign contributions:
+- Obtain FCRA Registration or prior permission
+- Open a designated FCRA bank account
+- File annual return in Form FC-4
+- Maintain proper utilisation records of foreign funds
+GST and Other Regulatory Compliance
+- Obtain GST Registration if applicable based on activities
+- Comply with Professional Tax (state-specific, if applicable)
+- Obtain additional licenses (FSSAI, Shops & Establishment, etc.) depending on operations
+Consequences of Non-Compliance
+Failure to comply may result in:
+- Cancellation of 12A / 80G registration
+- Loss of tax exemptions
+- Penalties and legal action
+- Suspension of FCRA license
+- Cancellation of trust registration
+Importance of Trust Compliance
+Maintaining compliance ensures:
+- Continued legal validity of the trust
+- Eligibility for funding and donations
+- Transparency and accountability
+- Long-term sustainability and credibility
+

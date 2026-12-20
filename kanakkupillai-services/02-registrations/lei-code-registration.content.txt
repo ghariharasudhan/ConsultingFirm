@@ -1,0 +1,131 @@
+﻿Overview
+Importance
+Required Document
+Process
+Common challanges
+FAQ's
+LEI Code Registration in India
+The Legal Entity Identifier (LEI) is a unique 20-character alphanumeric code that identifies legally registered entities engaged in financial transactions. It was introduced globally in response to the 2008 financial crisis to improve transparency in financial markets and enhance risk management. The LEI system is governed by the Global Legal Entity Identifier Foundation (GLEIF).
+In India, regulatory authorities such as the Reserve Bank of India (RBI) and the Securities and Exchange Board of India (SEBI) have made LEI registration mandatory for a wide range of entities. These include companies involved in large-value payment transactions, participants in capital markets, and businesses engaged in cross-border trade. Entities exceeding specified thresholds under NEFT, RTGS, and derivatives markets are required to obtain and maintain a valid LEI. The LEI serves as a single, consistent identifier across countries of various jurisdictions and helps regulators, financial institutions, and counterparties verify an entity's legal standing. It supports better compliance, reduces the risk of fraud, and strengthens the integrity of financial transactions.
+What is LEI (Legal Entity Identifier)?
+An LEI is a 20-character alphanumeric code that identifies a legal entity participating in global financial transactions. During the 2008 financial crisis, the Legal Entity Identifier (LEI) emerged to identify and monitor interconnected legal entities. In 2011, the G20 and the Financial Stability Board (FSB) proposed the LEI as a universal identifier to uniquely identify legal entities participating in global financial transactions. The LEI code is structured in accordance with the ISO 17442 standard.
+May 13, 2026
+Importance of the LEI Code in India
+With the growing digitization and regulatory reform, Indian regulators such as RBI (Reserve Bank of India) and SEBI (Securities and Exchange Board of India) have mandated LEI for specific market participants. LIE is essential in India due to:
+- Regulatory Compliance: RBI has mandated the non-individual borrowers with an aggregate exposure above INR 5 crores to obtain an LEI code.
+- LEI enables tracking financial transactions to facilitate better risk assessment.
+- LEI is an internationally accepted identifier, and this enhances the credibility of Indian entities in global markets, facilitating cross-border transactions.
+- Exporters and importers using LEI during customs clearance through ICEGATE get the benefit of quicker and smoother processes.
+- LEI helps in preventing money laundering and fraud.
+Regulatory Framework for LEI in India
+1. Reserve Bank of India (RBI) Guidelines:
+- 2017: The RBI introduced the LEI system for participants in over-the-counter (OTC) derivative markets, requiring entities to obtain an LEI.
+- 2018: The mandate was extended to large corporate borrowers with aggregate fund-based and non-fund-based exposure of INR 5 crore and above.
+- 2021: LEI became compulsory for all payment transactions of INR 50 crore and above undertaken by entities (non-individuals) using the NEFT and RTGS payment systems.
+2. Securities and Exchange Board of India (SEBI) Circulars:
+- SEBI has incorporated LEI requirements for various market participants, including:
+- Alternative Investment Funds (AIFs)
+- Mutual Funds
+- Foreign Portfolio Investors (FPIs
+- Entities issuing debt instruments
+- These measures aim to enhance transparency and monitoring in the securities market.
+3. The Insurance Regulatory and Development Authority of India (IRDAI)
+IRDAI has aligned with LEI norms to strengthen the monitoring of large transactions and verify the authenticity of entities within the insurance sector.
+4. The Pension Fund Regulatory and Development Authority (PFRDA)
+PFRDA is considering implementing LEI to enhance transparency and risk management in the pension sector.
+5. Under the Indian Customs Electronic Gateway (ICEGATE),
+ICEGATE Registration with the DGFT has initiated the use of LEI for exporters and importers to improve Know Your Customer (KYC) processes and trade transparency.
+Who Issues the LEI Code in India?
+The LEI Code was issued by the Global Legal Entity Identifier Foundation (GLEIF) and India in June 2014. The GLEIF is a non-profit organisation established by the Financial Stability Board (FSB) and backed by the G20 nations. The GLEIF does not issue LEIs directly. Instead, it accredits Local Operating Units (LOUs), which are organisations authorised to issue LEIs in specific countries. In India, Legal Entity Identifiers are issued by LOUs that are approved by GLEIF and recognised by the RBI. The Registration Agents operating in India facilitate the LEI registration process. MNS Credit acts as a Validation Agent for LEIL, aiding entities in the LEI registration process.
+Who Needs an LEI Code in India?
+Not every individual or entity is mandated to get an LEI.RBI has mandated the following to obtain an LEI Code:
+- Corporations and firms dealing in foreign exchange or derivatives
+- Participants in over-the-counter (OTC) markets
+- Listed companies and entities regulated by SEBI
+- Entities borrowing above INR 50 crores through RTGS and NEFT
+- Importers and exporters linked with ICEGATE
+- Non-individual borrowers, including NSIC Registration holders, with a total fund-based and non-fund-based exposure of INR 5 crores and above
+- Entities entering into financial market transactions, such as debt issuance and mutual fund transactions.
+Who is Not Required to Obtain an LEI Code in India?
+The following are exempt from obtaining LEI Registration in India:
+- Natural persons are not required to obtain an LEI to participate in financial markets.
+- LEI is not required for transactions in which both the remitter and the beneficiary are individuals.
+- Central and State Government Departments/Ministries are exempted from obtaining an LEI for payment transactions conducted via NEFT and RTGS.
+What Documents Will You Need to Obtain the LEI Code?
+The following documents are typically needed for LEI registration:
+- PAN Card of the entity
+- Certificate of Incorporation / Registration
+- Memorandum Articles of Association / LLP Deed
+- Authorised Signatory Letter
+- GST certificate (optional but preferred)
+- Board resolution (in case of corporate entities)
+- Audited financials or ownership details
+- Declaration of Ultimate Parent / Direct Parent
+- Authorised signatory's ID proof (Aadhaar/PAN)
+How to Get LEI Code Online?
+01
+Choose the Recognised LEI Issuing Authority
+The RBI has recognised Legal Entity Identifier India Ltd. (LEIL), a wholly-owned subsidiary of Clearing Corporation of India Ltd. (CCIL), as the authorised Local Operating Unit (LOU) for issuing LEIs.
+02
+Account Creation:
+Create an account at https://www.ccilindia-lei.co.in and start a new LEI application. Fill out the necessary information and upload the documents in PDF or scanned format as per the portal's guidelines.
+03
+Make the payment
+Fees may vary slightly depending on the LOU.
+04
+Application Review
+Once you apply, the LEIL team will review the application and verify the documents submitted and cross-check the details against.
+- MCA 21 (Ministry of Corporate Affairs)
+- Income Tax PAN database
+- Global LEI System database (GLEIF)
+05
+Issuance of LEI Code
+Once everything is verified, you will be assigned a 20-digit LEI Code, which will later be uploaded to the GLEIF Global LEI Index. It can be viewed publicly with your entity's details.
+LEI Code Validity Period
+An LEI code is valid for one year from the date of issuance. It must be renewed annually. If not renewed, it becomes inactive or "lapsed, " which can lead to regulatory non-compliance.
+LEI Renewal in India
+LEI codes expire after 12 months from the date of issuance. Renewal is critical to maintaining validity. If your LEI lapses:
+- You may not be allowed to process financial transactions.
+- You may face non-compliance under RBI/SEBI guidelines.
+To renew your LEI:
+- Visit your issuing LOU portal.
+- Log in and select your existing LEI.
+- Select Renew LEI
+- Update any changes in entity information.
+- Upload updated documents if the portal asks,
+- Pay the renewal fee.
+LEI Vs Other Identifiers (PAN, CIN, GSTIN)
+India has multiple identifiers, such as PAN, CIN, and GSTIN. They serve different purposes.
+Identifier
+Purpose
+Jurisdiction
+Mandatory for
+PAN
+Taxation
+India only
+All taxpayers
+CIN
+Company ID
+MCA, India
+Registered companies
+GSTIN
+Indirect Tax
+India only
+Taxable entities
+LEI
+Financial identity
+Globa
+Financial market participants
+Common Challenges in LEI Registration
+- Many small and medium-sized enterprises (SMEs) that hold a Trade License Registration are not fully informed about the LEI system and its regulatory requirements.
+- Providing incorrect or incomplete information, such as mismatched legal entity names or outdated addresses, can result in application rejections or delays.
+- No clear ultimate parent or subsidiary information
+- Payment or system errors
+- Adding outdated information
+Why Choose Kanakkupillai for LEI Registration?
+Kankakkupillai is your go-to partner for LEI Registration. We offer timely support and guarantee a smooth and correct registration process. Our professionals streamline the registration procedure, saving you time and effort. We provide:
+- Personalized Approach: At Kanakkupillai, we understand that every entity is different and that every entity's financial situation is unique. That's why we offer customised solutions for all. Our professionals will walk you through the registration process step by step. Our goal is to make registration as stress-free as possible while ensuring that you take advantage of all the advantages.
+- Expertise and Experience: Kanakkupillai's years of Registration experience with different organizations give you unparalleled knowledge. Our personnel are knowledgeable about the intricacies of LEI Registration, which is why we provide trustworthy guidance and support.
+- Hassle-Free Process: We aim to simplify the LEI Registration process. Our team makes sure that the paperwork, calculations, and document submissions are handled professionally.
+- Transparent Pricing: At Kanakkupillai, we offer cost-effective and transparent pricing for our LEI Registration services. There are no hidden fees, and we ensure complete clarity on the costs involved.
+

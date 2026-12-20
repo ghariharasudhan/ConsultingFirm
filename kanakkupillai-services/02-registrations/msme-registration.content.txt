@@ -1,0 +1,148 @@
+﻿Overview
+Benefits
+Documents
+Process
+Common Mistakes
+FAQ's
+Udyam MSME Registration Online
+The foundation of the Indian economy, Micro, Small, and Medium-Sized Enterprises (MSMEs), plays a significant role in GDP and employment. To expedite the registration process for these businesses, the Government of India recognised their significance and, on July 1, 2020, launched the Udyam Registration platform. This online system replaces the earlier Udyog Aadhaar Memorandum, offering a more efficient and paperless registration experience. MSMEs can register through self-declaration, eliminating the need for extensive documentation and simplifying the process considerably. Upon successful registration, businesses receive a 16-digit Udyam Registration Number and an e-certificate, which facilitates access to various government schemes and incentives. These benefits include priority sector lending, eligibility for subsidies, and protection against delayed payments.
+What is an MSME?
+MSME stands for Micro, Small, and Medium Enterprises. These are businesses defined under the Micro, Small, and Medium Enterprises Development (MSMED) Act, 2006.
+MSMEs are classified based on a composite criterion that considers both the investment in plant and machinery (or equipment) and the enterprise's annual turnover.
+MSME Classification (Pre-2025 Criteria)
+Type
+Investment Limit
+Turnover Limit
+Micro
+Up to INR 1 crore
+Up to INR 5 crores
+Small
+Up to INR 10 crores
+Up to INR 50 crores
+Medium
+Up to INR 50 crores
+MSME Classification (From 1st April 2025)
+Type
+Investment Limit
+Turnover Limit
+Micro
+Up to INR 2.5 crores
+Up to INR 10 crores
+Small
+Up to INR 25 crores
+Up to INR 500 crores
+Medium
+Up to INR 125 crores
+Up to INR 500 crores
+Sandhya M
+- Senior Business Advisor
+May 13, 2026
+Benefits of Udyam Registration
+- Easier Access to credit: Registered MSMEs are qualified for collateral-free loans and usually get loans at interest rates up to 1.5% lower than the standard rates.
+- Access to Government Schemes and Incentives: Registered MSMEs can avail of financial assistance programs from the Government of India. For example, the Credit Linked Capital Subsidy Scheme (CLCSS) offers subsidies to help offset the cost of technology upgrades and equipment purchases.
+- Preference in Tenders: Many government tenders and contracts reserve a portion of tenders exclusively for MSMEs. This preferential treatment increases the chances of securing contracts in the public sector.
+- Simple Registration: The Udyam Registration process is entirely online and paperless. MSMEs can easily register themselves at the online portal without the hassle and burden of heavy paper documents.
+- Custom Duty Benefits: MSMEs can avail themselves of concessions on customs duties for importing raw materials and capital goods. Imported raw materials are eligible for lower duties under the Import of Goods at Concessional Rate (IGCR) program. The Authorised Economic Operator (AEO) designation, which offers benefits like Direct Port Delivery (DPD) and Direct Port Entry (DPE), which allow quicker customs processing and freedom from bank guarantees, is another advantage available to MSMEs.
+- Additionally, MSMEs can get subsidies for ISO certification, concessions on electricity bills, etc, such as:
+- Tamil Nadu 50% grant for setting up effluent treatment plants and a 25% capital subsidy for micro-enterprises on plant and machinery purchases.
+- Uttar Pradesh provides 50% interest subsidy for micro-enterprises and complete exemption from stamp duty in certain areas.
+- Gujarat provides complete exemption from electricity duty for five years and a 50% subsidy on expenses related to new technology acquisition.
+Tax Benefits of Udyam MSME Registration
+Registered MSMEs are eligible for various tax benefits:
+Category
+Benefit
+Reduced Corporate Tax Rates
+MSMEs with turnovers under INR 400 crore are eligible for a concessional tax rate of 25%.
+Presumptive Taxation Scheme (Section 44AD)
+MSMEs with annual turnovers up to INR 3 crores can declare 8% of their turnover as income (6% for digital transactions) without maintaining detailed accounts.
+Tax Holidays for Start-ups (Section 80-IAC)
+Eligible MSMEs can avail of profit-linked tax holidays for three consecutive years within the first ten years of incorporation,
+Depreciation Benefits
+MSMEs can claim accelerated depreciation on assets like machinery, allowing higher deductions in the initial year.
+Carry Forward of Losses
+If MSMEs file their Income Tax Returns in a timely manner, they can carry forward business loans for 8 years to offset future business income.
+Goods and Services Tax (GST) Benefits
+MSMEs may opt for the Composition Schemes, which offer reduced GST rates between 1% and 6%. Businesses not yet registered can complete their GST Registration Online to avail these benefits.
+Who Can Register Under Udyam MSME?
+Udyam registration is open for enterprises that fall under the MSME category. If your business's investment in plant, machinery, or equipment and its annual turnover are within the prescribed limits for a micro, small, or medium enterprise, you can register as an MSME.
+The process is available for a wide range of legal entities, including:
+- Sole proprietorships
+- Partnership firms
+- Limited Liability Partnerships (LLPs)
+- Private limited and public limited companies
+- Co-operative societies, trusts, and self-help groups
+- The enterprise must be registered and operating in India.
+- The enterprise must meet the turnover criteria mentioned above.
+Documents Required for the Udyam Registration
+- Aadhar Card
+- For a sole proprietorship, the business owner's Aadhaar card will be used.
+- For a partnership firm or LLP Registration entity, the Aadhaar cards of the managing, authorized, or designated partners shall be used.
+- For private or Public Limited Companies, authorized signatory Aadhaar cards shall be used.
+- Business Address Proof
+- Certificate of Incorporation for the company, Partnership Deed, and LLP Agreement for the partnership firms
+- Business Account details of the authorized signatory
+- Detail the nature of business activity
+- National Industrial Classification Code
+- Investment & Turnover Details.
+Udyam MSME Registration
+Services
+Online Process of Udyam MSME Registration in India
+The MSME registration process at Udyam is entirely free and paperless. Follow the step-by-step guide to register yourself at the Udyam Registration Portal:
+01
+Visit the Official Udyam Registration Portal
+Visit the Official Udyam Registration Portal at https://udyamregistration.gov.in/
+02
+Select the Appropriate MSME Registration Category
+Choose the appropriate registration option: On the homepage, you will find options for new entrepreneurs and those already having Udyog Aadhaar registrations. If you are a new entrepreneur, click on the option labeled "For New Entrepreneurs who are not Registered yet as MSME or those with EM-II."
+03
+Enter and Verify Aadhaar Details via OTP
+the portal, enter your Aadhaar Details. After entering the details, click on "Validate & Generate OTP." An OTP (One-Time Password) will be sent to your registered mobile number linked with Aadhaar. Enter this OTP to verify the details.
+04
+Provide PAN Card Details
+Enter your PAN details
+05
+Fill in Complete Business Information
+Enter the details of your business:
+- Enterprise Name: The legal name of your business.
+- Type of Organization: Select from options like Proprietorship, Partnership, LLP, Private Limited Company , etc.
+- Business Address: Principal place of business operations
+- Date of Commencement of business: When your business started operations.
+- Previous Registration Details: If you were previously registered under EM-II or UAM, please provide those details
+- The bank details of the enterprise, including the IFSC code.
+06
+Choose Business Activity and NIC Code
+Select the primary activity of your business and select the appropriate National Industrial Classification (NIC) Code that corresponds to your business activity.
+07
+Enter Investment and Turnover Details
+Enter the Investment and Turnover Details of your business
+08
+Submit Application and Complete OTP Verification
+Submit the details and generate the OTP
+After filling in all the required details, accept the declaration at the end of the form. Click on "Submit and Get Final OTP." An OTP will be sent to your registered mobile number. After entering the OTP, your registration process will be completed, and you will receive a Udyam Registration Number (URN). This certificate contains a QR code that links to your enterprise's details on the Udyam portal.
+Common Mistakes to Avoid During Udyam Registration
+Incorrect Aadhaar Details:
+Make sure that the Aadhaar number and associated information are accurate and match official records.
+Mismatched PAN Information:
+Verify that the PAN details align with the business's official records.
+Wrong NIC Code Selection:
+Choose the correct National Industrial Classification code corresponding to your business activity.
+Inaccurate Investment and Turnover Figures:
+Provide precise figures for investment in plant/machinery and annual turnover.
+Multiple Registrations:
+Register your enterprise only once; multiple registrations can lead to complications.
+Using Incorrect Contact Information:
+Ensure the mobile number linked with Aadhaar and the email address are active and accessible.
+Ignoring GSTIN Requirements:
+Obtain and accurately provide GSTIN if your business is required to have one.
+Overlooking the Free Nature of Registration:
+Be aware that Udyam Registration is free
+Not Retaining the Udyam Registration Number
+After successful registration, the Udyam Registration Number (URN) is generated as a unique identification for your enterprise. Failing to save or retain this number can create difficulties when accessing your registration details, updating information, applying for MSME benefits, or verifying your business status in the future. It is essential to securely store the URN and keep a digital or printed copy for easy reference whenever required.
+Why Choose Kanakkupillai for Your Udyam Registration?
+At Kanakkupillai, we understand the importance of growing your business. For MSMEs, Udyam Registration is a stepping stone to gaining official recognition and access to various government benefits.
+- Assistance in Udyam Registration: Our team has in-depth knowledge of the Udyam registration process, ensuring your application is accurate and compliant with all regulatory requirements.
+- Post-Registration Compliance: We offer end-to-end compliance services, including GST registration, return filing, maintenance of statutory records, timely renewals, and assistance with regulatory obligations.
+- Timely Filing: We streamline the application process, ensuring correct documentation and accurate details for faster approvals.
+- Transparent and Affordable Pricing: Clear pricing structure with no hidden charges.
+- Dedicated Customer Support: Our support team is available to address your queries and provide assistance whenever needed.
+

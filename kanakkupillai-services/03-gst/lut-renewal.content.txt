@@ -1,0 +1,82 @@
+﻿Overview
+Benefits
+Documents
+Process
+Why Choose Us
+FAQ's
+Overview of LUT Renewal
+A Letter of Undertaking (LUT) is basically a declaration that is furnished by the registered exporters under the Goods and Services Tax (GST) law, enabling them to export goods or any services without the payment of Integrated Goods and Services Tax (IGST). This facility is granted in accordance with Section 16 of the IGST Act, 2017, read with Rule 96A of the CGST Rules, 2017, which treats exports as zero-rated supplies.
+The LUT is required to be furnished in Form GST RFD-11 and is valid only for a single financial year. Therefore, exporters must renew their LUT at the beginning of every financial year to continue availing zero-rated export benefits. The LUT renewal process is completely online and does not involve the submission of physical documents or bank guarantees for eligible exporters.
+LUT renewal plays a crucial role in ensuring smooth international trade operations. Without a valid LUT, exporters are required to pay the IGST on exports and subsequently claim required refunds, which may lead to several delays, working capital blockage and increased compliance burden. Timely LUT renewal ensures an uninterrupted and smooth flow of export activities, simplified and smooth tax compliance and better financial planning for businesses engaged in global trade.
+Importance of LUT Renewal
+The renewal of LUT is not just a procedural formality, but it is an essential compliance requirement under the GST. Its importance can be understood through the following aspects: -
+- Continuity of Zero-Rated Export Supplies : A valid LUT allows exporters to supply goods or services outside India without charging IGST. If the LUT expires and is not renewed, the exporter loses the benefit of zero-rated supplies and must pay tax on the exports.
+- Protection of Cash Flow: Payment of IGST on exports leads to blockage of funds until refunds are received. LUT renewal eliminates the need for upfront tax payments, thereby improving liquidity and cash flow management.
+- Compliance with GST Law: LUT renewal is a mandatory requirement under the various GST regulations. Failure to renew may result in non-compliance, scrutiny by tax authorities and possible issuance of notices.
+- Avoidance of Refund-Related Delays: Refund claims under GST often involve procedural checks and time delays. By renewing LUT, exporters can avoid refund applications altogether.
+- Smooth Customs and Export Procedures: A valid LUT assist in smooth and easy coordination between the GST compliance and customs clearance, ensuring the timely movement of goods and services across borders.
+Pre-requisites for Applying for Renewal of LUT
+Before applying for the process of LUT renewal, exporters must ensure that they satisfy and fulfil the prescribed eligibility terms and conditions. The key pre-requisites include: -
+- Valid GST Registration: The applicant must be registered under GST and possess an active GST Identification Number (GSTIN). Businesses that have completed register GST online must ensure their GSTIN is active before applying for revocation.
+- Exporter Status: The applicant should be engaged in the export of goods, services or both. LUT is applicable to physical exports, digital service exports and cross-border service transactions.
+- No Major Prosecution History: The exporter should not have been prosecuted for tax evasion exceeding the limit of INR 2.5 crore under the GST law or under earlier indirect tax laws such as Excise or Service Tax.
+- Filing of GST Returns: All applicable GST returns, including GSTR-1 and GSTR-3B, should be filed up to date. Exporters must consistently file a GST return on time to avoid restrictions while applying for LUT renewal on the portal.
+- Authorised Signatory: The LUT application must be filed and verified by an authorised signatory registered on the GST portal using a Digital Signature Certificate (DSC) or Electronic Verification Code (EVC).
+May 06, 2026
+Benefits of LUT Renewal
+Timely renewal of LUT provides multiple benefits to exporters operating under GST: -
+- Export Without Payment of IGST : LUT enables exporters to supply goods and various services internationally without paying IGST upfront.
+- Improved Cash Flow : Eliminates the blockage of funds in tax payments and reduces dependency on refund mechanisms.
+- Reduced Compliance Burden : Avoids the need to file refund applications and reconciliations related to export taxes.
+- Faster Export Operations: Ensures smooth and uninterrupted export activities without delays caused by tax issues.
+- Better Financial Planning: Predictable tax treatment helps exporters manage costs and plan international transactions effectively.
+- Legal and Regulatory Compliance: Ensures adherence to GST rules and reduces the risk of penalties or disputes.
+Documents Required for LUT Renewal
+LUT renewal is a paperless and simplified process. No physical documents or attachments are required to be uploaded. However, the following details should be readily available:-
+- GSTIN of the exporter
+- Legal name of the business as per GST registration
+- Registered address of the business
+- Financial year for which LUT renewal is being applied
+- Details of authorized signatory
+- Active DSC or EVC access
+- Previous LUT reference number, if available
+Since the entire process is online, accurate data entry and portal authentication are essential to avoid errors or delays.
+Online Procedure for LUT Renewal
+The procedure to renew LUT on the GST portal is simple and involves the following steps:-
+01
+Login to GST Portal
+The exporter must log in to the GST portal using valid credentials, such as username and password.
+02
+Access LUT Filing Section
+Navigate to Services &rarr; User Services &rarr; Furnish Letter of Undertaking (LUT) from the dashboard.
+03
+Select the Financial Year
+Choose the financial year for which the LUT renewal is being filed. Each LUT is valid only for the selected year.
+04
+Fill Form GST RFD-11
+The exporter is required to accept the various declarations which are provided in Form GST RFD-11, confirming compliance with various GST provisions and export conditions.
+05
+Verify Authorized Signatory Details
+Ensure that all the required details of the authorized signatory are correctly reflected on the official portal.
+06
+Submit Using DSC or EVC
+Submit the LUT application by using a Digital Signature Certificate (DSC) or Electronic Verification Code.
+07
+Acknowledgement Generation
+Upon successful submission, an acknowledgement reference number is generated instantly, and the LUT becomes effective immediately without any further approval.
+Due Date for LUT Renewal
+LUT must be renewed every financial year to continue exporting without payment of IGST.
+Recommended Due Date
+Exporters are advised to file the LUT renewal on or before 31st March of the preceding financial year or before making the first export supply of the new financial year.
+Validity Period
+The LUT remains valid from 1st April to 31st March of the relevant financial year.
+If the LUT is not renewed within the prescribed timeline, the exporter is required to pay the IGST on exports until the LUT is filed, which may lead to various other additional compliance and financial strains.
+Why Choose Us for LUT Renewal?
+Our LUT Renewal services are designed to provide exporters with accurate, timely and compliant solutions. Key reasons to choose us include: -
+- Experienced GST Professionals: Our team has extensive experience in GST compliance, export regulations and procedural requirements.
+- Timely and Efficient Filing: We ensure LUT renewal is completed well within due dates to prevent any disruption in export activities.
+- Accuracy and Compliance: All details are carefully reviewed to avoid errors, rejection or future compliance issues.
+- Transparent Pricing Structure: We offer cost-effective services with complete transparency and no hidden charges.
+- End-to-End Support: From eligibility assessment to successful LUT filing and acknowledgement, we manage the entire process.
+- Dedicated Client Assistance: Personalized support is provided to address queries, resolve portal issues and ensure smooth compliance.
+

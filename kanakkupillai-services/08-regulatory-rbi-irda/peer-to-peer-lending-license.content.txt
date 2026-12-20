@@ -1,0 +1,147 @@
+﻿Overview
+Eligibility
+Documents
+Process
+Why Choose Us
+FAQ's
+Peer-to-Peer (P2P) Lending License Registration
+Peer-to-peer (P2P) lending has emerged as a transformative force in India's financial ecosystem, enabling individuals to lend and borrow directly without the involvement of traditional banks or financial intermediaries. P2P platforms have gained significant traction in recent years. However, as the sector expanded, concerns around mis-selling, data misuse, credit risk masking, and lack of transparency prompted the Reserve Bank of India (RBI) to introduce a structured regulatory framework.
+In India, any platform that facilitates direct lending between individuals is required to obtain a Peer-to-Peer Lending Licence and register as a Non-Banking Financial Company (NBFC) Peer-to-Peer Lending Platform (P2P) under the RBI's Master Directions, which was first issued in 2017 and subsequently amended, most recently in August 2024. P2P platforms are now not just financial intermediaries but regulated entities with clearly defined fiduciary responsibilities, capital requirements, and compliance obligations.
+What is a Peer-to-Peer (P2P) Lending License?
+A Peer-to-Peer (P2P) Lending License is a formal regulatory approval granted by the Reserve Bank of India (RBI) to companies that wish to operate online platforms facilitating direct loans between individuals. These platforms connect individual lenders who are looking to earn returns on their idle funds with borrowers such as small businesses, salaried individuals, or self-employed people who need quick, unsecured loans.
+To ensure that such lending activities are conducted in a safe, transparent, and compliant manner, the RBI requires these platforms to complete NBFC registration as Non-Banking Financial Companies - Peer-to-Peer Lending Platforms (NBFC-P2P) under the Master Directions. - NBFC-P2P issued in October 2017 (and updated through 2024).
+Characteristics of Peer-to-Peer (P2P) Lending License in India
+The Peer-to-Peer (P2P) Lending License issued by the Reserve Bank of India (RBI) has the following characteristics:
+1. Non-Banking Financial Company (NBFC) Classification
+P2P platforms are registered as NBFC-P2P, a distinct category of non-banking financial companies regulated by the RBI . The license does not permit platforms to lend their own money; instead, the platform acts solely as an intermediary.
+2. Loan Tenure
+The maximum tenure of a loan via P2P platforms is 36 months (3 years).
+3. Minimum Capital Requirement
+The platform must maintain a Net Owned Fund (NOF) of at least INR 2 crore at all times.
+4. Escrow-Based Fund Management
+All lender and borrower transactions must be routed through escrow accounts managed by a bank-promoted trustee.
+5. No Credit Guarantee
+P2P platforms cannot provide any assurance of repayment, guarantee principal or returns, or use their balance sheet to cover losses.
+6. Cap on Exposure to a Single Borrower
+A single lender can only lend up to INR 50,000 to the same borrower across all P2P platforms.
+7. Caps on Exposure
+- Lenders can invest a maximum of INR 50 lakh across all P2P platforms (with additional documentation for amounts above INR 10 lakh).
+- Borrowers can raise a total of up to INR 10 lakh across all P2P platforms.
+8. Data Localisation
+Under the RBI's Digital Lending Guidelines (2022) and reinforced in the 2025 updates, the rule is clear:
+"All data (including personal, financial, and transactional) collected by the platform or its digital lending apps (DLAs) must be stored and processed on servers located in India."
+9. Limited Scope of Services
+The platform can only facilitate the loan agreement between two parties. It can offer cross-sell credit protection products but can also assist in loan recovery as a service to its clients.
+10. Grievance Redressal Mechanism
+An RBI-mandated grievance redress system, including a nodal officer and access to the Integrated Ombudsman Scheme, must be in place.
+May 13, 2026
+Eligibility Criteria
+Type of Entity
+Must be a company incorporated in India under the Companies Act, 2013
+Capital Requirement
+Minimum Net Owned Fund (NOF) of INR 2 crore
+Fit and Proper Promoters
+Promoters and directors must pass the 'fit and proper' test, including no criminal background and a clean credit history.
+Board Expertise
+The board should comprise members with experience in finance, technology, risk management, and compliance.
+IT Infrastructure
+Must have a robust, secure, and scalable digital lending platform hosted in India.
+Escrow Mechanism
+Should have arrangements with a bank-promoted trustee company for managing escrow accounts
+Business Model
+Should not lend on its account; only facilitate peer-to-peer loans.
+Post-License Compliance Checklist
+1. Capital & Structure
+- Maintain a minimum Net Owned Fund (NOF) of INR 2 crore at all times.
+- Operate only as a technology intermediary, not as a lender or guarantor.
+2. Escrow Account Management
+- Maintain two separate escrow accounts, one for lender funds and one for borrower funds, through a bank-promoted trustee.
+- Ensure that all transactions flow through the escrow; there should be no direct fund handling by the platform.
+3. Lender and Borrower Limits
+- Limit each lender's investment to INR 50 lakh across all P2P platforms.
+- Investment above INR 10 lakh requires CA-certified net worth &ge; INR 50 lakh.
+- Limit each borrower's borrowing to INR 10 lakh across all P2P platforms.
+4. KYC & AML Compliance
+- Follow RBI's KYC Master Directions for all users, along with mandatory payroll and compliance requirements such as PF return filing for employees, where applicable under labour law regulations.
+- Perform e-KYC/CKYC verification before onboarding.
+- Report suspicious transactions to the FIU-IND under PMLA, 2002.
+5. Mandatory Disclosures
+- Display Key Facts Statement (KFS) before loan execution.
+- Disclose interest rates, fees, and loan tenure transparently.
+- Publish loan book performance, NPAs, and recovery data on the platform monthly.
+6. Regulatory Reporting
+- Submit monthly, quarterly, and annual returns to RBI (e.g., DNBS02 returns).
+- Maintain records of all transactions, complaints, and policy updates.
+7. Grievance Redressal
+- Appoint a Grievance Redressal Officer.
+- Ensure that complaints are resolved within 30 days.
+- Provide access to the RBI Integrated Ombudsman Scheme.
+8. Marketing & Mis-selling Restrictions
+- Do not advertise assured returns or use misleading performance claims.
+- Avoid bundling or cross-selling credit insurance or guarantees with loans.
+9. No Balance Sheet Lending or Credit Enhancement
+- The platform must not draw from its funds.
+- Prohibited from offering any Default Loss Guarantee (DLG) or first-loss cover.
+Documents Required for NBFC-P2P License Registration
+You need the following documents for registration:
+1. Company & Financials
+- Certificate of Incorporation
+- Memorandum & Articles of Association (MoA/AoA)
+- PAN & TAN of the Company
+- Board Resolution approving NBFC-P2P application
+- Latest audited balance sheet, financial statement & profit-loss account
+- Net Owned Fund (NOF) certificate from a Chartered Accountant
+2. Promoters & Directors
+- KYC documents (PAN, Aadhaar, passport, etc.)
+- Educational & professional qualification proof
+- Director Identification Number (DIN)
+- Credit report (CIBIL or equivalent)
+- 'Fit and Proper' declaration for each director and key managerial personnel
+3. Business Plan & Policies
+- Detailed business plan of the company with projected financials
+- Credit policy and risk management framework
+- Escrow account structure & agreements with trustee bank
+- Grievance redressal mechanism
+- Cybersecurity & IT framework policy (as per RBI IT Framework for NBFCs)
+Step-by-Step Application Procedure for Obtaining a Peer-to-Peer (P2P) Lending License
+Follow the steps below for obtain a P2P License in India:
+01
+Incorporate the Company
+Register the company under the Companies Act, 2013, as a private or public limited company and ensure that the company's objectives include financial services and peer-to-peer lending facilitation in the Memorandum of Association (MoA).
+02
+Raise Capital
+Infuse a minimum Net Owned Fund of INR 2 crore in the company. Obtain a CA certificate verifying the NOF, which will be submitted along with the application.
+03
+Apply on the RBI's COSMOS Portal
+- Visit the COSMOS portal and register as an applicant.
+- Submit the online application form along with all required documents.
+- After submission, download the application reference number for future communication.
+04
+RBI Scrutiny and Evaluation
+The RBI will examine:
+- Promoters' background and financial integrity
+- Fitness of directors
+- Viability of the business model
+- Compliance with regulations, including IT and data security readiness
+05
+In-Principle Approval
+If the RBI is satisfied with the application and the documents, the RBI issues an in-principle approval valid for 12 months.
+06
+Final Inspection
+Once the platform is operational and compliant, RBI will conduct a final inspection or compliance audit.
+RBI will verify:
+- Escrow structure and banking arrangements
+- Data protection measures
+- Functional workflows and policy implementation
+- Reporting capabilities to credit bureaus and regulators
+07
+Certificate of Registration
+If everything is in order, the RBI issues the Certificate of Registration under the NBFC-P2P category.
+Why Choose Kanakkupillai for Your Peer-to-Peer Lending License Registration in India?
+Securing an NBFC-P2P license from the Reserve Bank of India requires more than meeting capital requirements. It demands a combination of legal expertise, technical understanding, and a deep familiarity with the Reserve Bank of India (RBI)'s compliance framework.
+- End-to-End Licensing Support: We provide a complete solution from company incorporation to obtaining the NBFC-P2P license. Our experienced professionals handle the drafting of documents, preparation of internal policies, submission of the RBI application, and representation throughout the approval process.
+- Deep Understanding of RBI Regulations: Our experts are fully up-to-date with the RBI's evolving guidelines, including Master Directions, Digital Lending norms, KYC/AML rules, and IT compliance. We ensure your platform meets every legal and operational standard from day one.
+- Legal & Tech Advisory: Our consultants work closely with your tech team to ensure a secure system design, seamless credit bureau integrations, and readiness for audits or RBI inspections.
+- Timely Filing: With dedicated project managers, defined timelines, and checklists, we help you avoid delays and errors.
+- Ongoing Regulatory Compliance: Beyond licensing, we help manage your ongoing obligations, including RBI filings, cybersecurity audits, credit bureau reporting, lender and borrower limits, and ensuring inspections are prepared.
+

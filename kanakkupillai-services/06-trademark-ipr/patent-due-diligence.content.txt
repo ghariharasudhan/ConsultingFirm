@@ -1,0 +1,77 @@
+﻿Overview
+Benefits
+Process
+Registration
+Why Choose Us?
+FAQ's
+Overview of Patent Due Diligence
+Defensive components of patent due diligence include determining whether the commercial venture you are about to embark on will allow you to operate without restrictions, no matter if you are infringing on other people's patents, and, if so, what steps should be taken to reduce that risk. Owing to the legal knowledge needed to evaluate factors like the validity and scope of a patent and develop a monetisation strategy to maximise the return on your IP investments, businesses usually seek out knowledgeable IP attorneys for both defensive and offensive diligence. They do this to review patents and determine how they could relate to corporate goals, often in alignment with a structured Patent Registration strategy.
+When is it suitable to do Patent Due Diligence?
+Many companies carry out patent due diligence while conducting an internal examination, patent or company acquisition, and valuation of company or IP assets. In most cases, this process is preceded by a detailed Patent Search to identify existing patents and assess potential risks. The suitability to carry out a Patent Due Diligence is:
+- During the times of merger and acquisition to know the value of IP assets.
+- When IP assets are being monetised, i.e. Licensing or Divestment
+- When you receive a legal notice
+- While developing sets of Single patents, especially when filing a Provisional Patent to secure early protection
+May 13, 2026
+Benefits of Conducting Patent Due Diligence
+The benefits of conducting Patent Due Diligence are:
+- Aids in the detection of formal issues with intellectual property rights.
+- It enables the prompt rectification of any discrepancies before the implementation of a legal contract.
+- Protects the agreement from being declared null and invalid or undervalued by the purchaser owing to unexplained issues.
+- Independent of the purchase/sale circumstances, the service could be beneficial to any owner of industrial property rights who desires to examine their resources.
+The Process of Patent Due Diligence Review
+A due diligence study goes through four stages: preparation, assembly, and analysis of data, as well as reporting, similar to other kinds of research. However, depending on the goal and desired thoroughness of the assessment, the concerns and things covered might vary from providing answers to a few key queries to hundreds of inquiries. Furthermore, the due diligence examination is a dynamic process; if something new or unclear is found in stages two or three, you may occasionally need to return to a previous action.
+A checklist for due diligence can be used to monitor your progress, either for the full process or just a specific stage, as due diligence involves a lot of information in and of itself.
+01
+Stage 1. Preparation:
+Prior to anything being "done," a few things need to be determined. These include:
+- The purpose of this due diligence review
+- Cost and scope
+Which business plan do you have? Which business is your goal? Is it a technological or product? What are the topics that matter? Are there any ancillary products involving other technologies that should be taken into account? How much will the due diligence review cost you?
+- Objectives
+What details from this due diligence assessment are you hoping to learn? Keeping your focus on the goal allows you to operate more productively. Here is where you can start putting together a due diligence checklist. This may be a lengthy checklist, listing every detail, or it can be brief, containing only the most important questions.
+- Team members
+Despite its importance, This item is routinely ignored. Not just patent attorneys, but entire teams of professionals are usually necessary for a successful due diligence procedure. Professionals in top management, technology, law, patents, and other fields all contribute important knowledge and perspectives.
+02
+Stage 2. Data collection:
+The following would be the primary concerns to gather and look into at this stage:
+- The protection status of the target matters
+You must now decide on the scope of protection after focusing on the subject areas in the first step. Which goods or innovations have patents or pending applications? After completing this process, you will know the approximate number of patents-at-issue that need to be examined.
+- Ownership
+It is important to determine who owns the patents in question because some may be jointly owned, and this could result in issues if managed incorrectly.
+- Litigation history
+To find unanswered litigation issues and stop lawsuits in the future, any litigation history of the patents in question needs to be researched and reviewed.
+- Other documents
+Documents pertaining to patents (if any) that need to be gathered for further research include publications and personnel assignment agreements, licencing agreements, confidentiality agreements, in addition to any inside communications.
+03
+Stage 3. Analysis:
+The due diligence process's most laborious and time-consuming phase will be this one. At this point, you'll have to:
+- Analyse the patents
+This could be the hardest aspect of the process. Reviewing each patent at issue requires you to determine its current status (active, inactive, licenced, or not), as well as its scope of claims, validity, enforceability, and novelty. To ensure that you look at the same things in each patent, you may wish to create a distinct checklist for due diligence for this matter.
+- Conduct an FTO search
+An FTO search would be necessary if you were getting ready to buy or license a portfolio of patents for new company plans to ensure that the patents at issue allow such development.
+- Pinpoint problems or holes in your findings.
+It's possible that you found a target that should have been patented but wasn't filed. Perhaps a different patent family has been found that requires more analysis. Maybe there are unpaid maintenance payments for a certain patent.
+- Draft action items
+You will know where to go from here and have a far better idea of the whole situation by now. Requesting unpaid maintenance costs from the patent owner or supplying further details are examples of possible action items. Or maybe by now your team found that your business plan needs to be modified or the prospect deal needs to be re-examined.
+04
+Stage 4. Report:
+The writing of the report would be the final step in the due diligence process. When drafting, we advise you to utilise your original process checklist as a guide to a due diligence report, even if the format may change for each review. Typical elements of a due diligence report include:
+- Background and objectives
+- Analysis, findings, statistics, charts, interpretations
+- A SWOT (Strengths, Weaknesses, Opportunities, and Threats) analysis
+It is advisable to take the target readers into account when writing a due diligence report. Because the CFO and CTO, for example, may have different areas of interest, it's critical to focus on what the reader is interested in learning.
+Please be aware that this process only acts as a basic guide for the due diligence process. We strongly advise you to enlist the assistance of patent experts who have knowledge of M&A and patent transactions.
+The Challenge Faced in Patent Due Diligence
+The process of doing due diligence on patents is labour- and time-intensive. Any expert in patents would be lost in the deluge of data. In a single transaction, a portfolio of patents-at-issue could total thousands of patents.
+This only suggests that it would be difficult to look through the complete portfolio in detail; all that was possible was a synopsis report derived from the patents that were examined, revealing just the most basic information about the patents, such as their status and owners.
+Here are a few crucial pointers to improve your due diligence:
+- A brief and broad evaluation of the circumstances
+The scope (number of relevant patents, file wrappers, earlier works of art, and so forth), the portfolio's overall strength, related technologies, etc., must be known right away.
+- The focal points
+Finding the focal point(s) fast will require you to identify the important patents (high-value patents in terms of both quality and value) for study and potential issues (such as co-owned patents or patents that have been disputed).
+- Hidden issues
+relevant patents or earlier work that was not found or supplied at first can have underlying issues. Usually, a comprehensive analysis of a patent's whole text discloses any underlying problems. Consider how much time it takes to go through and evaluate one patent when there are forty more to go.
+Why Choose Us?
+At Kanakkupillai , we use our industry experience and knowledge to guide companies through intricate laws, reduce risks, and streamline processes for optimal productivity and profitability.
+

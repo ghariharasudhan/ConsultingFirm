@@ -1,0 +1,112 @@
+﻿Overview
+Benefits
+Documents
+Process
+Why Choose Us
+FAQ's
+Overview of Startup India Registration
+India has emerged as a leading destination for startups, supported by strong government initiatives and a growing digital economy.
+The Startup India Scheme, launched in 2016, aims to promote innovation, entrepreneurship, and job creation by offering tax benefits, funding access, and simplified compliance.
+What is a Startup?
+A startup is a newly established business focused on developing innovative products or services that solve real-world problems. It typically operates in its early stages and is driven by scalability and growth potential.
+Why India is the Best Place for Startups
+Over the last decade, startups in India have grown tremendously. With the large consumer market and support of the government, there are several reasons why India has become the best choice for startups:
+1. Young consumer market:
+With a population of more than 1.4 billion, more than 60% people are under the age of 35 years. This large and youthful population is striving to create new products and services.
+2. Digital access:
+With over 700 million active internet users, India is home to affordable smartphones and cheap mobile data. The digital transformation has opened up endless opportunities for startups in sectors like fintech, edtech, healthtech, and e-commerce. This digital transformation has made it very easy for businesses to reach millions of customers across India as well as the globe.
+3. Government support:
+The Government of India has been extremely supportive in encouraging new businesses with the launch of Startup India in 2016 and Atmanirbhar Bharat, which has offered various tax exemptions, easy registration, and access to funding. The government is constantly focused on promoting the self-reliant business.
+4. Easy access to funding:
+In 2023, Indian startups raised $33 billion in funding from investors. India has more than 200 Venture Capital Firms and a huge number of angel investors. The startups are proven to give high returns to the investors
+5. Improving infrastructure:
+India is a firm believer in sustainability and progress to develop by keeping a balance between economic growth, social welfare, and environmental protection. Since 2018, India has been making progress in sustainability and has invested in developing smart cities. The focus is on clean energy, urban mobility, and e-governance. The sustainable approach is responsible for better investment.
+May 04, 2026
+Startup India Scheme
+The Startup India Scheme was launched on 16.01.2016, and is a government-sponsored project to promote innovation, entrepreneurship, and job development. It provides multiple benefits to help startups grow, innovate, and contribute to India's economy:
+- 1. Startups that qualify under this scheme don't have to pay income tax for the first three years. They also get exemptions from capital gains tax and angel tax, which makes it easier for them to raise money from investors.
+- 2. To enjoy these benefits, a startup must:
+- Be less than 10 years old.
+- Have an annual turnover below INR 100 crores.
+- Work on an innovative and scalable business model (something new or with growth potential).
+- 3. The government has created the Fund of Funds for Startups (FFS) to help them raise capital. Plus, the scheme connects startups with investors and mentors, opening up growth opportunities.
+- 4. Startups get help in filing patents and trademarks quickly, as the government provides legal assistance in that.
+Key Benefits Under Startup India
+- 3-year income tax exemption
+- Capital gains tax benefits
+- Angel tax exemption
+- Faster patent and trademark processing
+- Access to Fund of Funds for Startups
+Advantages of Registering a Startup in India
+- Start a 3-year income tax holiday, so for three years (within your first ten years), you don't have to pay income tax on profits.
+- The Startup can be exempted from angel tax, which means if investors put money in your business above its "fair market value," you won't be penalised or taxed too much.
+- The cost of filing for intellectual property (patents, trademarks) is much lower: rebates (discounts) are given, and the process is faster.
+- The Startup become eligible to access government funding schemes like the Fund of Funds for Startups (FFS), grants, and other financial support.
+- The Startup can participate in government tenders (contracts) more easily - limits like prior experience or high turnover are relaxed or removed. If things don't go well, winding up (closing) the business is simpler under fast-track exit rules.
+Eligibility Criteria for Startup India Registration
+- The business must be incorporated or registered as one of the following entities:
+- Private Limited Company - Private limited company registration is the most widely accepted structure for Startup India recognition, fundraising and long‑term scalability.
+- One Person Company (OPC) - Solo founders and early‑stage entrepreneurs can also apply through one person company registration if they meet the DPIIT criteria.
+- Limited Liability Partnership (LLP) - Startups with multiple promoters may opt for LLP registration to access Startup India benefits.
+- Registered Partnership Firm - Startups with two or more partners may opt for a registered partnership firm to access Startup India benefits, provided they meet the eligibility criteria.
+- The business must not be more than 10 years old from the date of its incorporation or registration.
+- The annual turnover of the business should be less than INR 100 crores.
+- The business should be engaged in innovation, development, or improvement of products, services, or processes.
+- The business should not be simply a business in the same domain as existing companies.
+- The business should not be a reincarnation of an existing business or a split-up of an existing business.
+Documents Required for Startup India Registration
+- As part of the Startup India application, founders must submit a detailed business plan outlining innovation, scalability, and market potential.
+- PAN Card, Aadhar Card, Passport, recent passport-size photographs, proof of address, and Digital Signature Certificate (DSC) of all the partners and director(s) of the business entity.
+- Certificate of Incorporation for companies and LLP
+- Certificate of Registration for the partnership firm
+- PAN and Account Number of the Business.
+- Proof of Funding from investors
+- Letter of Authorisation by an authorised representative of the company/business
+- Any video, link, or PowerPoint presentation describing the startup
+Startup India Registration
+Services
+Startup India Registration Process
+Follow the steps below to register a startup in India:
+01
+Choose a Business Structure
+The foremost step to register a startup in India is to choose the type of business structure for your startup. You can:
+- Private Limited Company
+- Unlisted Public Limited Company
+- One Person Company (OPC)
+- Partnership Firm
+- Limited Liability Partnership (LLP)
+02
+Register with MCA
+After choosing the business structure for your startup, the next step is to register with the Ministry of Corporate Affairs (MCA). You have to do:
+- Obtain Digital Signature Certificate (DSC)
+- Obtain Director Identification Number (DIN)
+- Approve the name of your business
+Appropriate fees shall be paid on the website of MCA along with the required documents.
+03
+Check the Eligibility Criteria
+After registering the business with the MCA, the next step is to check that your business meets the business eligibility criteria as mentioned above. If yes, then follow the next steps.
+04
+Register with Startup India
+The next step is to register your business as a startup online on the Startup India Website .
+- Click on the "Register" button.
+- Fill in the details - your name, address, and contact information.
+- Upload the required documents - your identity proof, address proof, PAN card details, etc.
+05
+Obtain a Permanent Account Number (PAN) for your Start-up
+After registering your startup, the next step is to obtain a PAN.
+- Visit the NSDL website at https://nsdl.co.in/
+- Click on the "New PAN" button.
+- Fill in the details - your name, address, and contact information.
+- Upload the required documents - your identity proof and address proof.
+06
+Obtain a Tax Deduction and Collection Account Number (TAN)
+To obtain a TAN, follow these steps:
+- Visit the NSDL website https://nsdl.co.in/
+- Click on the "New TAN" button.
+- Fill in the details - your business name, address, and contact information.
+- Upload the required documents - your identity proof and address proof.
+Why Choose Kanakkupillai for Startup India Registration?
+At Kanakkupillai, we understand that startup registration can be tough and complex. That is why we are here to help you and make things easy for you. From drafting the required documents to apply for the relevant licenses, we ensure that you remain stress-free. We handle everything, including completing registration forms, giving you clear instructions on the required paperwork, and making sure you maintain compliance with land regulations.
+To guarantee that your business is completely compliant, our committed team of experts keeps up with the most recent modifications to laws and regulations. Our objective is to assist you in avoiding the difficulties of legal requirements by providing dependable and reasonably priced assistance at every stage.
+At Kanakkupillai, we believe every business is unique. That's why we offer customized solutions to meet your startup's needs. With our affordable pricing, you can remain hassle-free and confident that your startup registration will be on the right track. For dependable, reasonably priced, and knowledgeable startup registration services that meet the demands of your business, choose Kanakkupillai.
+

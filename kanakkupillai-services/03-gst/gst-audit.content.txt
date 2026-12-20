@@ -1,0 +1,119 @@
+﻿Overview
+Types
+Common Issues
+Why choose us
+FAQ's
+GST Audit Service in India
+The word 'Audit' evokes fear!
+Since its introduction in July 2017, India's Goods and Services Tax (GST) regime has streamlined indirect taxation by consolidating multiple levies into a unified tax structure. It has verified the accuracy of tax reporting, ITC claims, and adherence to GST laws. Initially, a statutory audit was required for businesses with a turnover above INR 2 crore, but this was removed in 2021. Now, companies with a turnover exceeding INR 5 crore must file a self-certified GSTR-9C, Departmental Audit, under Section 65 of the CGST Act, 2017. The Act provides for the special audits, which are conducted in complex cases or where fraud or misreporting is suspected, and are executed by an auditor nominated by the commissioner. However, companies may choose to undergo voluntary audits, although not mandated, to ensure compliance and reduce legal risk.
+What is a GST audit?
+Audit is defined under Section 2(13) of the CGST Act, 2017, which states that it is an examination of returns and records maintained by the registered person under the GST Act, including non-resident taxable persons who supply goods or services in India. In the audit, there is a systematic examination of a taxpayer's books, records, returns, and other documents to verify:
+- Declared turnover accuracy
+- Taxes paid
+- Refunds claimed
+- Input Tax Credit availed
+- Compliance with CGST/SGST/IGST legal provisions
+Importance of GST Audit
+The GST Audit is important for several reasons, such as:
+- It ensures accuracy and compliance with the GST laws.
+- It helps in identifying errors and omissions, especially those arising from improper GST return filing online .
+- It prevents penalties and interest
+- It reduces the risk of litigation
+- It builds confidence in financial reporting
+- It strengthens the internal control within the business and ensures proper maintenance of GST-related records.
+May 05, 2026
+Types of GST Audit
+There are four types of GST Audits in India.
+1. Mandatory Statutory Audit (Aggregate Turnover > INR 2 Crore)- REMOVED
+Section 35(5) of the Central Goods and Services Tax (CGST) Act previously mandated that any registered taxpayer whose aggregate turnover exceeded INR two crore in a financial year had to have their accounts audited by a Chartered Accountant (CA) or Cost Accountant (CMA).
+However, in 2021, Section 35(5) of the CGST Act, 2017 was amended, and it removed the statutory audit requirement under Section 35(5) of the CGST Act, 2017. Vide notification no. 9/2021-Central Tax dated 30.07.2021, the mandatory statutory requirement is replaced by a self-certified Form GSTR-9C.
+GST-9C:
+- The form is mandatory for the taxpayers whose aggregate turnover exceeds INR 5 crores in a final year - such businesses are also typically subject to an Income Tax audit under Section 44AB of the Income Tax Act.
+- It must be prepared by a certified auditor
+- It must be filed by 31 December following the financial year online on the GST portal.
+Consequences of Non-Compliance:
+- Failure to file GSTR‑9C on time may result in late fees of INR 25 per day per act (CGST & SGST), capped at 0.25% of turnover.
+2. Departmental Audit under Section 65 of the CGST Act, 2017
+It is an official examination of a taxpayer's financial and tax records. It is conducted under Section 65 of the CGST Act, 2017. A departmental audit is conducted when:
+- There are inconsistencies in GST returns, such as a mismatch between GSTR-1 and GSTR-3B.
+- Tax authorities flag suspicious transactions, high ITC, or unreported income
+- Risk-based selection of taxpayers by the GSTN (Goods and Services Tax Network) through automated data analytics
+- Complaints/investigations
+Audit Initiation Process
+Before the audit begins, businesses should follow a proper GST audit checklist to ensure all records and returns are accurate and compliant.
+01
+Prior Notice
+The GST officer issues Form GST ADT-01, in which they give at least 15 working days' notice before starting the audit.
+02
+Timeframe
+The audit must be completed within 3 months from the date of commencement. The Audit can be extended to 6 months with the prior approval from the Commissioner.
+03
+On-site or Off-site
+The audit may be conducted at the registered person's place of business or in the department's office.
+04
+Document Verification
+Officers verify returns filed, such as GSTR-1, 3B, 9, etc., tax payments, ITC claims, e-invoices, books of account, and other relevant records.
+05
+Final Audit Report
+Once the audit is done, a summary of observations and findings is issued in Form GST ADT-02. If discrepancies are found, the officer may initiate proceedings under Section 73 (non-fraud) or Section 74 (fraud) of the CGST Act, 2017.
+Consequences of Discrepancies Found
+If discrepancies are found after the audit, the taxpayer may receive a Show Cause Notice (SCN), requiring a timely GST notice reply online to avoid penalties and legal consequences.
+- Section 73 - for non-fraudulent discrepancies (lower penalty)
+- Section 74 - for fraudulent suppression, evasion (higher penalty, up to 100%)
+- Additional tax, interest, and penalties may be demanded
+- In serious cases, prosecution or cancellation of registration can follow; businesses affected would need to GST apply online for a fresh GSTIN.
+3. Special Audit under Section 66 of the CGST Act, 2017
+A special audit is a deep, expert-driven scrutiny of the accounts and turnover of the registered taxpayer. It is initiated by the Assistant Commissioner with the prior approval from the Commissioner when:
+- The value of supply declared by the taxpayer is not correct, or
+- The input tax credit (ITC) claimed is not in accordance with the law, or
+- The case involves complexity that requires expert examination.
+Audit Initiation Process
+01
+Appointment of Auditor
+The Commissioner nominates a Chartered Accountant (CA) or a Cost Accountant (CMA) to conduct the Special Audit. The taxpayer has no authority to choose their own auditor.
+02
+Prior Notice
+The GST officer will issue a direction in the Form GST ADT-03 to the taxable person.
+03
+Timeframe
+The audit must be completed within 90 days from the date of commencement. The audit can be extended to 90 days on the request of the taxpayer or the Chartered Accountant.
+04
+Conduct of Audit
+The nominated CA/CMA conducts the audit by reviewing:
+- GST returns
+- Books of accounts
+- ITC claims
+- Invoices, payments, and financial statements
+- Any other relevant documents
+05
+Submission of Audit Report
+The CA/CMA submits a detailed audit report to the tax officer who ordered the audit. This report includes observations, findings, and any discrepancies detected.
+Consequences of Discrepancies Found
+If the audit report reveals discrepancies or non-compliance, the officer may initiate proceedings under:
+- Section 73 of the CGST Act, 2017, for non-fraudulent issues (e.g., unintentional errors)
+- Section 74 of the CGST Act, 2017, for fraudulent activities, evasion, or suppression of facts. Where registration is cancelled as a result, taxpayers must file the GSTR-10 final return to close their GST compliance cycle.
+4. Voluntary GST Audits
+A Voluntary Audit refers to a situation where a taxpayer voluntarily conducts a self-review or audit of their own GST records and compliance, without being directed by the GST authorities. Even though the statutory GST audit is no longer mandatory, many companies, especially large or multi-location businesses, continue to perform voluntary GST audits internally or through external professionals to:
+- Ensure correct tax payment and Input Tax Credit (ITC) claims
+- Detect errors or mismatches before being caught in scrutiny or audit
+- Prepare for possible departmental audits or investigations
+- Avoid penalties, interest, and litigation
+- Improve internal controls and documentation
+Common Issues Found During GST Audits
+- Common Issues Found During GST Audits
+- Mismatch between GSTR-1, GSTR-3B, GSTR-9, and auto-populated GSTR-2A/2B
+- Incorrect Input Tax Credit (ITC) Claims
+- Errors in the bills and e-invoices issued
+- Unreported turnovers and supplies
+- Discrepancies in valuation
+- Incomplete documentation
+- Non-filing or late filing of GST return filing obligations
+- Non-compliance with ITC reversals & amendments
+Why Choose Kanakkupillai?
+When it comes to handling taxation, regulatory filings, and business compliance, professional guidance makes all the difference. Kanakkupillai stands out as a trusted partner for startups, small businesses, and enterprises across India. Kanakkupillai provides:
+- Expertise in GST Laws and Audit Procedures: Our team of qualified Chartered Accountants and GST practitioners is well-versed in Sections 65, 66, and 71 of the CGST Act, 2017. We help businesses prepare for audits proactively and respond to discrepancies with precision.
+- Complete Audit Preparation & Representation: From compiling documentation and reconciling returns to drafting responses and representing before tax officers, Kanakkupillai provides end-to-end assistance in both departmental and special audits.
+- Support for GSTR-9 & GSTR-9C Filing: For businesses with turnover exceeding INR 5 crore, we assist in preparing and filing the self-certified reconciliation statement (GSTR-9C).
+- Resolution of Discrepancies & Legal Response Drafting: In case of discrepancies found during audit, our experts assist in responding to SCNs (Show Cause Notices) under Section 73 or 74 of the CGST Act, 2017.
+- Affordable & Transparent Services: We understand that the GST audits are time-bound; therefore, we are committed to taking timely action, transparent pricing, and continuous updates so that you're never left in the dark during the audit process.
+

@@ -1,0 +1,1280 @@
+[
+  {
+    "slug": "trade-mark-registration",
+    "service": "Trademark Registration Online",
+    "category": "Trademark",
+    "whatisit": "Registration of a brand name, logo, wordmark, slogan, shape, sound or colour combination under the Trade Marks Act, 1999 (administered by CGPDTM / the Trade Marks Registry) to secure exclusive, enforceable rights to use the mark for the goods/services in the registered Nice class(es). A registered mark (R) is valid for 10 years, renewable indefinitely, and can be licensed, assigned or used as a business asset.",
+    "eligibility": [
+      "Any individual, sole proprietor, partnership firm, LLP, company, OPC, trust, society or foreign entity that uses or intends to use a brand identity",
+      "The mark must be distinctive and not descriptive, generic, deceptive, offensive or identical/similar to an existing mark in the same class",
+      "Startups/MSMEs and individuals pay a lower government fee"
+    ],
+    "documents": [
+      "Trademark name / logo / wordmark representation",
+      "Applicant details - name, address, entity type, nationality",
+      "Description of goods or services and the relevant Nice class(es)",
+      "Form TM-48 (power of attorney / authorisation) when filed through an agent",
+      "Individual/proprietor: PAN or Aadhaar and business address proof",
+      "Partnership/LLP: partnership deed or LLP agreement; Company/OPC: Certificate of Incorporation and PAN; Trust/Society: registration certificate",
+      "MSME / Startup India certificate for fee concession (optional); user affidavit and proof of use if claiming prior use; translation/transliteration for non-English marks"
+    ],
+    "process": [
+      "Conduct a trademark availability search on the IP India database (and phonetic/related-class check)",
+      "Select the correct Nice class(es) for the goods/services",
+      "File Form TM-A online on the IP India portal with the mark, applicant details and class; get an application number and start using the (TM) symbol",
+      "Registry examines the application and issues an Examination Report",
+      "File a written reply to any objection (Section 9/11 grounds); attend a hearing if scheduled",
+      "On acceptance, the mark is advertised in the Trade Marks Journal for 4 months for third-party opposition",
+      "If unopposed (or opposition decided in favour), the Registrar issues the Registration Certificate; use the (R) symbol; renew every 10 years"
+    ],
+    "timeline": "6-24 months (18-24 months typical; expedited route much faster)",
+    "fees": "Government fee INR 4,500 per class (individual/startup/MSME) or INR 9,000 per class (others) + Kanakkupillai packages from ~INR 1,999",
+    "otherdetails": [
+      "Regulator: Controller General of Patents, Designs and Trade Marks (CGPDTM)",
+      "Types: word mark (strongest), device/logo mark, sound, shape, colour combination, collective and certification marks",
+      "Wrong class selection is a common, costly error - protection is class-specific"
+    ]
+  },
+  {
+    "slug": "trademark-renewal",
+    "service": "Trademark Renewal",
+    "category": "Trademark",
+    "whatisit": "Renewing a registered trademark before its 10-year validity expires (Section 25, Trade Marks Act, 1999) to keep the exclusive rights alive for a further 10 years. Filed in Form TM-R per class. A lapsed mark can be renewed with a surcharge within the grace period; beyond that it is removed from the register and can be restored (Form TM-R with restoration fee) within one year of expiry, else a fresh application is needed.",
+    "eligibility": [
+      "The proprietor of any registered trademark, or their authorised agent",
+      "Renewal can be filed within 6 months before expiry (and up to 6 months after, with surcharge; restoration up to 1 year after)"
+    ],
+    "documents": [
+      "Form TM-R (renewal application, per class)",
+      "Form TM-M (if restoration of a removed mark is required)",
+      "Trademark Registration Certificate",
+      "Identity and address proof of the proprietor / authorised agent",
+      "Power of Attorney (Form TM-48) if filed by an agent",
+      "Proof of business use (helpful if objections arise)",
+      "Government fee payment receipt; Form TM-18 affidavit if required"
+    ],
+    "process": [
+      "Check the registration/renewal due date and whether a surcharge or restoration applies",
+      "Prepare Form TM-R (renewal, with or without modifications) per class",
+      "File online on the IP India portal with the certificate and identity/agent documents",
+      "Pay the renewal fee (and surcharge/restoration fee if late)",
+      "The Registry updates the register and issues renewal confirmation; for a removed mark, restoration is advertised in the Trade Marks Journal"
+    ],
+    "timeline": "Renewal within a few weeks; restoration takes longer (advertisement + Registrar review)",
+    "fees": "TM-R INR 9,000 (e-filing) / INR 10,000 (physical) per class; surcharge ~INR 4,500-5,000 for late renewal; plus renewal fee for restoration",
+    "otherdetails": [
+      "Regulator: CGPDTM / Trade Marks Registry",
+      "Non-renewal risks removal from the register, loss of exclusive rights and the mark becoming available to others",
+      "A renewed mark remains a licensable/assignable asset"
+    ]
+  },
+  {
+    "slug": "trademark-objection",
+    "service": "Trademark Objection (Examination Report Reply)",
+    "category": "Trademark",
+    "whatisit": "Preparation and filing of a response to a trademark objection raised by the examiner in the Examination Report during trademark prosecution - typically on absolute grounds (Section 9: descriptive, generic, deceptive) or relative grounds (Section 11: similarity to an existing mark). An objection is not a rejection; the applicant has a window (usually 30 days) to file a written reply with legal arguments and evidence, and may attend a hearing.",
+    "eligibility": [
+      "Any applicant whose trademark application has received an Examination Report with objections",
+      "Reply generally due within 30 days of the report (extendable/hearing may follow)"
+    ],
+    "documents": [
+      "Authorisation Form TM-48",
+      "The Trademark Examination Report",
+      "Bills, invoices and other proof of commercial use of the mark",
+      "Screenshots of social media / advertisements / packaging showing use",
+      "Affidavit of Usage (evidence of prior use and date of first use)",
+      "Supporting official records - FSSAI, MSME, GST, incorporation certificate etc."
+    ],
+    "process": [
+      "Review the Examination Report and identify each objection and the section relied on",
+      "Analyse whether the objection is on absolute grounds (Section 9) or relative grounds (Section 11)",
+      "Draft a point-wise written reply with legal arguments (distinctiveness, honest concurrent use, acquired distinctiveness, coexistence) and annexed evidence of use",
+      "File the reply on the IP India portal within the deadline",
+      "Attend the Registrar's hearing if one is scheduled and present the case",
+      "If accepted, the application proceeds to Journal publication; if refused, appeal options remain"
+    ],
+    "timeline": "Reply within 30 days; hearing and decision can add several months",
+    "fees": "Professional fee for drafting/representation (no separate government fee for the reply)",
+    "otherdetails": [
+      "Regulator: CGPDTM / Trade Marks Registry",
+      "Prevent objections with a thorough prior search, a distinctive coined mark and correct classification",
+      "Distinct from opposition (which comes after Journal publication)"
+    ]
+  },
+  {
+    "slug": "trademark-rectification",
+    "service": "Trademark Rectification",
+    "category": "Trademark",
+    "whatisit": "The formal procedure under Chapter VII (Section 57) of the Trade Marks Act, 1999 to correct, amend, vary or cancel an entry in the Register of Trade Marks - for clerical/typographical errors, ownership or address changes, wrongly remaining entries, non-use, or a mark registered without sufficient cause. Filed with the Trade Marks Registry (or the appropriate forum).",
+    "eligibility": [
+      "The registered proprietor (to correct their own entry)",
+      "Any person aggrieved (e.g. by similarity, wrongful registration, non-use for 5 years and 3 months)",
+      "A third party challenging an entry"
+    ],
+    "documents": [
+      "Rectification application in the prescribed form with the grounds and relief sought",
+      "Proof of trademark use (invoices, website, packaging)",
+      "Power of Attorney / authorisation letter (Form TM-48)",
+      "Affidavit of Usage",
+      "Trademark Examination Report and any hearing notice (if applicable)",
+      "Supporting business/ownership documents"
+    ],
+    "process": [
+      "Draft the rectification application carefully stating each error/ground and the relief",
+      "File the prescribed form with the Trade Marks Registry (or appropriate forum) with the fee",
+      "Serve the counterparty (for a contested rectification) who files a counter-statement",
+      "Both sides file evidence by affidavit",
+      "The Registrar/forum hears the parties and passes an order to correct, vary or cancel the entry"
+    ],
+    "timeline": "Several months to over a year for contested matters",
+    "fees": "Government fee for the rectification form (approx. INR 2,700 e-filing) + professional charge",
+    "otherdetails": [
+      "Regulator: CGPDTM / Trade Marks Registry (appeals to the High Court)",
+      "Rectification for non-use requires the mark to have been unused for a continuous 5 years and 3 months",
+      "An adverse order can cancel the registration - use with care"
+    ]
+  },
+  {
+    "slug": "trademark-assignment",
+    "service": "Trademark Assignment",
+    "category": "Trademark",
+    "whatisit": "The transfer of ownership of a trademark from the assignor (owner) to the assignee, under Sections 37-45 of the Trade Marks Act, 1999, by a written, stamped and notarised assignment agreement, recorded with the Trade Marks Registry in Form TM-P. It can be complete or partial, and with or without goodwill.",
+    "eligibility": [
+      "The registered proprietor (assignor) and the buyer (assignee)",
+      "The assignment must be in writing, for consideration, and (for registered marks) recorded with the Registry",
+      "Application for recordal within 6 months of the agreement (extendable)"
+    ],
+    "documents": [
+      "Trademark Assignment Agreement (signed, witnessed, stamped, notarised)",
+      "Trademark Registration Certificate",
+      "NOC from the assignor",
+      "Identity and address proof of the assignor and assignee",
+      "Power of Attorney (Form TM-48)"
+    ],
+    "process": [
+      "Negotiate and draft the assignment agreement setting out scope (whole/partial), goodwill, consideration and territory",
+      "Both parties execute the agreement - signed, witnessed, stamped and notarised",
+      "File Form TM-P with the Trade Marks Registry (by assignor, assignee or jointly) within 6 months of the agreement, with the required fee",
+      "For an assignment without goodwill, the Registrar directs advertisement of the assignment and its manner/period",
+      "On satisfaction, the Registrar records the assignee as the new proprietor in the register"
+    ],
+    "timeline": "A few months (longer if advertisement is directed)",
+    "fees": "Government fee for Form TM-P per mark + stamp duty on the agreement + professional charge",
+    "otherdetails": [
+      "Types: complete, partial, with goodwill, without goodwill (gross)",
+      "Assignment without goodwill of a registered mark that would create multiple exclusive rights needs Registrar's approval",
+      "Rectification may be needed to update ownership records"
+    ]
+  },
+  {
+    "slug": "international-trade-mark-registration",
+    "service": "International Trademark Registration (Madrid System)",
+    "category": "Trademark",
+    "whatisit": "Filing a single international trademark application through WIPO's Madrid System, based on a home ('basic') Indian application or registration, to seek protection in any of 100+ Madrid member countries. The application is filed through the Indian Trade Marks Registry (Office of Origin), examined formally by WIPO, and then substantively by each designated country.",
+    "eligibility": [
+      "A basic trademark application or registration must exist in India (the office of origin)",
+      "The applicant must be a national of, domiciled in, or have a real and effective business in India (India joined the Madrid Protocol in 2003)",
+      "The international application must match the basic mark and its goods/services"
+    ],
+    "documents": [
+      "Identity proof - applicant's passport and Aadhaar",
+      "Address proof - utility bill or bank statement (< 2 months)",
+      "Business registration - Certificate of Incorporation, partnership deed or MSME certificate",
+      "Power of Attorney (notarised) if filed through an agent",
+      "Basic Indian application/registration details (the 'basic mark')",
+      "List of goods and services per the Nice Classification (matching the basic mark)",
+      "List of designated Madrid member countries",
+      "Handling fee to the Office of Origin (India) + WIPO fees (by classes and countries)"
+    ],
+    "process": [
+      "Ensure a basic Indian application/registration exists that matches the intended international mark",
+      "Prepare the international application (mark representation, goods/services, designated countries)",
+      "File through the Indian Trade Marks Registry (Office of Origin), which certifies and forwards it to WIPO",
+      "WIPO does a formal examination; on compliance, records the mark in the International Register and publishes it in the WIPO Gazette, notifying each designated country",
+      "Each designated country examines substantively under its own law and grants or refuses protection within 12-18 months",
+      "WIPO records each decision; protection in a country is equivalent to a national registration there"
+    ],
+    "timeline": "12-18 months per designated country after WIPO recording",
+    "fees": "Office of Origin handling fee + WIPO basic fee + complementary/individual fees per country and class",
+    "otherdetails": [
+      "Regulators: WIPO (international) and each designated national IP office",
+      "The international registration is dependent on the basic mark for 5 years ('central attack' risk)",
+      "Renewable every 10 years centrally through WIPO"
+    ]
+  },
+  {
+    "slug": "intellectual-property-dispute",
+    "service": "Intellectual Property Dispute",
+    "category": "Trademark",
+    "whatisit": "Advisory and representation services in disputes over intellectual property rights - most commonly infringement of trademarks, copyrights, patents, designs or geographical indications, and also passing off, opposition, rectification and licensing disputes. Covers pre-litigation notices, opposition/rectification proceedings, civil suits (injunctions, damages, account of profits) and criminal complaints where applicable.",
+    "eligibility": [
+      "The original creator/inventor/proprietor of the IP, their assignee or exclusive licensee, or their legal representative",
+      "Any person aggrieved (e.g. in opposition/rectification)"
+    ],
+    "documents": [
+      "Applicant/proprietor identity and business documents",
+      "Registration certificates or applications for the IP in question (with first/complete specification for patents)",
+      "Copies of the original work / invention drawings / mark representations",
+      "Evidence of infringement - samples, invoices, advertisements, screenshots, market surveys",
+      "Prior correspondence, licence agreements and assignment records",
+      "Signed declaration/affidavit by the applicant on ownership and originality"
+    ],
+    "process": [
+      "Assess the IP right, its validity and the nature of the dispute (infringement, passing off, opposition, rectification, licensing)",
+      "Gather evidence of ownership and of the infringing use",
+      "Issue a cease-and-desist / infringement notice as a pre-litigation step",
+      "If unresolved, file the appropriate proceeding - opposition/rectification before the Registry, or a civil suit (injunction, damages) before the commercial/IP division of the court, or a criminal complaint",
+      "Exchange pleadings and evidence; interim injunction applications; hearings",
+      "Judgment / settlement; enforcement of the order (seizure, damages, account of profits)"
+    ],
+    "timeline": "Registry proceedings: months to a couple of years; civil suits: often longer",
+    "fees": "Professional/legal fees by stage and forum; court fees",
+    "otherdetails": [
+      "Forums: Trade Marks/Patent/Copyright/Design Registry, District/Commercial Courts, High Courts",
+      "Interim injunctions are a key remedy in infringement matters",
+      "Registration significantly strengthens enforcement"
+    ]
+  },
+  {
+    "slug": "trademark-opposition",
+    "service": "Trademark Opposition",
+    "category": "Trademark",
+    "whatisit": "A proceeding under Section 21 of the Trade Marks Act, 1999 by which any person can oppose the registration of a trademark within 4 months of its advertisement in the Trade Marks Journal - on grounds such as similarity to an earlier mark, likelihood of confusion, bad faith, lack of distinctiveness or descriptiveness. It involves a notice of opposition, counter-statement, evidence by affidavit from both sides and a hearing.",
+    "eligibility": [
+      "Any person - trademark owner, competitor, industry body or consumer - may file",
+      "Notice of opposition must be filed within 4 months of the mark's advertisement in the Journal (Form TM-O)"
+    ],
+    "documents": [
+      "Notice of Opposition (Form TM-O) with the grounds",
+      "Details and proof of the opponent's earlier mark / rights (registration certificate, use evidence)",
+      "Evidence of prior use, reputation and likelihood of confusion (invoices, advertisements, market presence)",
+      "Power of Attorney (Form TM-48)",
+      "Counter-statement and evidence affidavits at later stages"
+    ],
+    "process": [
+      "Monitor the Trade Marks Journal and identify a conflicting published application",
+      "File the Notice of Opposition (Form TM-O) within 4 months of advertisement, with the grounds and fee",
+      "The applicant files a counter-statement within 2 months (failure = deemed abandonment)",
+      "Opponent files evidence in support (Rule 45); applicant files evidence in support of the application (Rule 46); opponent may file evidence in reply (Rule 47) - all by affidavit",
+      "The Registrar holds a hearing and both parties present arguments",
+      "The Registrar decides to allow or refuse registration; appeal lies to the High Court"
+    ],
+    "timeline": "Typically 1-3 years",
+    "fees": "Government fee for Form TM-O per class + professional/representation charge",
+    "otherdetails": [
+      "Regulator: CGPDTM / Trade Marks Registry",
+      "Common grounds: lack of distinctiveness, similarity/confusion, bad faith, deceptive or descriptive marks",
+      "Distinct from a pre-registration objection (Examination Report) - opposition is third-party and post-advertisement"
+    ]
+  },
+  {
+    "slug": "expedited-trademark-registration",
+    "service": "Expedited Trademark Registration",
+    "category": "Trademark",
+    "whatisit": "A fast-track route introduced in 2018 under Rule 34 of the Trade Marks Rules, 2017, where, for an additional government fee, the application is given priority at every stage - examination in 3-6 months, prompt hearing, quick Journal publication - so that, absent objection/opposition, the mark can be registered in about 6-8 months instead of 18-24. Requested by filing Form TM-M along with the TM-A application.",
+    "eligibility": [
+      "Individuals and sole proprietors; startups and MSMEs; private/public limited companies, partnership firms and LLPs",
+      "Foreign entities via a local authorised representative / trademark agent in India",
+      "Applicable to any trademark class(es)"
+    ],
+    "documents": [
+      "Form TM-A (trademark application) with applicant details, mark type and class",
+      "Form TM-M requesting expedited processing (with the additional government fee)",
+      "Clear representation of the trademark (exact words for a wordmark)",
+      "Applicant/business proof - Aadhaar/PAN/passport (individuals); incorporation certificate, partnership deed, GST or MSME certificate (entities)",
+      "Power of Attorney (Form TM-48)",
+      "User affidavit with date of first use (if claiming prior use), or a declaration of intent to use",
+      "Nice classification specification (extra fee per additional class)"
+    ],
+    "process": [
+      "Conduct a trademark search",
+      "File Form TM-A with Form TM-M (expedited request) and pay the base fee plus the expedited surcharge",
+      "Registry examines the application on priority within 3-6 months and issues the Examination Report",
+      "File a reply to any objection promptly; attend the hearing (also expedited)",
+      "On acceptance, the mark is published in the Trade Marks Journal without delay (4-month opposition window)",
+      "If unopposed, the Registration Certificate is issued (about 6-8 months from filing)"
+    ],
+    "timeline": "~6-8 months if no objection/opposition",
+    "fees": "Expedited government fee INR 20,000 (individual/startup/MSME) or INR 40,000 (others) per class, in addition to the normal TM-A fee",
+    "otherdetails": [
+      "Regulator: CGPDTM / Trade Marks Registry",
+      "Used for quick market launch, protection against squatting, investor/M&A timelines and franchising",
+      "Objection/opposition still follows the normal timelines"
+    ]
+  },
+  {
+    "slug": "trademark-transfer",
+    "service": "Trademark Transfer",
+    "category": "Trademark",
+    "whatisit": "The legal transfer of ownership rights in a registered (or unregistered) trademark from an assignor to an assignee - also called trademark assignment - under the Trade Marks Act, 1999. It can be complete or partial, with or without goodwill, and (for registered marks) must be recorded with the Trade Marks Registry to be effective against third parties.",
+    "eligibility": [
+      "The registered proprietor (assignor) and the buyer (assignee)",
+      "The assignor must have clear title and no restrictive agreements or encumbrances preventing transfer",
+      "The transfer must be in writing for consideration and recorded with the Registry"
+    ],
+    "documents": [
+      "Original Trademark Registration Certificate",
+      "Trademark Assignment Agreement (well-drafted, signed by both parties, witnessed)",
+      "Notarised Power of Attorney authorising the attorney to file the recordal",
+      "No Objection Certificate from the assignor",
+      "Declaration/affidavit by the assignor confirming lawful acquisition and use",
+      "Identity and address proof of the assignor and assignee"
+    ],
+    "process": [
+      "Verify ownership, legal status and that no disputes, liens or restrictive agreements affect the mark",
+      "Negotiate and draft the Trademark Assignment Agreement (scope, goodwill, consideration, territory, warranties)",
+      "Both parties execute the agreement in the presence of witnesses",
+      "File Form TM-P with the Trade Marks Registry with the agreement, NOC, POA and IDs, and pay the fee",
+      "For assignment without goodwill, the Registrar may direct advertisement",
+      "The Registry records the assignee as the new proprietor"
+    ],
+    "timeline": "A few months",
+    "fees": "Government fee for Form TM-P per mark + stamp duty + professional charge",
+    "otherdetails": [
+      "Four types under the Act: complete, partial, with goodwill, without goodwill (gross)",
+      "Recordal is essential - an unrecorded transfer is not effective against third parties",
+      "Same substance as 'Trademark Assignment'"
+    ]
+  },
+  {
+    "slug": "logo-designing",
+    "service": "Logo Designing",
+    "category": "Trademark",
+    "whatisit": "The creative service of researching a brand and designing a distinctive logo (symbol, wordmark or combination) that represents its identity, delivered in usable formats (PNG, SVG, AI) - typically paired with trademark (device-mark) registration of the final logo to secure legal protection.",
+    "eligibility": [
+      "Any business or individual needing a brand logo",
+      "For trademark protection, the logo must be distinctive and not conflict with an existing mark"
+    ],
+    "documents": [
+      "Logo design files (JPEG, PNG or vector - SVG/AI) once designed",
+      "Applicant details - name, address, nationality, entity type",
+      "Description of the goods/services the logo will be used for",
+      "Proof of use (invoices, marketing material) if the logo is already in use",
+      "Power of Attorney (Form TM-48) for trademark filing",
+      "Trademark application form (TM-A)"
+    ],
+    "process": [
+      "Brand research - target audience, industry, values, positioning",
+      "Concept development - ideas, colour palette, typography, style directions",
+      "Sketching and designing multiple logo concepts",
+      "Refining and finalising the selected concept for clarity and versatility",
+      "Testing across sizes and media; deliver final files",
+      "(Optional) file a device-mark trademark application (TM-A) for the finalised logo after a search"
+    ],
+    "timeline": "Design in ~1-2 weeks; trademark registration follows the standard TM timeline",
+    "fees": "Design package fee + (if registering) TM government fee INR 4,500/9,000 per class",
+    "otherdetails": [
+      "A device/logo trademark protects the specific design as filed",
+      "For broader protection, register the brand name separately as a wordmark",
+      "Renew the trademark every 10 years"
+    ]
+  },
+  {
+    "slug": "wordmark-registration",
+    "service": "Wordmark Registration",
+    "category": "Trademark",
+    "whatisit": "Registration of a brand name, word, letter or numeral combination as a word mark under the Trade Marks Act, 1999 - protecting the name itself in any font, case, colour or style. It is the strongest, most flexible form of brand-name protection because rights cover all representations of the word.",
+    "eligibility": [
+      "Any individual, sole proprietor, partnership, LLP, company, OPC, trust, NGO or foreign entity that uses or intends to use a brand name",
+      "The proposed word must be distinctive and non-descriptive/non-generic for the goods/services"
+    ],
+    "documents": [
+      "Individuals: Aadhaar/PAN/passport/driving licence, address proof, Form TM-48, word mark details and class, proof of use (optional)",
+      "Companies/LLPs: incorporation certificate / partnership deed, company PAN, address proof, Form TM-48, brand name details and class",
+      "Invoices/advertisements as evidence if claiming prior use"
+    ],
+    "process": [
+      "Conduct a public search on the IP India database (including phonetic and related-class checks)",
+      "File Form TM-A online with the word mark, applicant details, class and date of first use (or 'proposed to be used')",
+      "Receive the application number; begin using the (TM) symbol",
+      "Examiner issues an Examination Report; file a written reply to any objection (hearing if scheduled)",
+      "On acceptance, the mark is advertised in the Trade Marks Journal for 4 months (opposition window)",
+      "If unopposed or opposition succeeds for the applicant, the Registration Certificate is issued; use (R); renew every 10 years"
+    ],
+    "timeline": "6-24 months (expedited route faster)",
+    "fees": "Government fee INR 4,500 per class (individual/startup/MSME) or INR 9,000 per class (others) + professional fee",
+    "otherdetails": [
+      "Word mark > device mark for name protection (font-independent)",
+      "Common mistakes: descriptive/generic names, skipping the search, wrong class",
+      "Renewable indefinitely in 10-year blocks"
+    ]
+  },
+  {
+    "slug": "trademark-hearing",
+    "service": "Trademark Hearing",
+    "category": "Trademark",
+    "whatisit": "Representation before the Trade Marks Registrar at a scheduled hearing - held when an Examination Report objection is not resolved by a written reply, or during opposition/rectification proceedings. Both sides present arguments supported by evidence, and the Registrar decides whether the mark proceeds to registration.",
+    "eligibility": [
+      "Any trademark applicant/opponent whose matter has been listed for a hearing by the Registry",
+      "Attendance in person or through an authorised trademark agent/advocate"
+    ],
+    "documents": [
+      "Hearing notice from the Registry",
+      "The trademark application and Examination Report / notice of opposition",
+      "Written submissions / arguments",
+      "Evidence of use, distinctiveness, reputation and prior rights (invoices, advertisements, coexistence agreements)",
+      "Case law and legal precedents relied on",
+      "Power of Attorney (Form TM-48)"
+    ],
+    "process": [
+      "Receive and diarise the hearing notice",
+      "Prepare written submissions addressing each objection/opposition ground with evidence and precedents",
+      "Attend the hearing (physical or video) and present oral arguments before the Registrar",
+      "File any additional documents the Registrar directs",
+      "The Registrar reserves and then passes an order accepting, conditionally accepting or refusing the mark",
+      "If refused, an appeal lies to the High Court"
+    ],
+    "timeline": "The hearing itself is a single date; the order follows in weeks to months",
+    "fees": "Professional/representation fee (adjournment requests carry a government fee)",
+    "otherdetails": [
+      "Governed by the Trade Marks Act, 1999 and the Trade Marks Rules, 2017",
+      "Missing a hearing without adjournment can lead to the application being treated as abandoned or refused",
+      "Strong documentary evidence of use materially improves the outcome"
+    ]
+  },
+  {
+    "slug": "multiclass-trademark-registration",
+    "service": "Multiclass Trademark Registration",
+    "category": "Trademark",
+    "whatisit": "A single trademark application covering goods and/or services in more than one Nice class, permitted by Section 18(2) of the Trade Marks Act, 1999 - useful for a brand operating across several sectors. One application number is issued, but the government fee is charged per class and examination/opposition can occur class-by-class.",
+    "eligibility": [
+      "Any applicant (individual, proprietor, partnership, LLP, company, OPC, trust/society, foreign entity) whose brand spans multiple classes",
+      "The mark must be distinctive; each class's goods/services must be clearly specified"
+    ],
+    "documents": [
+      "Trademark / logo / wordmark representation",
+      "Applicant details and entity type",
+      "Clear description of goods/services and the identified Nice class(es) (1-45)",
+      "Power of Attorney (Form TM-48)",
+      "Individual/proprietor: PAN or Aadhaar and business address proof; Partnership/LLP: deed/agreement, firm PAN, authorisation letter; Company/OPC: incorporation certificate, PAN, board resolution/authorisation; Trust/Society: registration certificate and governing rules",
+      "MSME/Startup India certificate (optional, for fee concession); user affidavit if claiming prior use"
+    ],
+    "process": [
+      "Search the mark on the IP India portal across all intended classes",
+      "Identify the correct classes matching each business activity",
+      "File a single Form TM-A listing all classes with a description of goods/services in each",
+      "Pay the fee per class (INR 4,500/class for individuals/startups/small entities; INR 9,000/class for others, online)",
+      "Examination - the Registrar checks distinctiveness and conflicts; reply to objections and attend a hearing if needed",
+      "Journal publication (4-month opposition window per class)",
+      "If unopposed, a single Registration Certificate covering all classes is issued; valid 10 years, renewable per class"
+    ],
+    "timeline": "6-24 months (per-class objections/oppositions can extend it)",
+    "fees": "Government fee per class (INR 4,500 or INR 9,000) x number of classes + professional fee",
+    "otherdetails": [
+      "One application, one number, but per-class fees and per-class prosecution",
+      "A problem in one class does not necessarily block the others",
+      "Renewal fee is also calculated per class"
+    ]
+  },
+  {
+    "slug": "trademark-infringement-notice",
+    "service": "Trademark Infringement Notice",
+    "category": "Trademark",
+    "whatisit": "A formal legal (cease-and-desist) notice sent to a party using a registered trademark without authorisation, demanding that they immediately stop the infringing use, deliver up/destroy infringing material, and account for profits - and warning of a civil suit (injunction and damages) and, where applicable, criminal action under the Trade Marks Act, 1999 if they do not comply within the stated time. It is the standard pre-litigation step.",
+    "eligibility": [
+      "The registered proprietor of the trademark, or an exclusive licensee / authorised agent",
+      "There must be use by another of an identical or deceptively similar mark on related goods/services likely to cause confusion"
+    ],
+    "documents": [
+      "Trademark registration certificate (proof of the owner's rights)",
+      "Details and evidence of the infringing use - product samples, packaging, listings, advertisements, screenshots",
+      "Evidence of the owner's prior use, reputation and goodwill",
+      "Details of the infringer (name, address, business)",
+      "Any prior correspondence between the parties"
+    ],
+    "process": [
+      "Confirm the registration and scope of the owner's rights and gather evidence of the infringing use",
+      "Draft the infringement notice - owner and mark details, the infringing acts, the legal basis, the specific demands and a compliance deadline (usually 7-15 days)",
+      "Send the notice by registered/speed post (and email) on the advocate's letterhead; retain proof of service",
+      "Assess the infringer's response - compliance, negotiation or refusal",
+      "If ignored, file a civil suit for permanent injunction, damages/account of profits (and delivery up), and consider a criminal complaint"
+    ],
+    "timeline": "Notice drafted in 1-3 days; response window typically 7-15 days",
+    "fees": "Drafting and issuance fee per notice",
+    "otherdetails": [
+      "Governed by the Trade Marks Act, 1999 (Sections 29, 134, 135)",
+      "A well-drafted notice often resolves the matter without litigation",
+      "For an unregistered mark, the remedy is a passing-off action"
+    ]
+  },
+  {
+    "slug": "trademark-restoration",
+    "service": "Trademark Restoration",
+    "category": "Trademark",
+    "whatisit": "Restoring a registered trademark that was removed from the Register for non-renewal, under Section 25(4) of the Trade Marks Act, 1999. An application in Form TM-R with the restoration fee and the renewal fee may be filed between 6 months and 1 year after the expiry date; the Registrar considers third-party interests and, if allowed, advertises the restoration in the Trade Marks Journal.",
+    "eligibility": [
+      "The registered proprietor (or their authorised agent) of a mark removed for non-renewal",
+      "Application must be filed after 6 months but within 1 year of the expiry date"
+    ],
+    "documents": [
+      "Form TM-R (restoration + renewal)",
+      "Copy of the Trademark Registration Certificate",
+      "Photo ID and address proof of the applicant",
+      "Power of Attorney if filed by an agent",
+      "Copy of the original trademark application form",
+      "A statement explaining the reasons for non-renewal within the permitted period"
+    ],
+    "process": [
+      "Confirm the mark was removed for non-renewal and the restoration window (6 months to 1 year after expiry) is still open",
+      "Prepare Form TM-R with the certificate, IDs and the statement of reasons for non-renewal",
+      "File on the IP India portal and pay the restoration fee plus the renewal fee",
+      "The Registrar considers the application and the interests of any affected third parties",
+      "If allowed, the restoration and renewal are advertised in the Trade Marks Journal and the mark is restored for a further 10 years"
+    ],
+    "timeline": "A few months (advertisement + Registrar review)",
+    "fees": "Form TM-R restoration + renewal fees (approx. INR 9,000 e-filing + renewal fee) + professional charge",
+    "otherdetails": [
+      "Grounds for refusal: non-use, unpaid fees, public interest, a conflicting mark registered in the interim, or similarity to current marks",
+      "After 1 year from expiry, restoration is not available - only a fresh application",
+      "Compulsory notice is issued by the Registrar to the owner before removal"
+    ]
+  },
+  {
+    "slug": "trademark-licensing",
+    "service": "Trademark Licensing",
+    "category": "Trademark",
+    "whatisit": "A written agreement (registered-user arrangement under Sections 48-49 of the Trade Marks Act, 1999) by which the trademark owner (licensor) permits another party (licensee) to use the registered mark for defined goods/services, territory and period, in return for royalties or fees, with quality-control provisions to protect the mark's reputation. The licensee may be recorded as a registered user with the Registry.",
+    "eligibility": [
+      "The registered proprietor of the trademark can grant the licence",
+      "The mark should be registered (or applied for); the licence must be in writing with quality-control clauses",
+      "Application to record the registered user is made jointly by the proprietor and the proposed user"
+    ],
+    "documents": [
+      "Trademark registration certificate",
+      "Written trademark licence agreement (parties, mark, goods/services, territory, term, royalty, quality control, termination, indemnity)",
+      "Statement of the relationship between the proprietor and the proposed registered user",
+      "Affidavit by the proprietor giving particulars of the agreement",
+      "Power of Attorney; identity/address proof of the parties"
+    ],
+    "process": [
+      "Negotiate the licence terms - scope, exclusivity, territory, term, royalty, quality standards, audit rights",
+      "Draft and execute the trademark licence agreement with mandatory quality-control provisions",
+      "Optionally apply to the Registrar (Form TM-U) to record the licensee as a registered user, with the agreement and the proprietor's affidavit",
+      "The Registrar records the registered user and may keep certain particulars confidential on request",
+      "Monitor quality and royalty compliance; the licence can be cancelled (Section 50) for breach, unauthorised use, misleading the public or fraud (cancellation fee ~INR 4,500 per mark)"
+    ],
+    "timeline": "Agreement in days/weeks; registered-user recordal takes a few months",
+    "fees": "Government fee for recordal (Form TM-U) per mark + drafting/professional fee; cancellation fee ~INR 4,500 per mark",
+    "otherdetails": [
+      "Governed by Sections 48-50 of the Trade Marks Act, 1999",
+      "Quality control by the licensor is essential - uncontrolled licensing ('naked licensing') can weaken the mark",
+      "Distinct from assignment (which transfers ownership)"
+    ]
+  },
+  {
+    "slug": "patent-registration",
+    "service": "Patent Registration Online",
+    "category": "Trademark",
+    "whatisit": "Grant of an exclusive right over a new, non-obvious and industrially useful invention under the Patents Act, 1970, giving the patentee the sole right to make, use, sell, import and license the invention in India for 20 years from the filing date (subject to annual renewal fees). Filed with one of the four Indian Patent Offices depending on jurisdiction.",
+    "eligibility": [
+      "Novelty - the invention must be new and not published/used/disclosed anywhere before the filing/priority date",
+      "Inventive step (non-obviousness) - not obvious to a person skilled in the art",
+      "Industrial applicability - capable of being made or used in an industry",
+      "Not falling within the non-patentable categories of Sections 3 and 4 (e.g. mere discoveries, business methods, computer programs per se, methods of agriculture/medical treatment)",
+      "Applicant: the true and first inventor, their assignee or legal representative"
+    ],
+    "documents": [
+      "Form 1 - Application for grant of patent",
+      "Form 2 - Provisional or Complete Specification (with claims and abstract for complete)",
+      "Form 3 - Statement and undertaking regarding foreign applications",
+      "Form 5 - Declaration as to inventorship (with complete specification)",
+      "Form 26 - Power of Authority (if filed through a patent agent)",
+      "Form 28 - for startups / small entities claiming reduced fees",
+      "Proof of right to apply (if the applicant is not the inventor)",
+      "Priority documents for Convention / PCT national-phase applications",
+      "Patent drawings; NBA permission and disclosure of source for Indian biological material"
+    ],
+    "process": [
+      "Conduct a patentability / prior-art search (InPASS and global databases)",
+      "File Form 1 with a provisional specification (Form 2) to secure a priority date, or directly with a complete specification",
+      "File the complete specification within 12 months of the provisional",
+      "Publication - automatic after 18 months, or earlier on request in Form 9",
+      "File the Request for Examination (Form 18) within 31 months of the priority/filing date (48 months for older applications) - else the application is deemed withdrawn",
+      "Examiner issues the First Examination Report; the applicant responds and resolves objections within the prescribed time (a hearing may be held)",
+      "Pre-grant opposition (Section 25(1)) may be filed by anyone before grant",
+      "On compliance, the Controller grants the patent; pay renewal fees annually from the 3rd year"
+    ],
+    "timeline": "Roughly 2-4 years to grant (faster with expedited examination for eligible applicants)",
+    "fees": "Government fees tiered by applicant type (individual/startup/small entity vs. others) for filing, examination and renewals + professional/agent fees",
+    "otherdetails": [
+      "Regulator: Indian Patent Office (CGPDTM); four offices - Delhi, Mumbai, Chennai, Kolkata - by jurisdiction",
+      "Term: 20 years from filing, non-renewable beyond that; annual renewal fees from year 3",
+      "Post-grant opposition (Section 25(2)) available within 1 year of grant"
+    ]
+  },
+  {
+    "slug": "provisional-patent",
+    "service": "Provisional Patent",
+    "category": "Trademark",
+    "whatisit": "Filing a provisional patent application (Form 1 + a provisional specification in Form 2) that secures an early priority date for an invention while it is still being developed. A complete specification must be filed within 12 months, or the provisional application lapses. It is cheaper and quicker than a complete filing and gives the inventor time to refine the invention and assess commercial viability.",
+    "eligibility": [
+      "Novelty - the invention must be new and not publicly disclosed before the provisional filing date",
+      "Utility - a practical, industrial application (not an abstract idea or pure scientific principle)",
+      "The provisional specification must describe the invention's construction and operation sufficiently for a skilled person",
+      "Inventive step over existing knowledge in the field"
+    ],
+    "documents": [
+      "Form 1 - Application for grant of patent",
+      "Form 2 - Provisional Specification describing the invention (with drawings)",
+      "Form 3 - Statement and undertaking regarding foreign applications",
+      "Form 26 - Power of Authority (if filed via a patent agent)",
+      "Form 28 - for startups/small entities claiming reduced fees",
+      "Proof of right (if the applicant is not the inventor)"
+    ],
+    "process": [
+      "Prepare the provisional specification describing the invention, its parts and how it works, with drawings",
+      "File Form 1 with the provisional specification (Form 2) and Form 3 at the appropriate Patent Office to obtain the priority date",
+      "Continue developing the invention and assessing commercial viability",
+      "File the complete specification (Form 2) within 12 months of the provisional filing date",
+      "Proceed with publication, Request for Examination (Form 18) and prosecution as for a normal patent"
+    ],
+    "timeline": "Priority date is same-day on filing; complete specification due within 12 months",
+    "fees": "Government filing fee (tiered by applicant type) + professional/agent fee - lower than a complete filing",
+    "otherdetails": [
+      "Regulator: Indian Patent Office (CGPDTM)",
+      "Missing the 12-month deadline for the complete specification causes the application to be abandoned",
+      "The priority date protects against intervening third-party filings and disclosures"
+    ]
+  },
+  {
+    "slug": "patent-search",
+    "service": "Patent Search",
+    "category": "Trademark",
+    "whatisit": "A structured search of the Indian Patent Office database (InPASS/IPAIRS) and global patent databases to find prior art - existing patents, applications or publications - that may affect an invention's novelty and inventive step. Types include patentability/novelty, validity/invalidity, freedom-to-operate (FTO) and state-of-the-art searches.",
+    "eligibility": [
+      "Recommended for any inventor/business before filing a patent, before commercialising a product (FTO), or when assessing a competitor's patent (validity)",
+      "No formal eligibility - it is an analytical service"
+    ],
+    "documents": [
+      "A detailed description of the invention - features, function, novel aspects",
+      "Drawings/diagrams where available",
+      "Keywords, technical field and known competitors/prior products",
+      "For an FTO or validity search - the target product/process or the patent number in question"
+    ],
+    "process": [
+      "Define the search objective - patentability, validity, FTO or state of the art",
+      "Break the invention into technical features and build a search strategy (keywords, IPC/CPC classes, Boolean queries)",
+      "Search InPASS (ipindiaservices.gov.in/publicsearch) and global databases (Espacenet, WIPO Patentscope, USPTO, Google Patents)",
+      "Analyse the closest prior-art references against the invention's features and claims",
+      "Prepare a search report with the relevant references, a patentability opinion and claim-drafting guidance"
+    ],
+    "timeline": "A few working days to a couple of weeks depending on depth",
+    "fees": "Professional fee by search type and scope",
+    "otherdetails": [
+      "Saves filing costs by revealing prior art early and shapes stronger claims",
+      "FTO searches also reduce the risk of infringing existing patents when launching a product",
+      "Unpublished applications (within the 18-month window) are not visible in searches"
+    ]
+  },
+  {
+    "slug": "patent-proofreading",
+    "service": "Patent Proofreading",
+    "category": "Trademark",
+    "whatisit": "A line-by-line review of a filed or granted patent (application text, specification, claims, drawings, Image File Wrapper documents and amendments) to identify and correct errors - typos, inconsistent terminology, antecedent-basis problems, claim-dependency errors, mismatches between text/headings/figures - that could weaken enforceability or trigger objections. Errors found post-grant are addressed via a Certificate of Correction.",
+    "eligibility": [
+      "Any patent applicant or patentee wanting to verify accuracy before filing or after grant",
+      "No formal eligibility - an analytical/QA service"
+    ],
+    "documents": [
+      "The patent application or granted patent (specification, claims, abstract)",
+      "Patent drawings and Image File Wrapper (IFW) documents",
+      "All amendments and office-action responses filed",
+      "Any applicable style guide/house standards"
+    ],
+    "process": [
+      "Receive and acknowledge the proofreading request; download the granted patent and IFW documents",
+      "Proofread the face/bibliographic page against the record and check that face-page amendments were applied",
+      "Review the drawings and specification - confirm every reference numeral is defined and figures match the text",
+      "Review the claims - verify each amendment was applied, and check dependency and antecedent-basis issues",
+      "Prepare an error report and, where needed, draft a Certificate of Correction and a 'marked issued patent' report"
+    ],
+    "timeline": "A few working days per patent",
+    "fees": "Professional fee by document length/complexity",
+    "otherdetails": [
+      "Reduces the risk of rejection, invalidity and unenforceability due to drafting errors",
+      "Especially important for the claims - the legally operative part of the patent",
+      "Best done both before filing and after grant"
+    ]
+  },
+  {
+    "slug": "patent-opposition",
+    "service": "Patent Opposition",
+    "category": "Trademark",
+    "whatisit": "A challenge to a patent application or granted patent before the Controller of Patents under Section 25 of the Patents Act, 1970 - either pre-grant (Section 25(1), by any person, after publication but before grant) or post-grant (Section 25(2), by any person interested, within 1 year of grant). Grounds include wrongful obtaining, prior publication/claiming, lack of novelty or inventive step, non-patentable subject matter, insufficient disclosure and Section 8 non-compliance.",
+    "eligibility": [
+      "Pre-grant: any person (or the Government)",
+      "Post-grant: any 'person interested' (competitor, researcher, industry body)",
+      "Also raised as a counter-claim in an infringement suit (revocation)"
+    ],
+    "documents": [
+      "Written representation / notice of opposition stating the grounds (Section 25(1)(a)-(k))",
+      "Prior-art documents (patents, publications, product evidence) supporting the grounds",
+      "Statement of case and evidence by affidavit",
+      "Power of authority (Form 26) if filed via a patent agent"
+    ],
+    "process": [
+      "Pre-grant: file a written representation with the Controller after publication, stating grounds and evidence, with a request for a hearing",
+      "The applicant may file a reply statement and evidence; the Controller hears both sides and decides before grant",
+      "Post-grant: a person interested files a notice of opposition (Form 7) within 1 year of grant; the Controller constitutes an Opposition Board",
+      "Exchange of written statements, reply and evidence by affidavit; the Opposition Board reports; the Controller holds a hearing",
+      "The Controller maintains, amends or revokes the patent; an appeal lies to the High Court"
+    ],
+    "timeline": "Pre-grant: several months to a couple of years; post-grant: often 1-3 years",
+    "fees": "Government fee for post-grant opposition (Form 7) + professional/representation fee; no fee for a pre-grant representation",
+    "otherdetails": [
+      "Regulator: Controller General of Patents (CGPDTM)",
+      "Opposition is faster and cheaper than a revocation suit",
+      "A patent that survives opposition gains stronger presumptive validity"
+    ]
+  },
+  {
+    "slug": "patent-renewal",
+    "service": "Patent Renewal",
+    "category": "Trademark",
+    "whatisit": "Payment of the annual renewal (maintenance) fee to keep a granted patent in force, under Section 53 and Rule 80 of the Patents Act/Rules. Renewal fees are due from the end of the 2nd year from the date of the patent (i.e. the fee for the 3rd year onwards) and must be paid before the relevant anniversary, with a 6-month extension available on request. Non-payment causes the patent to cease; a lapsed patent can be restored within 18 months of cessation.",
+    "eligibility": [
+      "The patentee or an authorised person may pay the renewal fee",
+      "Only the patentee or their legal agent may apply if the patent has already lapsed",
+      "Renewal is possible up to the 20-year term; the patent cannot be extended beyond 20 years"
+    ],
+    "documents": [
+      "Patent number and grant date",
+      "Form 45 (annuity payment) with the fee",
+      "Applicant type (individual/startup/small entity vs. others) for fee calculation",
+      "Power of authority (Form 26) if paid via a patent agent",
+      "For a lapsed patent: Form 15 (application for restoration) with a statement of the circumstances of non-payment"
+    ],
+    "process": [
+      "Track the renewal due dates (annually from the 3rd year, payable before each anniversary of the date of patent)",
+      "Pay the renewal fee for the coming year using Form 45 before the due date (or within the 6-month extended period with the extension fee)",
+      "The Patent Office updates the register",
+      "If the patent has lapsed, file Form 15 for restoration within 18 months of cessation, with reasons; the Controller advertises the application and may impose conditions before restoring"
+    ],
+    "timeline": "Payment is immediate; restoration of a lapsed patent takes a few months",
+    "fees": "Annuity fees increase with patent age; tiered by applicant type; extension and restoration fees for late payment",
+    "otherdetails": [
+      "Regulator: Indian Patent Office (CGPDTM)",
+      "Missing renewal (beyond the extension) causes the patent to cease and the invention to fall into the public domain (subject to restoration)",
+      "Renewal fees can be paid in advance for multiple years"
+    ]
+  },
+  {
+    "slug": "patent-revocation",
+    "service": "Patent Revocation",
+    "category": "Trademark",
+    "whatisit": "Cancellation of a granted patent by the High Court (or as a counter-claim in an infringement suit) under Section 64 of the Patents Act, 1970, or by the Controller in specified cases (Sections 65, 66, 85). Grounds include prior claiming/publication, lack of novelty or inventive step, insufficient description, wrongful obtaining, non-patentable subject matter, false information, and Section 8 non-compliance.",
+    "eligibility": [
+      "The Central Government",
+      "Any person interested (e.g. a competitor)",
+      "A defendant in an infringement suit, by way of counter-claim"
+    ],
+    "documents": [
+      "Petition for revocation stating the specific Section 64 grounds",
+      "Prior-art documents and evidence supporting each ground",
+      "The patent specification and prosecution history",
+      "Expert affidavits (technical) where relevant",
+      "Power of attorney / vakalatnama"
+    ],
+    "process": [
+      "Identify the grounds under Section 64 and gather prior art and evidence",
+      "File a revocation petition before the High Court (or raise revocation as a counter-claim in an infringement suit)",
+      "The patentee files a reply; both sides exchange pleadings and evidence, including expert evidence",
+      "Hearing before the Court; arguments on validity",
+      "The Court revokes, partially revokes (allows amendment) or upholds the patent",
+      "Controller-led revocation under Sections 65/66/85 follows the relevant procedure (e.g. atomic energy, public interest, non-working)"
+    ],
+    "timeline": "Typically 1-3 years or more",
+    "fees": "Court fees + legal/professional fees",
+    "otherdetails": [
+      "Forum: High Court (post-Tribunal reforms); Controller in specified cases",
+      "Related to but distinct from post-grant opposition (which is before the Controller within 1 year of grant)",
+      "A successful revocation removes the patent for everyone"
+    ]
+  },
+  {
+    "slug": "patent-licensing",
+    "service": "Patent Licensing",
+    "category": "Trademark",
+    "whatisit": "A written agreement by which the patent owner (licensor) grants another party (licensee) the right to make, use, sell or import the patented invention for a defined field, territory and term, in return for a lump sum and/or royalties, without transferring ownership. Licences can be exclusive, sole or non-exclusive; voluntary licences of granted patents can be recorded with the Patent Office.",
+    "eligibility": [
+      "The patentee (or co-owners, with consent) may grant a licence",
+      "The patent should be granted and in force (renewal fees paid)",
+      "The licence must be in writing and, to be effective against third parties, recorded with the Controller"
+    ],
+    "documents": [
+      "Patent grant certificate and specification",
+      "Licence agreement (scope, exclusivity, field of use, territory, term, royalty, milestones, quality/audit, improvements, termination, indemnity)",
+      "IP audit / validity and infringement search report",
+      "Non-disclosure agreement for negotiations",
+      "Technical documents and drawings",
+      "Business plan and financial terms; Form 16 for recordal of the licence with the Patent Office"
+    ],
+    "process": [
+      "Identify the patent(s) to license and assess their strength (validity, claims, market)",
+      "Identify and approach potential licensees; sign an NDA before disclosing details",
+      "Negotiate the licence terms - exclusivity, field, territory, term, royalty rate and structure",
+      "Draft and review the licence agreement (often preceded by a term sheet)",
+      "Both parties execute the agreement",
+      "File Form 16 to record the licence with the Patent Office (recommended)"
+    ],
+    "timeline": "Negotiation and drafting over weeks to months; recordal a few months",
+    "fees": "Government fee for recordal (Form 16) + drafting/negotiation professional fees",
+    "otherdetails": [
+      "Benefits: revenue without manufacturing risk, faster market reach, avoids litigation",
+      "Risks: lower margins than self-commercialisation, dependence on the licensee",
+      "Compulsory licensing (Sections 84-92) is a separate statutory regime"
+    ]
+  },
+  {
+    "slug": "patent-monitoring",
+    "service": "Patent Monitoring / Watch",
+    "category": "Trademark",
+    "whatisit": "An ongoing 'watch' service that periodically collects and analyses patent information from patent databases and other sources to alert the client to relevant developments - competitor filings/grants/expiries, design patents, legal-status changes, potential infringement (evidence of use), and new technology in a field - supporting competitive intelligence, technology scouting and IP strategy.",
+    "eligibility": [
+      "Any business or inventor with a patent portfolio or an interest in a technology area or competitor",
+      "No formal eligibility - a subscription/monitoring service"
+    ],
+    "documents": [
+      "The client's patent portfolio details (patent numbers, technology areas)",
+      "List of competitors and technology fields to watch",
+      "Search criteria / watch profile (keywords, classes, jurisdictions)",
+      "Preferred report frequency (weekly/monthly/ad hoc)"
+    ],
+    "process": [
+      "Define the watch type - competitor, design, legal-status, infringement or technical/state-of-the-art",
+      "Build a custom search profile (keywords, IPC/CPC classes, applicants, jurisdictions)",
+      "Periodically scan published applications and granted patents against the profile",
+      "Filter and analyse hits for relevance; flag threats and opportunities",
+      "Deliver alert reports (weekly/monthly/on occurrence) with attorney commentary and recommended action (e.g. pre-grant opposition, design-around, licensing)"
+    ],
+    "timeline": "Continuous; reports at the agreed cadence",
+    "fees": "Subscription/retainer fee by scope and frequency",
+    "otherdetails": [
+      "Helps detect infringement early so the patentee can act (opposition, notice, suit)",
+      "Informs where to seek protection and where it is safe to innovate",
+      "Complements FTO and prior-art searches"
+    ]
+  },
+  {
+    "slug": "patent-infringement",
+    "service": "Patent Infringement",
+    "category": "Trademark",
+    "whatisit": "Advisory and enforcement services where a patented invention is made, used, sold, offered for sale or imported without the patentee's authorisation during the patent term (Sections 104-114, Patents Act, 1970). Covers infringement analysis (claim charts), cease-and-desist notices, and civil suits for injunction, damages or account of profits (and delivery up).",
+    "eligibility": [
+      "The patentee, or an exclusive licensee (and, in some cases, other licensees after notice)",
+      "The patent must be granted and in force",
+      "Infringement types: direct, indirect/induced, contributory; literal or by the doctrine of equivalents"
+    ],
+    "documents": [
+      "Patent grant certificate and specification (claims)",
+      "Evidence of the infringing product/process - samples, brochures, listings, technical analysis",
+      "Claim chart mapping the patent claims onto the infringing product",
+      "Evidence of the patent being worked/licensed and of loss suffered",
+      "Details of the infringer; prior correspondence",
+      "Power of attorney / vakalatnama"
+    ],
+    "process": [
+      "Confirm the patent is in force and construe the claims",
+      "Analyse the accused product/process against each claim element (claim chart) and assess literal infringement or equivalents",
+      "Send a cease-and-desist / infringement notice as a pre-litigation step",
+      "If unresolved, file an infringement suit before the Commercial/IP division of the District Court or High Court seeking an interim and permanent injunction, damages or account of profits, and delivery up",
+      "The defendant may counter-claim for revocation; exchange of evidence and expert testimony; trial",
+      "Judgment and enforcement (injunction, damages)"
+    ],
+    "timeline": "Interim relief in weeks to months; full suit often 2-5 years",
+    "fees": "Legal/professional fees by stage; court fees",
+    "otherdetails": [
+      "Regulator/forum: Commercial Courts / High Courts",
+      "A licensee can demand the patentee act, and if the patentee does not sue within 2 months, may act as if the owner",
+      "Defences: invalidity (revocation counter-claim), non-infringement, prior use, Gillette defence"
+    ]
+  },
+  {
+    "slug": "patent-docketing",
+    "service": "Patent Docketing",
+    "category": "Trademark",
+    "whatisit": "A managed service (often supported by docketing software such as Anaqua, IPfolio, FoundationIP, AppColl, Alt Legal) that tracks and calendars every deadline and action in a patent portfolio's lifecycle - filing dates, examination requests, office-action responses, publication, renewals - so that no statutory deadline is missed and IP rights are not lost.",
+    "eligibility": [
+      "Any patent applicant, law firm or in-house IP team managing multiple patent matters",
+      "No formal eligibility - a portfolio-management service"
+    ],
+    "documents": [
+      "List of patent applications/patents with application numbers, filing/priority dates and jurisdictions",
+      "Copies of filed forms, office actions and responses",
+      "Renewal status and payment records",
+      "Firm/team workflow and responsibility matrix"
+    ],
+    "process": [
+      "Import the portfolio into the docketing system with key dates and jurisdictions",
+      "Configure rules to auto-calculate downstream deadlines (RFE, response, publication, renewals) per jurisdiction",
+      "Assign tasks and owners; set tiered reminders",
+      "Update the docket as each action is taken and each office communication is received",
+      "Generate status and deadline reports; escalate approaching or missed deadlines"
+    ],
+    "timeline": "Continuous portfolio management",
+    "fees": "Software subscription and/or per-matter docketing service fee",
+    "otherdetails": [
+      "Missed IP deadlines can mean abandonment and permanent loss of rights",
+      "Centralises data, improves accuracy and enables collaboration across a team",
+      "Especially valuable for large or multi-jurisdictional portfolios"
+    ]
+  },
+  {
+    "slug": "patent-drawing",
+    "service": "Patent Drawing",
+    "category": "Trademark",
+    "whatisit": "Preparation of the formal technical drawings/illustrations that accompany a patent (or design) specification to define and explain the invention, drawn to the standards of the relevant patent office. In India these follow Rule 15 of the Patents Rules, 2003 (clean solid black lines, proper scale, multiple views, reference numerals matching the description, no text within the figures beyond labels).",
+    "eligibility": [
+      "Any patent/design applicant whose invention is best explained through drawings (most mechanical, electrical and design inventions)",
+      "Drawings must meet the format rules of the office(s) where the application is filed (IPO, PCT, USPTO, EPO)"
+    ],
+    "documents": [
+      "Inventor's sketches, CAD files, photographs or prototypes",
+      "A description of the invention's parts and how they operate",
+      "List of components to be labelled with reference numerals",
+      "The target patent office(s) and any specific formatting requirements"
+    ],
+    "process": [
+      "Review the invention disclosure and identify the views needed (front, back, top, bottom, side, sectional, isometric/perspective, exploded)",
+      "Prepare each figure to standard - clean solid lines, correct scale, consistent line weights, shading only where permitted",
+      "Add reference numerals to every element, matching the specification",
+      "Check compliance with the office's rules (paper size, margins, orientation, figure numbering)",
+      "Deliver the drawing sheets in the required format for filing"
+    ],
+    "timeline": "A few working days per set, depending on complexity and number of figures",
+    "fees": "Professional fee per sheet/figure",
+    "otherdetails": [
+      "Poor or non-compliant drawings are a common cause of office objections",
+      "Design applications and utility patents have different drawing conventions",
+      "Drawings must fully support the claims - insufficient views can narrow protection"
+    ]
+  },
+  {
+    "slug": "patent-due-diligence",
+    "service": "Patent Due Diligence",
+    "category": "Trademark",
+    "whatisit": "A structured review of a patent or patent portfolio to assess its validity, scope, ownership, encumbrances, litigation history and freedom-to-operate - for a merger/acquisition, investment, licensing deal, divestment, or in response to a legal notice. It surfaces defects (ownership gaps, missed renewals, prior art, Section 8 non-compliance) before a transaction is signed.",
+    "eligibility": [
+      "Acquirers, investors, licensees/licensors and patent owners assessing their own assets",
+      "Typically triggered by M&A, IP monetisation, receipt of a legal notice, or portfolio building"
+    ],
+    "documents": [
+      "List of the target patents/applications with numbers, statuses and jurisdictions",
+      "Assignment and employment agreements establishing chain of title",
+      "Renewal payment records and prosecution histories",
+      "Prior-art / FTO / validity search reports",
+      "Licence agreements, security interests and litigation records",
+      "The transaction/business plan and objectives"
+    ],
+    "process": [
+      "Preparation - define the purpose, scope, budget, objectives and the multidisciplinary team (legal, technical, patent, management)",
+      "Data collection - protection status and scope of the target's inventions, ownership/chain of title, encumbrances, and litigation history",
+      "Analysis - validity and enforceability of key claims, freedom-to-operate against third-party patents, gaps and risks",
+      "Reporting - a due-diligence report with red flags, quantified risks, and recommendations (indemnities, price adjustments, remediation such as recordal or renewal)"
+    ],
+    "timeline": "A few weeks, depending on portfolio size",
+    "fees": "Professional fees by scope and portfolio size",
+    "otherdetails": [
+      "Protects a deal from being undervalued or voided by hidden defects",
+      "Often preceded by a prior-art/FTO search",
+      "Findings feed the transaction warranties and indemnities"
+    ]
+  },
+  {
+    "slug": "copyright-registration",
+    "service": "Copyright Registration",
+    "category": "Trademark",
+    "whatisit": "Registration of an original work with the Copyright Office (under the Copyright Act, 1957) to obtain a certificate that serves as prima facie evidence of ownership and authorship. Copyright subsists automatically on creation, but registration greatly helps enforcement. Covered categories: literary works, musical works, artistic works, cinematograph films, sound recordings, and computer programs/compilations. Protection generally lasts the author's life + 60 years (60 years from publication for films/sound recordings).",
+    "eligibility": [
+      "The work must be original and fixed in a tangible form (ideas are not protected, only their expression)",
+      "Applicant: the author, the owner of rights, an assignee or a legal representative",
+      "Where the applicant is not the author (e.g. publisher/producer), a No Objection Certificate from the author is required"
+    ],
+    "documents": [
+      "Completed application (Form XIV) - online or in person",
+      "Copy of the work in final form - manuscript (literary), score/audio (musical), script (dramatic), a few pages of source code (software), image files (artistic)",
+      "Declaration/proof of ownership or assignment of rights",
+      "Identity proof - passport, Aadhaar or PAN of the applicant",
+      "Address proof - utility bill, bank statement etc.",
+      "No Objection Certificate from the author (if the applicant is not the author)",
+      "For artistic works used on goods/services - a trademark search report / NOC from the Trade Marks Registry"
+    ],
+    "process": [
+      "Create an account on the Copyright Office portal (copyright.gov.in)",
+      "File Form XIV with details of the work, author and applicant, and upload two copies of the work with the supporting documents",
+      "Pay the fee (per work: INR 500 literary/dramatic/musical/artistic; INR 2,000 artistic work used on goods/services; INR 5,000 cinematograph film; INR 2,000 sound recording)",
+      "A 30-day mandatory waiting period follows, during which objections can be filed",
+      "The Copyright Office examines the application for completeness and compliance; discrepancies/objections are addressed",
+      "If in order, the Registrar issues the Registration Certificate and enters the work in the Register of Copyrights"
+    ],
+    "timeline": "Typically 3-8 months (longer if objections are raised)",
+    "fees": "Government fee per work (INR 500-5,000 by category) + professional charge",
+    "otherdetails": [
+      "Regulator: Copyright Office (DPIIT, Ministry of Commerce & Industry)",
+      "No renewal is required for literary/musical/artistic works",
+      "Protects the expression, not the idea; moral rights (attribution, integrity) remain with the author"
+    ]
+  },
+  {
+    "slug": "copyright-objection",
+    "service": "Copyright Objection",
+    "category": "Trademark",
+    "whatisit": "Handling an objection or discrepancy raised during copyright prosecution - either by a third party (claiming prior rights in the same work) filed after the 30-day waiting period, or by the Copyright Office examiner (a 'discrepancy' letter) about the application. The applicant must file a reply with evidence of originality and ownership; the Registrar may hold a hearing before accepting or refusing registration.",
+    "eligibility": [
+      "The applicant whose copyright application has received an objection/discrepancy",
+      "A third party may file an objection within the prescribed period after the application is filed"
+    ],
+    "documents": [
+      "Copy of the copyright registration application and the work",
+      "Reply/statement of objection explaining the position, with reasoning",
+      "Affidavit for the reply, attested before a notary",
+      "Supporting evidence of authorship and originality (drafts, correspondence, dated files, publication records)",
+      "Proof of identity and address of the person filing",
+      "Power of Attorney (if filed through a representative)"
+    ],
+    "process": [
+      "Review the objection/discrepancy letter and identify the ground (similarity to a prior work, missing/incorrect information, ownership doubt)",
+      "Gather evidence establishing originality, date of creation and ownership",
+      "Draft a detailed reply/counter-statement with the notarised affidavit and annexed evidence",
+      "File the reply with the Copyright Office within the given time",
+      "Attend the hearing before the Registrar if scheduled and present arguments",
+      "The Registrar accepts the application (registration proceeds) or refuses it (appeal options remain)"
+    ],
+    "timeline": "Reply within the stated period; hearing and decision add a few months",
+    "fees": "Professional fee for drafting/representation",
+    "otherdetails": [
+      "Regulator: Copyright Office",
+      "Third-party objections are common where similar works or artistic works overlapping with trademarks exist",
+      "A strong, evidenced reply usually clears examiner discrepancies"
+    ]
+  },
+  {
+    "slug": "copyright-assignment",
+    "service": "Copyright Assignment",
+    "category": "Trademark",
+    "whatisit": "Transfer of ownership (all or some economic rights) in a copyrighted work from the author/owner (assignor) to another party (assignee), under Sections 18-19 of the Copyright Act, 1957. The assignment must be in writing, signed, and must specify the work, the rights assigned, the duration and the territory (defaults: 5 years and India if unspecified), and the royalty. The assignment can be recorded with the Copyright Office.",
+    "eligibility": [
+      "The owner of the copyright (present or, subject to limits, prospective/future works) may assign",
+      "Both parties' rights and obligations must be set out in a written, signed agreement",
+      "Moral rights (attribution and integrity) always remain with the author and cannot be assigned"
+    ],
+    "documents": [
+      "Certificate of copyright registration or evidence of ownership",
+      "Copyright Assignment Agreement (work identity, rights assigned, duration, territory, royalty, termination)",
+      "Proof of identity and address of the assignor and assignee",
+      "Witness signatures (two or more)"
+    ],
+    "process": [
+      "Draft the assignment agreement identifying the work, the specific rights assigned, duration, territory and royalty",
+      "Both parties execute the agreement in the presence of at least two witnesses",
+      "Submit the agreement (and the fee) to the Copyright Office for recordal",
+      "The Copyright Office reviews the agreement and records the assignment",
+      "Update the Register of Copyrights to reflect the new owner"
+    ],
+    "timeline": "Agreement in days; recordal a few weeks to months",
+    "fees": "Government fee for recordal + drafting/professional fee",
+    "otherdetails": [
+      "Types: exclusive, non-exclusive, partial (by right, territory or period)",
+      "If the assignee does not exercise the rights within 1 year, they are deemed to lapse (unless the agreement says otherwise)",
+      "Future assignments (2012 amendment) do not cover media/exploitation modes that did not exist at the time"
+    ]
+  },
+  {
+    "slug": "copyright-licensing",
+    "service": "Copyright Licensing",
+    "category": "Trademark",
+    "whatisit": "A written agreement (Section 30, Copyright Act, 1957) by which the copyright owner (licensor) permits another party (licensee) to use the work for defined purposes, period and territory, in return for a fee or royalty - without transferring ownership. Licences can be exclusive or non-exclusive, and voluntary licences can be recorded; the Act also provides for compulsory and statutory licences in specified circumstances.",
+    "eligibility": [
+      "The work must be original, fixed in a material form and fall within a protected category",
+      "The licensor must hold the exclusive right to authorise the use being licensed (author, publisher, record label, producer)",
+      "The licence must be in writing and signed by both parties"
+    ],
+    "documents": [
+      "Copy of the copyrighted work",
+      "Certificate of copyright registration (if registered)",
+      "Written licence agreement signed by both parties (scope, term, territory, royalty/fee, termination)",
+      "Proof of identity of the copyright owner and the licensee (passport/PAN/Aadhaar)",
+      "Address proof of both parties (utility bill or rental agreement)"
+    ],
+    "process": [
+      "Identify the licence type needed (reproduction, performance, distribution, adaptation, communication to the public)",
+      "Identify and obtain consent from the actual rights owner (author, publisher, label or producer)",
+      "Negotiate the licence terms - duration, territory, exclusivity, fee/royalty",
+      "Draft and execute a written licence agreement",
+      "Obtain a licence certificate/record; optionally record the licence with the Copyright Office"
+    ],
+    "timeline": "Agreement in days/weeks",
+    "fees": "Drafting/negotiation professional fee (and recordal fee if recorded)",
+    "otherdetails": [
+      "Governed by Section 30 (voluntary) and Sections 31-31D (compulsory/statutory) of the Copyright Act, 1957",
+      "Distinct from assignment - ownership stays with the licensor",
+      "Quality/usage limits and audit rights are typically included"
+    ]
+  },
+  {
+    "slug": "music-copyright",
+    "service": "Music Copyright",
+    "category": "Trademark",
+    "whatisit": "Protection and registration of rights in musical works and sound recordings under the Copyright Act, 1957 (as amended in 1994 and 2012). A song involves multiple rights holders - the composer (musical work), lyricist (literary work), performers, and the producer (sound recording) - each with distinct economic rights (reproduction, public performance, distribution, adaptation, communication to the public). Registration of each element establishes ownership and eases royalty collection and enforcement.",
+    "eligibility": [
+      "Original musical works (composition), literary works (lyrics), and sound recordings (the fixation)",
+      "Applicants: composer, lyricist, performer, or producer, as owner of the respective right",
+      "The work must be fixed in a tangible/recorded form"
+    ],
+    "documents": [
+      "Application (Form XIV) for each element - musical work, literary work (lyrics), sound recording",
+      "Copy of the work - score/notation, lyrics sheet, and audio recording",
+      "Declaration of ownership / assignment agreements between composer, lyricist, performers and producer",
+      "NOCs from co-authors and performers",
+      "Identity and address proof of the applicant",
+      "Power of Attorney (if filed through a representative)"
+    ],
+    "process": [
+      "Map the rights - identify the composer, lyricist, performers and producer and how rights are owned/assigned among them",
+      "Prepare Form XIV for each protectable element (musical work, lyrics, sound recording)",
+      "File on the Copyright Office portal with the score, lyrics and audio, and the ownership/assignment documents",
+      "Pay the fee per work (INR 500 musical/literary; INR 2,000 sound recording)",
+      "30-day objection window; examination and resolution of any discrepancy",
+      "Registration Certificate issued for each element; register the work with a copyright society for royalty administration if desired"
+    ],
+    "timeline": "3-8 months per element",
+    "fees": "Government fee per work (INR 500-2,000) + professional charge",
+    "otherdetails": [
+      "The 2012 amendment gives authors an inalienable right to royalties even after assignment, and strengthened performers' rights",
+      "Protection: musical/literary works - life + 60 years; sound recordings - 60 years from publication",
+      "Copyright societies (e.g. IPRS for musical/literary works, PPL/ISRA for recordings/performers) administer public-performance royalties"
+    ]
+  },
+  {
+    "slug": "design-registration",
+    "service": "Design Registration",
+    "category": "Trademark",
+    "whatisit": "Registration of the visual appearance of an article - shape, configuration, pattern, ornament or composition of lines/colours applied to a product by an industrial process - under the Designs Act, 2000. It protects the aesthetic (not functional) design for 10 years, extendable by 5, and gives the owner the right to stop others copying the registered design ('piracy of design').",
+    "eligibility": [
+      "The design must be new or original, not previously published or used in India or elsewhere, and not contrary to public order/morality",
+      "It must be applied to an article by an industrial process and judged solely on visual appeal",
+      "Purely functional features are not registrable",
+      "Applicant: any person (individual, firm, company, body corporate), legal representatives or assignees; joint applications allowed; foreign applicants via an Indian agent"
+    ],
+    "documents": [
+      "Application Form-1 with applicant details, article and Locarno classification",
+      "Four copies of design representations (drawings/photos/digital images) from different views",
+      "Statement of Novelty highlighting the novel features",
+      "Power of Attorney (Form-21) if filed through an agent (with stamp duty)",
+      "Priority document with certified English translation (for Convention applications)",
+      "Declaration of proprietorship; fee payment proof"
+    ],
+    "process": [
+      "Conduct a design search to check for similar existing designs",
+      "Prepare the application - Form-1, representations from multiple views, statement of novelty, POA/priority document if applicable",
+      "File online or at a branch of the Patent Office (Kolkata, Delhi, Mumbai, Chennai)",
+      "The Design Office examines the application for compliance and novelty; respond to any objections within the prescribed time (6 months, per Rule 18)",
+      "On acceptance, the design is registered and published in the official journal (public objection window)",
+      "The Registration Certificate is issued; protection lasts 10 years, renewable for a further 5"
+    ],
+    "timeline": "Roughly 6-12 months",
+    "fees": "Application fee - INR 1,000 (individual), INR 2,000 (small entity), INR 4,000 (others); renewal - INR 2,000 / 4,000 / 8,000 respectively",
+    "otherdetails": [
+      "Regulator: CGPDTM (Designs Wing of the Patent Office)",
+      "Total term 15 years (10 + 5); a lapsed design can be restored within 1 year of expiry",
+      "Distinct from copyright (artistic works) and patents (functional inventions); a design registered under the Designs Act loses copyright protection once reproduced more than 50 times industrially"
+    ]
+  },
+  {
+    "slug": "design-objection",
+    "service": "Design Objection",
+    "category": "Trademark",
+    "whatisit": "Responding to an objection raised by the examiner of the Indian Patent Office (Designs Wing) during examination of a design application under the Designs Act, 2000 and Design Rules, 2001 - typically for lack of novelty/originality, similarity to a known/registered design (Section 19(1)(b)), the design being dictated by function (Section 2(d)), wrong classification, or documentation errors. The applicant has up to 6 months (Rule 18) to reply.",
+    "eligibility": [
+      "Any applicant whose design application has received an examination report with objections",
+      "Reply and any resubmission within 6 months of the application date (Rule 18)"
+    ],
+    "documents": [
+      "The design examination report",
+      "The application (Form-1), representations and statement of novelty",
+      "A written response/argument addressing each objection with legal and factual grounds",
+      "Amended representations or statement of novelty if required",
+      "Prior-art comparison / evidence of distinctiveness",
+      "Priority documents if relevant"
+    ],
+    "process": [
+      "Study the examination report and categorise each objection (novelty, similarity, functionality, classification, formal error)",
+      "Prepare a point-wise reply - argue novelty/originality, distinguish cited prior designs, clarify that the features are aesthetic not functional, correct classification/formal defects",
+      "Submit amended representations or a revised statement of novelty where needed",
+      "File the response with the Designs Wing within the 6-month window",
+      "Attend a hearing if the Controller offers one",
+      "On acceptance, the design proceeds to registration and journal publication; a refusal can be appealed to the High Court (Section 36)"
+    ],
+    "timeline": "Reply within 6 months; decision typically within a few months of the reply",
+    "fees": "Professional fee for drafting/representation (resubmission/extension carries a government fee)",
+    "otherdetails": [
+      "Regulator: CGPDTM (Designs Wing)",
+      "Filing errors cause objections in a large share of applications - accurate forms and representations matter",
+      "Failure to overcome objections within the statutory period leads to the application being treated as withdrawn"
+    ]
+  },
+  {
+    "slug": "design-registration-renewal-and-restoration",
+    "service": "Design Registration Renewal and Restoration",
+    "category": "Trademark",
+    "whatisit": "Renewal of a registered design for a further 5 years after its initial 10-year term (Form-3, filed before expiry) under the Designs Act, 2000, and restoration of a lapsed design registration by application within 6 months of the date the registration ceased.",
+    "eligibility": [
+      "Renewal: the registered proprietor must apply before the end of the initial 10-year period",
+      "Restoration: the registered proprietor or their legal agent may apply within 6 months of the registration ceasing; any prior name/ownership change must first be recorded (Form-11) in the Register of Designs"
+    ],
+    "documents": [
+      "Form-3 (application for extension of copyright in a design) with the prescribed fee - for renewal",
+      "Design registration number and certificate",
+      "Restoration application with a statement of the circumstances that led to the lapse",
+      "Form-11 (change of ownership/name) if applicable, recorded before the restoration application",
+      "Power of Attorney if filed through an agent"
+    ],
+    "process": [
+      "Renewal: file Form-3 with the fee before the expiry of the initial 10-year term; the Designs Wing records the renewal in the Register of Designs and publishes it in the Patent Office journal",
+      "Restoration: within 6 months of the registration ceasing, file the restoration application with the reasons for non-renewal (and Form-11 first if ownership/name changed)",
+      "The Controller considers the application and the interests of third parties, may require conditions, and if satisfied restores the registration and advertises it"
+    ],
+    "timeline": "Renewal is processed within about a week of Form-3; restoration takes a few months",
+    "fees": "Renewal fee - INR 2,000 (individual), INR 4,000 (small entity), INR 8,000 (others); restoration attracts an additional fee",
+    "otherdetails": [
+      "Total possible term: 15 years (10 + 5)",
+      "After 6 months from cessation, restoration is no longer available",
+      "Renewing is far cheaper than re-registering and preserves the original priority"
+    ]
+  },
+  {
+    "slug": "registration-of-geographical-indication",
+    "service": "Registration of Geographical Indication (GI Tag)",
+    "category": "Trademark",
+    "whatisit": "Registration of a Geographical Indication under the Geographical Indications of Goods (Registration and Protection) Act, 1999 - a sign identifying goods (agricultural, natural, handicraft or manufactured) as originating from a specific place, where a given quality, reputation or characteristic is essentially attributable to that origin. A registered GI is valid for 10 years and renewable; it can be used only by authorised producers from the region.",
+    "eligibility": [
+      "Applicant must be an association of persons/producers, an authority or an organisation representing the interests of the producers of the goods (not an individual trader)",
+      "The goods must have a specific geographical origin and a quality/reputation/characteristic linked to that origin",
+      "The GI must not be generic, deceptive, scandalous or contrary to law"
+    ],
+    "documents": [
+      "GI application (Form GI-1) with the name of the GI, class and goods",
+      "Statement of case - how the GI's quality/reputation/characteristic is linked to the geographical area, with the map of the region",
+      "Details of the producers and the inspection/quality-control structure",
+      "Historical records and evidence of origin and reputation",
+      "Details of the applicant association/authority and its authority to represent producers",
+      "Affidavit of undertaking; power of attorney (Form GI-3) if filed through an agent"
+    ],
+    "process": [
+      "Prepare the application with the statement of case establishing the origin-quality link and the producer/inspection structure",
+      "File Form GI-1 with the Geographical Indications Registry (Chennai)",
+      "Preliminary scrutiny and examination; the Registrar issues an examination report and may constitute a Consultative Group",
+      "Respond to objections; on acceptance, the GI is advertised in the GI Journal",
+      "Opposition window (4 months) for third parties",
+      "If unopposed or opposition decided in favour, the GI is registered and entered in the register; producers then apply to be recorded as Authorised Users (Form GI-3)",
+      "Renew every 10 years"
+    ],
+    "timeline": "Typically 1-3 years",
+    "fees": "Government fees for GI registration and authorised-user registration + professional charge",
+    "otherdetails": [
+      "Regulator: Geographical Indications Registry (CGPDTM), Chennai; internationally under TRIPS/Paris Convention",
+      "Examples: Darjeeling Tea, Basmati Rice, Kancheepuram Silk, Jaipur Blue Pottery",
+      "A GI protects a collective regional identity, not a single business's brand"
+    ]
+  }
+]

@@ -1,0 +1,205 @@
+﻿Overview
+Who Can File?
+Documents
+Process
+Why Choose Us
+FAQ's
+ITR-5 Form Filing
+Income Tax Return (ITR) filing is a mandatory statutory requirement that ensures all the eligible entities accurately report their income and comply with the Indian tax laws. ITR-5 is the detailed return form meant for entities with complex income structures that do not qualify for the simpler returns (ITR-1 to ITR-4). It is primarily used by the Association of Persons (AOPs), Bodies of Individuals (BOIs), firms (excluding LLPs), and certain trusts.
+ITR-5 form requires comprehensive disclosure of income from multiple sources-such as business or professional activities, salary, house property, capital gains, and other incomes-along with detailed financial statements. Although ITR-5 filing involves a higher degree of documentation and sometimes audited accounts, it provides full transparency, helping these entities meet statutory requirements, claim all eligible deductions, and maintain robust financial records for future credit or legal purposes.
+What is the ITR-5 Form?
+ITR-5 is the income tax return form prescribed for entities that do not fall under the simplified forms. Specifically, it is used by:
+- Association of Persons (AOPs) and Bodies of Individuals (BOIs)
+- Firms (including traditional partnership firms that are not registered as LLPs)
+- Trusts (non-charitable trusts; charitable institutions and political parties file ITR-7)
+- Other non-corporate entities that have complex income sources
+This form requires detailed disclosure of all income heads, whether from business, professional services, salary, house property, capital gains, or other sources, to ensure that the tax liability is computed correctly with all supporting documentation.
+Sathish Kumar S
+- Tax Advisor
+May 05, 2026
+Who Can File an ITR-5?
+The following entities can file an ITR-5:
+- Partnership Firm
+- Limited Liability Partnership (LLP)
+- Body of Individuals
+- Association of Persons (AOPs)
+- Artificial Juridical Persons (AJP):
+- Trusts other than trusts eligible to file Form ITR-7, such as private or non-charitable trusts, require detailed disclosure of income from investments, business activities, or property.
+- Other Non-Corporate Entities : Any entity that does not qualify to file ITR-1, ITR-2, ITR-3, or ITR-4 due to complex or multiple income sources.
+- Local Authority
+- Representative of Assessee
+- Societies registered under the Societies Registration Act, 1860 or under any other statute
+- Estate of the Deceased Person and Insolvent
+- Business Trust in Section 139 (4E) of the Income Tax Act, 1961
+- Investments Fund referred to in Section 139(4F) of the Income Tax Act, 1961
+Who Cannot File ITR-5?
+ITR-5 should not be filed by:
+- Individuals and HUFs who qualify for the simpler returns (ITR-1, ITR-2, ITR-3, or ITR-4).
+- Companies and other corporate entities: These must file ITR-6 .
+- Charitable Institutions and Political Parties: They are required to file ITR-7.
+- Entities whose income is exclusively from capital gains or foreign assets and fall under special provisions.
+Income Sources Covered Under ITR-5
+ITR-5 accommodates detailed reporting of various income types, including:
+- Business Income: Earnings from trading, manufacturing, or other business activities.
+- Professional Income: Fees from professional services provided by the entity.
+- Salary Income: For entities that have employees, salary payments are a significant income component.
+- House Property Income: Rental income from residential or commercial properties.
+- Capital Gains: Profits from the sale of assets such as real estate, stocks, or mutual funds.
+- Other Sources: Interest income, dividend income, family pension, and miscellaneous income.
+Documents Required to File ITR-5 Form
+Ensure you have all the following documents before filing ITR-5:
+- Personal and Entity Documents: PAN, Aadhaar (for individuals in AOP/BOI), and bank account details.
+- Financial Statements: Profit & Loss Account, Balance Sheet, and audited financial statements (if applicable).
+- Tax Credit Documents: Form 26AS and Annual Information Statement (AIS). Entities that are required to complete GST Registration Online must also ensure their GST details are accurately reflected in their ITR-5 filing.
+- Supporting Documents: Invoices, receipts, rental agreements, investment proofs, housing loan interest certificates, and donation receipts.
+Schedules of ITR-5
+There are 40 schedules under the ITR-5 and some of them are mentioned below:
+S. No.
+Schedule
+Use
+1.
+Schedule HP
+Computation of income under the head "Income from House Property".
+2.
+Schedule BP
+Computation of income under the head "Profit and Gains from Business or Profession".
+3.
+Schedule DPM
+Computation of depreciation on plant and machinery under the Income-tax Act.
+4.
+Schedule DOA
+Computation of depreciation on other assets under the Income Tax Act, 1961
+5.
+Schedule DEP
+Summary of depreciation on all assets under the Income-tax Act, 1961.
+6.
+Schedule DCG
+Computation of deemed capital gains on sale of depreciable assets.
+7.
+Schedule ESR
+Deduction under section 35 (expenditure on scientific research).
+8.
+Schedule CG
+Computation of income under the head "Capital Gains".
+9.
+Schedule OS
+Computation of income under the head "Income from Other Sources."
+10.
+Schedule CYLA
+Statement of income after setting off the current year's losses.
+11.
+Schedule BFLA
+Statement of income after set-off of unabsorbed losses brought forward from earlier years.
+12.
+Schedule CFL
+Statement of losses to be carried forward to future years.
+13.
+Schedule UD
+Unabsorbed depreciation.
+14.
+Schedule ICDS
+Effect of Income Computation and Disclosure Standards on profit.
+15.
+Schedule 10AA
+Computation of deduction under section 10AA of the Income-tax Act, 1961.
+16.
+Schedule 80IA
+Computation of deduction under Section 80IA of the Income-tax Act, 1961.
+17.
+Schedule 80IB
+Computation of deduction under Section 80IB of the Income-tax Act, 1961.
+18.
+Schedule 80IC/80-IE
+Computation of deduction under sections 80IC or 80-IE of the Income-tax Act, 1961.
+19.
+Schedule 80P
+Deductions under section 80P of the Income-tax Act, 1961.
+20.
+Schedule VIA
+Statement of deductions (from total income) under Chapter VIA
+21.
+Schedule AMT
+Computation of Alternate Minimum Tax payable under section 115JC of the Income-tax Act, 1961.
+22.
+Schedule AMTC
+Computation of tax credit under section 115JD of the Income-tax Act, 1961.
+23.
+Schedule SI
+Statement of income which is chargeable to tax at special rates.
+24.
+Schedule IF
+Information regarding partnership firms in which you are a partner.
+25.
+Schedule EI
+Statement of income not included in total income (exempt incomes).
+26.
+Schedule PTI
+Pass-through income from business trusts or investment funds.
+ITR-5 Form Filing
+Services
+Process of ITR-5 Form Filing Online
+Follow the below-mentioned steps to file an ITR-5 form online:
+01
+Login to the Income Tax Portal
+- Visit incometax.gov.in and log in with your PAN, password, and Captcha.
+- First-time users should link their PAN, enter the necessary details, and verify the account by entering the OTP.
+02
+Select ITR-5
+- Navigate to the "File Income Tax Return" section.
+- Choose the relevant Assessment Year (e.g., AY 2024-25 for FY 2023-24).
+- Select "ITR-5" as the applicable form.
+03
+Fill General Information
+- Enter all the details such as entity name, PAN, address, and contact details.
+- Specify the nature of the entity (AOP, firm, trust, etc.).
+- Choose whether the return is original or revised, and then select the appropriate tax regime (old or new).
+04
+Income Details
+Provide details for each income head in the specified schedule.
+05
+Claim Deductions and Adjustments
+- List all eligible deductions (e.g., under Sections 80C, 80D, 80E, 80G, and 24(b)).
+- Ensure supporting documents for each deduction are available.
+06
+Compute Tax Liability and Pay Due Taxes
+- The system will auto-calculate the tax liability based on your inputs.
+- Make any necessary tax payments via net banking, debit card, or challan (ITNS 280).
+07
+Final Review, Submission, and Verification
+- Review all the information that you have added and cross-check all the details at least twice.
+- Submit the return online.
+- Complete the verification process.
+08
+Confirmation and Refund Tracking
+- Once filed and verified, you will receive a confirmation via email and SMS.
+- Track your refund status (if applicable) via the "My Account" section on the e-filing portal.
+Common Mistakes to Avoid While Filing ITR-5
+- Using the Incorrect Form
+- Incomplete Income Disclosure
+- Errors in Financial Statements
+- Improper Claim of Deductions
+- Failure to Verify the Returns
+Checklist for ITR-5 Filing
+- Confirm eligibility for ITR-5.
+- Gather all necessary documents (PAN, Aadhaar, audited financials, Form 26AS, etc.).
+- Ensure complete disclosure of all income sources.
+- Accurately claim eligible deductions with proper proof.
+- Upload all financial statements and supporting documents.
+- Compute tax liability and clear any pending tax dues.
+- File the return before the due date. LLPs should also ensure their Annual Filing for LLP (Form 8 & Form 11) is completed alongside ITR-5 to avoid penalties from the MCA.
+- E-verify the return within 30 days of submission.
+- Retain all documents for future reference and audit purposes.
+Tax-Saving Tips While Filing ITR-5
+- Maintain meticulous financial records to support all deductions.
+- Claim all eligible deductions under Sections 80C, 80D, 80E, 80G, and 24(b) with appropriate documentation.
+- Utilize business loss adjustments where applicable to reduce taxable income.
+- Ensure accurate matching of TDS and tax credits from Form 26AS and AIS.
+- Work with professionals to identify additional tax-saving opportunities relevant to complex entities.
+Why Choose Kanakkupillai for ITR-5 Filing?
+Kankakkupillai is your go-to partner for ITR-5. We offer knowledgeable support and guarantee a smooth and correct filing process. Our knowledgeable staff streamlines the tax procedure, saving you time and effort while assuring adherence to all relevant laws.
+- Personalized Approach: At Kanakkupillai, we understand that every individual is different and that every individual's financial situation is unique. That's why we offer customized solutions for all. Our professionals will walk you through the filing process step by step. Our goal is to make filing taxes as stress-free as possible while ensuring that you take advantage of all the legal advantages.
+- Expertise and Experience: Kanakkupillai's years of tax filing experience give you unparalleled knowledge. Our personnel are knowledgeable about the intricacies of ITR-5 and other associated tax Returns so that we can provide trustworthy guidance and support.
+- Timely Filing and Compliance: Filing your tax returns on time is important to avoid penalties and interest charges. Kanakkupillai ensures that your ITR-5 is filed within the deadlines. We make sure all the necessary documents are correctly submitted.
+- Hassle-Free Process: We aim to simplify the tax filing process. Our platform and team make sure that the paperwork, calculations, and submissions are handled professionally.
+- Transparent Pricing: At Kanakkupillai, we offer cost-effective and transparent pricing for our ITR-5 filing services. There are no hidden fees, and we ensure complete clarity on the costs involved.
+

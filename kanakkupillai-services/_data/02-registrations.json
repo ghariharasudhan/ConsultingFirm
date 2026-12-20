@@ -1,0 +1,1183 @@
+[
+  {
+    "slug": "msme-registration",
+    "service": "Udyam / MSME Registration",
+    "category": "Registrations",
+    "whatisit": "Self-declaration registration of a Micro, Small or Medium Enterprise on the Government's Udyam Registration portal (live since 1 July 2020, replacing Udyog Aadhaar). On success the enterprise gets a 16-digit Udyam Registration Number and an e-certificate, which is the gateway to MSME benefits - priority-sector lending, subsidies, tender preference and protection against delayed payments under the MSMED Act, 2006. Classification is a composite of investment in plant & machinery and annual turnover.",
+    "eligibility": [
+      "Any manufacturing or service enterprise within the MSME thresholds",
+      "Classification from 1 April 2025: Micro - investment up to INR 2.5 cr & turnover up to INR 10 cr; Small - up to INR 25 cr & up to INR 100 cr; Medium - up to INR 125 cr & up to INR 500 cr",
+      "Aadhaar of the proprietor / managing partner / authorised signatory is mandatory",
+      "PAN and GSTIN linkage (auto-fetched); one Udyam registration per enterprise"
+    ],
+    "documents": [
+      "Aadhaar card - proprietor (proprietorship), managing/authorised partner (firm/LLP), or authorised signatory (company)",
+      "PAN of the enterprise",
+      "Business address proof",
+      "Certificate of Incorporation / Partnership Deed / LLP Agreement, as applicable",
+      "Bank account details of the enterprise / authorised signatory",
+      "Nature of business activity and National Industrial Classification (NIC) code",
+      "Investment (plant & machinery) and turnover figures"
+    ],
+    "process": [
+      "Visit the official Udyam Registration portal (udyamregistration.gov.in)",
+      "Select 'For New Entrepreneurs who are not Registered yet as MSME'",
+      "Enter Aadhaar details and validate via OTP",
+      "Enter PAN and let the portal auto-fetch PAN/GST/ITR data",
+      "Fill enterprise details - activity, NIC code, number of employees, investment and turnover, bank account",
+      "Submit and verify via final OTP; download the Udyam Registration Certificate with the 16-digit number"
+    ],
+    "timeline": "Usually issued the same day / within 1-2 working days",
+    "fees": "No government fee (portal is free); Kanakkupillai service fee applies",
+    "otherdetails": [
+      "Regulator: Ministry of Micro, Small and Medium Enterprises",
+      "Benefits: collateral-free loans and ~1-1.5% lower interest, CLCSS and other subsidy schemes, reservation/preference in government tenders, protection against delayed buyer payments (MSME Samadhaan), customs-duty concessions, ISO reimbursement",
+      "Data is auto-updated from PAN/GST/ITR; details should be kept current",
+      "Common mistakes: wrong NIC code, mismatched PAN/Aadhaar name, understating/overstating investment or turnover"
+    ]
+  },
+  {
+    "slug": "iec-registration",
+    "service": "IEC (Import Export Code) Registration",
+    "category": "Registrations",
+    "whatisit": "A 10-digit Import Export Code issued by the Directorate General of Foreign Trade (DGFT), Ministry of Commerce. It is mandatory for any person or business importing or exporting goods or services from India - without it, customs clearance and inward/outward foreign remittances for trade are not possible. The code is PAN-based, permanent for the life of the entity, but must be updated (confirmed) every year on the DGFT portal to stay active.",
+    "eligibility": [
+      "Any individual or entity (proprietorship, partnership, LLP, company, trust, society, HUF) engaged in or intending to engage in import/export",
+      "Must have a PAN, a current bank account in the entity's name and a registered business address",
+      "Applicant (owner/proprietor) must be an Indian resident, of legal age, with an active Aadhaar and (for organisations) a digital signature"
+    ],
+    "documents": [
+      "PAN card of the business/entity",
+      "Aadhaar card of the proprietor / authorised person",
+      "Proof of incorporation/registration - Certificate of Incorporation, partnership deed, trust/society registration, etc.",
+      "Business address proof - sale deed, rent/lease agreement, electricity bill, landline bill, mobile post-paid bill or MoU",
+      "Cancelled cheque of the entity's current account (name, account number and IFSC visible) OR banker's certificate",
+      "Recent passport-size photograph of the applicant",
+      "MoA & AoA for companies; digital signature of the director/authorised signatory",
+      "NOC / rent agreement if the address proof is not in the applicant's name"
+    ],
+    "process": [
+      "Register/login on the DGFT portal (dgft.gov.in) with PAN and OTP verification",
+      "Select 'Apply for IEC' and fill the ANF-2A application - entity, address, bank and director details",
+      "Upload PAN, address proof and cancelled cheque/banker's certificate",
+      "Pay the government fee (INR 500) online",
+      "Sign with Aadhaar OTP or DSC and submit",
+      "IEC certificate is auto-generated and emailed (usually within 1-2 working days)",
+      "Update/confirm the IEC on the portal every year between April and June"
+    ],
+    "timeline": "1-2 working days",
+    "fees": "Government fee INR 500 + Kanakkupillai service fee",
+    "otherdetails": [
+      "Regulator: DGFT, Ministry of Commerce & Industry",
+      "Benefits: customs clearance, foreign remittances, eligibility for RoDTEP, EPCG, Advance Authorisation, SEIS/MEIS and other FTP schemes, IGST refund on exports",
+      "Not required where GST-registered persons import/export for personal use, or for specified government departments",
+      "Related: APEDA and RCMC for scheme-specific export benefits"
+    ]
+  },
+  {
+    "slug": "iec-renewal-online",
+    "service": "IEC Renewal Online (Annual Updation)",
+    "category": "Registrations",
+    "whatisit": "The mandatory yearly updation/confirmation of an existing Import Export Code on the DGFT portal (and any modification of business, PAN or bank details). Although an IEC is valid for life, DGFT requires it to be electronically updated every year between April and June; failure deactivates the IEC and blocks customs clearance, remittances and export incentives until it is reactivated.",
+    "eligibility": [
+      "Holder of an existing, active IEC (not under suspension/cancellation)",
+      "Valid PAN linked to the IEC (update PAN changes first)",
+      "An operational Indian bank account for verification",
+      "Past DGFT filings complete and consistent"
+    ],
+    "documents": [
+      "PAN card of the business/proprietor",
+      "Cancelled cheque of the business bank account",
+      "Business address proof - utility bill, rent agreement or GST certificate",
+      "Previous IEC certificate",
+      "Digital Signature Certificate (optional, helps online submission)",
+      "Authorisation letter if filed through a consultant"
+    ],
+    "process": [
+      "Log in to the DGFT portal with the IEC credentials",
+      "Go to the IEC section and select 'Update/Modify IEC' or the annual updation option",
+      "Verify/correct entity, address, PAN, bank and director details",
+      "Upload any changed supporting documents",
+      "Submit using Aadhaar OTP or DSC; a confirmation is generated and the IEC status shows as active"
+    ],
+    "timeline": "Same day to a few working days",
+    "fees": "No government fee for a no-change annual updation; nominal fee for modifications + Kanakkupillai service charge",
+    "otherdetails": [
+      "Window: 1 April - 30 June each year",
+      "Non-updation leads to automatic deactivation; reactivation is possible by completing the updation later",
+      "A valid IEC is needed by banks for LCs and foreign remittances and by DGFT for EPCG/RoDTEP/RCMC benefits"
+    ]
+  },
+  {
+    "slug": "professional-tax-registration",
+    "service": "Professional Tax Registration (PTEC / PTRC)",
+    "category": "Registrations",
+    "whatisit": "Registration of an employer and/or professional with the state government for Professional Tax - a state-levied tax on salaried employees, professionals and traders. Employers obtain a PTRC (to deduct and remit PT from employees' salaries) and a PTEC (to pay PT on the entity's/professional's own account). Rates, slabs, exemptions and filing frequency vary by state (e.g. Maharashtra: INR 175-2,500 per month for salaried employees).",
+    "eligibility": [
+      "Individual professionals earning professional income - doctors, lawyers, CAs, architects, consultants, etc.",
+      "Businesses that employ such professionals or any staff above the state salary threshold",
+      "Employees earning salary above the state minimum threshold (commonly around INR 7,500/month, varies by state)",
+      "Freelancers and self-employed above the state income limit",
+      "Exemptions: armed forces members, persons with specified disabilities, parents of a disabled child, individuals above 65, certain temporary workers, Mahila Pradhan Kshetriya Bachat Yojana agents (state-dependent)"
+    ],
+    "documents": [
+      "PAN card of the individual / entity",
+      "Address proof of the individual and the business premises",
+      "Identity proof - Aadhaar / Voter ID",
+      "Bank account details",
+      "Business registration certificate (Incorporation/partnership deed) if applicable",
+      "Professional licence (if applicable)",
+      "Employee list with salary details (for PTRC)",
+      "Passport-size photograph"
+    ],
+    "process": [
+      "Check the state's PT applicability, slab and registration deadline",
+      "Gather PAN, address proof, ID proof, bank details, business registration and employee salary data",
+      "Register on the state commercial-tax/PT portal and file the application (online or offline as the state allows)",
+      "Upload documents and pay the registration fee / advance PT as prescribed",
+      "Department verifies and issues the PTEC and/or PTRC certificate",
+      "Thereafter deduct PT monthly, deposit it and file periodic PT returns"
+    ],
+    "timeline": "Typically 7-15 working days (state-dependent)",
+    "fees": "State registration fee + Kanakkupillai service charge; PT itself capped at INR 2,500 per person per year",
+    "otherdetails": [
+      "Regulator: state commercial tax / municipal authority (not levied in a few states/UTs)",
+      "Employer must deduct PT at source and file returns on behalf of employees",
+      "Late registration/payment attracts interest and penalty under the state PT Act"
+    ]
+  },
+  {
+    "slug": "lei-code-registration",
+    "service": "LEI (Legal Entity Identifier) Code Registration",
+    "category": "Registrations",
+    "whatisit": "Obtaining a 20-character ISO 17442 Legal Entity Identifier that uniquely identifies a legal entity in financial transactions worldwide. The global system is run by GLEIF; in India the RBI-recognised issuer (Local Operating Unit) is Legal Entity Identifier India Ltd. (LEIL), a CCIL subsidiary. RBI and SEBI mandate an LEI for large-value payments, capital-market participation, borrowings above thresholds and derivatives/OTC transactions.",
+    "eligibility": [
+      "Non-individual entities that RBI/SEBI have mandated, including: entities dealing in forex/derivatives or OTC markets; SEBI-regulated/listed entities; entities making RTGS/NEFT payments above INR 50 crore; importers/exporters linked to ICEGATE; non-individual borrowers with aggregate fund + non-fund exposure of INR 5 crore and above; entities in debt issuance / mutual-fund transactions",
+      "Not required for natural persons, individual-to-individual transactions, or Central/State government departments for NEFT/RTGS"
+    ],
+    "documents": [
+      "PAN card of the entity",
+      "Certificate of Incorporation / Registration",
+      "MoA & AoA / LLP Deed / partnership deed",
+      "Authorised-signatory letter and the signatory's ID proof (Aadhaar/PAN)",
+      "Board resolution (for corporates)",
+      "GST certificate (optional but preferred)",
+      "Audited financials or ownership details",
+      "Declaration of Ultimate Parent / Direct Parent"
+    ],
+    "process": [
+      "Choose the RBI-recognised issuer - Legal Entity Identifier India Ltd. (LEIL)",
+      "Create an account on ccilindia-lei.co.in and start a new LEI application",
+      "Fill entity, parent and signatory details and upload scanned documents",
+      "Pay the issuance fee (varies slightly by LOU)",
+      "LEIL reviews and validates the data against MCA21, the Income-tax PAN database and the Global LEI System",
+      "LEI code is issued (typically within a few working days) and must be renewed annually"
+    ],
+    "timeline": "About 3-7 working days",
+    "fees": "LEIL issuance fee + annual renewal fee + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator context: RBI and SEBI mandates; global oversight by GLEIF",
+      "The LEI must be renewed every year or it lapses to 'lapsed' status",
+      "Used by banks/counterparties to verify an entity's legal standing and for regulatory reporting"
+    ]
+  },
+  {
+    "slug": "icegate-registration",
+    "service": "ICEGATE Registration",
+    "category": "Registrations",
+    "whatisit": "Registration on the Indian Customs Electronic Gateway (ICEGATE), the CBIC's digital portal (since 2007) through which importers, exporters, customs brokers, shipping lines, airlines and logistics operators electronically file Bills of Entry, Shipping Bills, IGM/EGM, pay customs duties and track submissions. It integrates with RBI, DGFT and port authorities for real-time data exchange.",
+    "eligibility": [
+      "External stakeholders in international trade/logistics: importers, exporters, customs brokers, freight forwarders, shipping lines, airlines handling cargo, authorised terminal operators, console agents, etc.",
+      "Must hold a valid IEC and (for filers) a Class 3 DSC"
+    ],
+    "documents": [
+      "Class 3 Digital Signature Certificate (DSC)",
+      "Importer Exporter Code (IEC)",
+      "PAN card of the business entity; MoA for registered companies",
+      "GST Registration Certificate",
+      "Authorisation letter for the authorised signatory",
+      "Address proof (Aadhaar, utility bill, etc.)",
+      "Bank details (account number, bank name, IFSC)",
+      "Customs brokers: CHA licence, G-card/F-card; shipping lines: licence and vessel details"
+    ],
+    "process": [
+      "Obtain a valid Class 3 DSC from a licensed Certifying Authority",
+      "Go to icegate.gov.in and click 'Register Now' - choose 'Fresh Registration' if new",
+      "Select the registration type and enter IEC, GSTIN, email and mobile",
+      "Fill personal and business details and upload scanned documents in the specified format",
+      "Verify email and mobile via OTP",
+      "Complete the Role Registration Form (organisation details + authorised parent-user information) and attach the DSC",
+      "Review, submit, and await ICEGATE team approval/confirmation"
+    ],
+    "timeline": "A few working days (subject to ICEGATE verification, typically within ~15 days)",
+    "fees": "No government fee; Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Central Board of Indirect Taxes and Customs (CBIC)",
+      "Common issues: DSC not working, document format mismatch, unsupported browser, delayed response to verification queries",
+      "Enables e-payment of duty, e-SANCHIT document upload, refund tracking and IGST/drawback status"
+    ]
+  },
+  {
+    "slug": "apeda-registration-online",
+    "service": "APEDA Registration (RCMC for Agri Exports)",
+    "category": "Registrations",
+    "whatisit": "Registration with the Agricultural and Processed Food Products Export Development Authority (APEDA), established 1985, which is compulsory for exporting 'scheduled' agricultural and processed food products from India (fruits, vegetables, meat, dairy, confectionery, cereals, etc.). Registration issues a Registration-Cum-Membership Certificate (RCMC) and unlocks APEDA's promotion, quality and financial-assistance schemes.",
+    "eligibility": [
+      "Exporters (manufacturer-exporters or merchant-exporters) of scheduled agri and processed-food products",
+      "Must hold a valid IEC issued by DGFT",
+      "Legally registered business entity in India"
+    ],
+    "documents": [
+      "Completed and signed APEDA application form",
+      "Self-certified copy of the IEC certificate",
+      "Bank certificate confirming account details (signed by the bank)",
+      "Bank statement of the firm's account for the last two months",
+      "Cancelled cheque of the business account",
+      "List of directors/partners/proprietor on the company letterhead",
+      "For manufacturer-exporters: FSSAI registration certificate, Certificate of Incorporation, NOC from the Pollution Control Board"
+    ],
+    "process": [
+      "Create a login on the APEDA portal (apeda.gov.in)",
+      "Fill the online application with firm and product details",
+      "Upload the IEC, bank certificate/statement, cancelled cheque and list of directors",
+      "Pay the registration fee online",
+      "APEDA reviews the application and issues the RCMC (valid perpetually subject to compliance)"
+    ],
+    "timeline": "Roughly 1-3 weeks",
+    "fees": "APEDA registration fee (approx. INR 5,000 + GST) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: APEDA, Ministry of Commerce & Industry",
+      "Benefits: mandatory for scheduled-product export, Brand India promotion, infrastructure/quality/market-development subsidies, trade-fair participation support, guidance on ISO/HACCP/BRC",
+      "Register products and keep bank and IEC details current"
+    ]
+  },
+  {
+    "slug": "rcmc-registration",
+    "service": "RCMC Registration (Registration-Cum-Membership Certificate)",
+    "category": "Registrations",
+    "whatisit": "A certificate issued by an Export Promotion Council (EPC), Commodity Board or authority (e.g. FIEO) under India's Foreign Trade Policy, certifying that an exporter is registered with the council relevant to their product/service line. It is required to claim authorisations and incentives under the FTP - RoDTEP, Advance Authorisation, EPCG, SEIS, etc. - and is applied for online via the DGFT e-RCMC module.",
+    "eligibility": [
+      "Valid IEC on the DGFT portal",
+      "Class II or Class III DSC registered on the IEC profile",
+      "Actively engaged in export/import of goods or services (dormant entities not eligible)",
+      "Register with the EPC/Commodity Board of the principal line of business; if none exists, take FIEO membership first"
+    ],
+    "documents": [
+      "PAN card of the applicant entity",
+      "Aadhaar / other identity proof",
+      "Certificate of Incorporation (company) / partnership deed / LLP agreement",
+      "MoA & AoA (companies)",
+      "Business address proof (utility bill, rent agreement)",
+      "IEC certificate and GSTIN certificate",
+      "Bank statement / cancelled cheque",
+      "Product list / product category",
+      "SSI/industrial licences (if applicable)",
+      "Last three years' export-turnover statement certified by a CA"
+    ],
+    "process": [
+      "Log in to the DGFT portal and open the e-RCMC module",
+      "Select the relevant Export Promotion Council / Commodity Board / FIEO",
+      "Fill the e-RCMC form with entity, product and turnover details",
+      "Upload self-attested documents and pay the council's membership fee",
+      "The council verifies and approves; the RCMC is issued electronically and linked to the IEC"
+    ],
+    "timeline": "About 1-2 weeks (council-dependent)",
+    "fees": "Council membership fee (varies by membership type - Ordinary / Associate / Premier Trading House) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Issuers: EPCs, Commodity Boards and Development Authorities recognised under the FTP; regulated by DGFT",
+      "Membership tiers: Ordinary (new exporters), Associate (established exporters), Premier Trading House (major exporters)",
+      "Mandatory for FTP scheme benefits and for establishing exporter bona fides"
+    ]
+  },
+  {
+    "slug": "nsic-registration",
+    "service": "NSIC Registration (Single Point Registration Scheme)",
+    "category": "Registrations",
+    "whatisit": "Registration of a Micro or Small Enterprise with the National Small Industries Corporation (NSIC, est. 1955, under the MSME Ministry) under the Single Point Registration Scheme (SPRS). It gives registered MSEs free access to tender documents from Central Ministries/Departments/PSUs, exemption from Earnest Money Deposit, and participation in the mandatory 25% government procurement reservation for MSEs.",
+    "eligibility": [
+      "Micro and Small Enterprises with a valid Udyam registration",
+      "Enterprise must be in commercial production (a provisional certificate is available for units under one year old, with a tender limit of INR 5 lakh)",
+      "Compliance with GST and other tax registrations"
+    ],
+    "documents": [
+      "PAN card (self-attested)",
+      "Udyam Registration Certificate",
+      "Details of plant & machinery (Annexure B-1)",
+      "Ownership document or lease/rent agreement of the premises",
+      "List of quality-control equipment and testing facilities",
+      "Latest electricity bill",
+      "Audited financials (Balance Sheet, P&L, fixed-asset schedule) for the last 3 years",
+      "Statement of Operational Results (Annexure C-1) with UDIN by a CA",
+      "Banker's Report (Annexure E-1) on bank letterhead",
+      "Declaration accepting terms & conditions (Annexure D)",
+      "Entity-specific: partnership deed & GPA (firm); list of directors, MoA/AoA, board resolution (company); LLP agreement and Forms 3/4/2 (LLP)"
+    ],
+    "process": [
+      "Ensure Udyam registration is current",
+      "Prepare all documents including CA-certified financials and banker's report",
+      "Apply online through the NSIC SPRS portal, filling the form and uploading scanned documents (DSC may be needed)",
+      "Pay the applicable registration and inspection fees by enterprise category",
+      "An NSIC officer conducts an on-site inspection and verifies documents",
+      "On approval, NSIC issues the SPRS registration certificate (provisional or full)",
+      "Renew every two years with updated financials and performance reports"
+    ],
+    "timeline": "Around 3-6 weeks including inspection",
+    "fees": "NSIC registration + inspection fees by turnover slab (a portion waived for micro units) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: NSIC (Government of India enterprise under the MSME Ministry)",
+      "Benefits: free tender documents, EMD exemption, participation in the 25% MSE procurement target (4% for SC/ST-owned, 3% for women-owned MSEs), 358 items reserved for exclusive MSE procurement",
+      "Provisional certificate valid 1 year (tender limit INR 5 lakh); full certificate valid 2 years; apply for renewal at least 30 days before expiry"
+    ]
+  },
+  {
+    "slug": "gem-registration-online",
+    "service": "GeM (Government e-Marketplace) Registration",
+    "category": "Registrations",
+    "whatisit": "Seller/service-provider registration on the Government e-Marketplace (GeM) portal, the Government of India's online procurement platform through which central and state departments, ministries and PSUs buy goods and services directly. Registration is mandatory for any business wishing to sell to government buyers and is fully digital.",
+    "eligibility": [
+      "Any legally constituted business - proprietorship, partnership, LLP, company, trust, society",
+      "Valid PAN, GST registration (where applicable) and a bank account",
+      "Startups/MSMEs get exemptions from prior-experience and turnover conditions and from EMD; DPIIT-recognised startups can use the 'Startup Runway'"
+    ],
+    "documents": [
+      "PAN card of the business entity",
+      "Aadhaar of the proprietor/director linked to a mobile number (for OTP)",
+      "GST Registration Certificate",
+      "Bank account details of the business",
+      "Income-tax returns for the last three financial years",
+      "Authorisation letter for authorised dealers/sellers",
+      "MSME / Udyam certificate (if held)"
+    ],
+    "process": [
+      "Go to gem.gov.in and click 'Sign Up' > 'Seller/Service Provider'",
+      "Read the prerequisites and select the business/organisation type",
+      "Accept the GeM Terms & Conditions",
+      "Enter the business/organisation name and complete Aadhaar-based verification of the primary user (OTP)",
+      "Create a User ID and password",
+      "Verify the Business PAN (legal name and date of incorporation)",
+      "Add registered office address, bank account and tax-assessment details",
+      "Re-verify contact details via OTP",
+      "Pay the caution-money deposit (by category) to activate the account, then list products/services and start bidding"
+    ],
+    "timeline": "Account creation is same-day; full activation on caution-money payment",
+    "fees": "Caution-money deposit by seller category (refundable); Kanakkupillai service charge",
+    "otherdetails": [
+      "Operated by GeM SPV under the Ministry of Commerce & Industry",
+      "Benefits: direct access to government buyers, no middlemen, timely payments, seller ratings; direct purchase by buyers up to INR 25,000 without bidding for startups/MSEs",
+      "Vendor Assessment may be required for certain product categories"
+    ]
+  },
+  {
+    "slug": "spice-board-registration",
+    "service": "Spices Board Registration (CRES)",
+    "category": "Registrations",
+    "whatisit": "Registration with the Spices Board of India (est. 1987, Ministry of Commerce) that is mandatory to lawfully export spices from India. Registration issues a Certificate of Registration as Exporter of Spices (CRES) and subjects the exporter to the Board's quality, packaging and export-standard controls; it also gives access to Board promotion and quality-improvement schemes.",
+    "eligibility": [
+      "Legally registered business in India (company, partnership, proprietorship or other recognised entity)",
+      "Valid IEC issued by DGFT",
+      "Prior experience in spice processing/trading/packaging preferred (new businesses can apply with a valid IEC)",
+      "Compliance with food-safety and international trade/hygiene regulations"
+    ],
+    "documents": [
+      "Business registration certificate",
+      "Self-attested copy of the IEC certificate",
+      "Self-certified copy of the GST registration certificate",
+      "FSSAI licence",
+      "Export licence application form",
+      "Self-certified PAN of the business owner and the entity",
+      "Passport-size photograph of the CEO/designated officer",
+      "Bank details and financial statements",
+      "List of spices for export with product specifications",
+      "Processing unit details (if applicable)",
+      "For manufacturer-exporters: self-attested certificate from the Directorate of Industries"
+    ],
+    "process": [
+      "Visit the Spices Board portal and select the registration type (Manufacturer Exporter or Merchant Exporter)",
+      "Fill the online application with company details",
+      "Upload GST, PAN, IEC and business-registration proofs",
+      "Pay the registration fee online or by demand draft to the Spices Board",
+      "The Board reviews the application and conducts inspection where required",
+      "CRES is issued (typically valid 3 years, renewable)"
+    ],
+    "timeline": "Around 2-4 weeks",
+    "fees": "Spices Board registration fee + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Spices Board of India, Ministry of Commerce & Industry",
+      "Benefits: legal spice export, buyer confidence, access to Board quality-upgrade and promotion schemes, participation in international fairs",
+      "Renewal and periodic quality compliance required"
+    ]
+  },
+  {
+    "slug": "barcode-registration",
+    "service": "Barcode Registration (GS1 India)",
+    "category": "Registrations",
+    "whatisit": "Registration with GS1 India (the sole authorised, non-profit body in the global GS1 network) to obtain globally unique product identification numbers (GTINs) and barcodes (EAN-13, EAN-8, UPC, ITF-14, etc.) that can be scanned and recognised worldwide. Retailers, e-commerce platforms and export markets typically require GS1 barcodes for product listing and supply-chain tracking.",
+    "eligibility": [
+      "A legally registered business entity (proprietorship, partnership, LLP or company) with a trade licence to operate",
+      "GST registration where mandatory by turnover",
+      "At least one product that needs a barcode (number of barcodes depends on the product range)"
+    ],
+    "documents": [
+      "Business registration proof - GST certificate, Certificate of Incorporation, partnership agreement or LLP agreement",
+      "PAN card of the organisation",
+      "MoA & AoA (for companies)",
+      "Bank statement or cancelled cheque of the organisation",
+      "List of products to be registered with descriptions",
+      "GS1 India application form",
+      "Authorised-signatory letter for barcode registration"
+    ],
+    "process": [
+      "Apply for GS1 India membership (required to access the global barcode database)",
+      "Choose the barcode type/format suited to the product and market",
+      "Submit the required documents and pay the fee (based on product range and annual turnover)",
+      "GS1 India processes the application and allocates the company prefix / GTINs",
+      "Receive the unique barcode numbers, generate barcode images and apply them to product packaging"
+    ],
+    "timeline": "About 7-15 working days",
+    "fees": "GS1 India membership + annual subscription fee (slabbed by turnover and number of barcodes) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Governing body: GS1 India (part of the global GS1 organisation)",
+      "Barcode types: EAN-13 and EAN-8 (retail), UPC (North America), GTIN family, ITF-14 (cartons/pallets), QR codes (2D)",
+      "Membership must be renewed to keep GTINs active"
+    ]
+  },
+  {
+    "slug": "digital-signature-certificate",
+    "service": "Digital Signature Certificate (DSC)",
+    "category": "Registrations",
+    "whatisit": "A DSC is a legally valid electronic signature under the Information Technology Act, 2000, issued by a licensed Certifying Authority (eMudhra, Sify, NSDL, Capricorn, VSign, etc.). It uses PKI encryption to verify the signer's identity and secure documents, and is required for MCA/ROC filings, income-tax and GST filings, e-tenders, EPFO/ESIC and trademark filings. It is stored on a FIPS-compliant USB crypto-token.",
+    "eligibility": [
+      "Individuals - Indian residents, NRIs and Persons of Indian Origin",
+      "Businesses/organisations - private/public limited companies, LLPs, OPCs, partnership firms, sole proprietorships",
+      "Central/State government officials",
+      "Foreign nationals and foreign entities"
+    ],
+    "documents": [
+      "Individual identity proof (any one) - Aadhaar, Passport, PAN, Driving Licence, Voter ID, Post Office ID, bank passbook with photo attested by a bank official",
+      "Individual address proof (any one) - Aadhaar, Voter ID, Driving Licence, electricity/water/telephone bill (< 3 months), bank statement (< 3 months), passport, registered rent agreement",
+      "Recent passport-size photograph, email ID and mobile number",
+      "Organisations: PAN of the entity, Certificate of Incorporation/Registration, latest bank statement, authorisation letter, ID & address proof of the authorised signatory",
+      "Entity-type extras: MoA/AoA + list of directors (company); LLP agreement + list of partners (LLP); partnership deed + list of partners (firm); Shop Act licence or GST certificate (proprietorship)"
+    ],
+    "process": [
+      "Choose the DSC class/type - Class 3 (used for MCA, ITR, GST, e-tender, e-auction, procurement), or DGFT/organisation DSC as needed",
+      "Complete the Certifying Authority's online application form",
+      "Upload the identity and address documents and the photograph",
+      "Pay the fee (varies by class and validity - 1, 2 or 3 years)",
+      "Complete mandatory video KYC and mobile/email OTP verification",
+      "On approval the CA issues the DSC on a USB crypto-token (or as a downloadable certificate)"
+    ],
+    "timeline": "Usually 24-72 hours after KYC",
+    "fees": "From about INR 200 upward depending on class, validity and token (plus Kanakkupillai service charge)",
+    "otherdetails": [
+      "Governed by the IT Act, 2000; issued by CCA-licensed Certifying Authorities",
+      "Classes: Class 1 (email/basic), Class 2 (largely discontinued), Class 3 (all government/commercial filing and tendering), DGFT DSC (foreign-trade portal)",
+      "Valid for 1-3 years and must be renewed before expiry to avoid filing disruptions"
+    ]
+  },
+  {
+    "slug": "dgft-digital-signature",
+    "service": "Digital Signature Certificate - DGFT Version",
+    "category": "Registrations",
+    "whatisit": "A special class of DSC (typically a Class 3 certificate carrying a DGFT usage flag) enabled specifically for transactions on the DGFT portal - IEC application/modification, Advance Authorisation, EPCG, RoDTEP/MEIS claims, e-BRC and RCMC filings. A non-DGFT-flagged DSC (e.g. an MCA DSC) is rejected by the DGFT portal.",
+    "eligibility": [
+      "Exporters and importers who transact on the DGFT portal",
+      "The DSC holder's name must match the IEC records",
+      "Individuals or organisations (with authorised signatory)"
+    ],
+    "documents": [
+      "Individuals: PAN card, Aadhaar or passport, recent photograph, mobile & email verification",
+      "Organisations: company PAN, company registration certificate, board resolution / authorisation letter, authorised-signatory KYC"
+    ],
+    "process": [
+      "Choose a licensed Certifying Authority (eMudhra, Capricorn, Sify, NSDL, VSign)",
+      "Select a Class 2 or Class 3 IEC-based DSC with the DGFT flag",
+      "Prepare and submit identity/address proof matching the IEC details",
+      "Complete video KYC verification",
+      "Receive the DSC on a FIPS-compliant USB token within 24-72 hours",
+      "Register the DSC on the DGFT portal: My Dashboard > View and Register Digital Signature Token > insert token > Register New DSC > enter token PIN"
+    ],
+    "timeline": "24-72 hours for issuance; registration on the portal is immediate",
+    "fees": "CA fee for the DGFT-flagged Class 3 DSC + token + Kanakkupillai service charge",
+    "otherdetails": [
+      "Technical needs: USB e-token, Java-enabled browser, CA's DSC utility, pop-ups disabled; DGFT DSCs generally do not work on Mac",
+      "Validity 1-3 years; renew before expiry (no fresh KYC unless details change)",
+      "Common mistakes: using a non-DGFT-flagged or MCA DSC, name mismatch with IEC, ignoring expiry, outdated browser/Java"
+    ]
+  },
+  {
+    "slug": "dsc-renewal",
+    "service": "DSC Renewal",
+    "category": "Registrations",
+    "whatisit": "Re-issuance of a Digital Signature Certificate after (or shortly before) its 1-3 year validity expires. Renewal is not automatic - an expired DSC cannot be used for authentication or e-filing, so a fresh application must be made through an authorised Registration Authority to keep MCA, income-tax, GST, EPFO/ESIC, trademark and e-tender filings uninterrupted.",
+    "eligibility": [
+      "Any existing DSC holder - individual, company, LLP, partnership, NGO/society or government entity",
+      "Foreign applicants with passport and proof of residence"
+    ],
+    "documents": [
+      "Individual: Aadhaar (with updated mobile), PAN, current DSC details, email & mobile for OTP, passport-size photograph",
+      "Company/LLP: entity PAN, Certificate of Incorporation, board resolution/authorisation letter, Aadhaar & PAN of the authorised signatory, DIN if applicable",
+      "Foreign applicant: passport copy, proof of residence, visa (if applicable)",
+      "Government/NGO/society: entity registration certificate, entity PAN, ID proof of authorised personnel"
+    ],
+    "process": [
+      "Choose the DSC type (usually Class 3 - Signature / Encryption / Combo) and validity (1, 2 or 3 years)",
+      "Submit basic details - name, email, mobile, PAN, address, current certificate expiry",
+      "Upload the identity and address proofs for the applicable category",
+      "Complete OTP verification on the registered mobile and email",
+      "Complete mandatory video KYC (show original ID, record a short video)",
+      "On CA approval, the renewed DSC is downloaded to the USB token"
+    ],
+    "timeline": "Usually the same day to 72 hours",
+    "fees": "CA renewal fee (by class and validity) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Best done before expiry to avoid portal access loss and missed statutory deadlines",
+      "The same USB token can generally be re-used",
+      "Video KYC is mandatory per Certifying Authority guidelines"
+    ]
+  },
+  {
+    "slug": "fssai",
+    "service": "FSSAI Registration / Licence (overview)",
+    "category": "Registrations",
+    "whatisit": "The food-safety authorisation every Food Business Operator (FBO) needs under the Food Safety and Standards Act, 2006, applied for online through the FoSCoS portal. There are three categories by scale/activity: Basic Registration, State Licence and Central Licence. From 1 April 2026 the turnover thresholds are: Registration up to INR 1.5 crore, State Licence above INR 1.5 crore up to INR 50 crore, Central Licence above INR 50 crore; new-framework credentials carry perpetual validity unless suspended/cancelled/surrendered.",
+    "eligibility": [
+      "Any FBO - manufacturer, restaurant, cloud kitchen, bakery, caterer, retailer, warehouse, transporter, e-commerce food seller, importer/exporter, home-based food business",
+      "Category is determined by turnover, activity, number of states of operation and (for manufacturers) production capacity, not by choice"
+    ],
+    "documents": [
+      "Form B (State/Central) or Form A (Registration), filled and signed",
+      "Photo ID and address proof of the proprietor/partners/directors",
+      "List of directors/partners/proprietor with address and contact details",
+      "Proof of possession of premises - rent agreement, electricity bill or sale deed",
+      "Food-category list; Food Safety Management System (FSMS) plan/declaration",
+      "For manufacturers: unit layout/blueprint, machinery list with capacity, water test report from a recognised lab",
+      "Entity proof - self-declaration (proprietor), partnership deed, Certificate of Incorporation + MoA + board resolution (company), registration certificate (society/trust)",
+      "Category extras - source of milk/meat, NOC from municipality, HRACC certificate for hotels, etc."
+    ],
+    "process": [
+      "Identify the exact business activity and check current eligibility",
+      "Choose Registration, State Licence or Central Licence per the criteria",
+      "Create/access the FBO account on the FoSCoS portal",
+      "Complete the relevant application form with business, premises and product details",
+      "Upload the documents required for that activity",
+      "Pay the government fee shown by the portal",
+      "Submit and note the reference number; respond to any FSSAI query or inspection",
+      "Track on FoSCoS until the 14-digit FSSAI number and e-certificate are issued; then display it and maintain compliance"
+    ],
+    "timeline": "Registration ~7-15 days; State/Central Licence ~30-60 days (inspection-dependent)",
+    "fees": "Government fee by category - Basic ~INR 100/year, State ~INR 2,000-5,000/year, Central INR 7,500/year - plus Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Food Safety and Standards Authority of India (FSSAI)",
+      "2026 change: revised turnover slabs and move to perpetual validity for credentials issued under the new framework",
+      "Ongoing compliance: Schedule 4 hygiene, labelling rules, annual return (Form D1/D2) for manufacturers, display of the FSSAI number",
+      "Common mistakes: wrong category, incomplete Form B, unclear scans, missing water test report, late annual fee/return"
+    ]
+  },
+  {
+    "slug": "fssai-state-license",
+    "service": "FSSAI Basic Registration / State Licence",
+    "category": "Registrations",
+    "whatisit": "The FSSAI food-safety credential for mid-scale food businesses - from 1 April 2026 generally those with annual turnover above INR 1.5 crore and up to INR 50 crore (subject to activity). Applied for on FoSCoS in Form B, issued by the State Food Safety Department, now with perpetual validity subject to compliance. (Basic Registration in Form A covers the smallest FBOs below the Registration threshold.)",
+    "eligibility": [
+      "Food businesses in the State Licence turnover band based on activity and applicable FSSAI criteria",
+      "Restaurants, cloud kitchens, manufacturers/processors, distributors/wholesalers, transporters, hotels/caterers, dairy & meat units, single-state e-commerce food sellers"
+    ],
+    "documents": [
+      "Form B, filled and signed (in duplicate)",
+      "Photo ID and address proof of proprietor/partners/directors (Aadhaar, PAN, Passport, Voter ID)",
+      "List of directors/partners/proprietor/trustees with full address and contact details",
+      "Proof of possession of premises - rent agreement, electricity bill or sale deed",
+      "For manufacturing/processing units: blueprint/layout plan, machinery list with installed capacity, water test report from a recognised lab, list of food categories, FSMS plan/certificate, authority letter nominating a responsible person",
+      "Category-specific: source-of-milk plan (dairy), source-of-meat certificate (meat), pesticide-residue water report, recall plan",
+      "Entity-specific: proprietor self-declaration/affidavit; partnership deed; Certificate of Incorporation + MoA + board resolution + Form IX (company); registration certificate + executive-member list (society/trust)",
+      "Special cases: HRACC (Ministry of Tourism) certificate for hotels; vehicle count/turnover proof for transporters; municipality NOC"
+    ],
+    "process": [
+      "Register on the FoSCoS portal (email + mobile, OTP verified)",
+      "Log in and select 'Apply for License/Registration' > 'State License'",
+      "Fill Form B - business type, premises, food products, ownership, responsible person",
+      "Upload all mandatory and category-specific documents in the prescribed format",
+      "Pay the licence fee online (fee slab by business type)",
+      "State Licensing Authority reviews and may conduct a risk-based on-site inspection",
+      "On approval, receive the 14-digit FSSAI licence number and e-certificate (perpetual validity for applications after 1 April 2026)"
+    ],
+    "timeline": "Roughly 30-60 days including inspection",
+    "fees": "Government fee approx. INR 2,000-5,000/year (slab-dependent) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Issuing authority: State Food Safety Department / Licensing Authority",
+      "Annual compliance and licence-detail modification on relevant business changes",
+      "Common mistakes: wrong category, incomplete Form B, low-resolution scans, missing water test report, delayed annual fee/return (now triggers automatic suspension under 2026 rules)"
+    ]
+  },
+  {
+    "slug": "central-fssai-license",
+    "service": "FSSAI Central Licence",
+    "category": "Registrations",
+    "whatisit": "The highest FSSAI licence, issued by the Central Licensing Authority, for large-scale food businesses - annual turnover above INR 20 crore (INR 50 crore under the 2026 framework), operating in more than one state, importers/exporters, 100% EOUs, manufacturers of proprietary food/additives, and large processing/warehousing/catering operations. Applied for in Form B on FoSCoS; valid 1-5 years (perpetual under the new framework).",
+    "eligibility": [
+      "Any FBO meeting any of: turnover above INR 20 crore; operations in more than one state; food import/export; Central Government agency; manufacturer of proprietary food/additives; 100% Export-Oriented Unit; large-scale processing/warehousing/logistics/catering",
+      "Examples: national-distribution manufacturers, packaged-food importers/exporters, large e-commerce food operators, hotel chains, airport/seaport/railway catering"
+    ],
+    "documents": [
+      "Form B, filled and signed by proprietor/partner/authorised signatory (in duplicate)",
+      "Photo ID and address proof of proprietor/partner/director",
+      "Proof of premises - sale deed, rent agreement or latest electricity bill",
+      "List of proprietors/partners/directors with address and contact details",
+      "List of food categories/products",
+      "FSMS plan - self-declaration or third-party certified certificate",
+      "Turnover proof - CA certificate or self-declaration",
+      "Manufacturing units: facility blueprint/layout, machinery & equipment list with installed capacity/HP, NABL water test report, authority letter nominating a person and alternate, source-of-raw-material details"
+    ],
+    "process": [
+      "Register on foscos.fssai.gov.in (mobile + email, OTP verified)",
+      "Choose 'Apply for License/Registration' > 'Central License' and select business type and jurisdiction",
+      "Fill Form B with business, address, product, ownership and operational details",
+      "Upload all supporting documents in PDF/JPEG",
+      "Pay the licence fee (INR 7,500/year) online",
+      "FSSAI may conduct an inspection of the premises for hygiene and FSMS",
+      "On approval, download the licence certificate and display the number prominently",
+      "Choose validity of 1-5 years (perpetual under the new framework); renew before expiry"
+    ],
+    "timeline": "Roughly 30-60 days including inspection",
+    "fees": "Government fee INR 7,500 per year + Kanakkupillai service charge",
+    "otherdetails": [
+      "Issuing authority: Central Licensing Authority under FSSAI",
+      "Penalties for operating without a valid Central Licence: fines up to INR 5 lakh, imprisonment up to 6 months, seizure/destruction of food, suspension/cancellation of operations",
+      "Boosts consumer confidence and eases interstate and cross-border operations"
+    ]
+  },
+  {
+    "slug": "fssai-license-renewal",
+    "service": "FSSAI Licence Renewal",
+    "category": "Registrations",
+    "whatisit": "Renewal of an existing FSSAI Registration or Licence before expiry, a statutory requirement under the Food Safety and Standards Act, 2006 for credentials issued under the older (non-perpetual) framework. Licences were valid 1-5 years and must be renewed at least 30 days before expiry; late renewal attracts a INR 100/day late fee and can lead to business shutdown and loss of scheme eligibility.",
+    "eligibility": [
+      "Any FBO holding a Basic Registration, State Licence or Central Licence approaching expiry",
+      "Renewal window opens up to 120 days before expiry"
+    ],
+    "documents": [
+      "Form A (Basic Registration) or Form B (State/Central), pre-filled from the existing licence",
+      "Recent passport-size photograph of the applicant",
+      "Identity proof - Aadhaar, PAN, Voter ID or Driving Licence",
+      "Address proof of premises - utility bills, rent agreement or property documents",
+      "Partnership deed / Certificate of Incorporation as applicable",
+      "ID & address proof and contact details of proprietor/partner/director",
+      "NOC from local municipality/panchayat; FSSAI-compliance declaration",
+      "State/Central extras: food-product list, FSMS plan, processing-unit layout, equipment list, water test report"
+    ],
+    "process": [
+      "Log in to the FoSCoS portal with the original registration credentials",
+      "Go to the dashboard > 'Renew License/Registration' > 'Apply for Renewal'",
+      "Open the pre-filled Form A/B, review and update any changes",
+      "Attach updated documents (PDF/JPG, generally under 2 MB each)",
+      "Submit after final review",
+      "Pay the renewal fee online (Basic INR 100/yr, State INR 2,000-5,000/yr, Central INR 7,500/yr; INR 100/day late fee if past the 30-day deadline)",
+      "Track via the 17-digit reference number; inspection may be ordered (waived if a valid accredited-auditor certificate is held)",
+      "Receive the renewed certificate (within ~60 days) and display it on the premises"
+    ],
+    "timeline": "Up to ~60 days for issuance; start at least 30 days before expiry",
+    "fees": "Same slabs as fresh licence per year renewed; INR 100/day late fee for delay + Kanakkupillai service charge",
+    "otherdetails": [
+      "Credentials issued under the post-2026 framework carry perpetual validity and do not need routine renewal",
+      "Non-renewal can lead to suspension/cancellation and ineligibility for government schemes",
+      "Renewal is only available within 120 days of expiry"
+    ]
+  },
+  {
+    "slug": "iso-certification",
+    "service": "ISO Certification / Registration",
+    "category": "Registrations",
+    "whatisit": "Certification by an accredited third-party certification body that an organisation's processes conform to a chosen ISO standard (e.g. ISO 9001 quality, ISO 22000 food safety, ISO 27001 information security, ISO 14001 environment). It is voluntary in India but widely used as a mark of quality and to qualify for tenders. Certification involves documentation review and a two-stage audit, followed by surveillance audits.",
+    "eligibility": [
+      "Any organisation, of any size or sector, that is a registered business entity (RoC/registrar-registered)",
+      "Must have defined policies, processes and workflows relevant to the chosen ISO standard",
+      "Must be compliant with laws applicable to the business"
+    ],
+    "documents": [
+      "Proof of business registration - Certificate of Incorporation, partnership deed, GST or Udyam registration",
+      "MoA and AoA (companies)",
+      "PAN of the organisation",
+      "Business address proof - sale deed, rent agreement, utility bills in the business name",
+      "Scope of business - description of activities/products/services to be covered",
+      "Quality Policy statement with quality objectives",
+      "Process documentation / procedures for the management system"
+    ],
+    "process": [
+      "Select the applicable ISO standard and an accredited certification body",
+      "Prepare/align the management-system documentation and implement the processes",
+      "Apply to the certification body with an application letter stating the organisation, the standard and the scope",
+      "Certification body reviews the documentation and flags gaps/non-conformities",
+      "Stage 1 audit - readiness and documentation check; Stage 2 audit - on-site verification that non-conformities are closed",
+      "Certification decision - the body issues the ISO certificate if all requirements are met",
+      "Periodic surveillance audits during the certificate's validity (usually 3 years)"
+    ],
+    "timeline": "A few weeks to a few months depending on organisation size and readiness",
+    "fees": "Certification-body audit fees (scaled to headcount and scope) + consultant/Kanakkupillai fee",
+    "otherdetails": [
+      "ISO itself does not certify - accredited certification bodies do (look for IAF/NABCB accreditation to avoid 'fake' certificates)",
+      "ISO compliance (self-assessment) is different from ISO certification (independent audit + written proof)",
+      "Benefits: credibility, tender preference, process discipline, customer and investor confidence"
+    ]
+  },
+  {
+    "slug": "shop-establishment-license",
+    "service": "Shop & Establishment License",
+    "category": "Registrations",
+    "whatisit": "Registration of a shop or commercial establishment under the applicable state Shops and Establishments Act. The Act regulates working hours, wages, leave, holidays and conditions of employment. Nearly every commercial premises - shops, offices, hotels, restaurants, cinemas, warehouses, etc. - must register, usually within 30 days of commencing business; rules, thresholds and the issuing authority (state labour department or municipal body) vary by state.",
+    "eligibility": [
+      "Any commercial establishment - shops, offices/institutions, hotels & eateries, theatres & cinemas, banks & insurance/financial institutions, warehouses/godowns",
+      "Employee threshold for mandatory registration varies by state (e.g. Karnataka 10+, Delhi 1+)"
+    ],
+    "documents": [
+      "Identity proof - PAN, Aadhaar or other accepted ID of the owner(s)/authorised signatory",
+      "Address proof of the business premises - utility bills, rent agreement or property tax bill",
+      "Business proof - GST certificate, Certificate of Incorporation, MoA/AoA, LLP deed or partnership deed",
+      "Employee details - Aadhaar, photographs and employee records",
+      "Photograph of the shop/establishment",
+      "Details of a virtual office setup where applicable"
+    ],
+    "process": [
+      "Check the applicable state Act, employee threshold and registration deadline",
+      "Gather owner ID, premises address proof, entity proof and employee details",
+      "Create an account on the state labour department / municipal portal",
+      "Complete the application form with establishment name, location, business type, address proof and number of employees",
+      "Upload the documents and pay the state fee",
+      "Authority verifies and issues the Shop & Establishment Registration Certificate",
+      "Renew as prescribed by the state and display the certificate at the premises"
+    ],
+    "timeline": "Typically 7-15 working days (state-dependent; some states issue instantly)",
+    "fees": "State fee scaled by number of employees + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: state Labour Department or local municipal corporation",
+      "Benefits: legal recognition, opens a current bank account, eligibility for loans and government schemes, proof of business",
+      "Non-registration can lead to penalties or closure; each state's rules differ so verify local requirements"
+    ]
+  },
+  {
+    "slug": "trade-license",
+    "service": "Trade License",
+    "category": "Registrations",
+    "whatisit": "A permission issued by the local municipal corporation/council authorising a business to carry on a particular trade or commercial activity at a specific location. It ensures the activity complies with local public-health, safety and zoning rules. It does not confer ownership or a right to the property; it must be renewed periodically.",
+    "eligibility": [
+      "The business must be engaged in the sale of goods or services (a listed trade)",
+      "Must have a valid business address within the municipal limits",
+      "The owner must be of legal age with valid identity proof",
+      "Compliance with local municipal laws, zoning and safety norms"
+    ],
+    "documents": [
+      "Address proof of the business - rent agreement, electricity bill or similar",
+      "Identity proof of the applicant - Aadhaar, PAN, Driving Licence or other government ID",
+      "PAN of the applicant/entity",
+      "Proof of business ownership/constitution - Certificate of Incorporation, partnership deed, etc.",
+      "Registration certificates as applicable - GST registration, professional tax registration",
+      "Site/layout details and NOCs where required (fire, health)"
+    ],
+    "process": [
+      "Check the eligibility criteria and trade categories specific to the state/municipality",
+      "Gather address proof, identity proof, ownership proof and registration certificates",
+      "Complete and submit the trade licence application form with documents to the local municipal authority",
+      "Pay the prescribed municipal fee (varies by state, trade type and area)",
+      "Municipal officials verify the application and premises",
+      "On approval, the Trade Licence is issued; renew it periodically with a renewal application and fee"
+    ],
+    "timeline": "Typically 7-30 working days (municipality-dependent)",
+    "fees": "Municipal fee based on trade type, area and turnover + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: local municipal corporation/council under state municipal law",
+      "Required in addition to (not instead of) GST, FSSAI, Shop & Establishment and sector licences",
+      "Operating without it can attract fines and closure orders"
+    ]
+  },
+  {
+    "slug": "drug-license-registration",
+    "service": "Drug License Registration",
+    "category": "Registrations",
+    "whatisit": "The licence required to manufacture, sell, stock, distribute or import drugs/medicines/medical devices in India under the Drugs and Cosmetics Act, 1940 and Rules, 1945, enforced by CDSCO (central) and State Drug Authorities. Types include Retail Sale, Wholesale, Manufacturing and Import licences, each with premises, personnel and equipment conditions.",
+    "eligibility": [
+      "Retail: premises at least 10 sq m, refrigerator and air-conditioner, a registered pharmacist present during business hours",
+      "Wholesale: premises at least 10 sq m with fridge/AC; a pharmacy graduate/diploma holder or a person with at least 1 year of drug-dealing experience",
+      "Manufacturing: factory premises compliant with Schedule M, adequate storage, GMP standards, in-house testing lab and equipment",
+      "Import: registered Indian entity with the required approvals"
+    ],
+    "documents": [
+      "Fee deposit receipt",
+      "Identity proof - Aadhaar, PAN or passport",
+      "Address proof of the premises - utility bills, rent agreement or ownership papers, with site plan and key plan",
+      "Notarised affidavit that the applicant has not been convicted of a drug-related offence",
+      "List of drugs/products to be manufactured, sold or distributed",
+      "Registered pharmacist / competent person qualification certificate and full-time appointment letter",
+      "Premises certificate confirming regulatory standards are met",
+      "Company documents - Certificate of Incorporation / partnership deed / society registration; MoA & AoA",
+      "For manufacturing: list of manufacturing equipment with specifications; Form 8/8A for import licences (drugs other than Schedule X)"
+    ],
+    "process": [
+      "Determine the licence type needed - Retail, Wholesale, Manufacturing or Import",
+      "Arrange compliant premises and engage a qualified registered pharmacist / competent person",
+      "Gather identity, address, premises, personnel and entity documents",
+      "File the application in the prescribed form with the State Drug Control Authority / CDSCO and pay the fee",
+      "A Drug Inspector inspects the premises",
+      "On satisfactory inspection, the licensing authority grants the licence (renewable)"
+    ],
+    "timeline": "Roughly 30-60 working days including inspection",
+    "fees": "Government fees by licence type (retail/wholesale ~INR 3,000 per category range) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulators: CDSCO and State Drug Control Authorities",
+      "Separate licences per premises and per activity (retail vs wholesale, etc.)",
+      "Ongoing conditions: pharmacist availability, cold-chain, record-keeping, adherence to Schedule M/GMP"
+    ]
+  },
+  {
+    "slug": "cosmetic-license-registration",
+    "service": "Cosmetic License Registration",
+    "category": "Registrations",
+    "whatisit": "The authorisation from CDSCO or the State Drug Control Authority to manufacture, import, distribute or sell cosmetic products in India under the Drugs and Cosmetics Act, 1940, the Drugs and Cosmetics Rules, 1945 and CDSCO guidelines. The two main types are a Manufacturing Licence (for making or repacking cosmetics in India) and an Import Registration Certificate (Form 42/43) for importing cosmetics.",
+    "eligibility": [
+      "Manufacturing: a manufacturing unit with adequate infrastructure meeting GMP and hygiene standards; competent technical staff qualified in pharmacy, chemistry or microbiology",
+      "Import: a registered Indian entity; a valid Free Sale Certificate from the country of origin",
+      "GST registration for businesses selling cosmetics"
+    ],
+    "documents": [
+      "Manufacturing licence: Application Form 31/32; director declaration form; non-conviction affidavit of partners/proprietor/directors; notarised affidavit of the competent person; covering letter; company registration certificate; manufacturing-premises details (layout, area, location proof); equipment & machinery list; list of cosmetic products; QC measures & testing facilities; technical-staff details (qualification, experience, appointment letter); GMP-compliance affidavit; Pollution Control Board NOC",
+      "Import licence: Application Form 42; covering letter; Free Sale Certificate from the manufacturer's country; product list with formulations and labels; English labels per Indian rules; origin-country manufacturing licence; safety & quality undertaking; fee challan; Pollution Control Board NOC; Schedule D-III signed by the manufacturer/authorised agent"
+    ],
+    "process": [
+      "Identify the licence type - Manufacturing or Import - and the issuing authority (State Drug Authority for manufacturing; CDSCO for import)",
+      "Set up compliant premises/technical staff (manufacturing) or obtain the Free Sale Certificate and product dossiers (import)",
+      "Prepare and file the prescribed forms with the required documents and fee challan",
+      "For manufacturing, a Drug Inspector inspects the premises for GMP/hygiene",
+      "On approval, the Manufacturing Licence or Import Registration Certificate is issued (renewable)"
+    ],
+    "timeline": "Roughly 1-3 months (import registrations can take longer)",
+    "fees": "Government fees per product/category and per brand + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulators: CDSCO (import) and State Drug Control Authorities (manufacturing)",
+      "Labels must meet Indian labelling and Legal Metrology requirements",
+      "Operating without a licence attracts heavy penalties and product recalls"
+    ]
+  },
+  {
+    "slug": "fire-license-registration",
+    "service": "Fire License Registration (Fire NOC)",
+    "category": "Registrations",
+    "whatisit": "A certification (also called a Fire NOC) from the local/state Fire Department confirming that a building or establishment complies with fire-safety norms under the National Building Code and state Fire Safety Acts - adequate extinguishers, alarms, sprinklers, hydrants, emergency exits and escape routes. It is a precondition for occupancy/operation of many commercial, industrial, institutional and large residential buildings.",
+    "eligibility": [
+      "Commercial buildings - offices, malls, restaurants, hotels",
+      "Industrial units - factories, warehouses",
+      "Educational institutions - schools, colleges, coaching centres",
+      "Hospitals, nursing homes and clinics",
+      "Large residential complexes",
+      "Public buildings - auditoriums, theatres and other public spaces"
+    ],
+    "documents": [
+      "Property ownership proof - sale deed, lease agreement or rent agreement",
+      "Building layout plan showing fire exits, fire equipment and escape routes",
+      "Fire-safety equipment list (all installed systems)",
+      "Provisional Fire NOC / recommendation from the local fire department (for new construction)",
+      "NOC from the local municipality/corporation",
+      "Structural stability certificate and building-completion documents where required"
+    ],
+    "process": [
+      "Check that the building meets NBC and state Fire Act fire-safety norms",
+      "Prepare the ownership proof, layout plan, equipment list and municipal NOC",
+      "Fill and submit the Fire Safety Licence application with documents to the Fire Department / municipal authority",
+      "Fire officials inspect the premises to verify installation and working condition of fire-safety systems",
+      "On passing inspection, the Fire Department issues the fire licence/NOC, which must be displayed prominently",
+      "Renew periodically as prescribed by the state"
+    ],
+    "timeline": "Roughly 2-6 weeks including inspection",
+    "fees": "State fee based on building area/occupancy + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: state/city Fire & Emergency Services Department",
+      "Common challenges: inadequate infrastructure, complex documentation, inspection delays, changing regulations",
+      "Often required before a building-occupancy certificate or a trade licence is granted"
+    ]
+  },
+  {
+    "slug": "fcra-registration",
+    "service": "FCRA Registration",
+    "category": "Registrations",
+    "whatisit": "Approval from the Ministry of Home Affairs under the Foreign Contribution (Regulation) Act, 2010 that allows an NGO / charitable entity to legally receive and use foreign contributions. Applied for online in Form FC-3A (regular registration) or FC-3B (prior permission for a specific project/donor). A designated FCRA bank account must be opened at the State Bank of India, New Delhi Main Branch.",
+    "eligibility": [
+      "Registered under the Societies Registration Act 1860, the Indian Trusts Act 1882, or as a Section 8 company under the Companies Act 2013",
+      "In active existence for at least 3 years at the time of application",
+      "A substantial track record of activity in its field (social, educational, cultural, economic, religious) with financial statements and activity reports for the last 3 years",
+      "Minimum spend on core activities over the last 3 financial years (commonly cited as INR 15 lakh; excludes admin expenses)",
+      "Prior permission (FC-3B) route for newer organisations tied to a specific donor and project"
+    ],
+    "documents": [
+      "Certificate of registration (Society/Trust/Section 8) and the governing document (MoA & rules / trust deed / MoA & AoA)",
+      "PAN of the organisation",
+      "Audited financial statements and activity reports for the last 3 years",
+      "Details and identity proof of office bearers / key functionaries",
+      "Board/trustee resolution authorising FCRA registration and opening the SBI NDMB designated account",
+      "Darpan (NITI Aayog) Unique ID",
+      "Chief functionary's signature, seal and the organisation's activity report",
+      "Details of the designated FCRA bank account at SBI, New Delhi Main Branch"
+    ],
+    "process": [
+      "Obtain a NITI Aayog Darpan Unique ID for the organisation",
+      "Open the mandatory designated FCRA account at State Bank of India, New Delhi Main Branch",
+      "Register/login on the FCRA online portal (fcraonline.nic.in)",
+      "File Form FC-3A (regular) or FC-3B (prior permission) with the registration certificate, governing document, 3-year audited accounts and activity reports, and office-bearer details",
+      "Pay the government fee online and submit with DSC",
+      "MHA scrutinises legal status, financials, activities and compliance (and may seek field/security inputs)",
+      "On approval, the FCRA registration certificate is granted (valid 5 years, renewable)"
+    ],
+    "timeline": "Several months (MHA processing)",
+    "fees": "Government fee for FC-3A/FC-3B + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Ministry of Home Affairs (FCRA, 2010)",
+      "Post-registration: all foreign funds only through the SBI NDMB account, annual return in Form FC-4, separate books, no sub-granting to non-FCRA entities, no use of funds for political activity",
+      "Non-compliance can lead to suspension/cancellation, penalties or prosecution; renewal needed every 5 years"
+    ]
+  },
+  {
+    "slug": "80g-and-12a-registration",
+    "service": "80G and 12A Registration",
+    "category": "Registrations",
+    "whatisit": "Two linked income-tax registrations for NGOs. Section 12A (now 12AB) registration exempts the NGO's own income (from grants, donations and contributions) from income tax if applied to its objects. Section 80G registration lets the NGO's donors claim a 50% or 100% deduction on their donations. 80G can only be obtained after 12A. Both are applied for on the income-tax portal in Form 10A/10AB.",
+    "eligibility": [
+      "Registered charitable/religious entity - trust, society or Section 8 company",
+      "No profit motive; income applied only to charitable/religious objects; no undue private benefit to trustees/members",
+      "Proper books of account and daily records of receipts and expenses maintained",
+      "Not working solely for a particular religious community or caste (for 80G)",
+      "12A (12AB) is a prerequisite for 80G"
+    ],
+    "documents": [
+      "12A: registration certificate & MoA (society/Section 8) or trust deed; PAN of the NGO; Form 10A; NOC from the premises owner; utility bills; donors' PAN and addresses; last 3 years' ITRs and books of account; list of the Board of Trustees; last 3 years' progress report; note on welfare activities",
+      "80G: PAN card; Form 10A/10AB; last 3 years' bank statements; MoA & AoA (Section 8); self-certified copy of registration / trust deed / society articles",
+      "Digital Signature Certificate of the authorised signatory"
+    ],
+    "process": [
+      "Ensure the entity is registered (trust/society/Section 8) and maintains proper accounts",
+      "Prepare Form 10A (fresh) or 10AB (renewal/conversion) with the governing document, PAN, registration certificate, financials and activity report",
+      "File online on the income-tax e-filing portal, verified by DSC or EVC",
+      "The Commissioner of Income Tax (Exemptions) reviews and may seek clarifications",
+      "12A/12AB approval is granted first; then file for 80G approval",
+      "Provisional registration is valid 3 years; apply for final registration within the prescribed window; existing registrations run for 5 years and must be renewed"
+    ],
+    "timeline": "Roughly 1-3 months per registration",
+    "fees": "No government fee; Kanakkupillai professional charge",
+    "otherdetails": [
+      "Regulator: Income Tax Department (Sections 12A/12AB and 80G of the Income-tax Act, 1961)",
+      "Post-80G compliance: issue donation certificates in Form 10BE, file the donation statement in Form 10BD, file ITR-7, get accounts audited (Form 10B/10BB)",
+      "80G is usually a prerequisite for receiving CSR funds; also see CSR-1 and FCRA"
+    ]
+  },
+  {
+    "slug": "12aa-registration",
+    "service": "12AA Registration",
+    "category": "Registrations",
+    "whatisit": "Registration of a charitable or religious trust/institution under Section 12AA of the Income-tax Act, 1961 so that its income is exempt from tax when applied to charitable or religious purposes. Granted by the Principal Commissioner/Commissioner of Income Tax after examining the entity's objects, genuineness of activities and legal compliance. (From 1 April 2021 the regime moved to Section 12AB with time-limited registrations; 12AA is the predecessor provision.)",
+    "eligibility": [
+      "Formed for a charitable purpose - relief of the poor, education, medical relief, environment preservation, or advancement of any other object of general public utility",
+      "No profit motive; income used exclusively for the charitable/religious objects",
+      "Genuine activities consistent with the stated objects in the MoA/trust deed",
+      "Applicable to trusts, societies, Section 8 companies and other NPOs"
+    ],
+    "documents": [
+      "Trust deed or Memorandum of Association (by entity type)",
+      "Registration certificate under the relevant Act (Societies Act 1860 / Companies Act 2013)",
+      "PAN card of the trust/institution",
+      "Identity and address proof of all trustees/managing members and governing-body details with contacts",
+      "Financial statements of the last 3 years (if applicable) and bank statement",
+      "Registered-office address proof - electricity bill or rent agreement",
+      "Detailed note on the activities carried out",
+      "Copy of the 80G certificate (if already obtained)",
+      "Affidavit that income is used solely for charitable/religious purposes",
+      "Authorisation letter if filed by a representative; DSC of the authorised signatory"
+    ],
+    "process": [
+      "Draft/finalise the governing document (trust deed or MoA & rules)",
+      "Prepare Form 10A with the governing document, registration certificate, PAN, financials and activity note",
+      "File online on the income-tax e-filing portal with DSC/EVC",
+      "The Principal Commissioner/Commissioner of Income Tax examines objects and genuineness and may seek documents",
+      "Registration is granted (or rejected with reasons and an opportunity to respond)"
+    ],
+    "timeline": "Roughly 1-3 months",
+    "fees": "No government fee; Kanakkupillai professional charge",
+    "otherdetails": [
+      "Regulator: Income Tax Department; now largely subsumed under Section 12AB (fixed-term registrations, periodic renewal)",
+      "Enables donors to claim 80G deduction once the entity also holds 80G",
+      "Registration must be kept genuine - misuse can lead to cancellation"
+    ]
+  },
+  {
+    "slug": "section-12a-registration",
+    "service": "Section 12A Registration",
+    "category": "Registrations",
+    "whatisit": "Registration of a charitable/religious trust, society or non-profit company under Section 12A (12AB) of the Income-tax Act, 1961, which is the gateway to income-tax exemption under Sections 11 and 12 on income applied to the entity's objects. Without it an NGO is taxed like a normal assessee. It is also a prerequisite for Section 80G and for many grants.",
+    "eligibility": [
+      "Formed for a charitable purpose - relief of the poor, education, medical relief, or advancement of any other object of general public utility",
+      "Legal structure: trust, society or non-profit (Section 8) company with a formal governing document",
+      "Operates on a non-commercial, non-profit basis; income not used for private gain or distributed to members"
+    ],
+    "documents": [
+      "Trust deed / Articles of Association, duly executed",
+      "Incorporation/registration certificate from the Registrar of Societies or Registrar of Companies",
+      "Registered-office address proof - lease/rent agreement or utility bill (< 2 months) and NOC",
+      "PAN card of the trust/institution",
+      "Detailed list of activities and objectives and a note on how income is used",
+      "Income & expenditure statement for the past year (or projected, for a new entity)",
+      "List of governing-body members with details; KYC of members",
+      "Self-attested annual financial statements"
+    ],
+    "process": [
+      "Collect the governing document, registration certificate, PAN, financials and activity note",
+      "Prepare and file Form 10A (fresh) / 10AB (renewal) on the income-tax e-filing portal",
+      "Verify the application with DSC or EVC",
+      "The Commissioner of Income Tax (Exemptions) reviews the objects and genuineness of activities and may raise queries",
+      "Provisional registration (3 years) is granted; apply for final registration within the prescribed window; final registration runs 5 years and is renewable"
+    ],
+    "timeline": "Roughly 1-3 months",
+    "fees": "No government fee; Kanakkupillai professional charge",
+    "otherdetails": [
+      "Regulator: Income Tax Department (Sections 11, 12, 12A/12AB)",
+      "Benefits: income-tax exemption, prerequisite for 80G and for CSR/government funding, greater credibility with donors",
+      "Post-registration: file ITR-7, audit in Form 10B/10BB, keep books and activity records"
+    ]
+  },
+  {
+    "slug": "section-80g-registration",
+    "service": "Section 80G Registration",
+    "category": "Registrations",
+    "whatisit": "Registration of a charitable organisation under Section 80G of the Income-tax Act, 1961 so that donors can claim a deduction of 50% or 100% of their donation from taxable income. It boosts fundraising and is usually a prerequisite for receiving corporate CSR funds. Applied for in Form 10A/10AB on the income-tax portal after (or with) 12A registration.",
+    "eligibility": [
+      "Legally registered as a Trust (Indian Trusts Act 1882), Society (Societies Registration Act 1860) or Section 8 company (Companies Act 2013)",
+      "Non-profit objective - education, medical relief, relief of the poor, general public utility - with no profit-making motive",
+      "Prior registration under Section 12A/12AB is mandatory",
+      "Proper books of account maintained; not for the benefit of a particular religious community or caste"
+    ],
+    "documents": [
+      "Form 10A (fresh) or 10AB (renewal)",
+      "Registration certificate under the relevant Act (Trust/Societies/Companies)",
+      "Trust deed or Memorandum of Association",
+      "PAN card of the organisation",
+      "Audited accounts and financial statements for the last 3 years (if applicable)",
+      "Activity report detailing charitable work",
+      "List of trustees / governing-body members with contact details and PAN",
+      "Donor details with addresses and PAN where available"
+    ],
+    "process": [
+      "Ensure 12A/12AB registration is in place and accounts are maintained",
+      "Prepare Form 10A/10AB with the registration certificate, governing document, PAN, financials and activity report",
+      "Submit electronically on the Income Tax Department portal, verified by DSC or EVC",
+      "The Commissioner of Income Tax (Exemptions) reviews and may request more information",
+      "Approval or rejection (with reasons and a chance to respond); provisional registration valid 3 years, final registration valid 5 years"
+    ],
+    "timeline": "Roughly 1-3 months",
+    "fees": "No government fee; Kanakkupillai professional charge",
+    "otherdetails": [
+      "Regulator: Income Tax Department (Section 80G)",
+      "Post-registration compliance: issue Form 10BE donation certificates, file Form 10BD donation statement, file ITR-7, complete audit",
+      "Finance Act 2020 replaced perpetual 80G with time-limited registrations requiring renewal"
+    ]
+  },
+  {
+    "slug": "darpan-registration",
+    "service": "NGO Darpan Registration",
+    "category": "Registrations",
+    "whatisit": "Registration of an NGO/voluntary organisation on the NGO-DARPAN portal run by NITI Aayog with the National Informatics Centre (since 2015). It issues a Unique DARPAN ID that is required to apply for Government of India grants and to partner with ministries/departments; it also makes the NGO's credentials publicly verifiable. It is not mandatory for all NGOs but is a practical prerequisite for government funding and for filing CSR-1.",
+    "eligibility": [
+      "Society registered under the Societies Registration Act 1860 (or state Act)",
+      "Trust registered under the Indian Trusts Act 1882 (or state law)",
+      "Section 8 company (Companies Act 2013)",
+      "Charitable associations / NGOs / voluntary organisations, legally registered in India, non-profit and non-political, active in social welfare/development"
+    ],
+    "documents": [
+      "Registration certificate of the NGO (Society/Trust/Section 8) in PDF",
+      "PAN card issued in the name of the organisation (not an individual)",
+      "Details of at least three key functionaries - PAN, Aadhaar, contact info and designations (President, Secretary, Treasurer, etc.)",
+      "MoA / trust deed / by-laws depending on NGO type",
+      "Annual reports / financial statements (optional but strengthens the profile)",
+      "Valid email ID and mobile number of the key signatory for OTP verification"
+    ],
+    "process": [
+      "Go to ngodarpan.gov.in and click 'Sign Up' to create a user account",
+      "Provide organisational details - PAN, registration number and date, type of registration - and upload the registration certificate and PAN",
+      "Enter details of office bearers (minimum three functionaries) and verify contact info via OTP",
+      "Create login credentials and complete the profile - address, governing-body members, sectors/areas of work, supporting documents",
+      "Submit the form for NITI Aayog verification",
+      "On approval, a Unique DARPAN ID (UD ID) is issued"
+    ],
+    "timeline": "A few days to a few weeks (NITI Aayog verification)",
+    "fees": "No government fee; Kanakkupillai service charge",
+    "otherdetails": [
+      "Managed by NITI Aayog with NIC",
+      "The DARPAN ID is needed to apply for central grants and to file Form CSR-1 for CSR funding",
+      "Keep functionary and activity details updated on the portal"
+    ]
+  },
+  {
+    "slug": "legal-metrology-packaged-commodities-certificate",
+    "service": "LMPC (Legal Metrology Packaged Commodities) Certificate",
+    "category": "Registrations",
+    "whatisit": "A certificate under the Legal Metrology Act, 2009 and the Legal Metrology (Packaged Commodities) Rules, 2011, mandatory for importers (and manufacturers/packers) of pre-packaged goods sold in India. It ensures packages carry the legally required declarations (net quantity, MRP, manufacturer/importer details, country of origin, consumer-care details). It is issued by the Legal Metrology Department, valid five years, and eases customs clearance of packaged imports.",
+    "eligibility": [
+      "Mandatory for importers of pre-packaged commodities into India - food items, cosmetics, electronics and other retail goods",
+      "Exemptions: packages of 10 g / 10 ml or less, and farm produce in packages above 50 kg",
+      "Compliance with the Legal Metrology Act, 2009"
+    ],
+    "documents": [
+      "GST registration certificate",
+      "Import Export Code (IEC)",
+      "Aadhaar card of the applicant / authorised person",
+      "Business constitution documents (Incorporation certificate / partnership deed)",
+      "Address proof of the business premises",
+      "List of products with proposed label declarations",
+      "Digital Signature Certificate (for portal submission)"
+    ],
+    "process": [
+      "Prepare the application and product/label details (often filed online on the state/central Legal Metrology portal)",
+      "Attach the GST certificate, IEC, Aadhaar and business constitution documents",
+      "Pay the prescribed fee (e.g. around INR 500) via net banking or demand draft",
+      "The Legal Metrology Department reviews the application; incomplete applications are returned within 7 days for correction",
+      "An inspector may conduct an on-site inspection of packing and weighing practices",
+      "On approval, the LMPC Certificate is issued (typical processing 20-30 days), valid five years, renewable"
+    ],
+    "timeline": "About 20-30 days",
+    "fees": "Government fee (~INR 500) + Kanakkupillai service charge",
+    "otherdetails": [
+      "Regulator: Legal Metrology Department (Department of Consumer Affairs), central and state",
+      "Required for customs clearance of packaged imports; non-compliance leads to fines and customs holds",
+      "Renew before the 5-year validity ends"
+    ]
+  },
+  {
+    "slug": "esic-registration",
+    "service": "ESIC Registration",
+    "category": "Registrations",
+    "whatisit": "Registration of an employer under the Employees' State Insurance Act, 1948 with the Employees' State Insurance Corporation. ESI is a contributory social-security scheme providing medical, sickness, maternity, disablement, dependant and funeral benefits to covered employees and their families. On registration the establishment gets a 17-digit employer code; employees earning up to the wage ceiling (INR 21,000/month, INR 25,000 for persons with disability) are covered.",
+    "eligibility": [
+      "Establishments employing 10 or more persons (20 in some states)",
+      "Employees drawing wages up to INR 21,000 per month (INR 25,000 for employees with disability) are covered",
+      "Employer contributes 3.25% and the employee 0.75% of wages (employees earning up to INR 176/day are exempt from the employee share)"
+    ],
+    "documents": [
+      "Company incorporation documents / partnership deed / registration under the applicable Act",
+      "PAN card of the business",
+      "Address proof of the establishment - electricity bill, rent agreement or property tax receipt",
+      "Licence under the Shops & Establishment Act or Factories Act",
+      "MoA & AoA / partnership deed / trust deed",
+      "Employee details - names, addresses, salary, date of joining, designation",
+      "Bank account details of the establishment (cancelled cheque)",
+      "Digital Signature Certificate of the authorised signatory"
+    ],
+    "process": [
+      "Register the employer on the ESIC portal (esic.gov.in) - 'Sign Up' / 'Employer Registration'",
+      "Fill Form-1 with establishment, ownership, address, bank and employee details",
+      "Upload the supporting documents",
+      "Submit; ESIC verifies and generates the 17-digit employer registration number and a Registration Letter (C-11)",
+      "Register each covered employee and generate ESI numbers / Pehchan cards",
+      "Thereafter deposit contributions monthly by the 15th and file the half-yearly ESI return"
+    ],
+    "timeline": "Usually 3-7 working days",
+    "fees": "No government registration fee; Kanakkupillai service charge (contributions are ongoing statutory dues)",
+    "otherdetails": [
+      "Regulator: Employees' State Insurance Corporation, Ministry of Labour & Employment",
+      "Benefits: medical care from day one, sickness benefit (70% of wages up to 91 days), maternity benefit (100% of wages up to 26 weeks), disablement and dependant benefits, funeral expenses, some unemployment allowance",
+      "Late contribution attracts interest (12% p.a.) and damages; records and returns must be maintained"
+    ]
+  }
+]

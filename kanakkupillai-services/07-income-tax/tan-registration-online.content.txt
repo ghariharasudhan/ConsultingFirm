@@ -1,0 +1,88 @@
+﻿Overview
+Who Needs?
+Documents
+Process
+Why Choose Us
+FAQ's
+TAN Registration Online in India
+In every country, tax plays an important role in maintaining its economic structure. The tax system mandates that certain payments are subjected to Tax Deduction at Source (TDS) or Tax Collection at Source (TCS) to prevent tax evasion. It ensures that there is always a steady inflow of government revenue. To make the process smoother, the tax collection process, the Income Tax Department of India has made it mandatory for tax deductors and collectors to obtain a Tax Deduction and Collection Account Number (TAN).
+TAN is a unique 10-digit alphanumeric number that is essential for tracking and managing TDS and TCS transactions. Without a TAN, businesses and entities cannot deduct or collect taxes at the source, and non-compliance can result in penalties under the Income Tax Act of 1961. TAN registration is not only a legal obligation but also a necessity for seamless tax compliance. The Income Tax Department issues TAN. A PAN Card is a mandatory requirement for applying for TAN in India. Corporate entities like a Private Limited Company, OPC, LLP, etc., also require the Certificate of Incorporation and Partnership Deed, respectively to apply for TAN.
+What is TAN?
+Understanding TAN or Tax Deduction and Collection Account Number is a mandatory 10-digit alphanumeric identification number issued by the Income Tax Department of India to entities responsible for deducting or collecting tax at the source. It is necessary to file TDS and TCS returns, issue TDS certificates, and make tax payments on behalf of employees, contractors, or other service providers.
+Key Features of TAN
+- Mandatory for TDS/TCS Deductors : Any person or entity deducting or collecting tax at the source has to obtain a TAN.
+- Issued by the Income Tax Department : The Income Tax Department allocates TAN through NSDL (now Protean eGov Technologies Limited).
+- Essential for Filing TDS/TCS Returns: Without a TAN, one cannot submit TDS returns or remit deducted taxes.
+- Unique to Each Entity : A business or entity can have only one TAN per location.
+- Required for Various Transactions : TAN is mandatory for payments like salaries, contractor fees, rent, and professional charges. Businesses using a Payroll Service must ensure TAN is active for processing employee salary TDS deductions.
+May 11, 2026
+Who Needs to Apply for TAN?
+The following entities are required to obtain a TAN:
+- Companies and Businesses deduct TDS from payments to employees, contractors, or suppliers.
+- Government organizations are responsible for tax deductions or collection at the source.
+- Companies and Businesses - including those who have completed PVT Registration - must obtain TAN to deduct TDS from payments made to employees, contractors, or suppliers.
+- Banks and Financial Institutions dealing with tax-related deductions.
+- Proprietors and Individuals are liable to deduct TDS under specific circumstances.
+- Partnership Firms, LLPs, and NGOs involved in financial transactions requiring tax deductions. Partnership Firms, entities that have completed LLP Registration , and NGOs involved in financial transactions requiring tax deductions must mandatorily obtain TAN.
+Legal Provisions Governing TAN Registration
+TAN registration is governed by the following:
+- Section 203A of the Income Tax Act of 1961 mandates obtaining TAN for TDS/TCS compliance.
+- Section 114A of the Income Tax Rules , 1962, which provides detailed regulations on TAN application and usage.
+- Section 272BB imposes a penalty of INR 10,000 for failure to obtain or quote TAN.
+Why is TAN Registration Important?
+TAN registration is important for individuals, including employers, employees and government bodies for the following reasons:
+- Legal Requirement: As per Section 203A of the Income Tax Act, 1961, obtaining a TAN is mandatory for entities responsible for deducting or collecting tax at the source.
+- Avoid Penalties: Failure to obtain a TAN or using an incorrect TAN can result in penalties of INR 10,000 under Section 272BB of the Income Tax Act, 1961.
+- Filing TDS/TCS Returns: TAN is essential for filing quarterly TDS/TCS returns, remitting deducted tax, and issuing TDS certificates such as Form 16, Form 16A, etc.
+- Smooth Process of Financial Transactions : Banks, financial institutions, and government agencies require a valid TAN for transactions that involve TDS.
+- Filing TDS/TCS Returns: Just as GST Registration Online is essential for indirect tax compliance, TAN is mandatory for direct tax deduction at source.
+- Mandatory for Business Operations: Employers who deduct tax on salaries or companies and make the payments must have a TAN.
+- Tracking of Tax Deduction and Collection: The Income Tax Department uses TAN to monitor compliance with the nation's tax laws and ensure proper and timely tax collection.
+Documents Required for TAN Registration
+You don't need a specific set of documents for TAN registration. However, the following details must be provided:
+- Name and Address of the Applicant
+- Type of Entity, whether it is a Company, Firm, Individual, etc.
+- PAN Card Details of the applicant
+- Contact Information (Email ID & Mobile Number) of the applicant
+- Authorized Signatory Details (in case of businesses)
+Online Procedure:
+- Visit the NSDL Portal: Visit the official website: https://tin.tin.nsdl.com .
+- Select 'TAN Application': Choose 'Online Application for TAN' (Form 49B). At the bottom, there shall be 'Apply for New TAN select one of the categories from the eight options. If you have DSC, then choose the Category of Deductors.' Once you select the category, Form No. 49B shall open on your screen.
+- Fill Form 49B : Enter all required details, including entity type, PAN, and business details.
+- Pay the Application Fee : The fee is INR 77 (INR 65 + 18% GST). It can be paid by debit/credit card, net banking, demand draft, or cheque. Businesses availing an Accounting Service can delegate the entire TAN registration process to their accounting team to ensure accurate and timely filing.
+- Submit the Application : After successful submission, a 14-digit Acknowledgement Number shall be generated.
+- Verification and Dispatch : Print the acknowledgment, sign it, and send it to the NSDL e-Governance office for processing.
+Offline Procedure:
+- Obtain Form 49B from TIN Facilitation Centers (TIN-FCs).
+- Fill in the details as required.
+- Attach relevant details such as PAN, business details, etc.
+- Submit the form at the nearest TIN-FC along with the application fee.
+- TAN is allotted and sent via mail upon verification.
+Penalty for Not Having a TAN
+Failure to obtain TAN results in a penalty of INR 10,000 under Section 272BB of the Income Tax Act. Additionally:
+- TDS Returns cannot be filed without a TAN.
+- Non-compliance with TAN obligations can also affect your Income Tax Return Filing , as TDS mismatches can trigger notices and disallowances.
+- Payments may be subject to disallowance in tax calculations.
+- Late filing or incorrect TAN usage leads to fines.
+Checking the Progress of Your TAN Application
+Applicants can track their TAN status through the NSDL website by entering the 14-digit acknowledgment number. The status updates include:
+- Application Received
+- Processing in Progress
+- TAN Number Allotted
+Mistakes to Avoid When Applying for TAN
+Common mistakes include:
+- Incorrect Entity Type Selection : Ensure the correct entity type is chosen.
+- Mismatch in PAN and Business Details : Verify all information before submission.
+- Failure to Submit Acknowledgment : The signed acknowledgment must be sent to NSDL for processing.
+- Multiple TAN Applications : Only one TAN is allowed per entity.
+- Ignoring Notices : If you receive a notice for TAN-related non-compliance, address it immediately. Kanakkupillai's Income Tax Notice Reply service can help you respond accurately and on time.
+How to Reactivate a Cancelled TAN?
+If a TAN is canceled due to non-use or errors, it can be reactivated by:
+- Submitting a Written Request to the Income Tax Department.
+- Providing Supporting Documents, including PAN and business details.
+- Updating KYC Details if required.
+- Awaiting Approval from tax authorities for reactivation.
+Why Choose Kanakkupillai for TAN Registration?
+Kankakkupillai is your trusted partner for seamless TAN Registration in India. We provide expert support to ensure that the registration process is smooth, accurate, and complies with the mandatory legal provisions. We provide:
+- Personalized Approach: At Kanakkupillai, we understand that every individual, entity, and business has different needs. That's why we offer tailored solutions for each client. Our experts will guide you through every step of the TAN registration process, ensuring a hassle-free experience.
+- Expertise and Experience: With years of experience in tax-

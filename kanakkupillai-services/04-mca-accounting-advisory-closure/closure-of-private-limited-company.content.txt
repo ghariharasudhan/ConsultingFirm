@@ -1,0 +1,172 @@
+﻿Overview
+Benefits
+Documents
+Process
+Cost & Timeline
+FAQ's
+Online Private Limited Company Closure in India - Quick Overview
+Particular
+Details
+Governing Law
+Companies Act, 2013
+Closure Method
+Strike Off under Section 248
+MCA Form
+STK-2
+Government Fee
+INR 10,000
+Timeline
+3-6 Months
+Authority
+Registrar of Companies (ROC)
+To close a Private Limited Company in India, an orderly dissolution of one's business follows the appropriate provisions outlined in the Companies Act, 2013 and with the approval of the Registrar of Companies (ROC). This entire company strike-off process ensures that businesses are legally and systematically removed from the MCA register. Generally, to close your Private Limited Company, you need to pay any outstanding liabilities owed by your company, obtain the approval of all shareholders, prepare the necessary legal documents and file all required documentation with the Ministry of Corporate Affairs (MCA). Failure to do any of these may delay your application for closure, result in the rejection of your application for closure, or introduce further compliance-related issues.
+Kanakkupillai provides expert guidance on navigating and completing the entire company closure process. Our team of experienced CA and CS professionals will guide you through this process, from assessing whether your company qualifies for strike-off, preparing the necessary board resolutions and affidavits, and preparing or reviewing documentation, to filing Forms required by the ROC accurately via the MCA portal. Additionally, our online process offers a simple, straightforward way to close your Private Limited Company, ensuring a timely, compliant, and hassle-free means of completing this procedure for your business.
+What is the Closure of a Private Limited Company?
+The term "closure of a private limited company" means the legal removal of a Company's name from the MCA register, known as a company strike off. The Closure of a private limited company is done under Section 248 of the Companies Act, 2013.
+When a company is struck off by the ROC, it is officially removed from the MCA records. After the company closure through MCA, the business entity legally ceases to exist and cannot carry out any operations or transactions. Once the MCA approves the "strike off", then the private limited company ceases to exist. The private limited company has been dissolved and its legal status terminated.
+When Should You Close a Company?
+A business owner may decide to close a private limited company when the company is no longer operational or financially viable. Instead of keeping an inactive company and continuing to meet annual compliance requirements, many directors choose to strike the company off the register through the MCA's company closure process.
+The following are some examples of when an owner would want to close their company:
+- Business is no longer operating
+- The owner wants to stop doing business
+- There are high costs associated with meeting compliance (e.g., filing with ROC, financial audits, taxes) for inactive companies.
+- There are no liabilities associated with the business.
+- The owner wants to restructure their business model.
+Types of Private Limited Company Closure in India
+When deciding how to close a company, the directors should consider whether the company is inactive, has outstanding liabilities, and whether any litigation is pending with the courts. Generally speaking, the most common methods for closing a company are:
+- Strike Off: A company that has ceased to do business and has no outstanding liabilities can be closed quickly and with little effort via the Strike Off option. For the directors of the company to be able to close the company via this route, they must submit a request to the company registrar under Section 248 of the Companies Act, 2013, to have the company removed from the MCA.
+- Voluntary Liquidation: If a company is looking to cease doing business and has any kind of liabilities or assets that need to be addressed and dealt with before the company can be closed, then the directors may use the avenue of Voluntary Liquidation. Voluntary Liquidation is defined and regulated by the Insolvency and Bankruptcy Code (IBC) Act of 2016.
+- Compulsory Winding Up by Tribunal: In certain situations, a company may be compulsorily wound up by the National Company Law Tribunal ( NCLT ). This usually happens when there are serious legal disputes, fraud, an inability to pay debts, or when authorities or creditors request that the tribunal close the company.
+Method
+Best For
+Authority
+Time
+Strike Off
+Inactive company with no liabilities
+ROC
+3-6 months
+Voluntary Liquidation
+A company with liabilities or assets to settle
+IBC Process
+12-24 months
+NCLT Winding Up
+Legal disputes or serious compliance issues
+NCLT
+Long
+Eligibility Criteria to Close a Private Limited Company
+To be eligible to apply for striking off a private limited company, the Company must meet the statutory conditions specified under the Companies Act 2013. The ROC will refuse to process the application for the closure of company unless the following eligibility requirements are met:
+- No Business Transactions - The company has not conducted any business during the past year, nor has it ever started to carry on any business since the date of incorporation.
+- No Unpaid Debts - Before the company can apply for a company strike-off, all liabilities (debts, loans, statutory dues, creditors) must be cleared.
+- Company Filings - The company must have filed all required annual filings with the MCA.
+- GST Registration Cancelled - If the company has registered for GST, it is mandatory to cancel GST registration online before initiating the company closure MCA process.
+- Closed Bank Account - The company's bank account must be closed, and a confirmation of bank closure must be provided as proof.
+When a Private Limited Company Cannot Be Closed?
+A private limited company cannot apply for strike off under Section 248 of the Companies Act, 2013, in the following situations:
+- The company has pending liabilities or unpaid debts
+- There are ongoing legal disputes or court cases
+- The company has not filed mandatory ROC annual returns
+- The company has active loans or charges registered with banks
+- The company has not cancelled its GST registration
+- The company is involved in regulatory investigations
+In such cases, the company may need to consider voluntary liquidation instead of being struck off.
+May 06, 2026
+Benefits of Closing an Inactive Private Limited Company
+If your company is out of business and has no plans to return to business operation, it is a good idea to consider closing your private limited company using the company strike off process as a way of effectively closing your business. This will help you avoid having to go through the hassle of keeping an inactive company registered with the MCA, which can cause unnecessary additional compliance obligations and create a legal exposure risk for you as a director and/or shareholder of the company.
+- Prevent ROC-related Penalties - Closing the inactive company will allow you to avoid the potential for penalties and/or late fees resulting from failing to file the company's mandatory returns with the ROC.
+- Eliminate Compliance Burden - The compliance obligations of directors are relieved once the company has been closed, and directors are no longer responsible for ongoing compliance, such as filing of annual returns, audit and statutory filings.
+- Avoid Director Disqualification - Directors can be disqualified if the company fails to file ROC returns for three consecutive financial years.
+- Provide for Proper Business Exit - MCA company closure provides business owners with a proper legal exit from their business and ensures that the business will cease to exist and be removed from the MCA register.
+Documents Required for Private Limited Company Closure
+The following documents are typically required for a private limited company closure:
+- Board Resolution approving the decision to apply for the company's strike off.
+- Special Resolution passed by shareholders authorising the closure of the company.
+- Director Affidavit (Form STK-4) declaring that the company has no liabilities and confirming the strike off request.
+- Indemnity Bond (Form STK-3) signed by directors to indemnify any future claims against the company.
+- Statement of Accounts certified by a Chartered Accountant showing that the company has no outstanding liabilities.
+- PAN Card of the Company as proof of company identity.
+- Certificate of Incorporation issued at the time of company registration.
+- Bank Closure Letter confirming that the company's bank account has been closed.
+- Director Consent Letters approving the company closure application.
+- Digital Signature Certificate (DSC) of Directors is required for filing Form STK-2 on the MCA portal.
+MCA Forms Required for Company Strike Off
+To close a private limited company, specific forms must be filed with the MCA during the company strike off process. The following forms are submitted to the ROC along with supporting documents:
+Form
+Purpose
+STK-2
+Application filed with the ROC to remove company name from MCA register
+STK-3
+An indemnity bond signed by directors confirming that they will settle any future liabilities that may arise after the company's closure.
+STK-4
+Director Affidavit declaring that the company has no liabilities and confirming the request to close the company.
+MGT-14
+Used for filing the special resolution passed by shareholders approving the closure of the private limited company.
+Pre-Closure Compliance Checklist
+Prior to starting the company strike off process, it's imperative to fulfil a series of compliance obligations to ensure the proper and orderly closing of a private limited company. The Pre-Closure Compliance Checklist is as follows:
+- Ensure All ROC Returns Have Been Filed - You must ensure that all outstanding annual filings are completed before you can then apply for the company strike off.
+- Complete Income Tax Returns - The company must complete any outstanding filings with the Income Tax Department. Businesses can also file income tax return filling online to ensure faster processing and avoid future liabilities before initiating the company closure.
+- Close Bank Account - The company must properly close its bank account, as confirmation of that will be required as supporting documentation.
+- Cancel GST Registration - If the company has registered for GST, appropriate action must be taken to cancel it before commencing the MCA process for closing the Company.
+- Clear All Employee Benefits/Deductibles - You must ensure that you have paid in full all employee salaries, gratuities, and any required statutory deductibles.
+Closure of Private Limited Company
+Services
+Private Limited Company Closure Process in India (Step-by-Step)
+Below is a detailed step-by-step process, including the steps involved in completing a company closure via the MCA:
+01
+Conduct a Board Meeting
+The first step to closing a company is to conduct a Board of Directors meeting to discuss and approve a proposal to close the company. The Directors will pass a Board Resolution approving the initiation of the company strike-off process.
+02
+Pass Special Resolution
+Following the Board resolution, the company will need to obtain shareholder consent to close through the passing of a Special Resolution. To close the private limited company, a minimum of 75% of the shareholders must approve the closure.
+03
+Settle All Liabilities
+Before an application can be submitted to the MCA for closing, the company must have settled all outstanding debts, loans, statutory dues, and payments to creditors. The company will have no pending liabilities when filing a strike-off application.
+04
+Prepare Statement of Accounts
+The company must prepare a statement of accounts showing nil liabilities, usually certified by a Chartered Accountant. This financial statement demonstrates that the company has settled all obligations before applying for closure.
+05
+Execute Affidavit & Indemnity Bond
+All directors are required to sign an affidavit and indemnity bond confirming that the company has no liabilities and agreeing to indemnify any future claims that may arise after the company is struck off.
+06
+File Form STK-2 with ROC
+The company must file Form STK-2 with the Registrar of Companies (ROC) through the MCA portal, along with the required documents and prescribed government fees, to initiate the company closure MCA process.
+07
+ROC Issues Public Notice
+After reviewing the application, the ROC publishes a public notice inviting objections, if any, from stakeholders or the general public regarding the proposed company strike off.
+08
+Strike Off Order Issued
+If no objections are received and all documents are in order, the ROC issues a strike-off order. The company name is removed from the MCA register, and the private limited company is officially dissolved.
+Not sure which company closure method is right for your business?
+Get expert guidance from our CA & CS professionals before starting the process.
+Talk to Experts Now
+Cost of Closing a Private Limited Company in India
+Particular
+Cost
+Government Fee (Form STK-2)
+INR 10,000
+Professional Fees (CA/CS/Consultant)
+INR 5,000 - INR 25,000
+Compliance Backlog (if any pending filings)
+Depends on pending filings
+Time Required to Close a Private Limited Company
+Stage
+Time
+Board Resolution
+1 Week
+Document Preparation
+1-2 Week
+ROC Review
+Around 30 Days
+Strike Off Order Issued
+60-90 Days
+What Happens After Company Strike Off?
+Once the Registrar of Companies approves the strike off application:
+- The company name is removed from the MCA register
+- The company ceases to exist as a legal entity
+- Directors are released from future compliance obligations
+- The company cannot conduct business operations
+- Any undisclosed liabilities may still be recovered from directors
+Penalties if an Inactive Company is Not Closed
+- Heavy ROC Late Filings Fee: A private limited company must file an annual return and financial statements with the ROC each year. If these filings are not completed on time, late fees will be assessed by the ROC for significant amounts due to your failure to comply.
+- Director Disqualification - If your private limited company fails to file an annual return for three full financial years, all directors will be disqualified from acting as a director of any other company pursuant to the provisions of the Companies Act, 2013.
+- Company Will Be Marked Non-Compliant - The MCA may mark your company non-compliant; in turn, this may affect the future business ventures of all directors affiliated with your company and be detrimental to the directors' reputations.
+- ROC Compulsorily Strikes Off the Company - If your private limited company has failed to file annual returns, and you have not conducted any operational activities of the company for a lengthy period of time, the ROC may commence t

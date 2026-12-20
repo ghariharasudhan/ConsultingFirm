@@ -1,0 +1,829 @@
+[
+  {
+    "slug": "secretarial-audit",
+    "service": "Secretarial Audit",
+    "category": "MCA",
+    "whatisit": "An independent compliance audit under Section 204 of the Companies Act, 2013 (read with Rule 9 of the Companies (Appointment and Remuneration of Managerial Personnel) Rules, 2014), conducted by a Practising Company Secretary (PCS), that verifies whether a company complies with the Companies Act, SEBI regulations, FEMA, labour laws and other applicable laws and procedures - the non-financial side of governance. The output is a report in Form MR-3 annexed to the Board's Report.",
+    "eligibility": [
+      "Every listed company",
+      "Every public company with paid-up share capital of INR 50 crore or more, or turnover of INR 250 crore or more",
+      "Every company with outstanding loans/borrowings from banks or public financial institutions of INR 100 crore or more",
+      "Auditor must be a PCS holding a Certificate of Practice from ICSI (a PCS firm where all partners are PCS also qualifies); appointed by a Board resolution (not by circular resolution or committee)"
+    ],
+    "documents": [
+      "Incorporation documents - MoA, AoA, certificates",
+      "Statutory registers (members, directors, charges, related-party transactions, etc.)",
+      "Minutes of Board, committee and general meetings",
+      "Financial statements and the annual return",
+      "ROC filings - AOC-4, MGT-7, DIR-12, MGT-14 etc.",
+      "Director disclosures - MBP-1, DIR-8",
+      "Company policies and codes (insider trading, related-party, CSR, etc.)"
+    ],
+    "process": [
+      "Appoint the PCS - obtain written consent, pass a Board resolution, issue an appointment letter, take acceptance, file the resolution with the RoC in MGT-14",
+      "PCS does a preliminary assessment and planning meeting with KMPs and directors",
+      "Collect incorporation documents, statutory registers, minutes, financial statements, ROC filings and disclosures",
+      "Examine secretarial and legal records - meetings held on time, notice/quorum/agenda per Secretarial Standards SS-1/SS-2, statutory registers, board constitution and rotation",
+      "Verify RoC filings - MGT-7, AOC-4, DIR-12 etc. filed accurately and on time",
+      "Review compliance with SEBI, FEMA/RBI, Depositories Act, industry-specific laws and labour/EPF/ESI/environmental laws",
+      "Assess the internal compliance mechanism",
+      "Draft and sign the Secretarial Audit Report in Form MR-3 and submit it to the Board; the company annexes it to the Board's Report and files it with the RoC"
+    ],
+    "timeline": "Runs alongside the annual audit cycle; report finalised before the Board's Report is adopted",
+    "fees": "Professional fee based on company size and complexity",
+    "otherdetails": [
+      "Regulator: MCA / ICSI",
+      "Qualifications in the MR-3 report must be explained by the Board in its report",
+      "Larger unlisted companies increasingly commission it voluntarily as a governance tool"
+    ]
+  },
+  {
+    "slug": "due-diligence",
+    "service": "Due Diligence",
+    "category": "MCA",
+    "whatisit": "A structured examination of a company's legal, financial, tax, secretarial, IP, HR and operational records to verify the accuracy of the information provided and to surface risks - undisclosed debts, litigation, tax exposure, IP gaps, non-compliance - before an investment, acquisition, merger, loan or partnership. It gives the investor/acquirer an informed view of the target's health and compliance status.",
+    "eligibility": [
+      "Any company being invested in, acquired, merged, funded or taken as a JV partner",
+      "Also used by promoters for an internal health-check before a fundraise"
+    ],
+    "documents": [
+      "Foundational: Certificate of Incorporation, MoA, AoA",
+      "Ownership/shareholding: current and historical shareholding pattern, register of members and share transfers, board resolutions for capital raising/transfers",
+      "Financial: audited financial statements (3-5 years), books of account, bank statements, income-tax returns",
+      "Tax: PAN, TAN, GSTIN, tax payment receipts (income tax, GST, TDS), TDS returns, PF/ESI records, historical VAT/Service Tax filings",
+      "Statutory registers: share allotment/transfer, directors and KMP, charges and loans",
+      "Property & IP: title deeds, lease agreements, encumbrance certificates, trademark/patent/copyright registrations, utility bills, possession proof",
+      "Employee: appointment letters, contracts, ESOP details, payroll/wage registers, PF/ESI/gratuity/bonus records, pending disputes",
+      "Operational: business model documents, material customer/vendor contracts, machinery list and asset registers, litigation and regulatory-action records"
+    ],
+    "process": [
+      "Define scope and the type(s) of due diligence needed - legal, financial, tax, secretarial, IP, HR, commercial",
+      "Issue a document request list and set up a data room",
+      "Review incorporation and ownership records, then financials, tax filings, statutory registers, contracts, IP, property and HR records",
+      "Map findings against the Companies Act, SEBI LODR, Income-tax Act, CGST Act, FEMA/FDI, Competition Act and sector regulators (RBI, IRDAI, SEBI, etc.)",
+      "Interview management on gaps and get clarifications/representations",
+      "Prepare a due-diligence report - red flags, quantified exposures, conditions precedent and recommended indemnities/warranties"
+    ],
+    "timeline": "Typically 2-6 weeks depending on deal size and data availability",
+    "fees": "Quoted by scope and target complexity",
+    "otherdetails": [
+      "Common challenges: incomplete records, unreconciled statutory registers, undisclosed litigation/charges, related-party transactions",
+      "Findings feed the transaction documents (SPA/SSA warranties, indemnities, price adjustments, conditions precedent)",
+      "Distinct from a statutory or tax audit - it is transaction-focused"
+    ]
+  },
+  {
+    "slug": "business-plan",
+    "service": "Business Plan Preparation",
+    "category": "MCA",
+    "whatisit": "Preparation of a written business plan - a blueprint that sets out the venture's objectives, market analysis, operating model, team, and detailed financial projections (revenue, costs, profitability, cash flow). It is used to give direction internally and to attract investors, lenders and grant/scheme applications (e.g. Startup India, bank loans).",
+    "eligibility": [
+      "Startups seeking funding or DPIIT recognition",
+      "Existing businesses planning expansion, a new product line or restructuring",
+      "Applicants for bank loans, government schemes or incubators"
+    ],
+    "documents": [
+      "Details of the promoters, team and their experience",
+      "Product/service description and pricing",
+      "Market research data and competitor information",
+      "Historical financials (for existing businesses)",
+      "Assumptions for projections - growth rates, margins, capex, working capital",
+      "Funding requirement and proposed use of funds"
+    ],
+    "process": [
+      "Understand the business model, product/service and objective of the plan (funding, internal, strategic, feasibility, operational or growth)",
+      "Conduct or compile market research - size, segments, competition, demand drivers",
+      "Define the operating plan - operations, team, marketing, milestones, risks",
+      "Build the financial model - revenue model, cost structure, P&L, balance sheet and cash-flow projections (usually 3-5 years)",
+      "Draft the plan document - executive summary, company overview, market, strategy, operations, financials, appendices",
+      "Review with the client and finalise in the required format (investor deck / detailed plan / bank format)"
+    ],
+    "timeline": "Roughly 1-3 weeks depending on depth and data availability",
+    "fees": "Quoted by scope (pitch-ready summary vs. full plan with detailed model)",
+    "otherdetails": [
+      "Plan types: startup, internal, strategic, feasibility, operational, growth",
+      "A strong plan improves fundraising odds and forces the founder to test assumptions",
+      "Often paired with Startup India registration and Virtual CFO services"
+    ]
+  },
+  {
+    "slug": "virtual-cfo-services",
+    "service": "Virtual CFO Services",
+    "category": "MCA",
+    "whatisit": "Engagement of an external senior finance professional to act as a part-time / on-demand Chief Financial Officer - providing financial strategy, cash-flow and working-capital management, budgeting and forecasting, MIS and dashboards, fundraising and investor-relations support, compliance oversight and finance-team building - at a fraction of the cost of a full-time CFO.",
+    "eligibility": [
+      "Early-stage and growing businesses wanting professional financial guidance without a full-time hire",
+      "Businesses planning to raise funds, struggling with cash flow/accounting, or expanding into new markets",
+      "Startups, small business owners, freelancers with significant turnover"
+    ],
+    "documents": [
+      "Accounting data / access to the accounting system (ideally cloud-based)",
+      "Historical financial statements and management accounts",
+      "Bank statements, loan statements, debtor/creditor ageing",
+      "Budgets, forecasts and business plans (if any)",
+      "Details of statutory registrations and compliance status"
+    ],
+    "process": [
+      "Assess the current finance function, systems and pain points",
+      "Define the Virtual CFO's scope of work and decision authority",
+      "Set up cloud accounting, reporting cadence (weekly/monthly) and KPIs/MIS dashboards",
+      "Deliver ongoing services - cash-flow and liquidity management, budgeting and forecasting, cost control, financial analysis for decisions, risk monitoring",
+      "Support fundraising - financial models, data room, investor discussions - and compliance oversight",
+      "Review performance against budget and refine strategy each period"
+    ],
+    "timeline": "Ongoing retainer engagement",
+    "fees": "Monthly retainer scaled to scope and business size",
+    "otherdetails": [
+      "Benefits: senior expertise at lower cost, data-backed decisions, early risk detection, smoother scaling",
+      "Works best with all financial data online and the CFO included in strategy discussions, not just compliance",
+      "Complements accounting, payroll and audit services"
+    ]
+  },
+  {
+    "slug": "accounting",
+    "service": "Accounting / Book Keeping",
+    "category": "MCA",
+    "whatisit": "The recording, classifying, summarising and interpreting of a business's financial transactions to produce financial information - ledgers, trial balance, P&L, balance sheet and cash-flow statements - used for decision-making, tax compliance and stakeholder reporting. In India it is governed by the applicable accounting standards (Ind AS / AS) and the tax laws.",
+    "eligibility": [
+      "All businesses - proprietorships, partnerships, LLPs, companies, trusts and NGOs",
+      "Companies and LLPs are legally required to maintain books of account; others need them for tax and financing"
+    ],
+    "documents": [
+      "Sales invoices and purchase bills",
+      "Expense vouchers and receipts",
+      "Bank statements and cash book",
+      "GST returns and TDS statements",
+      "Loan statements and asset purchase invoices",
+      "Payroll records",
+      "Previous year's financial statements / opening balances"
+    ],
+    "process": [
+      "Understand the business model, revenue and expense pattern and accounting system",
+      "Collect and organise source documents",
+      "Record transactions in the ledger, classify expenses, reconcile bank and party balances",
+      "Prepare periodic financial statements - P&L, balance sheet, cash flow with notes",
+      "Reconcile with GST and TDS filings; support tax computation and returns",
+      "Deliver reports (monthly/quarterly/annually) in the required format"
+    ],
+    "timeline": "Ongoing; periodic closing monthly/quarterly/annually",
+    "fees": "Monthly/annual package based on transaction volume",
+    "otherdetails": [
+      "Supports GST, income-tax, tax-audit and ROC compliance",
+      "Accurate books improve decision-making, financing and transparency",
+      "Often bundled with GST return filing, payroll and financial-report preparation"
+    ]
+  },
+  {
+    "slug": "accounts-payable-service",
+    "service": "Accounts Payable Service",
+    "category": "MCA",
+    "whatisit": "Managed handling of a company's payables cycle - capturing supplier invoices, three-way matching against purchase orders and goods receipts, approval routing, scheduling and executing payments on terms, and updating the ledger - to protect cash flow, capture early-payment discounts, avoid duplicate/incorrect payments and stay audit-ready.",
+    "eligibility": [
+      "Any business with a meaningful volume of supplier invoices and multiple vendors",
+      "Especially useful for growing companies, multi-location operations and those on ERP systems"
+    ],
+    "documents": [
+      "Vendor master data and payment terms",
+      "Purchase orders and goods-receipt notes",
+      "Supplier invoices (paper or digital)",
+      "Approval matrix / delegation of authority",
+      "Bank details and payment authorisation setup",
+      "Accounting/ERP system access"
+    ],
+    "process": [
+      "Invoice capture and digitisation (OCR/AI extraction of key fields)",
+      "Invoice matching and verification - three-way match against PO and goods receipt",
+      "Approval routing to the authorised person/department",
+      "Payment scheduling per vendor terms (taking early-payment discounts where cash allows)",
+      "Payment execution via bank transfer/ACH/wire/cheque",
+      "Ledger updates and document archiving (invoice, approval, payment proof)"
+    ],
+    "timeline": "Ongoing / continuous cycle",
+    "fees": "Monthly fee by invoice volume or per-invoice pricing",
+    "otherdetails": [
+      "Common issues addressed: delayed approvals, manual data entry errors, disorganised records, duplicate payments, inconsistent vendor terms, poor ERP integration",
+      "Automation features: AI invoice capture, approval workflows, real-time tracking, ERP integration, analytics",
+      "Pairs with accounts receivable and accounting services"
+    ]
+  },
+  {
+    "slug": "accounts-receivable-services",
+    "service": "Accounts Receivable Services",
+    "category": "MCA",
+    "whatisit": "End-to-end management of credit sales - credit assessment, accurate and compliant invoicing, dispatch, tracking of outstanding dues, structured follow-ups and dunning, dispute resolution, payment application and reconciliation, and reporting (ageing, Days Sales Outstanding, cash-flow forecasts) - to improve liquidity and reduce bad-debt risk while preserving customer relationships.",
+    "eligibility": [
+      "Any business selling on credit terms - B2B services, manufacturing, trading, SaaS",
+      "Companies with high DSO, working-capital pressure or a large customer base"
+    ],
+    "documents": [
+      "Customer master with credit terms and limits",
+      "Sales orders and contracts",
+      "Invoices raised and delivery/acceptance proofs",
+      "Payment records and bank statements",
+      "Credit-bureau data for credit assessment",
+      "Accounting/ERP system access"
+    ],
+    "process": [
+      "Set/verify customer credit limits and terms using bureau data",
+      "Raise accurate, compliant invoices and dispatch them promptly",
+      "Track outstanding dues and run a structured follow-up cadence (reminders, notices, calls)",
+      "Handle disputes and short payments, coordinate with sales/operations",
+      "Apply receipts against invoices and reconcile",
+      "Report - ageing, DSO, collection efficiency, cash-flow forecast"
+    ],
+    "timeline": "Ongoing / continuous cycle",
+    "fees": "Monthly fee by invoice/customer volume or % of collections",
+    "otherdetails": [
+      "Common mistakes addressed: delayed invoicing, weak follow-up, no credit policy, poor reconciliation",
+      "Metrics delivered: DSO, ageing buckets, collection effectiveness index, cash-flow forecast",
+      "Complements accounts payable and accounting services"
+    ]
+  },
+  {
+    "slug": "tax-audit",
+    "service": "Tax Audit",
+    "category": "MCA",
+    "whatisit": "An audit of a taxpayer's books of account and records from an income-tax perspective under Section 44AB of the Income-tax Act, 1961, conducted by a practising Chartered Accountant, to certify that proper books are maintained and that income, deductions and tax positions are correctly reported. The auditor issues Form 3CA/3CB and the statement of particulars in Form 3CD.",
+    "eligibility": [
+      "Business: turnover exceeds INR 1 crore (raised to INR 10 crore where cash receipts and payments are each 5% or less of the total)",
+      "Profession: gross receipts exceed INR 50 lakh (INR 75 lakh from AY 2025-26 subject to the 5% cash condition)",
+      "Persons opting out of presumptive taxation (44AD/44ADA/44AE) and declaring lower profits while income exceeds the basic exemption limit",
+      "One CA may sign a maximum of 60 tax audits in a year"
+    ],
+    "documents": [
+      "Financial statements - balance sheet, P&L, cash-flow statement",
+      "Books of account, ledgers and trial balance",
+      "Sales and purchase invoices, expense vouchers, contracts and receipts",
+      "Bank statements",
+      "GST returns and TDS returns and challans",
+      "Fixed-asset register and loan statements",
+      "Previous year's tax audit report and ITR"
+    ],
+    "process": [
+      "Appoint a practising CA as tax auditor",
+      "Provide the financial statements, books, invoices and tax records",
+      "The CA verifies turnover computation (including/excluding items), expenses, deductions, TDS compliance, related-party transactions and disallowances",
+      "The CA prepares Form 3CD (statement of particulars) and issues the audit report in Form 3CA (where accounts are already audited under another law) or Form 3CB",
+      "The report and Form 3CD are filed on the income-tax portal and accepted by the taxpayer",
+      "The ITR is filed thereafter"
+    ],
+    "timeline": "Report generally due by 30 September following the financial year (ITR by 31 October)",
+    "fees": "Professional fee by turnover and complexity",
+    "otherdetails": [
+      "Turnover excludes sale of fixed assets, investment/capital-gains income, non-business rent and pure client reimbursements",
+      "Non-compliance penalty under Section 271B: 0.5% of turnover/receipts, capped at INR 1,50,000",
+      "Distinct from statutory (company) audit and GST audit"
+    ]
+  },
+  {
+    "slug": "payroll-management",
+    "service": "Payroll Services / Management",
+    "category": "MCA",
+    "whatisit": "Outsourced processing of employee payroll - salary structuring and computation, statutory deductions (PF, ESI, professional tax, TDS), reimbursements and benefits, payslip generation, salary disbursement support, and filing of PF/ESI/PT/TDS returns - with maintenance of payroll records for compliance and audit.",
+    "eligibility": [
+      "Any employer with staff on payroll - startups to large enterprises",
+      "Particularly useful once PF (20+ or voluntary), ESI (10+), professional tax or TDS obligations apply, or for multi-state/multi-currency workforces"
+    ],
+    "documents": [
+      "Employee master - CTC structure, bank details, PAN, Aadhaar, date of joining",
+      "Attendance and leave data for the period",
+      "PF, ESI and professional-tax registration details",
+      "Investment declarations / proofs for TDS computation",
+      "Reimbursement claims and variable-pay inputs",
+      "Prior payroll registers (for transition)"
+    ],
+    "process": [
+      "Set up the payroll structure - salary components, statutory rules, pay calendar",
+      "Each cycle: collect attendance/leave and variable inputs",
+      "Compute gross-to-net - earnings, PF/ESI/PT/TDS deductions, reimbursements",
+      "Generate payslips and the bank salary-transfer file; process disbursement",
+      "Deposit statutory dues and file returns - PF ECR, ESI, PT, TDS (24Q)",
+      "Maintain payroll registers, Form 16 at year end and MIS reports"
+    ],
+    "timeline": "Monthly cycle; statutory deposits and returns per their due dates",
+    "fees": "Per-employee-per-month pricing, tiered by headcount",
+    "otherdetails": [
+      "Reduces compliance risk from changing tax/labour rules and disbursement errors",
+      "Integrates with attendance systems and accounting",
+      "Complements PF/ESI/PT return-filing services"
+    ]
+  },
+  {
+    "slug": "forensic-audit",
+    "service": "Forensic Audit",
+    "category": "MCA",
+    "whatisit": "An investigative examination of a company's financial records combining accounting, auditing and investigative techniques to detect and document fraud, asset misappropriation, financial-statement manipulation, fund diversion, insider trading or loan misuse - producing evidence suitable for use in court or regulatory proceedings. Governed in India by the Companies Act, 2013, PMLA, 2002, the IPC and SEBI guidelines.",
+    "eligibility": [
+      "Companies, banks/lenders and regulators where fraud, misreporting or fund diversion is suspected",
+      "Ordered by boards, audit committees, lenders, SEBI, RBI, the NCLT or investigating agencies (e.g. SFIO under Section 211/212 of the Companies Act)"
+    ],
+    "documents": [
+      "Accounting records, transaction logs and ledgers",
+      "Bank statements and payment records",
+      "Contracts, purchase orders, invoices and vendor/customer master data",
+      "Emails and internal communications",
+      "Board and committee minutes and approvals",
+      "Loan documents and end-use certificates",
+      "Employee and stakeholder statements/interviews"
+    ],
+    "process": [
+      "Planning - define the scope and objectives, understand the alleged misconduct, build the audit plan",
+      "Data collection - gather accounting records, transaction logs, emails and documents; interview employees and stakeholders",
+      "Data analysis - trend analysis, ratio analysis, data mining to identify anomalies, patterns and inconsistencies; preserve chain of custody",
+      "Reporting - a comprehensive report with evidence of fraud, methodology, quantum of loss and recommended corrective/preventive actions, admissible in legal proceedings"
+    ],
+    "timeline": "Varies widely with scope and cooperation (weeks to months)",
+    "fees": "Quoted by scope; often time-and-materials",
+    "otherdetails": [
+      "Conducted by CAs, Certified Fraud Examiners or forensic firms",
+      "Once the SFIO is assigned a case, no other agency can investigate it under the Companies Act; SFIO can arrest",
+      "Challenges: data inaccuracy, stakeholder resistance, evolving fraud methods, data-privacy limits, time pressure"
+    ]
+  },
+  {
+    "slug": "financial-report-preparation",
+    "service": "Financial Report Preparation",
+    "category": "MCA",
+    "whatisit": "Preparation of a complete set of financial statements from source records - Balance Sheet, Income Statement (P&L), Cash Flow Statement and Statement of Changes in Equity, with notes and schedules - showing the financial position and performance of a business for a period. Used for management review, tax filing, financing, investor reporting and statutory compliance.",
+    "eligibility": [
+      "Private limited companies, LLPs, partnership firms, proprietorships, startups, e-commerce sellers, traders/manufacturers, service providers, NGOs/trusts, freelancers/consultants",
+      "Reports may be prepared monthly, quarterly, half-yearly or annually"
+    ],
+    "documents": [
+      "GST returns and TDS returns",
+      "Sales and purchase registers",
+      "Expense bills",
+      "Loan statements and bank statements",
+      "Cash book",
+      "Payroll records",
+      "Asset purchase invoices",
+      "Previous year's financial statements"
+    ],
+    "process": [
+      "Understand the business - model, products/services, accounting system, revenue and expense pattern",
+      "Collect and organise financial records - invoices, bills, bank statements, GST/TDS data, loan and payroll records",
+      "Book-keeping and ledger update - record entries, fix errors, categorise expenses, reconcile balances",
+      "Prepare draft reports - P&L, Balance Sheet, Cash Flow, notes and schedules",
+      "Client review - incorporate changes, clarifications and additional details",
+      "Finalise and deliver - final statements with supporting schedules in PDF/Excel/required format"
+    ],
+    "timeline": "Typically a few days to a couple of weeks per period, depending on the state of the books",
+    "fees": "Quoted by period and transaction volume",
+    "otherdetails": [
+      "Supports tax filing, bank loans, investor due diligence and statutory audit",
+      "Where books are incomplete, clean-up book-keeping is done first",
+      "Complements accounting and Virtual CFO services"
+    ]
+  },
+  {
+    "slug": "legal-advisory-services",
+    "service": "Legal Advisory Services",
+    "category": "MCA",
+    "whatisit": "Ongoing or matter-specific legal guidance to individuals and businesses - contract drafting and negotiation, regulatory compliance, corporate governance, intellectual property, dispute strategy and long-term legal planning - delivered by advocates registered with the Bar Council of India / state Bar Council (in-house counsel / corporate counsel model).",
+    "eligibility": [
+      "Any individual or business needing legal guidance",
+      "The advisor must be an advocate with an LLB/BA.LLB, registered with the Bar Council of India or a state Bar Council and compliant with the Advocates Act, 1961"
+    ],
+    "documents": [
+      "Proof of identity - Aadhaar, passport, voter ID or driving licence",
+      "Proof of address - utility bill, bank statement (last 3 months), lease/rental agreement or government document",
+      "For businesses - Certificate of Incorporation, MoA (companies), partnership deed, PAN and GST details, audited financials (if applicable)",
+      "Proof of income where the matter is financial - ITRs (2-3 years), salary slips, bank statements or business financial records",
+      "Relevant agreements/contracts and any legal notices already received"
+    ],
+    "process": [
+      "Share the issue and the relevant identity/business/financial documents and contracts",
+      "The advisor reviews the facts and documents and identifies the legal position and options",
+      "Advice is given on the course of action - negotiation, notice, compliance step, filing or litigation strategy",
+      "Drafting/vetting of contracts, notices, replies or policies as needed",
+      "Ongoing support - representation, compliance calendar, periodic legal review"
+    ],
+    "timeline": "Matter-specific or ongoing retainer",
+    "fees": "Consultation fee or monthly retainer",
+    "otherdetails": [
+      "Benefits: expert interpretation of complex law, compliance assurance, risk mitigation, dispute avoidance",
+      "Only Bar-registered advocates can give legal advice for a fee",
+      "Complements company-secretarial, tax and POA/legal-notice drafting services"
+    ]
+  },
+  {
+    "slug": "professional-advisory-services",
+    "service": "Business Advisory & Corporate Consulting Services",
+    "category": "MCA",
+    "whatisit": "A multi-disciplinary advisory offering from Chartered Accountants, Company Secretaries and corporate lawyers covering company incorporation strategy, tax optimisation, founders' agreements, Virtual CFO support and FEMA / foreign-investment guidance - aimed at helping startups, MSMEs and global businesses reduce tax, stay compliant and make confident decisions.",
+    "eligibility": [
+      "Startups, MSMEs and foreign/global businesses operating in or entering India",
+      "Founders needing structuring, tax and compliance guidance"
+    ],
+    "documents": [
+      "Business details - proposed or existing structure, activities, ownership",
+      "Financial statements / projections",
+      "Existing agreements (founders/shareholders) and cap table",
+      "Details of any foreign investment or cross-border transactions",
+      "Registration and compliance status"
+    ],
+    "process": [
+      "Scoping discussion on objectives - incorporation, tax, agreements, CFO support or FEMA",
+      "Diagnostic review of the current structure, tax position and compliance",
+      "Recommendations - entity structure, tax optimisation, founders'/shareholders' agreement terms, FEMA/FDI route",
+      "Implementation support - drafting, filings, ongoing CFO/compliance oversight",
+      "Periodic review as the business grows or the law changes"
+    ],
+    "timeline": "Project-based or retainer",
+    "fees": "Quoted by scope",
+    "otherdetails": [
+      "Delivered by CAs, CSs and corporate lawyers together",
+      "Overlaps with Virtual CFO, legal-advisory, founders'-agreement and company-incorporation services",
+      "Engagement options span one-off advice to a full retainer"
+    ]
+  },
+  {
+    "slug": "power-of-attorney-poa-drafting-online",
+    "service": "Power of Attorney (POA) Drafting Online",
+    "category": "MCA",
+    "whatisit": "Drafting a Power of Attorney - a legal instrument by which a principal authorises an agent (attorney-in-fact) to act on their behalf for specified legal, financial or property matters, for a defined scope and period. It can be General or Special (limited), and avoids the need for court-appointed guardianship if the principal becomes unavailable/incapacitated.",
+    "eligibility": [
+      "Any competent adult principal wishing to delegate authority",
+      "A trustworthy agent willing to act; both must be legally competent",
+      "The document usually needs notarisation or witnessing, and registration for immovable-property POAs"
+    ],
+    "documents": [
+      "Identity documents of the principal and the agent (driving licence, passport, Aadhaar)",
+      "Address proof of the principal and the agent (utility bill, bank statement)",
+      "Financial account information where the POA includes financial powers",
+      "Property documents where the POA relates to immovable property",
+      "Passport-size photographs (for registration)"
+    ],
+    "process": [
+      "Choose a reliable agent and decide the scope of authority (financial, legal, property, specific transactions)",
+      "Decide the type - General or Special - and the validity period",
+      "Draft the POA with the required components - names of principal and agent, scope, start date and duration, signatures",
+      "Execute it - sign before a notary public or witnesses as required by the state; register it at the sub-registrar where the law requires (e.g. property POAs)",
+      "Provide certified/attested copies to the agent and the institutions where it will be used"
+    ],
+    "timeline": "Drafting in 1-3 working days; notarisation/registration adds a day or more",
+    "fees": "Drafting fee + notary/stamp/registration charges (state-dependent)",
+    "otherdetails": [
+      "For NRIs, a POA executed abroad is notarised/apostilled or attested at the Indian consulate and adjudicated for stamp duty in India within 3 months",
+      "A POA can be revoked by the principal and generally lapses on the principal's death",
+      "Property POAs typically require compulsory registration"
+    ]
+  },
+  {
+    "slug": "legal-notice-drafting",
+    "service": "Legal Notice Drafting and Issuance",
+    "category": "MCA",
+    "whatisit": "Drafting and sending a legal notice - a formal written communication (usually on an advocate's letterhead) that informs the recipient of a legal grievance, demands specific action within a set time, and warns of legal proceedings if the matter is not resolved. It is the standard first step in civil, contractual, consumer, property and business disputes, and is a statutory precondition in some cases.",
+    "eligibility": [
+      "Any individual or business with a legal grievance - breach of contract, unpaid dues, consumer complaint, defamation, tenancy/property dispute, employment dispute, cheque dishonour, etc.",
+      "Drafted and issued by/through an advocate for legal validity"
+    ],
+    "documents": [
+      "Full name and address of the sender and the recipient",
+      "Facts and chronology of the dispute with supporting documents (contract, invoices, correspondence, receipts)",
+      "Proof of the loss/breach claimed and the relief/demand sought",
+      "Any prior communications between the parties",
+      "The relevant legal provisions relied on"
+    ],
+    "process": [
+      "Consultation - understand the grievance, the relief sought and the deadline",
+      "Collect and review the facts, chronology and supporting documents",
+      "Draft the notice with the required structure - heading, sender/recipient details, statement of facts, legal grounds, the demand, and the time limit to comply",
+      "Client review and finalisation on the advocate's letterhead",
+      "Dispatch by registered post / speed post / courier (and email where appropriate) and retain proof of service",
+      "Follow up - assess the reply and advise on the next step (settlement or filing suit)"
+    ],
+    "timeline": "Drafting in 1-3 working days; response window in the notice is typically 15-30 days",
+    "fees": "Drafting and issuance fee (per notice)",
+    "otherdetails": [
+      "In some matters a legal notice is a mandatory pre-condition to filing (e.g. Section 138 NI Act cheque-bounce, some consumer and tenancy matters)",
+      "The notice and its proof of service can be used as evidence later",
+      "Failure to respond strengthens the sender's position in subsequent litigation"
+    ]
+  },
+  {
+    "slug": "closure-of-private-limited-company",
+    "service": "Closure of Private Limited Company (Strike Off)",
+    "category": "MCA",
+    "whatisit": "Voluntary removal of a private limited company's name from the Register of Companies under Section 248 of the Companies Act, 2013 by filing Form STK-2 with the Registrar of Companies. On strike-off the company is dissolved and legally ceases to exist. It suits inactive companies with no liabilities; companies with assets/liabilities use voluntary liquidation instead.",
+    "eligibility": [
+      "The company has not carried on any business in the last financial year, or has not commenced business since incorporation",
+      "No outstanding debts / statutory dues / creditor claims (all liabilities cleared)",
+      "All annual filings with the MCA are up to date",
+      "GST registration cancelled (if held); bank accounts closed",
+      "Not applicable where the company is under inspection/investigation, has pending prosecution, or has undischarged charges without a lender NOC"
+    ],
+    "documents": [
+      "Board resolution approving the strike-off application",
+      "Special resolution (or written consent of 75% of members by paid-up capital)",
+      "Director affidavit in Form STK-4",
+      "Indemnity bond in Form STK-3 signed by directors",
+      "Statement of accounts (not older than 30 days) certified by a CA showing nil assets and liabilities",
+      "Company PAN card and Certificate of Incorporation",
+      "Bank account closure letter",
+      "Director consent letters and DSCs for filing"
+    ],
+    "process": [
+      "Clear all liabilities and statutory dues; cancel GST registration; close bank accounts",
+      "File any pending annual returns and financial statements",
+      "Hold a Board meeting to approve the strike-off and authorise a director",
+      "Pass a special resolution / obtain 75% member consent and file MGT-14 where required",
+      "Prepare STK-3 (indemnity bond), STK-4 (affidavit) and the CA-certified statement of accounts",
+      "File Form STK-2 with the RoC with the government fee of INR 10,000 and supporting documents",
+      "RoC publishes a public notice (STK-6); if no objection, issues the dissolution notice in Form STK-7 and the company is struck off"
+    ],
+    "timeline": "About 3-6 months",
+    "fees": "Government fee INR 10,000 + professional charges",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (MCA)",
+      "Directors remain personally liable for pre-dissolution obligations (Section 248(7))",
+      "A struck-off company can be revived by the NCLT under Section 252 within the prescribed period",
+      "Alternatives: voluntary liquidation (IBC, 2016) for companies with assets/liabilities; compulsory winding up by the Tribunal"
+    ]
+  },
+  {
+    "slug": "closure-of-limited-liability-partnership-llp",
+    "service": "Closure of LLP",
+    "category": "MCA",
+    "whatisit": "Winding up or striking off a Limited Liability Partnership under the LLP Act, 2008. The common route is 'strike off' by filing Form 24 with the RoC to declare the LLP defunct (no business for a year or more, no assets/liabilities, bank accounts closed, all partners consenting). Alternatives are voluntary winding up (via a liquidator) and compulsory winding up by the NCLT.",
+    "eligibility": [
+      "Strike off (Form 24): LLP has not carried on business for at least one year or never commenced; no assets and no liabilities; all bank accounts closed; consent of all partners",
+      "Overdue Form 8 and Form 11 up to the FY of ceasing business must be filed before/with Form 24",
+      "Voluntary winding up: declaration of solvency by majority of designated partners; 3/4 (75%) partner resolution; creditor consent where there are debts"
+    ],
+    "documents": [
+      "LLP Agreement (latest) and LLP PAN card",
+      "Aadhaar and PAN of all partners; latest address proof of all partners",
+      "DSC of all designated partners",
+      "Form 24 (application for strike off) with written consent of every partner",
+      "Statement of accounts (nil assets and liabilities) certified by a practising CA, not older than 30 days",
+      "Affidavit and indemnity bond by all partners declaring cessation and no debts",
+      "Copies of the latest filed income-tax returns",
+      "NOC from any regulatory authority where the LLP is registered; bank account closure evidence",
+      "For voluntary winding up: Declaration of Solvency (Form 2/DOS), resolution, Form 4 (assets & liabilities), auditor's statement"
+    ],
+    "process": [
+      "Strike off: ensure no assets/liabilities, cease business for 1 year, close bank accounts",
+      "File overdue Form 8 and Form 11 up to the FY of cessation",
+      "Prepare the CA-certified statement of accounts, partners' affidavit and indemnity bond, and regulatory NOCs",
+      "File Form 24 on the MCA portal with all attachments",
+      "RoC reviews and publishes a public notice inviting objections",
+      "If no objection, RoC strikes off the LLP's name and it is dissolved",
+      "Voluntary winding up (alternative): DOS + auditor statement, 75% partner resolution filed in Form 1 within 30 days, Form 2, creditor consent, newspaper notice, appoint a liquidator who realises assets/settles debts and files Form 9/10, then RoC dissolution"
+    ],
+    "timeline": "Strike off: about 3-6 months; voluntary winding up: longer",
+    "fees": "Government filing fees for Form 24 (and overdue Form 8/11 with additional fees) + professional charges",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (LLP Act, 2008)",
+      "Compulsory winding up is via a petition to the NCLT (e.g. unable to pay debts, below minimum partners for 6 months, acting against national interest)",
+      "Partners remain liable for obligations incurred before dissolution"
+    ]
+  },
+  {
+    "slug": "closure-of-one-person-company",
+    "service": "Closure of One Person Company",
+    "category": "MCA",
+    "whatisit": "Winding up or striking off a One Person Company (Section 2(62), Companies Act, 2013). The usual route is voluntary strike-off by filing Form STK-2 with the RoC after the sole member passes a resolution, all liabilities are cleared and final tax/GST returns are filed. Members' voluntary winding up (with a liquidator) or involuntary winding up by the tribunal are the alternatives.",
+    "eligibility": [
+      "OPC is inactive / no longer viable, with no outstanding liabilities",
+      "All statutory dues (GST, income tax, other taxes) paid and final returns filed",
+      "Annual filings up to date; bank accounts closed",
+      "Sole member/director resolution approving closure"
+    ],
+    "documents": [
+      "Board/member resolution to close the company (and appoint a liquidator if winding up)",
+      "Form STK-2 (application for strike off)",
+      "Indemnity bond by the director declaring no outstanding liabilities",
+      "Notarised affidavit by the sole director confirming no pending legal cases or unresolved liabilities",
+      "No-objection / tax-clearance evidence for GST, income tax and other taxes; proof of filing final ITR and GST returns",
+      "CA-signed financial statements (balance sheet and P&L) showing nil liabilities",
+      "Certificate of Incorporation, MoA and AoA"
+    ],
+    "process": [
+      "Clear all outstanding liabilities and statutory dues",
+      "File the final income-tax and GST returns and obtain tax clearance; cancel GST registration",
+      "The sole member passes a resolution approving closure",
+      "Prepare the CA-certified financials, indemnity bond and director's affidavit",
+      "File Form STK-2 with the RoC with the government fee and attachments",
+      "RoC issues a public notice; if no objection, strikes off the OPC and it is dissolved"
+    ],
+    "timeline": "About 3-6 months for strike-off",
+    "fees": "Government fee (STK-2) + professional charges",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (MCA)",
+      "Members' voluntary winding up (special resolution + liquidator) applies where there are assets/liabilities to realise",
+      "Directors remain liable for pre-dissolution obligations; revival possible via NCLT under Section 252"
+    ]
+  },
+  {
+    "slug": "dormant-company-registration",
+    "service": "Dormant Company Registration (Dormant Status)",
+    "category": "MCA",
+    "whatisit": "Applying for 'dormant' status under Section 455 of the Companies Act, 2013 for a company that is registered but has no significant accounting transaction - typically formed to hold an asset or intellectual property or for a future project. Dormant status preserves the company's name and assets while reducing annual compliance (it files an annual return in Form MSC-3 instead of full filings).",
+    "eligibility": [
+      "Inactive company - no business/operation and no significant accounting transaction in the last two financial years, and no financial statements/annual returns filed in that period, OR",
+      "Company formed for a future project or to hold an asset/IP, with no significant accounting transactions",
+      "'Significant accounting transaction' excludes: RoC fees, payments to meet legal requirements, share allotment, and maintenance of office and records",
+      "Both private and public companies (and OPCs) can apply"
+    ],
+    "documents": [
+      "Board resolution to apply for dormant status",
+      "Special resolution passed by 75% of members (by value)",
+      "Form MGT-14 (filing of the special resolution)",
+      "Form MSC-1 (application) with CIN, registered office and company details",
+      "Declaration of no significant accounting transaction since incorporation",
+      "Auditor's certificate (where required) and statement of affairs certified by a CA",
+      "NOC from lenders where any loan exists"
+    ],
+    "process": [
+      "Hold a Board meeting and pass a resolution to apply for dormant status",
+      "Call a general meeting and pass a special resolution (75% of members by value); keep a certified copy",
+      "File Form MGT-14 with the RoC within 30 days of the special resolution",
+      "File Form MSC-1 with the board and special resolutions, the no-significant-transaction declaration, the CA-certified statement of affairs and any lender NOC",
+      "Pay the filing fee (based on authorised capital)",
+      "RoC verifies and, if eligible, grants dormant status and issues a certificate in Form MSC-2"
+    ],
+    "timeline": "Roughly 2-4 weeks after the special resolution",
+    "fees": "MGT-14 and MSC-1 filing fees (by authorised capital) + professional charges",
+    "otherdetails": [
+      "Post-dormancy: file the annual return in Form MSC-3 within 30 days of the FY end; keep the minimum directors (2 private / 3 public / 1 OPC); maintain a registered office; no commercial activity",
+      "Dormant status can be held for up to 5 consecutive years, after which the RoC may strike off the company",
+      "To resume operations, file Form MSC-4 to become active"
+    ]
+  },
+  {
+    "slug": "liquidation-of-a-company",
+    "service": "Liquidation of a Company",
+    "category": "MCA",
+    "whatisit": "The process of winding down a company - realising its assets, settling liabilities in the statutory order of priority, and distributing any surplus to members - ending in the company's legal dissolution. It is governed primarily by the Insolvency and Bankruptcy Code (IBC), 2016 (Sections 33-54, adjudicated by the NCLT under Section 60) and can be voluntary (solvent company) or compulsory (court/tribunal order, usually on a creditor petition).",
+    "eligibility": [
+      "Voluntary: a solvent company where members/board decide to wind up (declaration of solvency + special resolution)",
+      "Compulsory: initiated before the NCLT by financial or operational creditors, the corporate debtor itself, or regulators, on grounds such as inability to pay debts, fraud or persistent non-compliance",
+      "Applies to public and private companies, LLPs and other corporate persons"
+    ],
+    "documents": [
+      "Board resolution and members' special resolution (voluntary)",
+      "Declaration of solvency by directors (voluntary)",
+      "Audited financial statements and statement of affairs",
+      "List of creditors and outstanding claims",
+      "Appointment consent of the insolvency professional / liquidator",
+      "Asset registers and title documents",
+      "Petition and evidence of default (compulsory)"
+    ],
+    "process": [
+      "Trigger - members' resolution & declaration of solvency (voluntary), or a petition admitted by the NCLT (compulsory)",
+      "Appointment of a liquidator (insolvency professional)",
+      "Public announcement inviting claims; the liquidator forms the liquidation estate",
+      "Verification and admission of claims; realisation (sale) of assets",
+      "Distribution of proceeds in the Section 53 waterfall (IBC) - liquidation costs, workmen dues and secured creditors, then others",
+      "Liquidator files the final report with the RoC and IBBI and applies to the NCLT for dissolution",
+      "NCLT passes the dissolution order; a copy is filed with the RoC"
+    ],
+    "timeline": "Several months to over a year, depending on assets, claims and litigation",
+    "fees": "Liquidator's fees (regulated), legal costs and filing fees",
+    "otherdetails": [
+      "Adjudicating authority: NCLT (appeals to NCLAT); DRT for non-corporate persons",
+      "Consequences: legal dissolution, employee layoffs, creditor priority payouts, potential director liability for misconduct",
+      "Distinct from strike-off, which is only for companies with no assets/liabilities"
+    ]
+  },
+  {
+    "slug": "voluntary-liquidation-of-a-company",
+    "service": "Voluntary Liquidation of a Company",
+    "category": "MCA",
+    "whatisit": "A regulated process by which a solvent company winds up and dissolves itself in an orderly, transparent way - initiated by the members/directors when the business is no longer viable or its purpose is fulfilled. Governed by Section 59 of the IBC, 2016 (and the IBBI Voluntary Liquidation Regulations) and, for the strike-off route, the Companies Act, 2013. It requires a declaration of solvency, a members' special resolution, a liquidator, public announcements, asset realisation, claim settlement and NCLT dissolution.",
+    "eligibility": [
+      "The company must be solvent - able to pay its debts in full",
+      "Majority of directors make a declaration of solvency verified by an affidavit, with audited financials and a valuation report",
+      "Members pass a special resolution (75%) to wind up and appoint a liquidator, within a set time of the declaration",
+      "Creditors representing two-thirds in value must approve where the company has debts"
+    ],
+    "documents": [
+      "Declaration of solvency by directors (affidavit) with audited financial statements (last 2 years or since incorporation) and asset valuation",
+      "Special resolution of members to wind up voluntarily and to appoint the liquidator",
+      "Consent of the insolvency professional to act as liquidator",
+      "Statement of company affairs / assets and liabilities",
+      "List of creditors and creditor approval (where debts exist)",
+      "Public announcement (Form A) and newspaper notice",
+      "Preliminary report, and later the final report, of the liquidator"
+    ],
+    "process": [
+      "Board meeting: directors make the declaration of solvency with audited financials and valuation",
+      "Members' general meeting within 4 weeks: pass the special resolution to wind up and appoint the liquidator; obtain creditor approval (2/3 in value) if there are debts",
+      "File the resolution and declaration with the RoC and the IBBI; the liquidator makes a public announcement inviting claims",
+      "Liquidator verifies claims, realises assets, settles liabilities and distributes the surplus to members",
+      "Liquidator prepares the final report and accounts and files them with the RoC and IBBI",
+      "Liquidator applies to the NCLT for a dissolution order; on the order, files it with the RoC to strike off the company"
+    ],
+    "timeline": "Regulations target completion within about 12 months of commencement",
+    "fees": "Liquidator's fee, valuation and legal costs, filing fees",
+    "otherdetails": [
+      "Tax implications: capital-gains tax on asset sales, settlement of GST and corporate tax dues, correct TDS remittance before final distribution",
+      "Also achievable via Section 248(2) strike-off (Form STK-2) for a company that has cleared all liabilities",
+      "Differs from compulsory liquidation, which is triggered by financial distress"
+    ]
+  },
+  {
+    "slug": "compulsory-liquidation-of-company",
+    "service": "Compulsory Liquidation of a Company",
+    "category": "MCA",
+    "whatisit": "Court/tribunal-ordered winding up of a company (also called involuntary liquidation), primarily under the IBC, 2016 and the IBBI (Liquidation Process) Regulations, 2016. It is triggered by a petition to the NCLT - usually because the company cannot pay its debts, or on grounds such as fraud, failure to file financial statements, or a Committee of Creditors decision during CIRP. The NCLT appoints a liquidator, who realises assets and, on completion, the tribunal issues a dissolution order.",
+    "eligibility": [
+      "Petition may be filed by financial creditors, operational creditors, the corporate debtor itself, or regulatory authorities (e.g. RoC, Central Government)",
+      "Grounds: non-payment of debts, fraudulent or unlawful conduct, failure to file financial statements for consecutive years, CoC decision to liquidate during CIRP, or acting against national interest"
+    ],
+    "documents": [
+      "Winding-up / liquidation petition with evidence of default or the specified ground",
+      "Records of debt, demand notices and the company's failure to pay",
+      "Financial statements and statement of affairs",
+      "CIRP records and CoC resolution (where applicable)",
+      "Details of assets, creditors and pending litigation"
+    ],
+    "process": [
+      "A creditor / the company / a regulator files an application before the NCLT",
+      "The NCLT examines the validity of the grounds; if satisfied, admits the petition and orders liquidation",
+      "The NCLT appoints a liquidator, who takes control of the company's assets",
+      "The liquidator identifies, values and realises assets, verifies and admits claims, and distributes proceeds per the Section 53 priority waterfall",
+      "The liquidator files the final report; the NCLT passes a dissolution order",
+      "A copy of the dissolution order is filed with the RoC within 30 days"
+    ],
+    "timeline": "Typically a year or more, depending on assets, claims and litigation",
+    "fees": "Court/tribunal and liquidator costs (borne from the liquidation estate)",
+    "otherdetails": [
+      "Adjudicating authorities: NCLT (corporate), High Courts (pre-IBC petitions and appeals on law), DRT (individuals/partnerships)",
+      "Impact: creditors paid in priority; employees' dues rank after resolution costs and secured creditors; shareholders usually receive nothing",
+      "Avoidable through sound financial management, timely filings and, where needed, a voluntary closure/liquidation"
+    ]
+  },
+  {
+    "slug": "revival-of-struck-off-company",
+    "service": "Revival of Struck Off Company",
+    "category": "MCA",
+    "whatisit": "Restoration of a company whose name was removed from the Register of Companies by the RoC (under Section 248) - by filing an appeal/petition before the NCLT under Section 252 of the Companies Act, 2013. Available where the company was struck off wrongly, inadvertently, or while it was actually carrying on business or intended to, or where the RoC itself struck it off erroneously.",
+    "eligibility": [
+      "The company itself, or an aggrieved member, creditor, workman or any aggrieved person, may appeal to the NCLT",
+      "Section 252(1): appeal within 3 years of the RoC's strike-off order",
+      "Section 252(3): application by an aggrieved person within 20 years of the Gazette notice",
+      "Section 252(2): the RoC may itself apply for restoration if the strike-off was erroneous",
+      "NCLT weighs whether the company was carrying on business or had assets/intent to operate (GST filings, income, contracts as evidence)"
+    ],
+    "documents": [
+      "Petition in Form NCLT-9 (under Rule 87A of the NCLT Rules, 2016) stating the grounds and the prayer for restoration",
+      "Affidavit verifying the petition (Rule 23)",
+      "Certified copies of the MoA and AoA and the Certificate of Incorporation",
+      "Board resolution authorising the petition",
+      "Audited financial statements (Balance Sheet, P&L, auditor's report) for the years preceding strike-off (nil balance sheet if inactive)",
+      "Bank statements and income-tax returns for the relevant period",
+      "Proof of business activity - GST filings/registration, contracts, invoices, assets"
+    ],
+    "process": [
+      "Confirm eligibility and the limitation period (3 years / 20 years)",
+      "Prepare the NCLT-9 petition with the verifying affidavit and all supporting documents",
+      "File the petition before the NCLT bench having jurisdiction and serve a copy on the RoC and (where directed) the Income-tax Department",
+      "Attend hearings; the RoC files its report; the NCLT considers whether restoration is just",
+      "NCLT passes a restoration order, usually subject to conditions - filing all overdue returns (AOC-4, MGT-7), payment of fees/penalties and costs",
+      "File the NCLT order with the RoC in Form INC-28; complete the overdue filings; the company's name is restored and status becomes active"
+    ],
+    "timeline": "Roughly 4-8 months (NCLT process plus compliance)",
+    "fees": "NCLT petition fee, professional/legal charges, and overdue filing fees with additional fees/penalties",
+    "otherdetails": [
+      "Regulator/forum: NCLT (appeals to NCLAT); Registrar of Companies",
+      "Common strike-off reasons: no business for 2 FYs, non-filing of AOC-4/MGT-7 for 2 years, failure to file Form 20A within 180 days, failure to commence business",
+      "On restoration the company is treated as if never struck off, subject to conditions in the order"
+    ]
+  },
+  {
+    "slug": "strike-off-of-a-company",
+    "service": "Strike Off of a Company",
+    "category": "MCA",
+    "whatisit": "Removal of a company's name from the Register of Companies under Section 248 of the Companies Act, 2013 - either voluntarily by the company (Form STK-2) or by the Registrar of Companies for prolonged non-operation or non-filing. Once struck off, the company ceases to exist as a legal person and cannot contract, hold property or sue/be sued; revival is possible under Section 252.",
+    "eligibility": [
+      "Voluntary: no business in the last two financial years and no application for dormant status; or failure to commence business within a year of incorporation; all liabilities cleared; nil assets and liabilities",
+      "By the RoC: same non-operation grounds, or failure to file Form 20A (commencement) within 180 days",
+      "Not available where the company is under inspection/investigation, has pending prosecution, is in the process of winding up, or has outstanding loans/deposits/charges without a lender NOC"
+    ],
+    "documents": [
+      "Board resolution and special resolution (or 75% written member consent)",
+      "Audited accounts showing nil assets and liabilities (statement of accounts, < 30 days old, CA-certified)",
+      "Directors' affidavit (Form STK-4) and indemnity bond (Form STK-3)",
+      "Company PAN, Certificate of Incorporation, bank account closure proof",
+      "DSCs of directors for filing Form STK-2",
+      "Lender/creditor NOC where any charge or loan exists"
+    ],
+    "process": [
+      "Settle all liabilities and statutory dues; cancel GST registration; close bank accounts; complete pending annual filings",
+      "Pass a board resolution and a special resolution (or obtain 75% member consent); file MGT-14 where applicable",
+      "Prepare STK-3 (indemnity bond), STK-4 (affidavit) and the CA-certified statement of accounts",
+      "File Form STK-2 with the RoC with the government fee of INR 10,000",
+      "RoC publishes a public notice (Form STK-6) inviting objections",
+      "If no objection, the RoC issues the strike-off/dissolution notice in Form STK-7 and the company is dissolved from the date of Gazette publication"
+    ],
+    "timeline": "About 3-6 months",
+    "fees": "Government fee INR 10,000 + professional charges",
+    "otherdetails": [
+      "Regulator: Registrar of Companies (MCA)",
+      "Consequences: loss of legal identity, assets become inaccessible (bona vacantia under Section 248(6)), directors/officers remain liable (Section 248(7)); directors can be disqualified under Section 164(2) and DINs deactivated where strike-off follows 3 years of non-filing",
+      "Revival: appeal to the NCLT under Section 252 within the prescribed period"
+    ]
+  }
+]

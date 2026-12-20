@@ -1,0 +1,110 @@
+﻿Overview
+Tax Implications
+Documents
+Process
+FAQ's
+Gift Deed Registration in India
+Gifting property has deep cultural and historical roots in India, where passing down wealth, especially within families, has been a long-standing tradition. In ancient times, property was often given as gifts during religious ceremonies, weddings, or as acts of goodwill. They were recorded orally or on palm manuscripts. Over time, as societies evolved and property rights became more structured, the need for formal documentation emerged. Today, under Indian law, a gift deed is the official method to transfer ownership of movable or immovable property without any monetary exchange. It reflects a voluntary and irrevocable transfer from one person (donor) to another (donee) and must be registered under the Registration Act, 1908, to be legally valid. This modern process of registering a gift deed ensures transparency, avoids future disputes, and provides legal protection to both parties.
+What is a Gift Deed?
+A gift deed is a legally binding document used to voluntarily transfer ownership of property from one person (the donor) to another (the donee) without any consideration. Under Section 122 of the Transfer of Property Act, 1882, a gift deed must be registered to have legal enforceability.
+Parties in a Gift Deed
+A valid gift requires mainly two parties:
+1. Donor
+The donor is the individual who voluntarily transfers ownership of property to another person without any consideration in return. The donor must be:
+- Major, i.e., 18 years or older
+- Of sound mind
+- Hold legal ownership of the property being gifted
+- execute the gift out of free will, without coercion, fraud, or undue influence
+If the donor is unable to be physically present during the transaction, they can authorise a trusted representative through a Power of Attorney (POA) Drafting to execute the gift deed on their behalf.
+2. Donee
+The donee is the person, group of persons, organisation, or entity that receives the gift. The done can be a person of any age, i.e., a done can be a minor or a person of unsound mind. If the donee is a minor, their legal guardian must accept the gift on their behalf.
+Witnesses in a Gift Deed
+In addition to the donor and donee, the execution of a gift deed must also be attested by at least two witnesses, who are major in age and of sound mind.
+These witnesses are required to:
+- Be present at the time of execution and registration
+- Sign the deed to confirm they have witnessed the transaction
+- Provide valid identification proof at the Sub-Registrar's Office
+Types of Properties That Can Be Gifted
+- Movable property (e.g., vehicles, jewellery)
+- Immovable property (e.g., land, house, apartment)
+- Tangible or intangible assets (e.g., copyrights, patents)
+What Makes a Gift Deed Valid in India?
+A gift deed must meet the following conditions:
+- There must be a transfer of ownership of a gift from a donor to the donee.
+- The transfer must be voluntary, with no force or coercion involved.
+- The donor must have full ownership and the intention to gift.
+- The gift must be transferred without consideration. There should be no money or compensation exchanged for the gift.
+- The donee must accept the gift during the lifetime of the donor.
+- The gift deed must be executed and registered as per the law
+Why is Registration of a Gift Deed Necessary?
+In India, a gift deed is necessary due to the following reasons:
+1. Legal validity and enforceability:
+Section 123 of the Transfer of Property Act, 1882 mandates that the transfer of immoveable property by way of gift must be effected through a registered deed, signed by or on behalf of the donor, and attested by at least two witnesses. Furthermore, section 17 of the Registration Act, 1908 mandates that the documents affecting the transfer of an immovable property must be legally valid to be registered.
+2. Prevents future disputes or claims:
+Registering a gift deed under Section 17 of the Registration Act, 1908, provides a legally recognized record of the property transfer. Registration serves as official evidence of the donor's intention and the donee's acceptance, and it minimizes the risk of potential disputes or claims over the property or gift being transferred.
+3. Acts as legal proof of ownership transfer:
+A registered gift deed serves as conclusive evidence of the transfer of ownership from the donor to the donee.
+4. Required for mutation in revenue records:
+A registered gift deed is a prerequisite for initiating mutation proceedings, as it provides the necessary legal proof of transfer. If a dispute arises over a gift deed, the first formal step before approaching the court is to issue a Legal Notice to the opposing party, which serves as an official warning and creates a legal record of the grievance.
+5. Assists in property tax and inheritance matters:
+A registered gift deed helps in the accurate assessment of property tax in India. For a complete walkthrough of the state-wise online process, steps, and portal links, read our guide on how to register a gift deed online .
+May 12, 2026
+Tax Implications of a Gift Deed in India
+Type of Gift
+Tax Implications as per the Income Tax Act, 1961
+Gifts from Relatives
+Fully exempt from tax under Section 56(2)(x). ' Relatives' include spouse, siblings, lineal ascendants or descendants, and specified in-laws.
+Gifts from non-relatives less than INR 50,000/year
+Exempt from tax if the aggregate value of gifts received in a financial year does not exceed INR 50,000.
+Gifts from non-relatives of more than INR 50,000/year
+The entire amount becomes taxable under Section 56(2)(x) as 'Income from Other Sources' if the aggregate value exceeds INR 50,000 in a financial year.
+Gifts Received on Marriage
+Exempt from tax, regardless of the amount or donor, as per the proviso to Section 56(2)(x).
+Gifts Received Under a Will or Inheritance
+Fully exempt from tax under the proviso to Section 56(2)(x).
+Gifts of Immovable Property from the Donor's Perspective
+Not considered a 'transfer' under Section 47(iii); hence, no capital gains tax is levied on the donor.
+Gifts of Immovable Property (Donee's Perspective)
+Upon sale, the donee is liable for capital gains tax. The cost of acquisition and holding period are determined as per Section 49(1) and Section 49(4), considering the previous owner's details.
+Gifts to Charitable or Religious Trusts
+Generally, exempt, provided the trust is registered under Section 12A/12AA and complies with other conditions specified in the Income-tax Act.
+Beyond property, many donors also transfer cash or financial assets alongside immovable property. To understand how monetary gifts are taxed under Section 56(2)(x) and what exemptions apply, read our complete guide on income tax rules for gifting money .
+Documents Required for Gift Deed Registration
+- Drafted gift deed (printed on stamp paper)
+- Provide proof of identity of donor and donee (Aadhar, PAN, passport, etc.)
+- Property documents such as a registry of property, previous sale deed, property tax receipts, etc.
+- Passport-size photos of the donor and donee
+- Two witnesses with ID proofs
+- Encumbrance certificate in case of immovable property
+- NOC from housing society (if applicable)
+- Recent electricity or water bill
+Step-by-Step Procedure for Gift Deed Registration
+Steps Involved In The Drafting Of Gift Deed Are Mentioned Below:-
+01
+Draft the Gift Deed
+It is advisable to draft the gift deed correctly with proper legal guidance through legal advisory services to avoid disputes or invalid documentation. A gift deed must contain the following:
+- Full details of the donor and donee
+- Relationship between the two parties
+- Complete and accurate property description
+- Declaration of voluntary transfer without consideration
+- Acceptance clause by donee
+- Signatures of both parties and two witnesses
+02
+Evaluate Stamp Duty:
+Stamp duty is payable based on the market value of the property. It varies from state to state.
+03
+Pay Stamp Duty and Registration Charges
+Stamp duty and registration charges can be paid through government-authorized payment portals or physically at the Sub-Registrar Office.
+04
+Visit the Sub-Registrar's Office:
+Both donor and donee must:
+- Visit the jurisdictional Sub-Registrar Office
+- Carry all documents (original and photocopies)
+- Be accompanied by two witnesses
+- Carry identification documents
+05
+Execution and Registration
+- The document is signed and thumb-printed by both parties and witnesses in the presence of the Sub-Registrar's office.
+- The Sub-Registrar will review all paperwork.
+- Once everything is done, the gift deed is registered, and a receipt is provided
+

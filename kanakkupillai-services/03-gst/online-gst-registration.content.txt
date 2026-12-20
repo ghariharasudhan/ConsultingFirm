@@ -1,0 +1,211 @@
+﻿Overview
+Benefits
+Documents
+Process
+Compliance
+FAQ's
+Goods and Services Tax (GST) registration is an essential step to legally and credibly operate a business in India. Issued by the Government of India through the GST portal , GST registration provides your business with a GST Identification Number (GSTIN) that allows you to collect tax benefits, claim ITC, and meet statutory requirements under the GST law.
+Kanakkupillai provides end-to-end support, making GST registration faster and more efficient through digitalisation. Our experts complete every step of the process for you, helping businesses obtain their GST registration within 2 to 3 working days, subject to government processing timelines.
+What is GST?
+GST stands for goods and services tax. It is a single tax levied on the supply of goods and services at each stage of the value chain. It was introduced to replace excise duty, service tax, VAT, octroi, and entry tax, among others. The GST is collected where goods/services are consumed.
+Types of GST in India
+1. CGST
+Central Goods and Services Tax. It is levied by the central government when the buyer and the seller are in the same state.
+2. SGST
+State Goods and Services Tax. It is levied by the state government on the state where goods or services are consumed. It is applicable in addition to CGST on intra-state supply of goods and services.
+3. IGST
+Integrated Goods and Services Tax. It is applied by the central government when goods/services move from one state to another or are imported/exported.
+4. UTGST
+Union Territory Goods and Services Tax. It is levied by the central government when both the buyer and the seller are in the same Union Territory without a legislature, such as Chandigarh, Lakshadweep, and the Andaman & Nicobar Islands.
+GST Registration Threshold Limit in India
+Below are the GST registration threshold limits, which determine when a business must register for GST. Check if your business crosses the mandatory registration threshold:
+Business Type / State Category
+Threshold for Goods (Annual Aggregate Turnover)
+Threshold for Services (Annual Aggregate Turnover)
+Normal Category States / UTs
+INR 40 lakh
+INR 20 lakh
+Special Category States / UTs
+INR 20 lakh
+INR 10 lakh
+Kalaivani R
+- Business Advisor
+Jul 03, 2026
+Who Should Apply for GST Registration in India?
+Who Needs to Register GST?
+Threshold / Condition
+Example
+Inter-State Suppliers
+Registration is mandatory regardless of turnover.
+If a seller in Maharashtra wants to sell to a buyer in Gujarat, GST registration is compulsory even if sales are below the above-mentioned threshold limit.
+E-Commerce Operators and Aggregators
+Registration is mandatory for turnover.
+If you are selling your business online on e-commerce platforms such as Amazon, Flipkart, Zomato, or Swiggy, you must register for GST.
+Furthermore, the e-commerce operator must register for GST.
+Casual Taxable Person (Occasional supply in a state without a fixed business)
+Registration is mandatory regardless of turnover.
+Non-Resident Taxable Person (Foreign businesses supplying in India without a fixed place)
+Registration is mandatory regardless of turnover.
+A foreign company selling software services in India must register for GST.
+Businesses under the Reverse Charge Mechanism (RCM)
+Registration is mandatory regardless of turnover.
+Example: A company receiving legal services must pay GST under RCM, so it must register.
+Input Service Distributors (ISD)
+Registration is mandatory regardless of turnover.
+A head office that distributes input tax credit to branches must register as an ISD.
+Agents of Suppliers
+Registration is mandatory regardless of turnover.
+Commission agents and brokers who supply goods/services on behalf of another person must register.
+Voluntary Registration
+If your income is below the threshold
+Small businesses may register to claim ITC and improve business credibility.
+Why is GST Registration Mandatory for E-commerce Sellers?
+- No Threshold Limit: Even the small sellers must register under GST.
+- Tax Collection: Required to collect and remit GST on sales.
+- Input Tax Credit: It helps sellers to claim credit on purchases.
+- Platform Requirement: Amazon and Flipkart require GST details to list the products.
+GST registration is an essential requirement for most Amazon and Flipkart sellers in India, ensuring legal compliance and business growth. Whether you operate from Chennai, Bangalore, or Mumbai, GST registration is essential for smooth and legal operations.
+Do Amazon and Flipkart Sellers Need GST Registration?
+Selling on platforms like Amazon and Flipkart requires compliance with the GST laws in India. Unlike traditional businesses, e-commerce sellers must obtain GST registration irrespective of their turnover. This rule applies because such platforms are treated as e-commerce operators under GST regulations.
+Benefits of GST Registration
+When you apply for GST registration, you benefit from the following:
+1. Save Tax Immediately - Claim ITC from Day One
+When businesses buy goods/services, they need to pay the GST on those purchases. Later, when the business sells goods or services, it collects GST from its customers. The Input Tax Credit (ITC) allows a business to deduct the GST it has already paid on purchases (inputs) from the GST it has collected on sales (outputs).
+For example, if you buy goods for INR 1,00,000 and pay INR 18,000 as GST, and later sell the finished product for INR 2,00,000 and collect INR 36,000 GST, you can deduct the INR 18,000 paid on your purchases from the INR 36,000 you collect on sales; thus, you pay only INR 18,000 to the government.
+2. Business Credibility and Trust
+Many businesses, especially in B2B transactions, prefer dealing with businesses registered with the GST. Registration provides credibility to your business and instils trust with your customers, suppliers, and investors.
+3. Access to the Government Tenders and Contracts
+Many government contracts, tenders, and projects require businesses to be GST-registered, especially the public sector undertakings (PSUs) and government procurement processes. Without GST registration, your business will be ineligible to participate in most of the government tenders.
+4. Sell Anywhere in India - No State Barriers
+A business registered under GST can conduct inter-state transactions without any limitations.
+5. Export Without Paying GST - Zero-Rated Advantage
+In GST, exports are zero-rated. This means that you don't have to pay GST on goods or services sold outside India. If you are a GST-registered exporter, you can claim a refund of the GST you already paid on raw materials, goods, or services used to make the exported product.
+6. Access to GST-Linked Schemes
+Several GST-related schemes are available for small businesses. Many small businesses with a turnover of up to INR 1.5 crore can opt for the Composition Scheme under GST. This scheme allows them to pay tax at a lower rate on their turnover without the need to maintain detailed records. Our GST Advisory Services can help you choose the right scheme for your business.
+7. Get Loans Faster - Banks Trust GST Registered Businesses
+Businesses registered for GST have greater credibility when seeking loans from banks and financial institutions.
+Regular Scheme vs Composition Scheme - Which Is Right for Your Business?
+This is one of the most common questions we receive from business owners and the answer depends entirely on your turnover, the nature of your customers, and how you sell. The Composition Scheme is designed for small, local businesses that want a simple fixed tax rate and minimal paperwork. The Regular Scheme is mandatory for businesses above the threshold and essential for anyone selling inter-state, listing on e-commerce platforms, or dealing with B2B customers who need to claim Input Tax Credit. Picking the wrong scheme at registration can block your ITC, restrict your sales channels, or force a disruptive mid-year switch all of which carry real compliance costs. The table below breaks down every key difference so you can make the right call before you apply.
+Feature
+Composition Scheme (2026)
+Regular GST Scheme (2026)
+Eligibility (Turnover)
+Up to INR 1.5 Cr (goods/traders), INR 75L (special states), INR 50L (services)
+No upper limit - mandatory above INR 40L (goods) / INR 20L (services)
+Tax Rate
+1%-6% fixed on total turnover
+Standard slabs: 5%, 12%, 18%, 28% on transaction value
+Input Tax Credit (ITC)
+Not allowed - tax on purchases is a business cost
+Fully available - offset purchase GST against sales GST
+Interstate Sales
+Prohibited - only intra-state supply permitted
+Allowed - sell freely across all states
+E-commerce Sales
+Not allowed for goods (Amazon, Flipkart, Meesho, etc.)
+Fully allowed on all platforms
+Billing Document
+Bill of Supply - cannot collect GST from customers
+Tax Invoice - GST charged separately to customers
+Compliance / Filing
+Low - Quarterly CMP-08 + Annual GSTR-4 only
+Higher - Monthly/Quarterly GSTR-1 & GSTR-3B + Annual GSTR-9
+Ideal For
+Small B2C local traders, kirana shops, restaurants, micro-manufacturers
+B2B businesses, interstate sellers, exporters, high-turnover businesses
+Documents Required to Apply for GST Registration in India
+Type of Applicant
+Required Documents
+Proprietorship/ Individual
+- PAN card of the proprietor
+- Aadhaar card
+- Proof of business address (electricity bill, rent agreement)
+- Bank account proof & cancelled cheque
+Partnership / LLP
+- PAN card of partnership / LLP
+- Partnership deed / LLP agreement
+- Aadhaar of partners
+- Proof of principal place of business
+- Bank account proof and cancelled cheque
+Private Limited / Public Limited Company
+- Certificate of incorporation
+- PAN of the company
+- Memorandum & Articles of Association (MOA & AOA)
+- Proof of principal place of business
+- Directors's Aadhaar & PAN
+- Bank account proof & cancelled cheque
+- Digital Signature Certificate (DSC)
+Trust / Society / NGO
+- Registration certificate of trust/society
+- PAN of entity
+- Proof of principal place of business
+- Bank account proof & cancelled cheque
+- Digital Signature Certificate (DSC) of authorized signatory
+GST Registration for Foreigners / Non-Resident Taxable Person
+- PAN/passport
+- Proof of temporary place of business in India
+- Bank account proof & cancelled cheque
+GST Registration Online
+Services
+Online Process of GST Registration in India
+Obtaining your GST Registration will be straightforward if you follow the steps outlined below:
+01
+Prepare Your Required Documents
+Before registering, make sure you collect all the necessary documents, including: PAN card; Adhar card; Proof of business address (electricity, water bill, lease agreement or similar); Bank proof (account statement, check, etc), and Entity Specific Documents (Partnership Deed; MOA; AOA)
+02
+Create Account on GST Portal
+Visit www.gst.gov.in to register for an account by entering your PAN number and selecting your Taxpayer type
+03
+Fill Out the GST Registration Form
+You will need to provide the following information to complete your application: Name of Business, Trading Name, Business Address, Bank Information, and Delegated signatories.
+04
+Upload Required Documents
+After completing your registration form on the GST portal, you will be required to upload your supporting documents, such as your PAN card, Aadhaar card, proof of business address, proof of bank account, and Digital Signature Certificate (if applicable)
+05
+Track Application
+Once you submit your application, you will receive an Application Reference Number (ARN) via email/text message. Please keep this DOB for future reference and to track your application's progress. You should also respond quickly to any requests for additional information from GST once the ARN has been issued.
+06
+Receive GSTIN and GST Registration Certificate
+Once your application has been approved by GST, you will receive both the Digital GSTIN and Digital GST Registration Certificate.
+07
+File GST Returns
+Once you have received your GSTIN Number, you should begin filing GST returns either monthly or quarterly. You should also maintain accurate records with the help of accounting services in India . If you ever cancel your registration, you will be required to file a GSTR-10 Final Return as a final compliance step.
+From start to finish, most firms can get a GSTIN within a week, making it one of the fastest legal registrations to unlock compliance and business advantages.
+Step
+Typical Timeframe
+Action
+Document preparation
+1-2 days
+Collect PAN, Aadhaar, proof of business address, bank proof, and DSC (if required) to avoid delays.
+Online application submission
+Same day
+Fill the REG-01 form and upload documents; ensure accuracy to avoid rejection.
+ARN issuance & verification
+1 day
+You get an Application Reference Number (ARN) instantly to track your registration.
+Verification by GST authorities
+1-3 working days
+Low-risk applications can be auto-approved in 3 days; some cases may take longer if additional information is required
+GSTIN issuance
+3-7 working days
+Once approved, GSTIN and a certificate are issued digitally; you can start operating legally and claim input tax credit immediately.
+GST Compliance After Registration
+Once your GST registration is approved and GSTIN is issued, compliance responsibilities begin immediately. Proper GST Return Filing , correct HSN/SAC classification, and timely updates are essential to avoid penalties and ensure uninterrupted business operations.
+GST Return Filing & Reporting
+Every registered business must file periodic GST returns based on turnover and scheme eligibility.
+- GST Return Filing (GSTR-1 & GSTR-3B) - Monthly or quarterly return filing as applicable.
+- GST Nil Return Filing - Mandatory filing even when there are no transactions.
+- GST Annual Return Filing (GSTR-9) - Annual compliance summary under GST law.
+- GSTR-10 Final Return Filing - Required when cancelling GST registration.
+HSN / SAC Code Compliance
+Businesses must correctly classify goods and services using HSN (Harmonized System of Nomenclature) codes for goods and SAC (Service Accounting Codes) for services. Incorrect classification can result in notices, tax mismatches, or penalties during scrutiny - making periodic GST Audit a smart practice for every registered business.
+LUT Filing for Exporters
+GST LUT Filing - Submit a Letter of Undertaking to export goods or services without paying IGST.
+Amendments & Registration Updates
+Business changes must be updated on the GST portal within the prescribed time limits.
+- GST Registration Amendment - Update address, partners, bank details, or authorized signatory.
+- GST Registration Cancellation - Required when discontinuing business operations.
+- GST Revocation Services - Restore cancelled or suspended GST registration.
+GST Advisory & Notice Handling
+Businesses may receive notices due to return mismatches, ITC discrepancies, delayed filings, or incorrect HSN/SAC reporting. Timely professional intervention prevents penalties and operational disruption.
+

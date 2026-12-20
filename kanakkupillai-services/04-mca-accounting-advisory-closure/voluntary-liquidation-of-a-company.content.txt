@@ -1,0 +1,124 @@
+﻿Overview
+Types
+Checklist
+Process
+Why Choose
+FAQ's
+Voluntary Liquidation of a Company in India
+Voluntary liquidation is a legally regulated process that allows a solvent company in India to formally wind up its affairs and dissolve itself in an organized and transparent manner. Unlike compulsory liquidation triggered by financial distress, voluntary liquidation is initiated by the company's shareholders or directors when the business is no longer viable or its objectives have been fulfilled. The process is governed by the Insolvency and Bankruptcy Code (IBC), 2016, and the Companies Act, 2013, to ensure that all outstanding liabilities are cleared, assets are distributed fairly among stakeholders, and legal compliance is maintained throughout. The process commences with a declaration of solvency and a special resolution by the members, followed by the appointment of a liquidator, public announcements, asset realization, claim settlement, and final dissolution by the National Company Law Tribunal (NCLT).
+What is Voluntary Liquidation?
+Voluntary liquidation is a process initiated by a company to dissolve itself. It occurs when the company is solvent, meaning it can pay off its debts in full. Voluntary liquidation differs from compulsory liquidation and other forms of liquidation of a company initiated by financial distress. The process involves the sale of assets, the settlement of liabilities, and the distribution of any remaining assets among the stakeholders.
+Legal Frameworks Governing Voluntary Liquidation in India
+The legal provisions for voluntary liquidation are encapsulated under:
+- Insolvency and Bankruptcy Code (IBC), 2016
+- The Companies Act, 2013
+- Many business owners confuse the two closure methods - understanding the difference between winding up and striking off is essential before choosing the right path for your company.
+May 06, 2026
+Types of Voluntary Liquidation
+There are two types of voluntary liquidation:
+- Members' Voluntary Liquidation (MVL) : Initiated by the shareholders when the company is solvent.
+- Creditors' Voluntary Liquidation (CVL) : To understand how these fit within the broader legal landscape, read our detailed guide on the modes of winding up of a company covering voluntary, compulsory, and tribunal-ordered routes.
+Pre-Requisites for Initiating Voluntary Liquidation
+To initiate voluntary liquidation, a company must meet the following conditions:
+- Solvency Declaration : The directors must declare that the company is solvent and can pay its debts within 12 months from the commencement date of the liquidation process.
+- Special Resolution : A special resolution must be passed by the company's members approving the liquidation process.
+- Appointment of Insolvency Professional : A qualified insolvency professional is appointed as the liquidator.
+- Public Announcement : A public notice of liquidation is made within five days of the resolution.
+Forms Required for Voluntary Liquidation under the Companies Act, 2013
+The following documents must be submitted during the voluntary liquidation process:
+S. No.
+Form Name
+Purpose
+1.
+Form MGT 14
+To file the resolution with the Registrar of Companies (RoC), a copy of the special resolution and explanatory statement must be provided.
+2.
+Form B
+For proof of claims by operational creditors (excluding workers and employees).
+3.
+Form C
+For proof of claims by financial creditors.
+4.
+Form D
+For proof of claims by workers or employees.
+5.
+Form E
+For claims by authorized representatives of workers or employees.
+6.
+Form F
+For claims by other stakeholders.
+7.
+Form GNL-2
+Submission of documents with the RoC after finalizing the liquidation process.
+8.
+Form NCLT 1
+For application to the National Company Law Tribunal (NCLT), along with the required documents.
+9.
+Form INC 28
+This is for filing confirmation of the order to the RoC after receiving NCLT's approval.
+10.
+Form 22
+This is for filing confirmation of the order to the RoC in the case of Limited Liability Partnerships (LLPs).
+Checklist for Liquidation under IBC, 2016 and Companies Act, 2013
+- Declaration of Solvency
+- Passing of Special Resolution
+- Appointment of Insolvency Professional
+- Public Announcement of Liquidation
+- Verification of Claims
+- Realization and Distribution of Assets
+- Filing Final Report with ROC and IBBI
+- Application to NCLT for Dissolution
+- Issuance of Dissolution Order
+- Filing with ROC
+Tax Implications During Voluntary Liquidation
+- Capital Gains Tax: If assets are sold during liquidation, capital gains tax may apply based on the nature and duration of ownership.
+- GST Liabilities: Outstanding GST dues must be settled before being distributed to stakeholders.
+- Corporate Tax: Any profits made during the liquidation process are subject to corporate income tax.
+- TDS and Withholding Tax: Taxes deducted at source must be appropriately remitted before final distribution.
+Voluntary Liquidation Process
+1. Voluntary Liquidation Process under The Companies Act, 2013
+Section 248(2) of the Companies Act, 2013, governs the process for formally shutting down a company and removing its name from the register. After fulfilling all the liabilities and passing a special resolution with a 75% majority from its members, the process is initiated as follows:
+01
+Conduct a Board Meeting
+A board meeting must be convened to settle all the company's debts and liabilities, close bank accounts, and prepare the latest financial statement following closure. Form STK-2 shall be filed with the Registrar of Companies (RoC).
+02
+Director's Declaration
+A declaration stating that the company has no government dues, certified by a Chartered Accountant, Cost Accountant, or Company Secretary, must be prepared.
+03
+Public Notice by ROC
+RoC will issue a public notice on the official website of the MCA, the Official Gazette, and two newspapers (one in English and one in the vernacular language), with a 30-day period for claims and objections.
+04
+Approval and Strike Off
+After the notice period, ROC strikes off the company's name and issues a dissolution notice in the Official Gazette.
+2. Voluntary Liquidation Process under IBC
+The voluntary liquidation process under Section 59 of the Insolvency and Bankruptcy Code (IBC), 2016, in the IBBI (Voluntary Liquidation Process) Regulations, 2017, provides a structured pathway for solvent companies to wind up their affairs in an orderly manner. The process is as follows:
+01
+Declaration of Solvency
+The process begins with a majority of the directors or designated partners making a declaration, verified by an affidavit, stating that they have thoroughly examined the company's affairs and believe that either the company has no debts or it will be able to pay its debts in full from the proceeds of assets to be sold in the voluntary liquidation.
+02
+Special Resolution by Shareholders
+Within four weeks of the declaration, the company must convene a general meeting where shareholders pass a special resolution approving the voluntary liquidation and appoint an Insolvency Professional as the liquidator. If the company owes any debts, two-thirds of the creditors must approve the resolution within seven days.
+03
+Public Announcement and Claims Submission
+The appointed liquidator is required to make a public announcement within five days of their appointment, inviting stakeholders to submit their claims within 30 days. This announcement is published in newspapers and on the company's website to provide stakeholders with an opportunity to participate in the process.
+04
+Verification and Admission of Claims
+The liquidator verifies the submitted claims and prepares a list of stakeholders, categorizing them based on the nature and priority of their claims.
+05
+Realization of Assets and Distribution
+The liquidator proceeds to realize the company's assets and distribute the proceeds in accordance with the priority laid out in Section 53 of the IBC. This includes settling dues to secured creditors, workmen, employees, and other stakeholders. For a complete step-by-step breakdown including both voluntary and compulsory routes, refer to our detailed article on the process of liquidation of a company in India .
+06
+Final Report and Dissolution Application
+Once the liquidation process is complete, the liquidator prepares a final report that details the liquidation proceedings and accounts. This report is submitted to the shareholders and filed with the Registrar of Companies (ROC) and the Insolvency and Bankruptcy Board of India (IBBI). Subsequently, the liquidator applies to the National Company Law Tribunal (NCLT) for the dissolution of the company.
+07
+Dissolution Order
+If satisfied with the liquidation process, the NCLT passes an order for the dissolution of the company. A copy of this order is then filed with the ROC to officially strike off the company.
+Why Choose Kanakkupillai for Company Liquidation Services?
+Liquidating a company can be a challenging process, requiring professional guidance and meticulous handling. Kanakkupillai offers reliable, transparent, and efficient liquidation services. We provide:
+- Comprehensive Support: We handle the entire process from start to finish, including documentation, forms submission, with both ROC and NCLT and coordination with legal bodies.
+- Legal Expertise and Compliance: Our team is well-versed in the Companies Act, 2013, and Insolvency and Bankruptcy Code (IBC), 2016, and ensures compliance with legal standards.
+- Professional Creditor Management: We handle creditor meetings, debt claims, and dispute resolution with diligence to protect the interests of the company.
+- Confidentiality and Data Security: We maintain the utmost confidentiality and safeguard your financial data throughout the process.
+- Transparent Pricing: Our pricing structure is upfront and fair, with no hidden charges.
+- Clear Communication: We keep you informed at every stage, address your questions promptly, and ensure the process remains stress-free.
+
