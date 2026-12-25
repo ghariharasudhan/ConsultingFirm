@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 export const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.xlsx,.xls,.docx,.doc,.csv,.zip";
 
 /** Click-or-drop file picker. Calls onFiles immediately; parent does the upload. */
-export function FileDrop({ onFiles, multiple, busy, compact, label = "Drop files here or browse", className }: {
-  onFiles: (files: File[]) => void; multiple?: boolean; busy?: boolean; compact?: boolean; label?: string;
+export function FileDrop({ onFiles, multiple, busy, disabled, compact, label = "Drop files here or browse", className }: {
+  onFiles: (files: File[]) => void; multiple?: boolean; busy?: boolean; disabled?: boolean; compact?: boolean; label?: string;
   className?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -20,16 +20,17 @@ export function FileDrop({ onFiles, multiple, busy, compact, label = "Drop files
   return (
     <div
       role="button"
-      tabIndex={0}
-      onClick={() => !busy && input.current?.click()}
-      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current?.click()}
+      tabIndex={disabled ? -1 : 0}
+      aria-disabled={disabled}
+      onClick={() => !busy && !disabled && input.current?.click()}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && !busy && !disabled && input.current?.click()}
       onDragOver={(e) => { e.preventDefault(); setOver(true); }}
       onDragLeave={() => setOver(false)}
-      onDrop={(e) => { e.preventDefault(); setOver(false); if (!busy) pick(e.dataTransfer.files); }}
+      onDrop={(e) => { e.preventDefault(); setOver(false); if (!busy && !disabled) pick(e.dataTransfer.files); }}
       className={cn(
         "flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-accent/40 focus-visible:outline-2",
         compact ? "px-3 py-2" : "flex-col px-4 py-6",
-        over && "border-primary bg-accent/60", busy && "pointer-events-none opacity-60", className,
+        over && "border-primary bg-accent/60", (busy || disabled) && "pointer-events-none opacity-60", className,
       )}
     >
       {busy ? <Loader2 className="size-5 animate-spin" /> : <UploadCloud className={compact ? "size-4" : "size-6"} />}

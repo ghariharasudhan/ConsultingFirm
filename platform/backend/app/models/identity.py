@@ -1,45 +1,55 @@
-import uuid
+"""People: staff users with roles and teams, and customers with their portal users."""
 
-from sqlalchemy import Boolean, ForeignKey, String, UniqueConstraint
+import uuid
+from datetime import datetime
+
+from sqlalchemy import JSON, Boolean, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.db import Base
-from app.models.base import FirmMixin, IdMixin, TimestampMixin
+from app.core.db import Base, UTCDateTime
+from app.models.base import IdMixin, TimestampMixin
 
 
-class Firm(IdMixin, TimestampMixin, Base):
-    __tablename__ = "firms"
+class User(IdMixin, TimestampMixin, Base):
+    """Anyone who signs in. The email is the user ID."""
 
-    name: Mapped[str] = mapped_column(String(200))
-    gstin: Mapped[str | None] = mapped_column(String(15))
-    state_code: Mapped[str] = mapped_column(String(2), default="33")
-
-
-class User(IdMixin, TimestampMixin, FirmMixin, Base):
     __tablename__ = "users"
-    __table_args__ = (UniqueConstraint("firm_id", "email"),)
 
-    email: Mapped[str] = mapped_column(String(254), index=True)
+    email: Mapped[str] = mapped_column(String(254), unique=True, index=True)
     full_name: Mapped[str] = mapped_column(String(200))
     phone: Mapped[str | None] = mapped_column(String(30))
-    kind: Mapped[str] = mapped_column(String(20))  # UserKind
-    password_hash: Mapped[str | None] = mapped_column(String(255))
-    entra_oid: Mapped[str | None] = mapped_column(String(64), unique=True)
+    kind: Mapped[str] = mapped_column(String(20))  # staff | customer
+    password_hash: Mapped[str | None] = mapped_column(String(255))  # None until they set one from the emailed link
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    last_login_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+
+class Role(IdMixin, TimestampMixin, Base):
+    """A named set of permissions (see app/services/permissions.py)."""
+
+    __tablename__ = "roles"
+
+    name: Mapped[str] = mapped_column(String(80), unique=True)
+    description: Mapped[str | None] = mapped_column(String(300))
+    permissions: Mapped[list] = mapped_column(JSON, default=list)
+    is_system: Mapped[bool] = mapped_column(Boolean, default=False)  # the Administrator role cannot be removed
 
 
 class UserRole(Base):
     __tablename__ = "user_roles"
 
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
-    role: Mapped[str] = mapped_column(String(30), primary_key=True)  # StaffRole
+    role_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
 
 
-class Team(IdMixin, TimestampMixin, FirmMixin, Base):
+class Team(IdMixin, TimestampMixin, Base):
+    """A queue of work. Services map to a team; statuses can send a request to another team (e.g. Finance)."""
+
     __tablename__ = "teams"
 
-    code: Mapped[str] = mapped_column(String(30))
-    name: Mapped[str] = mapped_column(String(120))
+    name: Mapped[str] = mapped_column(String(120), unique=True)
+    description: Mapped[str | None] = mapped_column(String(300))
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
 class TeamMember(Base):
@@ -50,24 +60,39 @@ class TeamMember(Base):
     is_lead: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
-class Organisation(IdMixin, TimestampMixin, FirmMixin, Base):
-    """A customer account: a company, firm or individual."""
+class Customer(IdMixin, TimestampMixin, Base):
+    """A customer account: a business, an individual or a trust."""
 
-    __tablename__ = "organisations"
+    __tablename__ = "customers"
 
+    number: Mapped[str] = mapped_column(String(20), unique=True)
     name: Mapped[str] = mapped_column(String(200))
-    kind: Mapped[str] = mapped_column(String(20), default="company")  # company | individual
+    kind: Mapped[str] = mapped_column(String(20))  # business | individual | trust
+    business_type: Mapped[str | None] = mapped_column(String(60))
     pan: Mapped[str | None] = mapped_column(String(10))
     gstin: Mapped[str | None] = mapped_column(String(15))
-    state_code: Mapped[str | None] = mapped_column(String(2))
-    email: Mapped[str | None] = mapped_column(String(254))
+    email: Mapped[str] = mapped_column(String(254))
     phone: Mapped[str | None] = mapped_column(String(30))
-    address: Mapped[str | None] = mapped_column(String(500))
+    city: Mapped[str | None] = mapped_column(String(100))
+    state: Mapped[str | None] = mapped_column(String(60))
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-class OrgMember(Base):
-    __tablename__ = "org_members"
+class CustomerUser(Base):
+    __tablename__ = "customer_users"
 
-    org_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organisations.id", ondelete="CASCADE"), primary_key=True)
+    customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("customers.id", ondelete="CASCADE"), primary_key=True)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
-    is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class PasswordToken(IdMixin, Base):
+    """A one-time link to set (first time) or reset a password. Only the token's hash is stored."""
+
+    __tablename__ = "password_tokens"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    purpose: Mapped[str] = mapped_column(String(10))  # set | reset
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    used_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)

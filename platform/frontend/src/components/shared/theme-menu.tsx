@@ -7,7 +7,7 @@ import {
 import { useUiTheme } from "@/hooks/use-ui-theme";
 import { UI_THEMES, type UiTheme } from "@/lib/ui-theme";
 
-/** "Theme" submenu for an account dropdown: Teal (default) or Midnight (CRM palette). */
+/** "Theme" submenu for an account dropdown: Midnight (default, CRM palette) or Teal. */
 export function ThemeSubmenu() {
   const { theme, setTheme } = useUiTheme();
   return (

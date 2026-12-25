@@ -9,6 +9,7 @@ const API_PROXY_TARGET = process.env.API_PROXY_TARGET ?? "http://localhost:8000"
 const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
   turbopack: { root: path.join(__dirname) },
+  devIndicators: false, // the dev badge covers the account menu or a drawer's Save button; errors still show
   experimental: { proxyTimeout: 120_000 },
   async rewrites() {
     return [{ source: "/api/v1/:path*", destination: `${API_PROXY_TARGET}/api/v1/:path*` }];

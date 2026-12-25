@@ -16,7 +16,7 @@ function subscribe(cb: () => void) {
 
 /** Current colour theme and a setter; stored per browser (see lib/ui-theme.ts). */
 export function useUiTheme() {
-  const theme = useSyncExternalStore(subscribe, read, (): UiTheme => "teal");
+  const theme = useSyncExternalStore(subscribe, read, (): UiTheme => "midnight");
   const setTheme = useCallback((t: UiTheme) => {
     if (t === "midnight") document.documentElement.dataset.theme = "crm";
     else delete document.documentElement.dataset.theme;

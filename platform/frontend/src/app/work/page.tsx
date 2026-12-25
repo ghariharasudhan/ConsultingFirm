@@ -1,73 +1,32 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { Stat } from "@/components/shared/bits";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { RequestTable } from "@/components/work/request-table";
-import { WorkTitle } from "@/components/work/work-shell";
-import { useAction } from "@/hooks/use-action";
-import { hasRole, useMe } from "@/hooks/use-me";
-import { api } from "@/lib/api";
-import type { StaffRow } from "@/lib/types";
+import { NextStep } from "@/components/shared/kit";
+import { RequestList } from "@/components/work/request-table";
+import { useRegistrations } from "@/hooks/use-registrations";
 
-interface Summary {
-  counts: Record<"my_work" | "queue" | "pending_review" | "waiting_customer" | "due_today" | "overdue" | "returned", number>;
-  my_work: StaffRow[]; queue: StaffRow[]; review: StaffRow[];
+export default function MyWork() {
+  return <RequestList view="my" title="My work" subtitle="Requests allocated to you, and new ones for you to allocate." notice={<ApprovalsNotice />}
+    extraTiles={[{ key: "new", label: "To allocate", test: (r) => !r.assignee_id, tone: "action" },
+      { key: "mine", label: "Waiting on me", test: (r) => !!r.assignee_id && r.pending_with === "agent" }]} />;
 }
 
-export default function MyDay() {
-  const router = useRouter();
-  const { data: me } = useMe();
-  const noTeam = me && !me.teams?.length;
-  useEffect(() => { if (noTeam && hasRole(me, "finance")) router.replace("/work/finance"); }, [noTeam, me, router]);
-  const { data } = useQuery({ queryKey: ["work", "summary"], queryFn: () => api.get<Summary>("/work/summary"), enabled: !noTeam });
-  const take = useAction((r: StaffRow) => api.post(`/work/requests/${r.id}/allocate`, { row_version: r.row_version }),
-    { success: "Allocated to you" });
-
-  if (!data) return <Skeleton className="h-96" />;
-  const c = data.counts;
+/** New customers are not requests until approved, so they never show in the list below. */
+function ApprovalsNotice() {
+  const { data } = useRegistrations();
+  const count = data?.counts.pending ?? 0;
+  const latest = data?.items[0];
+  if (!count || !latest) return null;
   return (
-    <>
-      <WorkTitle title={`My day`} subtitle={new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} />
-      <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-        <Stat label="My open work" value={c.my_work} onClick={() => router.push("/work/my")} />
-        <Stat label="Team queue" value={c.queue} onClick={() => router.push("/work/queue")} />
-        <Stat label="Overdue" value={c.overdue} tone={c.overdue ? "danger" : undefined} />
-        <Stat label="Due in 24h" value={c.due_today} tone={c.due_today ? "action" : undefined} />
-        <Stat label="Waiting on customer" value={c.waiting_customer} />
-        <Stat label="Returned by reviewer" value={c.returned} tone={c.returned ? "action" : undefined} />
-        {hasRole(me, "reviewer") && <Stat label="Awaiting my review" value={c.pending_review} onClick={() => router.push("/work/review")} />}
+    <NextStep tone="action" title="Customer approvals" className="mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <span>
+          <b className="font-semibold">{count === 1 ? "1 new customer is" : `${count} new customers are`} waiting for approval.</b>{" "}
+          {count > 1 && "Latest: "}{latest.business_name || latest.full_name} · {latest.service_name}
+        </span>
+        <Link href="/work/approvals" className="inline-flex items-center gap-1 font-semibold text-link hover:underline">Review <ArrowRight className="size-4" aria-hidden /></Link>
       </div>
-      <div className="grid gap-5 2xl:grid-cols-2">
-        <section>
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">My work · by due date</h2>
-            <Link href="/work/my" className="text-xs text-primary hover:underline">All my work</Link>
-          </div>
-          <RequestTable rows={data.my_work} cols={["number", "customer", "service", "step", "flags", "sla"]} empty="Nothing assigned to you. Pick something from the team queue." />
-        </section>
-        <section>
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Team queue · unassigned</h2>
-            <Link href="/work/queue" className="text-xs text-primary hover:underline">Open queue</Link>
-          </div>
-          <RequestTable rows={data.queue} cols={["number", "customer", "service", "submitted", "sla"]} empty="The queue is empty."
-            action={(r) => <Button size="xs" variant="outline" disabled={take.isPending} onClick={() => take.mutate(r)}>Allocate to me</Button>} />
-        </section>
-        {data.review.length > 0 && (
-          <section className="2xl:col-span-2">
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Awaiting your review</h2>
-              <Link href="/work/review" className="text-xs text-primary hover:underline">Review queue</Link>
-            </div>
-            <RequestTable rows={data.review} cols={["number", "customer", "service", "assignee", "sla"]} />
-          </section>
-        )}
-      </div>
-    </>
+    </NextStep>
   );
 }

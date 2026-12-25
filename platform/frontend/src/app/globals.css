@@ -6,10 +6,12 @@
 /*
  * Design tokens.
  *
- * One brand ("Ink teal" + "Marigold" accent), two surfaces:
- *   [data-surface="portal"]  customer portal – warm paper background, roomy, rounded, larger type
- *   [data-surface="work"]    staff workspace – cool neutral, compact, tighter radius, smaller type
- * Each surface has light and dark values; status tones are shared.
+ * Two themes: Midnight (default, the CRMpulse look) and Teal. Two surfaces:
+ *   [data-surface="portal"]  customer portal
+ *   [data-surface="work"]    staff workspace
+ * Sizes are the CRM's and are the same everywhere: 14px text, 40px controls, 16px card corners.
+ * Never set font-size on <html> or [data-surface] (the attribute is also on <html>): every rem-based size
+ * (text, heights, padding) would shrink with it.
  */
 
 :root {
@@ -40,14 +42,15 @@
   --border: oklch(0.91 0.008 220);
   --input: oklch(0.89 0.01 220);
   --ring: oklch(0.6 0.09 196);
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 
   --sidebar: oklch(0.975 0.006 220);
   --sidebar-foreground: var(--foreground);
   /* Work sidebar chrome. The default sidebar is dark, so these are translucent whites. */
   --sidebar-hover: oklch(1 0 0 / 6%);
-  --sidebar-chip: oklch(1 0 0 / 10%);
-  --sidebar-chip-foreground: currentColor;
+  --sidebar-title: oklch(1 0 0);
+  --sidebar-muted: oklch(1 0 0 / 60%);
+  --sidebar-avatar: oklch(1 0 0 / 14%);
   --sidebar-active: oklch(1 0 0 / 12%);
   --sidebar-active-foreground: oklch(1 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
@@ -68,6 +71,7 @@
   --tone-danger-fg: oklch(0.5 0.17 25);
   --tone-muted-bg: oklch(0.95 0.005 230);
   --tone-muted-fg: oklch(0.5 0.015 230);
+  --table-head: oklch(0.965 0.008 196); /* list table header row */
   --tone-violet-bg: oklch(0.95 0.035 300);
   --tone-violet-fg: oklch(0.45 0.14 300);
 
@@ -86,8 +90,6 @@
   --border: oklch(0.9 0.012 85);
   --input: oklch(0.88 0.014 85);
   --secondary: oklch(0.95 0.02 190);
-  --radius: 1rem;
-  font-size: 15.5px;
 }
 
 /* --- Work: cool neutral, compact ------------------------------------------- */
@@ -100,8 +102,6 @@
   --input: oklch(0.89 0.008 240);
   --sidebar: oklch(0.24 0.03 215);
   --sidebar-foreground: oklch(0.9 0.015 200);
-  --radius: 0.5rem;
-  font-size: 13.5px;
 }
 
 .dark,
@@ -137,8 +137,33 @@
   --tone-danger-fg: oklch(0.8 0.12 25);
   --tone-muted-bg: oklch(0.28 0.01 230);
   --tone-muted-fg: oklch(0.72 0.01 230);
+  --table-head: oklch(0.26 0.015 230); /* list table header row */
   --tone-violet-bg: oklch(0.3 0.06 300);
   --tone-violet-fg: oklch(0.82 0.1 300);
+}
+
+/* Derived tokens: follow the theme and surface values above; Midnight sets the CRM's exact values below. */
+:root,
+[data-surface] {
+  --glass: color-mix(in srgb, var(--card) 80%, transparent);
+  --glass-card: color-mix(in srgb, var(--card) 78%, transparent);
+  --glass-soft: color-mix(in srgb, var(--card) 70%, transparent);
+  --glass-line: var(--border);
+  --line-soft: color-mix(in srgb, var(--border) 60%, var(--card));
+  --ink-body: var(--foreground);
+  --link: var(--primary);
+  --subheading: var(--primary); /* website section headings */
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, black);
+  --field: var(--card);
+  --field-hover: var(--card);
+  --field-hover-border: var(--ring);
+  --table-head-foreground: var(--foreground);
+  --table-head-rule: color-mix(in srgb, var(--border) 80%, var(--foreground));
+  --table-head-gap: var(--card);
+  --row-alt: color-mix(in srgb, var(--muted) 35%, var(--card));
+  --row-hover: var(--accent);
+  --tint: linear-gradient(var(--muted), var(--muted));
+  --pop-shadow: 0 8px 24px rgba(11, 26, 58, 0.14);
 }
 
 /*
@@ -147,11 +172,24 @@
  *   midnight #052870 = brand / primary     ink #0b1a3a = text, dark bands
  *   deep #0042b7 = links, focus, info      cyan #00a0e4 = highlight (takes the marigold slot)
  *   canvas #f6f8fc with soft radial washes, white cards with a faint blue lift.
- * Only colours change; each surface keeps its own type size and radius.
- * The theme is off by default ("Teal"); the account menu switches it (lib/ui-theme.ts).
+ * Font is Inter, as in the CRM. On by default; the account menu switches to Teal (lib/ui-theme.ts).
  */
 [data-theme="crm"]:not(.dark),
 [data-theme="crm"]:not(.dark) [data-surface] {
+  --glass-line: color-mix(in srgb, #ffffff 95%, transparent);
+  --line-soft: #eef2f9;
+  --ink-body: #252728;
+  --link: #0042b7;
+  --primary-hover: #0042b7;
+  --field-hover: #fbfcfe;
+  --field-hover-border: #7cc6ff;
+  --table-head-foreground: #0b1a3a;
+  --table-head-rule: #c9d5e6;
+  --table-head-gap: #ffffff;
+  --row-alt: #fbfcfe;
+  --row-hover: #e8f0fc;
+  --tint: linear-gradient(160deg, #d7e9ff 0%, #e9f3ff 45%, #f1f7ff 100%);
+
   --brand: #052870;
   --brand-strong: #0b1a3a;
   --marigold: #00a0e4;
@@ -174,11 +212,12 @@
   --ring: #0042b7;
 
   /* Light frosted sidebar with a solid midnight pill for the selected item */
-  --sidebar: color-mix(in srgb, #ffffff 62%, transparent);
+  --sidebar: color-mix(in srgb, #ffffff 55%, transparent);
   --sidebar-foreground: #252728;
   --sidebar-hover: #e8f0fc;
-  --sidebar-chip: #dfeaff;
-  --sidebar-chip-foreground: #052870;
+  --sidebar-title: #052870;
+  --sidebar-muted: #65686a;
+  --sidebar-avatar: #052870;
   --sidebar-active: #052870;
   --sidebar-active-foreground: #ffffff;
   --sidebar-border: #e3e9f3;
@@ -201,6 +240,7 @@
   --tone-danger-fg: #bf3e2a;
   --tone-muted-bg: #eef2f9;
   --tone-muted-fg: #65686a;
+  --table-head: #eef3fb; /* list table header row */
   --tone-violet-bg: #e8e6fb;
   --tone-violet-fg: #5b4bd6;
 
@@ -209,6 +249,13 @@
   --chart-3: #5a86c9;
   --chart-4: #e07b39;
   --chart-5: #1f7a45;
+}
+
+/* Midnight uses the CRM's font on every surface, light and dark */
+[data-theme="crm"],
+[data-theme="crm"] [data-surface] {
+  --subheading: #0092d7; /* as on bahwancybertek.com */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Midnight, dark mode: the CRM has no dark palette, so this one is derived (deep navy, cyan primary).
@@ -238,8 +285,9 @@
   --sidebar: oklch(0.13 0.035 262);
   --sidebar-foreground: oklch(0.88 0.02 250);
   --sidebar-hover: oklch(1 0 0 / 6%);
-  --sidebar-chip: oklch(1 0 0 / 10%);
-  --sidebar-chip-foreground: currentColor;
+  --sidebar-title: oklch(1 0 0);
+  --sidebar-muted: oklch(1 0 0 / 60%);
+  --sidebar-avatar: oklch(1 0 0 / 14%);
   --sidebar-active: oklch(0.72 0.13 238);
   --sidebar-active-foreground: oklch(0.17 0.04 262);
   --sidebar-border: oklch(1 0 0 / 10%);
@@ -282,8 +330,9 @@
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-hover: var(--sidebar-hover);
-  --color-sidebar-chip: var(--sidebar-chip);
-  --color-sidebar-chip-foreground: var(--sidebar-chip-foreground);
+  --color-sidebar-title: var(--sidebar-title);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-avatar: var(--sidebar-avatar);
   --color-sidebar-active: var(--sidebar-active);
   --color-sidebar-active-foreground: var(--sidebar-active-foreground);
   --color-sidebar-border: var(--sidebar-border);
@@ -291,6 +340,7 @@
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-marigold: var(--marigold);
+  --color-table-head: var(--table-head);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -300,7 +350,28 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-2xl: 16px; /* cards */
+  --color-link: var(--link);
+  --color-subheading: var(--subheading);
+  --color-ink-body: var(--ink-body);
+  --color-primary-hover: var(--primary-hover);
+  --color-glass: var(--glass);
+  --color-glass-card: var(--glass-card);
+  --color-glass-soft: var(--glass-soft);
+  --color-glass-line: var(--glass-line);
+  --color-line-soft: var(--line-soft);
+  --color-field: var(--field);
+  --color-field-hover: var(--field-hover);
+  --color-field-hover-border: var(--field-hover-border);
+  --color-row-alt: var(--row-alt);
+  --color-row-hover: var(--row-hover);
+  --background-image-tint: var(--tint);
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: var(--pop-shadow);
+  --text-2xs: 11px;
+  --text-2xs--line-height: 1.4;
+  --text-md: 15px;
+  --text-md--line-height: 1.5;
 }
 
 @layer base {
@@ -312,13 +383,32 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    font-size: 14px;
+    line-height: 1.45;
   }
-  [data-surface="work"] {
-    font-feature-settings: "cv11", "ss01";
+  input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--primary);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Every table header row, as in the CRM: tinted band, 11px semibold text, a rule under it and a white gap
+   between columns. Shadows rather than borders, so they travel with a sticky header. */
+thead th {
+  background-color: var(--table-head);
+  color: var(--table-head-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 var(--table-head-rule);
+}
+thead th:not(:last-child) {
+  box-shadow: inset -2px 0 0 var(--table-head-gap), inset 0 -2px 0 var(--table-head-rule);
 }
 
 /* Page backdrop: a no-op in the default theme, the Midnight theme's soft blue washes otherwise */

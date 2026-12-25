@@ -1,138 +1,126 @@
 "use client";
 
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import {
-  BadgeCheck, BarChart3, Briefcase, ClipboardList, FileText, Inbox, LayoutDashboard, LogOut, Moon, Receipt,
-  Search, Sun, Users, Wallet, Calculator, Clock,
+  BadgeCheck, Boxes, FileStack, Briefcase, ChevronDown, ClipboardList, Inbox, ListChecks, LogOut, Moon, PanelLeftClose, PanelLeftOpen, Sun, UserCheck, Users, Wallet,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogoMark } from "@/components/shared/bits";
-import { NotificationsBell } from "@/components/shared/notifications";
 import { ThemeSubmenu } from "@/components/shared/theme-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { hasRole, useMe } from "@/hooks/use-me";
+import { can, useMe } from "@/hooks/use-me";
+import { useRegistrations } from "@/hooks/use-registrations";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { api } from "@/lib/api";
 import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { CommandPalette } from "./command-palette";
+import { useUi } from "@/stores/ui";
 
 type Item = { href: string; label: string; icon: typeof Inbox; exact?: boolean; count?: number };
+
+/** How many are waiting, next to a menu item. */
+function CountBadge({ count, className }: { count: number; className?: string }) {
+  return (
+    <span className={cn("tone-action grid h-[18px] min-w-[18px] shrink-0 place-items-center rounded-full px-1 text-2xs font-semibold tabular", className)}>
+      {count > 99 ? "99+" : count}<span className="sr-only"> waiting</span>
+    </span>
+  );
+}
 
 export function WorkShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   const qc = useQueryClient();
   const { data: me } = useMe();
+  const waiting = useRegistrations().data?.counts.pending ?? 0;
+  // Icon rail, as in the CRM: by choice, or always between 768 and 1100px (no toggle there).
+  const { sidebarCollapsed: collapsed, toggleSidebar } = useUi();
+  const midWidth = useMediaQuery("(min-width: 768px) and (max-width: 1100px)");
+  const rail = collapsed || midWidth;
   const [dark, setDark] = useState(() => {
     try { return typeof window !== "undefined" && localStorage.getItem("work-theme") === "dark"; } catch { return false; }
   });
-  const [palette, setPalette] = useState(false);
-
-  const { data: summary } = useQuery({
-    queryKey: ["work", "summary"],
-    queryFn: () => api.get<{ counts: Record<string, number> }>("/work/summary"),
-    enabled: !!me?.teams?.length,
-    refetchInterval: 60_000,
-  });
-  const c = summary?.counts ?? {};
   useEffect(() => {
     // Portalled UI (menus, dialogs) renders under <body>; tag <html> so it gets this surface's tokens.
     document.documentElement.dataset.surface = "work";
   }, []);
-
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     try { localStorage.setItem("work-theme", dark ? "dark" : "light"); } catch { /* ignore */ }
     return () => document.documentElement.classList.remove("dark");
   }, [dark]);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(true); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    if (me && me.kind !== "staff") router.replace("/portal");
+  }, [me, router]);
 
-  const hasTeam = !!me?.teams?.length;
-  const isLead = !!me?.teams?.some((t) => t.is_lead);
-  const groups: { title?: string; items: Item[] }[] = [];
-  if (hasTeam) {
-    groups.push({
-      items: [
-        { href: "/work", label: "My day", icon: LayoutDashboard, exact: true },
-        { href: "/work/queue", label: "Team queue", icon: Inbox, count: c.queue },
-        { href: "/work/my", label: "My work", icon: Briefcase, count: c.my_work },
-        { href: "/work/requests", label: "All requests", icon: ClipboardList },
-      ],
-    });
-    if (hasRole(me, "reviewer")) groups[0].items.splice(3, 0, { href: "/work/review", label: "Review", icon: BadgeCheck, count: c.pending_review });
-  }
-  if (isLead) {
-    groups.push({ title: "Team", items: [
-      { href: "/work/team", label: "Team dashboard", icon: BarChart3, exact: true },
-      { href: "/work/team/allocation", label: "Allocation", icon: Users },
-    ] });
-  }
-  if (hasRole(me, "finance")) {
-    groups.push({ title: "Finance", items: [
-      { href: "/work/finance", label: "Overview", icon: Wallet, exact: true },
-      { href: "/work/finance/estimates", label: "Estimates", icon: Calculator },
-      { href: "/work/finance/invoices", label: "Invoices", icon: Receipt },
-      { href: "/work/finance/payments", label: "Payments to verify", icon: FileText },
-      { href: "/work/finance/ageing", label: "Receivables ageing", icon: Clock },
-    ] });
-    if (!hasTeam) groups[groups.length - 1].items.push({ href: "/work/requests", label: "All requests", icon: ClipboardList });
-  }
+  const work: Item[] = [{ href: "/work", label: "My work", icon: Briefcase, exact: true }];
+  if (me?.teams?.length) work.push({ href: "/work/queue", label: "Team queue", icon: Inbox });
+  if (can(me, "payments")) work.push({ href: "/work/finance", label: "Finance", icon: Wallet });
+  if (can(me, "review")) work.push({ href: "/work/review", label: "Review", icon: BadgeCheck });
+  if (can(me, "view_all")) work.push({ href: "/work/all", label: "All requests", icon: ClipboardList });
+  if (can(me, "approve_customers")) work.push({ href: "/work/approvals", label: "Customer approvals", icon: UserCheck, count: waiting });
+  const admin: Item[] = [];
+  if (can(me, "manage_catalog")) admin.push({ href: "/work/admin/services", label: "Services", icon: Boxes },
+    { href: "/work/admin/document-types", label: "Document types", icon: FileStack });
+  if (can(me, "manage_users")) admin.push({ href: "/work/admin/people", label: "Staff, teams & roles", icon: Users });
+  if (can(me, "manage_statuses")) admin.push({ href: "/work/admin/statuses", label: "Status master", icon: ListChecks });
+  const groups = [{ title: "Work", items: work }, ...(admin.length ? [{ title: "Administration", items: admin }] : [])];
 
   const isActive = (i: Item) => (i.exact ? path === i.href : path === i.href || path.startsWith(i.href + "/"));
 
   async function signOut() {
     await api.post("/auth/logout");
     qc.clear();
-    router.replace("/login?next=/work");
+    router.replace("/login");
   }
 
   return (
     <div data-surface="work" className="flex min-h-dvh bg-background bg-canvas">
-      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground backdrop-blur-lg md:flex">
-        <div className="flex h-12 items-center gap-2 px-3.5">
-          <LogoMark className="size-6 [&_rect]:fill-sidebar-logo" />
-          <span className="truncate text-[13px] font-semibold">{me?.firm_name}</span>
+      <aside className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col overflow-x-hidden overflow-y-auto border-r border-glass-line bg-sidebar py-4 text-sidebar-foreground backdrop-blur-[18px] md:flex",
+        rail ? "w-16 px-2" : "w-60 px-3")}>
+        <div className={cn("flex items-center gap-1.5 pb-3.5", rail && "justify-center")}>
+          {!(collapsed && !midWidth) && (
+            <Link href="/work" aria-label={me?.firm_name} className={cn("flex min-w-0 items-center gap-2.5 py-1", !rail && "flex-1 px-2")}>
+              <LogoMark className="size-7 shrink-0 [&_rect]:fill-sidebar-logo" />
+              {!rail && <span className="truncate text-base font-bold tracking-tight text-sidebar-title">{me?.firm_name}</span>}
+            </Link>
+          )}
+          <button type="button" onClick={toggleSidebar} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="hidden size-8 shrink-0 place-items-center rounded-lg text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground min-[1101px]:grid">
+            {collapsed ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
+          </button>
         </div>
-        <button onClick={() => setPalette(true)}
-          className="mx-2.5 mb-2 flex items-center gap-2 rounded-md bg-sidebar-hover px-2.5 py-1.5 text-xs text-sidebar-foreground/70 hover:bg-sidebar-chip">
-          <Search className="size-3.5" /> Find request
-          <kbd className="ml-auto rounded bg-sidebar-chip px-1 font-mono text-[10px]">Ctrl K</kbd>
-        </button>
-        <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-2" aria-label="Workspace">
+        <nav className="flex flex-col gap-0.5" aria-label="Workspace">
           {groups.map((g, gi) => (
-            <div key={gi}>
-              {g.title && <div className="px-2 pb-1 text-[10.5px] font-semibold tracking-wider text-sidebar-foreground/45 uppercase">{g.title}</div>}
+            <div key={g.title} className={cn("flex flex-col gap-0.5", rail && gi > 0 && "mt-2")}>
+              <div className={cn("px-2.5 pb-1 text-xs font-medium text-sidebar-muted", gi > 0 && "pt-3", rail && "hidden")}>{g.title}</div>
               {g.items.map((i) => (
-                <Link key={i.href} href={i.href}
-                  className={cn("flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] transition-colors",
-                    isActive(i) ? "bg-sidebar-active font-medium text-sidebar-active-foreground" : "text-sidebar-foreground/75 hover:bg-sidebar-hover hover:text-sidebar-foreground")}>
-                  <i.icon className="size-4 opacity-80" />
-                  <span className="flex-1">{i.label}</span>
-                  {!!i.count && <span className="rounded bg-sidebar-chip px-1.5 text-[11px] text-sidebar-chip-foreground tabular">{i.count}</span>}
+                <Link key={i.href} href={i.href} aria-current={isActive(i) ? "page" : undefined} title={rail ? i.label : undefined}
+                  className={cn("relative flex items-center gap-2.5 rounded-lg py-2.5 text-sm transition-colors", rail ? "justify-center" : "px-3",
+                    isActive(i) ? "bg-sidebar-active font-semibold text-sidebar-active-foreground" : "hover:bg-sidebar-hover")}>
+                  <i.icon className="size-4 shrink-0" />
+                  <span className={cn("truncate", rail && "sr-only")}>{i.label}</span>
+                  {!!i.count && <CountBadge count={i.count} className={rail ? "absolute top-0.5 right-0.5" : "ml-auto"} />}
                 </Link>
               ))}
             </div>
           ))}
         </nav>
-        <div className="border-t border-sidebar-border p-2">
+        <div className="mt-auto border-t border-sidebar-border pt-2.5">
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex w-full items-center gap-2 rounded-md p-1.5 text-left hover:bg-sidebar-hover">
-              <Avatar className="size-7"><AvatarFallback className="bg-sidebar-chip text-[11px] text-sidebar-chip-foreground">{initials(me?.full_name)}</AvatarFallback></Avatar>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12.5px] font-medium">{me?.full_name}</span>
-                <span className="block truncate text-[11px] text-sidebar-foreground/55">{me?.teams?.map((t) => t.name).join(", ") || "Finance"}</span>
+            <DropdownMenuTrigger aria-label={`Account menu: ${me?.full_name ?? ""}`}
+              className={cn("flex h-11 w-full items-center gap-2.5 rounded-lg text-left hover:bg-sidebar-hover", rail ? "justify-center" : "px-1.5")}>
+              <Avatar className="size-8"><AvatarFallback className="bg-sidebar-avatar text-xs font-semibold text-white">{initials(me?.full_name)}</AvatarFallback></Avatar>
+              <span className={cn("min-w-0 flex-1 leading-tight", rail && "hidden")}>
+                <span className="block truncate text-sm font-medium">{me?.full_name}</span>
+                <span className="block truncate text-2xs text-sidebar-muted">{me?.teams?.map((t) => t.name).join(", ") || me?.email}</span>
               </span>
+              {!rail && <ChevronDown className="size-4 shrink-0 text-sidebar-muted" aria-hidden />}
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" className="w-56">
               <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{me?.email}</DropdownMenuLabel>
@@ -146,35 +134,18 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b bg-card/95 px-4 backdrop-blur">
-          <div className="flex items-center gap-2 md:hidden"><LogoMark className="size-6" /></div>
-          <nav className="flex gap-1 overflow-x-auto md:hidden">
+        <header className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b bg-card/95 px-4 backdrop-blur md:hidden">
+          <LogoMark className="size-6" />
+          <nav className="flex gap-1 overflow-x-auto">
             {groups.flatMap((g) => g.items).map((i) => (
-              <Link key={i.href} href={i.href} className={cn("shrink-0 rounded px-2 py-1 text-xs", isActive(i) && "bg-muted font-medium")}>{i.label}</Link>
+              <Link key={i.href} href={i.href} className={cn("flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs", isActive(i) && "bg-primary text-primary-foreground")}>
+                {i.label}{!!i.count && <CountBadge count={i.count} />}
+              </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-1">
-            <button onClick={() => setPalette(true)} className="hidden items-center gap-2 rounded-md border px-2 py-1 text-xs text-muted-foreground hover:bg-muted sm:flex">
-              <Search className="size-3.5" /> Search requests <kbd className="font-mono text-[10px]">Ctrl K</kbd>
-            </button>
-            <NotificationsBell className="size-8" />
-          </div>
         </header>
-        <main className="flex-1 p-4 lg:p-5">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
-      <CommandPalette open={palette} onOpenChange={setPalette} />
-    </div>
-  );
-}
-
-export function WorkTitle({ title, subtitle, actions }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode }) {
-  return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
-        {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
-      </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>
   );
 }

@@ -1,214 +1,168 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, CircleAlert, Download, FileText, Loader2, MessageCircleQuestion } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { DocumentChecklist } from "@/components/portal/document-checklist";
-import { InvoiceCard } from "@/components/portal/invoice-card";
-import { Chip, Empty, ServiceIcon } from "@/components/shared/bits";
-import { QueryThread } from "@/components/shared/query-thread";
+import { PayForm } from "@/components/portal/pay-form";
+import { Chip, FileLink } from "@/components/shared/bits";
+import { Card, NextStep, PageShell, SectionTitle, type Step, Stepper } from "@/components/shared/kit";
+import { TicketThread } from "@/components/shared/ticket-thread";
+import { AcceptedTypes, TypedUpload } from "@/components/shared/typed-upload";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Textarea } from "@/components/ui/textarea";
 import { useAction } from "@/hooks/use-action";
-import { api } from "@/lib/api";
-import { date, dateTime, money } from "@/lib/format";
-import type { CustomerRequestDetail, Estimate } from "@/lib/types";
+import { api, fileUrl, formData } from "@/lib/api";
+import { date, dateTime, money, STAGE_LABEL } from "@/lib/format";
+import type { CustomerRequest } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-type Tab = "overview" | "documents" | "questions" | "estimate" | "payments" | "deliverables";
-
-export default function RequestDetailPage() {
+export default function PortalRequest() {
   const { id } = useParams<{ id: string }>();
-  const { data: r } = useQuery({ queryKey: ["portal", "request", id], queryFn: () => api.get<CustomerRequestDetail>(`/portal/requests/${id}`) });
-  const [tab, setTab] = useState<Tab | null>(null);
-  if (!r) return <Skeleton className="h-96 rounded-2xl" />;
+  const { data: r, isError } = useQuery({ queryKey: ["portal", "request", id], queryFn: () => api.get<CustomerRequest>(`/portal/requests/${id}`) });
+  const [uploading, setUploading] = useState<string | null>(null);
+  const upload = useAction(async ({ doc, files, type }: { doc: string; files: File[]; type: string }) => {
+    setUploading(doc);
+    try {
+      for (const f of files) await api.form(`/portal/requests/${id}/documents/${doc}/files`, formData({ file: f, document_type: type }));
+    } finally {
+      setUploading(null);
+    }
+  }, { success: "Uploaded" });
+  const approve = useAction(() => api.post(`/portal/requests/${id}/estimate/approve`), { success: "Estimate approved" });
+  const reply = useAction(({ ticket, body, file }: { ticket: string; body: string; file: File | null }) =>
+    api.form(`/portal/requests/${id}/tickets/${ticket}/reply`, formData({ body, file })), { success: "Reply sent" });
 
-  const openQueries = r.queries.filter((q) => q.status === "open").length;
-  const docsNeeded = r.documents.filter((d) => d.mandatory && (d.status === "pending" || d.status === "rejected")).length;
-  const estimateDue = r.estimates.some((e) => e.status === "sent");
-  const toPay = r.invoices.filter((i) => Number(i.outstanding) > 0).length;
-  const tabs: { key: Tab; label: string; badge?: number; show: boolean }[] = [
-    { key: "overview", label: "Overview", show: true },
-    { key: "documents", label: "Documents", badge: docsNeeded, show: true },
-    { key: "questions", label: "Questions", badge: openQueries, show: r.queries.length > 0 },
-    { key: "estimate", label: "Estimate", badge: estimateDue ? 1 : 0, show: r.estimates.length > 0 },
-    { key: "payments", label: "Payments", badge: toPay, show: r.invoices.length > 0 },
-    { key: "deliverables", label: "Deliverables", show: r.deliverables.length > 0 },
-  ];
-  // Default to wherever the customer needs to act.
-  const active: Tab = tab ?? (openQueries ? "questions" : docsNeeded ? "documents" : estimateDue ? "estimate" : r.deliverables.length ? "deliverables" : toPay ? "payments" : "overview");
-  const goToAction = () => setTab(openQueries ? "questions" : docsNeeded ? "documents" : estimateDue ? "estimate" : "payments");
+  if (isError) return <PageShell title="Request not found"><Link href="/portal" className="text-primary underline">My requests</Link></PageShell>;
+  if (!r) return <Loader2 className="mx-auto size-6 animate-spin text-muted-foreground" />;
+
+  const due = r.payments.find((p) => p.id === r.current_payment_id && p.state === "requested");
+  const checking = r.payments.find((p) => p.id === r.current_payment_id && p.state === "reported");
+  const paid = r.payments.filter((p) => p.stage !== "estimate");
+  const questions = r.tickets.filter((t) => t.needs_reply);
+  const cur = r.path.findIndex((p) => p.code === r.status.code);
+  const curIdx = cur >= 0 ? cur : r.path.findIndex((p) => p.code === "in_progress");
+  const closed = r.status.code === "completed" || r.status.code === "cancelled";
+  const steps: Step[] = r.path.map((p, i) => ({
+    label: p.label,
+    state: closed && r.status.code === "completed" ? "done" : i < curIdx ? "done" : i === curIdx ? (r.waiting_on_you ? "waiting" : "current") : "todo",
+    sub: i === curIdx && !closed ? (r.waiting_on_you ? "Waiting for you" : r.status.label !== p.label ? r.status.label : undefined) : undefined,
+  }));
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <Link href="/portal/requests" className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> My requests
-      </Link>
-      <header className="flex flex-wrap items-start gap-4">
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-secondary text-primary"><ServiceIcon name={r.icon} className="size-7" /></span>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-semibold tracking-tight">{r.service}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {r.number}{r.financial_year ? ` · FY ${r.financial_year}` : ""}{r.period ? ` · ${r.period}` : ""} · {r.organisation}
-          </p>
-        </div>
-        <Chip tone={r.tone} className="px-3 py-1 text-sm">{r.status}</Chip>
-      </header>
+    <PageShell crumbs={[{ label: "My requests", href: "/portal" }, { label: r.number }]} title={r.service_name}
+      subtitle={<>{r.number} · submitted {date(r.submitted_at)}</>}
+      actions={<Chip tone={r.waiting_on_you ? "danger" : closed ? "success" : "info"} className="px-3 py-1 text-sm">{r.status.label}</Chip>}>
+      <Card><Stepper steps={steps} /></Card>
 
-      {r.action_needed && r.next_action && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl tone-action p-4">
-          <span className="flex items-center gap-2 font-medium"><CircleAlert className="size-5" /> {r.next_action}</span>
-          <Button size="sm" className="rounded-lg" onClick={goToAction}>Do it now</Button>
+      {(due || questions.length > 0 || checking) && (
+        <div className="mt-5 space-y-3">
+          {due?.stage === "estimate" ? (
+            <Card title="Estimate for your approval">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="text-2xl font-semibold tabular">{money(due.amount)}</div>
+                {due.note && <div className="text-sm text-muted-foreground">{due.note}</div>}
+                <Button className="ml-auto" disabled={approve.isPending} onClick={() => approve.mutate()}>Approve estimate</Button>
+              </div>
+            </Card>
+          ) : due && <Card title={`${STAGE_LABEL[due.stage]} payment due`}><PayForm requestId={r.id} payment={due} /></Card>}
+          {checking && <NextStep title="Payment being checked">We received your payment details ({checking.mode_label} {checking.reference}). Our accounts team is confirming it.</NextStep>}
+          {questions.length > 0 && <NextStep tone="danger" title="We have a question for you">Reply below under <a href="#questions" className="font-semibold underline">Questions</a>.</NextStep>}
         </div>
       )}
 
-      <ol className="mt-8 grid grid-cols-5 gap-1" aria-label="Progress">
-        {r.progress.map((p, i) => (
-          <li key={p.label} className="flex flex-col items-center text-center">
-            <div className="flex w-full items-center">
-              <span className={cn("h-0.5 flex-1", i === 0 ? "bg-transparent" : p.done || p.current ? "bg-primary" : "bg-border")} />
-              <span className={cn("grid size-8 shrink-0 place-items-center rounded-full border-2 text-xs font-semibold",
-                p.done ? "border-primary bg-primary text-primary-foreground" : p.current ? "border-primary bg-card text-primary" : "bg-card text-muted-foreground")}>
-                {p.done ? <Check className="size-4" /> : p.current ? <Loader2 className="size-4 animate-spin [animation-duration:3s]" /> : i + 1}
-              </span>
-              <span className={cn("h-0.5 flex-1", i === r.progress.length - 1 ? "bg-transparent" : p.done ? "bg-primary" : "bg-border")} />
-            </div>
-            <span className={cn("mt-2 text-xs sm:text-sm", p.done || p.current ? "font-medium" : "text-muted-foreground")}>{p.label}</span>
-            {p.at && <span className="hidden text-xs text-muted-foreground sm:block">{date(p.at)}</span>}
-          </li>
-        ))}
-      </ol>
+      {r.deliverables.length > 0 && (
+        <>
+          <SectionTitle hint={r.delivered_at ? `delivered ${date(r.delivered_at)}` : undefined}>Your documents</SectionTitle>
+          <Card>
+            {r.delivery_message && <p className="mb-4 text-sm whitespace-pre-line">{r.delivery_message}</p>}
+            <ul className="divide-y">
+              {r.deliverables.map((f) => (
+                <li key={f.id} className="flex items-center gap-3 py-2.5">
+                  <FileLink file={f} className="flex-1" />
+                  <span className="text-xs text-muted-foreground">{f.doc_type}</span>
+                  <a href={fileUrl(f.id, true)} className="rounded-full p-1.5 hover:bg-muted" aria-label={`Download ${f.filename}`}><Download className="size-4" /></a>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </>
+      )}
 
-      <div className="mt-8 flex gap-1 overflow-x-auto border-b" role="tablist">
-        {tabs.filter((t) => t.show).map((t) => (
-          <button key={t.key} role="tab" aria-selected={active === t.key} onClick={() => setTab(t.key)}
-            className={cn("-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-medium",
-              active === t.key ? "border-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
-            {t.label}
-            {!!t.badge && <span className="grid size-5 place-items-center rounded-full bg-marigold text-[11px] font-semibold text-foreground">{t.badge}</span>}
-          </button>
-        ))}
-      </div>
+      <SectionTitle hint={`${r.documents.filter((d) => d.files.length).length} of ${r.documents.length} uploaded`}>Documents you gave us</SectionTitle>
+      <Card bodyClassName="p-0">
+        <ul className="divide-y">
+          {r.documents.map((d) => (
+            <li key={d.id} className="flex flex-wrap items-start gap-3 px-5 py-3.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 font-medium">
+                  {d.name}
+                  {d.review_state === "issue" && <Chip tone="danger">Please upload again</Chip>}
+                  {d.review_state === "reviewed" && <Chip tone="success">Checked</Chip>}
+                  {!d.required && !d.files.length && <span className="text-xs font-normal text-muted-foreground">if applicable</span>}
+                </div>
+                {d.explanation && <p className="text-xs text-muted-foreground">{d.explanation}</p>}
+                {r.can_upload && <AcceptedTypes types={d.types} name={d.name} />}
+                <div className="mt-1 flex flex-col gap-1">{d.files.map((f) => <FileLink key={f.id} file={f} type={f.document_type} />)}</div>
+              </div>
+              {r.can_upload && <TypedUpload types={d.types} name={d.name} busy={uploading === d.id} label="Upload"
+                onFiles={(files, type) => upload.mutate({ doc: d.id, files, type: type.code })} />}
+            </li>
+          ))}
+        </ul>
+      </Card>
 
-      <div className="mt-6">
-        {active === "overview" && (
-          <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
-            <section className="space-y-4">
-              <h2 className="font-semibold">Details</h2>
-              <dl className="space-y-3 rounded-2xl border bg-card p-5 text-sm">
-                <Row k="Submitted" v={r.submitted_at ? date(r.submitted_at) : "Not yet"} />
-                <Row k="Typical timeline" v={r.service_info.timeline ?? `${r.service_info.turnaround_days} days`} />
-                <Row k="Priority" v={r.priority === "urgent" ? "Urgent" : "Standard"} />
-                <Row k="Fee" v={r.service_info.fee_text ?? "—"} />
-                {r.description && <Row k="Your notes" v={r.description} />}
-              </dl>
-              {r.raw_status === "submitted" && <CancelButton id={r.id} />}
-            </section>
-            <section>
-              <h2 className="mb-4 font-semibold">Activity</h2>
-              <ol className="space-y-4">
-                {r.timeline.map((e) => (
-                  <li key={e.id} className="flex gap-3">
-                    <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary/60" />
-                    <span className="text-sm"><span className="block">{e.summary}</span>
-                      <span className="text-xs text-muted-foreground">{e.actor} · {dateTime(e.at)}</span></span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          </div>
-        )}
-        {active === "documents" && <DocumentChecklist requestId={r.id} docs={r.documents} editable={r.is_open || r.raw_status === "draft"} />}
-        {active === "questions" && (
-          <div className="space-y-4">
-            {r.queries.length ? [...r.queries].sort((a, b) => (a.status === "open" ? -1 : b.status === "open" ? 1 : 0)).map((q) => (
-              <QueryThread key={q.id} q={q} side="customer" replyPath={`/portal/requests/${r.id}/queries/${q.id}/reply`} />
-            )) : <Empty icon={MessageCircleQuestion} title="No questions yet" />}
-          </div>
-        )}
-        {active === "estimate" && <div className="space-y-4">{r.estimates.map((e) => <EstimateCard key={e.id} e={e} requestId={r.id} />)}</div>}
-        {active === "payments" && <div className="space-y-4">{r.invoices.map((i) => <InvoiceCard key={i.id} inv={i} />)}</div>}
-        {active === "deliverables" && (
-          <div className="space-y-3">
-            {r.raw_status === "delivered" && Number(r.invoices.reduce((s, i) => s + Number(i.outstanding), 0)) > 0 && (
-              <p className="rounded-xl tone-action p-3 text-sm">Your documents are ready. Please clear the outstanding invoice when you can.</p>
-            )}
-            {r.deliverables.map((d) => (
-              <a key={d.id} href={`${d.file.url}?inline=false`} className="flex items-center gap-4 rounded-2xl border bg-card p-4 hover:border-primary/40">
-                <span className="grid size-11 place-items-center rounded-xl tone-success"><FileText className="size-5" /></span>
-                <span className="flex-1"><span className="block font-medium">{d.title}</span>
-                  <span className="text-sm text-muted-foreground">{d.file.filename} · {date(d.created_at)}</span></span>
-                <Download className="size-5 text-primary" />
-              </a>
+      {r.tickets.length > 0 && (
+        <>
+          <SectionTitle hint={questions.length ? `${questions.length} waiting for your reply` : undefined}>Questions</SectionTitle>
+          <div id="questions" className="space-y-4">
+            {r.tickets.map((t) => (
+              <Card key={t.id} title={t.subject} subtitle={t.number}
+                actions={<Chip tone={t.state === "closed" ? "success" : t.needs_reply ? "danger" : "info"}>
+                  {t.state === "closed" ? "Closed" : t.needs_reply ? "Waiting for you" : "With our team"}</Chip>}>
+                <TicketThread messages={t.messages} mine={(m) => m.side === "customer"} canReply={t.state !== "closed"} allowEmptyWithFile
+                  busy={reply.isPending} onSend={(body, file) => reply.mutateAsync({ ticket: t.id, body, file })} />
+              </Card>
             ))}
           </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function Row({ k, v }: { k: string; v: string }) {
-  return <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-medium whitespace-pre-line">{v}</dd></div>;
-}
-
-function EstimateCard({ e, requestId }: { e: Estimate; requestId: string }) {
-  const [reason, setReason] = useState("");
-  const approve = useAction(() => api.post(`/portal/requests/${requestId}/estimates/${e.id}/approve`), { success: "Estimate approved – we'll get started." });
-  const reject = useAction(() => api.post(`/portal/requests/${requestId}/estimates/${e.id}/reject`, { reason }), { success: "We've let the team know." });
-  return (
-    <div className="rounded-2xl border bg-card p-6">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="text-sm text-muted-foreground">Estimate · revision {e.revision}</div>
-          <div className="mt-1 text-3xl font-semibold tabular">{money(e.total)}</div>
-          <div className="text-sm text-muted-foreground">including GST</div>
-        </div>
-        <Chip tone={e.status === "sent" ? "action" : e.status === "approved" ? "success" : "danger"}>
-          {e.status === "sent" ? "Awaiting your approval" : e.status === "approved" ? "Approved" : "Declined"}
-        </Chip>
-      </div>
-      <dl className="mt-5 grid max-w-sm grid-cols-2 gap-y-1.5 text-sm tabular">
-        <dt className="text-muted-foreground">Professional fees</dt><dd className="text-right">{money(e.amount)}</dd>
-        {Number(e.discount) > 0 && (<><dt className="text-muted-foreground">Discount</dt><dd className="text-right">− {money(e.discount)}</dd></>)}
-        <dt className="text-muted-foreground">GST {e.tax_rate}%</dt><dd className="text-right">{money(e.tax_amount)}</dd>
-      </dl>
-      {e.scope_notes && <p className="mt-4 rounded-xl bg-muted p-3 text-sm whitespace-pre-line">{e.scope_notes}</p>}
-      {e.rejection_reason && <p className="mt-3 text-sm text-muted-foreground">Your reason: {e.rejection_reason}</p>}
-      {e.status === "sent" && (
-        <div className="mt-6 flex flex-wrap justify-end gap-3">
-          <Dialog>
-            <DialogTrigger asChild><Button variant="outline" className="h-11 rounded-xl px-5">Decline</Button></DialogTrigger>
-            <DialogContent>
-              <DialogHeader><DialogTitle>Decline this estimate?</DialogTitle>
-                <DialogDescription>Tell us what doesn&apos;t work and we&apos;ll get back to you with a revised estimate.</DialogDescription></DialogHeader>
-              <Textarea rows={3} value={reason} onChange={(ev) => setReason(ev.target.value)} placeholder="e.g. Budget is lower, or scope should exclude…" />
-              <Button variant="destructive" disabled={!reason.trim() || reject.isPending} onClick={() => reject.mutate()}>Decline estimate</Button>
-            </DialogContent>
-          </Dialog>
-          <Button className="h-11 rounded-xl px-6" disabled={approve.isPending} onClick={() => approve.mutate()}>
-            {approve.isPending ? <Loader2 className="animate-spin" /> : "Approve estimate"}
-          </Button>
-        </div>
+        </>
       )}
-    </div>
-  );
-}
 
-function CancelButton({ id }: { id: string }) {
-  const cancel = useAction(() => api.post(`/portal/requests/${id}/cancel`, { reason: "Cancelled by customer" }), { success: "Request cancelled" });
-  return (
-    <Dialog>
-      <DialogTrigger asChild><Button variant="ghost" className="text-muted-foreground">Cancel this request</Button></DialogTrigger>
-      <DialogContent>
-        <DialogHeader><DialogTitle>Cancel this request?</DialogTitle>
-          <DialogDescription>We haven&apos;t started work yet, so nothing is charged. You can always raise a new request.</DialogDescription></DialogHeader>
-        <Button variant="destructive" onClick={() => cancel.mutate()} disabled={cancel.isPending}>Yes, cancel it</Button>
-      </DialogContent>
-    </Dialog>
+      <div className="mt-7 grid gap-5 md:grid-cols-2">
+        <Card title="Payments">
+          {paid.length === 0 ? <p className="text-sm text-muted-foreground">No payments asked for yet.</p> : (
+            <ul className="divide-y text-sm">
+              {paid.map((p) => (
+                <li key={p.id} className="flex items-center gap-3 py-2">
+                  <span className="flex-1">{STAGE_LABEL[p.stage]}{p.reference && <span className="text-muted-foreground"> · {p.reference}</span>}</span>
+                  <span className="font-semibold tabular">{money(p.amount)}</span>
+                  <Chip tone={p.state === "confirmed" ? "success" : p.state === "reported" ? "info" : "danger"}>
+                    {p.state === "confirmed" ? "Paid" : p.state === "reported" ? "Checking" : "Due"}</Chip>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title="Your request">
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            {r.answers.map((a) => <div key={a.label}><dt className="text-xs text-muted-foreground">{a.label}</dt><dd className="font-medium">{a.value}</dd></div>)}
+            <div><dt className="text-xs text-muted-foreground">Urgency</dt><dd className="font-medium">{r.urgency ?? "—"}</dd></div>
+            {r.note && <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">Your note</dt><dd className="whitespace-pre-line">{r.note}</dd></div>}
+          </dl>
+        </Card>
+      </div>
+
+      <SectionTitle>History</SectionTitle>
+      <Card>
+        <ol className="space-y-3">
+          {r.timeline.map((e, i) => (
+            <li key={i} className="flex gap-3 text-sm">
+              <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", i === 0 ? "bg-primary" : "bg-border")} />
+              <span className="flex-1">{e.summary}<span className="block text-xs text-muted-foreground">{e.by} · {dateTime(e.at)}</span></span>
+            </li>
+          ))}
+        </ol>
+      </Card>
+    </PageShell>
   );
 }

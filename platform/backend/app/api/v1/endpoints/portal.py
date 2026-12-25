@@ -1,202 +1,133 @@
-"""Customer portal API (/portal). Every route requires a customer session and
-is scoped to the customer's own organisations."""
+"""Customer portal API (/portal). Every route needs a customer session and only reaches the
+customer's own requests."""
 
+import json
 import uuid
 from datetime import date
-from decimal import Decimal
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import customer
+from app.api.v1.endpoints.public import Answer, answers_for
 from app.core.db import get_db
-from app.core.errors import NotFound
-from app.models import (
-    Estimate, Invoice, Organisation, OrgMember, Query, RequestDocument, ServiceRequest, User,
-)
-from app.models.enums import RequestStatus
-from app.services import billing, views, workflow
-from app.services.access import get_request, scope_requests
+from app.core.errors import InvalidInput, NotFound
+from app.models import Customer, Payment, RequestDocument, Service, ServiceRequest
+from app.services import audit, doctypes, views, workflow as W
 from app.services.actor import Actor
+from app.services.files import save_upload
 
-router = APIRouter(prefix="/portal", tags=["portal"])
-
-
-class NewRequest(BaseModel):
-    service_id: uuid.UUID
-    org_id: uuid.UUID | None = None
-    priority: str = Field(default="normal", pattern="^(normal|urgent)$")
-    financial_year: str | None = Field(default=None, max_length=9)
-    period: str | None = Field(default=None, max_length=40)
-    description: str | None = Field(default=None, max_length=4000)
+router = APIRouter(prefix="/portal", tags=["portal"], dependencies=[Depends(customer)])
 
 
-class DraftUpdate(BaseModel):
-    priority: str | None = Field(default=None, pattern="^(normal|urgent)$")
-    financial_year: str | None = Field(default=None, max_length=9)
-    period: str | None = Field(default=None, max_length=40)
-    description: str | None = Field(default=None, max_length=4000)
-
-
-class Decision(BaseModel):
-    reason: str | None = Field(default=None, max_length=2000)
-
-
-async def _my_requests(db, actor) -> list[ServiceRequest]:
-    stmt = scope_requests(select(ServiceRequest), actor).order_by(ServiceRequest.updated_at.desc())
-    return list((await db.execute(stmt)).scalars())
-
-
-@router.get("/dashboard")
-async def dashboard(actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    reqs = await _my_requests(db, actor)
-    rows = await views.customer_request_rows(db, reqs)
-    invoices = await views.invoices_for_requests(db, [r.id for r in reqs]) if reqs else []
-    open_invoices = [i for i in invoices if Decimal(i["outstanding"]) > 0]
-    return {
-        "counts": {
-            "active": sum(1 for r in rows if r["raw_status"] in {"submitted", "in_progress"}),
-            "action_needed": sum(1 for r in rows if r["action_needed"] and r["raw_status"] != "draft"),
-            "drafts": sum(1 for r in rows if r["raw_status"] == "draft"),
-            "completed": sum(1 for r in rows if r["raw_status"] in {"delivered", "closed"}),
-            "amount_due": str(sum((Decimal(i["outstanding"]) for i in open_invoices), Decimal("0"))),
-        },
-        "action_needed": [r for r in rows if r["action_needed"]][:6],
-        "recent": rows[:6],
-        "open_invoices": open_invoices[:5],
-    }
+async def _own(db: AsyncSession, actor: Actor) -> list[ServiceRequest]:
+    return (await db.execute(select(ServiceRequest).where(ServiceRequest.customer_id.in_(actor.customer_ids))
+                             .order_by(ServiceRequest.created_at.desc()))).scalars().all()
 
 
 @router.get("/requests")
 async def list_requests(actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    return await views.customer_request_rows(db, await _my_requests(db, actor))
+    return await views.customer_rows(db, await _own(db, actor))
+
+
+class NewRequest(BaseModel):
+    service_id: uuid.UUID
+    answers: list[Answer] = []
+    urgency: str | None = Field(default=None, max_length=40)
+    note: str | None = Field(default=None, max_length=4000)
 
 
 @router.post("/requests", status_code=201)
-async def create_request(body: NewRequest, actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    org_id = body.org_id or next(iter(actor.org_ids), None)
-    req = await workflow.create_draft(db, actor, service_id=body.service_id, org_id=org_id, priority=body.priority,
-                                      financial_year=body.financial_year, period=body.period,
-                                      description=body.description)
-    await db.flush()
-    return {"id": str(req.id), "number": req.number}
+async def create_request(data: str = Form(...), files: list[UploadFile] = File(default=[]),
+                         file_docs: list[str] = Form(default=[]), file_types: list[str] = Form(default=[]),
+                         actor: Actor = Depends(customer),
+                         db: AsyncSession = Depends(get_db)):
+    try:
+        body = NewRequest.model_validate(json.loads(data))
+    except (ValueError, ValidationError) as exc:
+        raise InvalidInput("Some fields are missing or invalid.") from exc
+    if len(files) != len(file_docs):
+        raise InvalidInput("Each file must say which document it is.")
+    service = await db.get(Service, body.service_id)
+    if service is None or not service.deployed:
+        raise InvalidInput("Pick a service.")
+    answers = await answers_for(db, service, body.answers)
+    types = await doctypes.check_uploads(db, service, file_docs, file_types)
+    cust = await db.get(Customer, next(iter(actor.customer_ids)))
+    req = await W.create_request(db, customer=cust, service=service, created_by=actor.user, answers=answers,
+                                 urgency=body.urgency, note=(body.note or "").strip() or None)
+    docs = {d.name: d for d in (await db.execute(select(RequestDocument).where(RequestDocument.request_id == req.id))).scalars()}
+    for upload, name, t in zip(files, file_docs, types, strict=True):
+        doc = docs.get(name)
+        if doc is None:
+            doc = docs[name] = await doctypes.add_other_document(db, req.id, name, t)
+        f = await save_upload(db, upload, uploaded_by=actor.id, request_id=req.id, customer_visible=True)
+        await W.attach_document_file(db, doc, f, t)
+    audit.record(db, actor, "customer_status", "Request received", request_id=req.id, customer_visible=True)
+    audit.record(db, actor, "created", f"Request {req.number} submitted by the customer", request_id=req.id)
+    return {"id": req.id, "number": req.number}
 
 
 @router.get("/requests/{request_id}")
-async def request_detail(request_id: uuid.UUID, actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    return await views.customer_request_detail(db, await get_request(db, actor, request_id))
-
-
-@router.patch("/requests/{request_id}")
-async def update_request(request_id: uuid.UUID, body: DraftUpdate, actor: Actor = Depends(customer),
-                         db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.update_draft(db, actor, req, **body.model_dump())
-    return {"ok": True}
-
-
-@router.post("/requests/{request_id}/submit")
-async def submit_request(request_id: uuid.UUID, actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.submit(db, actor, req)
-    return {"ok": True}
-
-
-@router.post("/requests/{request_id}/cancel")
-async def cancel_request(request_id: uuid.UUID, body: Decision, actor: Actor = Depends(customer),
-                         db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.cancel(db, actor, req, body.reason)
-    return {"ok": True}
+async def get_request(request_id: uuid.UUID, actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
+    return await views.customer_detail(db, await W.load_for_customer(db, actor, request_id))
 
 
 @router.post("/requests/{request_id}/documents/{document_id}/files", status_code=201)
 async def upload_document(request_id: uuid.UUID, document_id: uuid.UUID, file: UploadFile = File(...),
-                          actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
+                          document_type: str = Form(...), actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
+    req = await W.load_for_customer(db, actor, request_id, lock=True)
+    if req.status_code in W.S.CLOSED or req.delivered_at:
+        raise InvalidInput("This request is closed for uploads.")
     doc = await db.get(RequestDocument, document_id)
-    if doc is None:
+    if doc is None or doc.request_id != req.id:
         raise NotFound("Document not found.")
-    df = await workflow.upload_document(db, actor, req, doc, file.file, file.filename or "file", file.content_type)
-    return {"id": str(df.id), "version": df.version}
-
-
-@router.post("/requests/{request_id}/queries/{query_id}/reply", status_code=201)
-async def reply_query(request_id: uuid.UUID, query_id: uuid.UUID, body: str = Form(""),
-                      files: list[UploadFile] = File(default=[]), actor: Actor = Depends(customer),
-                      db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    q = await db.get(Query, query_id)
-    if q is None:
-        raise NotFound("Query not found.")
-    await workflow.reply_to_query(db, actor, req, q, body,
-                                  [(f.file, f.filename or "file", f.content_type) for f in files])
+    accepted = (await doctypes.for_request_documents(db, [doc.id]))[doc.id] or [await doctypes.other_type(db)]
+    t = doctypes.pick(doc.name, accepted, document_type)
+    f = await save_upload(db, file, uploaded_by=actor.id, request_id=req.id, customer_visible=True)
+    await W.attach_document_file(db, doc, f, t)
+    audit.record(db, actor, "document", f"Customer uploaded {f.filename} ({t.name}) for {doc.name}", request_id=req.id,
+                 customer_visible=True)
     return {"ok": True}
 
 
-async def _estimate(db, actor, request_id, estimate_id) -> tuple[ServiceRequest, Estimate]:
-    req = await get_request(db, actor, request_id, for_update=True)
-    est = await db.get(Estimate, estimate_id)
-    if est is None or est.request_id != req.id:
-        raise NotFound("Estimate not found.")
-    return req, est
-
-
-@router.post("/requests/{request_id}/estimates/{estimate_id}/approve")
-async def approve_estimate(request_id: uuid.UUID, estimate_id: uuid.UUID, actor: Actor = Depends(customer),
-                           db: AsyncSession = Depends(get_db)):
-    req, est = await _estimate(db, actor, request_id, estimate_id)
-    await billing.decide_estimate(db, actor, req, est, approve=True, reason=None)
+@router.post("/requests/{request_id}/estimate/approve")
+async def approve_estimate(request_id: uuid.UUID, actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
+    req = await W.load_for_customer(db, actor, request_id, lock=True)
+    await W.approve_estimate(db, actor, req)
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/estimates/{estimate_id}/reject")
-async def reject_estimate(request_id: uuid.UUID, estimate_id: uuid.UUID, body: Decision,
-                          actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    req, est = await _estimate(db, actor, request_id, estimate_id)
-    await billing.decide_estimate(db, actor, req, est, approve=False, reason=body.reason)
-    return {"ok": True}
-
-
-@router.get("/invoices")
-async def invoices(actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    reqs = await _my_requests(db, actor)
-    numbers = {str(r.id): r.number for r in reqs}
-    rows = await views.invoices_for_requests(db, [r.id for r in reqs]) if reqs else []
-    for r in rows:
-        r["request_number"] = numbers.get(r["request_id"])
-    return rows
-
-
-@router.post("/invoices/{invoice_id}/payments", status_code=201)
-async def submit_payment(invoice_id: uuid.UUID, amount: Decimal = Form(...), paid_on: date = Form(...),
-                         mode: str = Form(..., pattern="^(bank_transfer|upi|cheque|card|cash)$"),
-                         reference: str | None = Form(None), proof: UploadFile | None = File(None),
+@router.post("/requests/{request_id}/payments/report")
+async def report_payment(request_id: uuid.UUID, mode: str = Form(...), reference: str = Form(..., max_length=100),
+                         paid_on: date = Form(...), proof: UploadFile | None = File(default=None),
                          actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    inv = await billing.get_invoice(db, actor, invoice_id)
-    req = await db.get(ServiceRequest, inv.request_id)
-    att = None
-    if proof is not None and proof.filename:
-        att = await workflow.attach_payment_proof(db, actor, req, proof.file, proof.filename, proof.content_type)
-    p = await billing.submit_payment_proof(db, actor, inv, amount=amount, paid_on=paid_on, mode=mode,
-                                           reference=reference, proof_attachment_id=att.id if att else None)
-    return {"id": str(p.id)}
+    req = await W.load_for_customer(db, actor, request_id, lock=True)
+    f = await save_upload(db, proof, uploaded_by=actor.id, request_id=req.id, customer_visible=True) if proof else None
+    await W.report_payment(db, actor, req, mode=mode, reference=reference, paid_on=paid_on, proof=f)
+    return {"ok": True}
 
 
-@router.get("/organisation")
-async def organisation(actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
-    out = []
-    for org_id in actor.org_ids:
-        o = await db.get(Organisation, org_id)
-        members = (await db.execute(
-            select(User, OrgMember.is_admin).join(OrgMember, OrgMember.user_id == User.id)
-            .where(OrgMember.org_id == org_id).order_by(User.full_name)
-        )).all()
-        out.append({"id": str(o.id), "name": o.name, "kind": o.kind, "pan": o.pan, "gstin": o.gstin,
-                    "email": o.email, "phone": o.phone, "address": o.address,
-                    "is_admin": org_id in actor.admin_org_ids,
-                    "members": [{"id": str(u.id), "name": u.full_name, "email": u.email, "is_admin": adm}
-                                for u, adm in members]})
-    return out
+@router.post("/requests/{request_id}/tickets/{ticket_id}/reply")
+async def reply(request_id: uuid.UUID, ticket_id: uuid.UUID, body: str = Form("", max_length=4000),
+                file: UploadFile | None = File(default=None), actor: Actor = Depends(customer),
+                db: AsyncSession = Depends(get_db)):
+    req = await W.load_for_customer(db, actor, request_id, lock=True)
+    t = await W.ticket_for(db, req, ticket_id, customer=True)
+    f = await save_upload(db, file, uploaded_by=actor.id, request_id=req.id, customer_visible=True) if file else None
+    await W.customer_reply(db, actor, req, t, body, f)
+    return {"ok": True}
+
+
+@router.get("/payments")
+async def payments(actor: Actor = Depends(customer), db: AsyncSession = Depends(get_db)):
+    """Every payment on the customer's requests: what is due, what is being checked, and history."""
+    reqs = {r.id: r for r in await _own(db, actor)}
+    if not reqs:
+        return []
+    rows = (await db.execute(select(Payment).where(Payment.request_id.in_(reqs), Payment.stage != "estimate")
+                             .order_by(Payment.requested_at.desc()))).scalars().all()
+    return [{**views.payment_out(p), "request": {"id": p.request_id, "number": reqs[p.request_id].number,
+                                                 "service_name": reqs[p.request_id].service_name}} for p in rows]

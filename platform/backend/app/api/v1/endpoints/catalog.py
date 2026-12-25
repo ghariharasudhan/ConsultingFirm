@@ -1,109 +1,85 @@
-"""Service catalog.
-
-/catalog/*         signed-in users (portal and workspace)
-/public/catalog/*  the public website, no session. Shows only active services
-                   and only the fields a prospective client should see.
-"""
-
-import uuid
+"""The public service catalog: the website, the "Request a service" page and the portal all read it.
+Only deployed services appear."""
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import get_actor
 from app.core.db import get_db
 from app.core.errors import NotFound
-from app.models import Firm, Service, ServiceCategory, ServiceChecklistItem, ServiceStepItem, ServiceVersion
-from app.services.actor import Actor
+from app.models import Service, ServiceCategory, ServiceDocument, ServiceFee, ServiceField, ServiceNote, ServiceStep
+from app.services import doctypes
 
-router = APIRouter(prefix="/catalog", tags=["catalog"])
-public_router = APIRouter(prefix="/public/catalog", tags=["public"])
-
-
-def _card(s: Service, v: ServiceVersion, c: ServiceCategory) -> dict:
-    return {"id": str(s.id), "code": s.code, "slug": s.slug, "name": s.name, "icon": s.icon,
-            "category": c.name, "category_code": c.code, "summary": v.summary, "timeline": v.timeline_text,
-            "turnaround_days": v.turnaround_days, "fee_text": v.fee_text,
-            "base_fee": str(v.base_fee) if v.base_fee is not None else None, "requires_estimate": v.requires_estimate}
+router = APIRouter(prefix="/public/catalog", tags=["public"])
 
 
-async def site_firm_id(db: AsyncSession) -> uuid.UUID:
-    """The firm the public website belongs to. One firm per deployment today; with
-    multiple firms this would resolve from the request's host name."""
-    firm_id = (await db.execute(select(Firm.id).order_by(Firm.created_at).limit(1))).scalar_one_or_none()
-    if firm_id is None:
-        raise NotFound("Site not configured.")
-    return firm_id
+def timeline_out(s: Service) -> dict:
+    return {"min_days": s.timeline_min_days, "max_days": s.timeline_max_days, "working_days": s.timeline_working_days,
+            "condition": s.timeline_condition}
 
 
-async def _categories(db: AsyncSession, firm_id: uuid.UUID) -> list[dict]:
-    rows = (await db.execute(select(ServiceCategory).where(ServiceCategory.firm_id == firm_id)
-                             .order_by(ServiceCategory.sort, ServiceCategory.name))).scalars()
-    return [{"id": str(c.id), "code": c.code, "name": c.name, "icon": c.icon} for c in rows]
+def fee_out(f: ServiceFee) -> dict:
+    return {"kind": f.kind, "label": f.label, "amount_min": None if f.amount_min is None else str(f.amount_min),
+            "amount_max": None if f.amount_max is None else str(f.amount_max), "unit": f.unit, "note": f.note}
 
 
-async def _services(db: AsyncSession, firm_id: uuid.UUID) -> list[dict]:
-    rows = (await db.execute(
-        select(Service, ServiceVersion, ServiceCategory)
-        .join(ServiceVersion, ServiceVersion.id == Service.current_version_id)
-        .join(ServiceCategory, ServiceCategory.id == Service.category_id)
-        .where(Service.firm_id == firm_id, Service.is_active.is_(True))
-        .order_by(ServiceCategory.sort, Service.name)
+def card(s: Service, c: ServiceCategory) -> dict:
+    return {"id": s.id, "slug": s.slug, "name": s.name, "summary": s.summary, "timeline": timeline_out(s),
+            "category": {"id": c.id, "name": c.name}}
+
+
+async def _deployed(db: AsyncSession):
+    return (await db.execute(
+        select(Service, ServiceCategory).join(ServiceCategory, ServiceCategory.id == Service.category_id)
+        .where(Service.deployed.is_(True)).order_by(ServiceCategory.sort, ServiceCategory.name, Service.sort, Service.name)
     )).all()
-    return [_card(s, v, c) for s, v, c in rows]
 
-
-async def _service_detail(db: AsyncSession, firm_id: uuid.UUID, slug: str) -> dict:
-    row = (await db.execute(
-        select(Service, ServiceVersion, ServiceCategory)
-        .join(ServiceVersion, ServiceVersion.id == Service.current_version_id)
-        .join(ServiceCategory, ServiceCategory.id == Service.category_id)
-        .where(Service.firm_id == firm_id, Service.slug == slug, Service.is_active.is_(True))
-    )).first()
-    if row is None:
-        raise NotFound("Service not found.")
-    s, v, c = row
-    docs = (await db.execute(select(ServiceChecklistItem).where(ServiceChecklistItem.version_id == v.id)
-                             .order_by(ServiceChecklistItem.sort))).scalars()
-    steps = (await db.execute(select(ServiceStepItem).where(ServiceStepItem.version_id == v.id)
-                              .order_by(ServiceStepItem.sort))).scalars()
-    return {**_card(s, v, c), "description": v.description, "eligibility": v.eligibility,
-            "needs_financial_year": v.needs_financial_year, "payment_stage": v.payment_stage,
-            "documents": [{"name": d.name, "description": d.description, "mandatory": d.mandatory,
-                           "cardinality": d.cardinality} for d in docs],
-            "steps": [{"name": st.name} for st in steps]}
-
-
-# --------------------------------------------------------------------------- signed-in
 
 @router.get("/categories")
-async def categories(actor: Actor = Depends(get_actor), db: AsyncSession = Depends(get_db)):
-    return await _categories(db, actor.firm_id)
+async def categories(db: AsyncSession = Depends(get_db)):
+    seen = {}
+    for s, c in await _deployed(db):
+        seen.setdefault(c.id, {"id": c.id, "name": c.name, "count": 0})["count"] += 1
+    return list(seen.values())
 
 
 @router.get("/services")
-async def services(actor: Actor = Depends(get_actor), db: AsyncSession = Depends(get_db)):
-    return await _services(db, actor.firm_id)
+async def services(db: AsyncSession = Depends(get_db)):
+    return [card(s, c) for s, c in await _deployed(db)]
+
+
+async def service_detail(db: AsyncSession, service: Service) -> dict:
+    c = await db.get(ServiceCategory, service.category_id)
+    fields = (await db.execute(select(ServiceField).where(ServiceField.service_id == service.id)
+                               .order_by(ServiceField.sort))).scalars().all()
+    docs = (await db.execute(select(ServiceDocument).where(ServiceDocument.service_id == service.id)
+                             .order_by(ServiceDocument.sort))).scalars().all()
+    accepted = await doctypes.for_service_documents(db, service.id)
+    fees = (await db.execute(select(ServiceFee).where(ServiceFee.service_id == service.id).order_by(ServiceFee.sort))).scalars()
+    notes = {"eligibility": [], "deadline": [], "detail": []}
+    for n in (await db.execute(select(ServiceNote).where(ServiceNote.service_id == service.id)
+                               .order_by(ServiceNote.sort))).scalars():
+        notes[n.kind].append(n.text)
+    steps = (await db.execute(select(ServiceStep.name).where(ServiceStep.service_id == service.id)
+                              .order_by(ServiceStep.sort))).scalars().all()
+    if service.uses_estimate:
+        payment = "Estimate first, then an advance" if service.uses_advance else "Estimate first"
+    elif service.uses_advance:
+        payment = "Paid in advance"
+    else:
+        payment = "Paid on delivery" if service.uses_pre_delivery or service.uses_final else None
+    return {**card(service, c), "description": service.description, "payment_text": payment,
+            "fields": [{"id": f.id, "label": f.label, "kind": f.kind, "options": f.options, "required": f.required}
+                       for f in fields],
+            "documents": [{"id": d.id, "name": d.name, "explanation": d.explanation, "required": d.required,
+                           "types": [doctypes.type_out(t) for t in accepted[d.id]]} for d in docs],
+            "steps": list(steps), "fees": [fee_out(f) for f in fees], "eligibility": notes["eligibility"],
+            "deadlines": notes["deadline"], "details": notes["detail"]}
 
 
 @router.get("/services/{slug}")
-async def service_detail(slug: str, actor: Actor = Depends(get_actor), db: AsyncSession = Depends(get_db)):
-    return await _service_detail(db, actor.firm_id, slug)
-
-
-# --------------------------------------------------------------------------- public website
-
-@public_router.get("/categories")
-async def public_categories(db: AsyncSession = Depends(get_db)):
-    return await _categories(db, await site_firm_id(db))
-
-
-@public_router.get("/services")
-async def public_services(db: AsyncSession = Depends(get_db)):
-    return await _services(db, await site_firm_id(db))
-
-
-@public_router.get("/services/{slug}")
-async def public_service_detail(slug: str, db: AsyncSession = Depends(get_db)):
-    return await _service_detail(db, await site_firm_id(db), slug)
+async def service(slug: str, db: AsyncSession = Depends(get_db)):
+    s = (await db.execute(select(Service).where(Service.slug == slug, Service.deployed.is_(True)))).scalar_one_or_none()
+    if s is None:
+        raise NotFound("Service not found.")
+    return await service_detail(db, s)

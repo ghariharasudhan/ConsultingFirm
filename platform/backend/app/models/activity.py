@@ -1,39 +1,48 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, ForeignKey, String, Uuid
+from sqlalchemy import JSON, Boolean, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, UTCDateTime
-from app.models.base import FirmMixin, IdMixin
+from app.models.base import IdMixin
 
 
-class AuditEvent(IdMixin, FirmMixin, Base):
-    """Append-only. Written in the same transaction as the change it records.
-    Never updated or deleted by application code."""
+class AuditEvent(IdMixin, Base):
+    """Append-only. Written in the same transaction as the change it records."""
 
     __tablename__ = "audit_events"
 
-    request_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("service_requests.id"), index=True)
+    request_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("service_requests.id", ondelete="CASCADE"), index=True)
     actor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
-    actor_label: Mapped[str] = mapped_column(String(200))  # "system" or the user's name at the time
+    actor_label: Mapped[str] = mapped_column(String(200))  # the person's name at the time, or "system"
     action: Mapped[str] = mapped_column(String(60), index=True)
-    entity: Mapped[str] = mapped_column(String(40))
-    entity_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
     summary: Mapped[str] = mapped_column(String(500))
     data: Mapped[dict | None] = mapped_column(JSON)
     customer_visible: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
 
 
-class Notification(IdMixin, Base):
-    __tablename__ = "notifications"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    request_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("service_requests.id", ondelete="CASCADE"))
-    title: Mapped[str] = mapped_column(String(200))
-    body: Mapped[str | None] = mapped_column(String(500))
-    link: Mapped[str | None] = mapped_column(String(300))
-    read_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
-    emailed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)  # set by the worker's email sender
+class Counter(Base):
+    """Gap-free sequences (request, registration and customer numbers)."""
+
+    __tablename__ = "counters"
+
+    key: Mapped[str] = mapped_column(String(60), primary_key=True)
+    value: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Enquiry(IdMixin, Base):
+    """A 'contact us' message from the public website."""
+
+    __tablename__ = "enquiries"
+
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(254))
+    phone: Mapped[str | None] = mapped_column(String(30))
+    company: Mapped[str | None] = mapped_column(String(200))
+    service_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("services.id", ondelete="SET NULL"))
+    message: Mapped[str] = mapped_column(Text)
+    source_ip: Mapped[str | None] = mapped_column(String(45))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)

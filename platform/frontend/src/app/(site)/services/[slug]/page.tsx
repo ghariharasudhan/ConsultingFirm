@@ -1,11 +1,16 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, FileText, IndianRupee } from "lucide-react";
+import { ArrowRight, CalendarClock, Clock, FileText, IndianRupee, Info, Receipt, UserCheck, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ServiceIcon } from "@/components/shared/bits";
+import { Fees } from "@/components/shared/service-facts";
+import { Band, Fold, H2, Section, Workflow } from "@/components/site/blocks";
 import { ContactForm } from "@/components/site/contact-form";
 import { Button } from "@/components/ui/button";
+import { money, timelineDays } from "@/lib/format";
 import { publicService, publicServices } from "@/lib/server-api";
+import type { Fee } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,92 +19,97 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return s ? { title: s.name, description: s.summary } : { title: "Service not found" };
 }
 
+/** Our lowest listed fee: "₹1,999", "From ₹1,999", or "On request" when none is listed. */
+function ourFee(fees: Fee[]): string {
+  const ours = fees.filter((f) => f.kind === "professional" && f.amount_min !== null);
+  if (!ours.length) return "On request";
+  const lowest = money(Math.min(...ours.map((f) => Number(f.amount_min))));
+  return ours.length === 1 && ours[0].amount_max === null && !ours[0].unit ? lowest : `From ${lowest}`;
+}
+
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const [s, all] = await Promise.all([publicService(slug), publicServices()]);
   if (!s) notFound();
-  const related = all.filter((x) => x.category_code === s.category_code && x.slug !== s.slug).slice(0, 3);
-  // Signed-out visitors are sent to log in (or sign up) first and land back on the request form.
-  const start = `/portal/services/${s.slug}/request`;
+  const related = all.filter((x) => x.category.id === s.category.id && x.slug !== s.slug).slice(0, 3);
+  // "Request a service": existing customers sign in, new customers register with this request.
+  const start = `/request?service=${encodeURIComponent(s.slug)}`;
+
+  // The first sentence introduces the service; the rest goes under "Good to know".
+  const text = s.description ?? s.summary;
+  const cut = text.indexOf(". ");
+  const lead = cut > 0 ? text.slice(0, cut + 1) : text;
+  const goodToKnow = [...(cut > 0 ? [text.slice(cut + 2)] : []), ...s.details];
+
+  const facts: [LucideIcon, string, string][] = [
+    [Clock, "Timeline", timelineDays(s.timeline) ?? "Ongoing / by due date"],
+    [Receipt, "Our fee", ourFee(s.fees)],
+    [IndianRupee, "Payment", s.payment_text ?? "On request"],
+    [FileText, "Documents", `${s.documents.filter((d) => d.required).length} required`],
+  ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <Link href="/services" className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> All services
-      </Link>
-      <header className="flex flex-col gap-6 rounded-3xl border bg-card p-6 sm:flex-row sm:items-center sm:p-10">
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-secondary text-primary"><ServiceIcon name={s.icon} className="size-8" /></span>
-        <div className="flex-1">
-          <p className="text-sm font-medium text-primary">{s.category}</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{s.name}</h1>
-          <p className="mt-2 text-lg text-muted-foreground">{s.summary}</p>
-        </div>
-        <Button asChild className="h-12 rounded-xl px-6 text-base"><Link href={start}>Request this service <ArrowRight /></Link></Button>
-      </header>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Fact icon={Clock} label="Typical timeline" value={s.timeline ?? `About ${s.turnaround_days} days`} />
-        <Fact icon={IndianRupee} label="Fee" value={s.fee_text ?? "On request"} />
-        <Fact icon={FileText} label="Documents" value={`${s.documents.filter((d) => d.mandatory).length} required`} />
-      </div>
-
-      <div className="mt-12 grid gap-12 md:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-12">
-          <section>
-            <h2 className="text-xl font-semibold">What it is</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{s.description}</p>
-          </section>
-          <section>
-            <h2 className="text-xl font-semibold">How we do it</h2>
-            <ol className="mt-5">
-              {[{ name: "You submit the request and documents online" }, ...s.steps, { name: "We deliver the final documents to your portal" }].map((st, i, arr) => (
-                <li key={i} className="relative flex gap-4 pb-5 last:pb-0">
-                  {i < arr.length - 1 && <span className="absolute top-8 left-[15px] h-[calc(100%-1.5rem)] w-px bg-border" aria-hidden />}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-primary">{i + 1}</span>
-                  <span className="pt-1">{st.name}</span>
-                </li>
+    <div className="text-[15px]">
+      <Band label={s.category.name} title={s.name} text={lead} aside={
+          <div className="rounded-2xl bg-card p-6 text-foreground shadow-pop">
+            <dl className="divide-y">
+              {facts.map(([Icon, label, value]) => (
+                <div key={label} className="flex items-center gap-3 py-3 first:pt-0">
+                  <Icon className="size-[18px] shrink-0 text-link" aria-hidden />
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="ml-auto text-right font-semibold">{value}</dd>
+                </div>
               ))}
-            </ol>
-          </section>
-          {s.eligibility && (
-            <section>
-              <h2 className="text-xl font-semibold">Who needs it</h2>
-              <div className="mt-3 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{s.eligibility}</div>
-            </section>
-          )}
-        </div>
-        <aside className="space-y-6 md:sticky md:top-24 md:self-start">
-          <div className="rounded-3xl border bg-card p-6">
-            <h2 className="font-semibold">Documents you&apos;ll need</h2>
-            <ul className="mt-4 space-y-3">
-              {s.documents.map((d) => (
-                <li key={d.name} className="flex gap-2.5 text-sm">
-                  <CheckCircle2 className={d.mandatory ? "mt-0.5 size-4 shrink-0 text-primary" : "mt-0.5 size-4 shrink-0 text-muted-foreground/50"} />
-                  <span>{d.name}{!d.mandatory && <span className="text-muted-foreground"> (if applicable)</span>}
-                    {d.description && <span className="block text-xs text-muted-foreground">{d.description}</span>}</span>
-                </li>
-              ))}
-            </ul>
-            <Button asChild className="mt-6 h-12 w-full rounded-xl text-base"><Link href={start}>Request this service</Link></Button>
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              {s.requires_estimate ? "You'll approve an estimate before any work starts." : "Pay securely once you submit; work starts right away."}
-            </p>
+            </dl>
+            <Button asChild className="mt-4 w-full"><Link href={start}>Request this service <ArrowRight /></Link></Button>
+            <p className="mt-3 text-center text-[13px] text-muted-foreground">New customers register with this request; we approve it and email your user ID.</p>
           </div>
-        </aside>
-      </div>
+      } />
 
-      <section className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.3fr]" id="enquire">
+      {s.documents.length > 0 && (
+        <Section white title="What you give us">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {s.documents.map((d) => (
+              <li key={d.id} className="rounded-xl border bg-[var(--panel,var(--card))] p-4">
+                <FileText className={cn("size-5", d.required ? "text-link" : "text-muted-foreground")} aria-hidden />
+                <p className="mt-3 font-semibold">{d.name}{!d.required && <span className="font-normal text-muted-foreground"> (if applicable)</span>}</p>
+                {d.explanation && d.explanation !== d.name && <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{d.explanation}</p>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title="What happens next">
+        <Workflow steps={["You submit the request and documents online", ...s.steps, "We deliver the final documents to your portal"]} />
+      </Section>
+
+      <Section white title="The details">
+        <div className="space-y-3">
+          {s.eligibility.length > 0 && <Fold icon={UserCheck} title="Who can apply" open><Bullets items={s.eligibility} /></Fold>}
+          {goodToKnow.length > 0 && <Fold icon={Info} title="Good to know"><Bullets items={goodToKnow} /></Fold>}
+          {(s.fees.length > 0 || s.timeline.condition) && (
+            <Fold icon={Receipt} title="Fees and timeline">
+              <Fees fees={s.fees} />
+              {s.timeline.condition && <p className={cn("text-ink-body", s.fees.length > 0 && "mt-5")}><b className="font-semibold text-foreground">Timeline:</b> {s.timeline.condition}</p>}
+            </Fold>
+          )}
+          {s.deadlines.length > 0 && <Fold icon={CalendarClock} title="Time limits to know"><Bullets items={s.deadlines} /></Fold>}
+        </div>
+      </Section>
+
+      <Section id="enquire" className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight">Have a question first?</h2>
-          <p className="mt-2 text-muted-foreground">Send us a message about {s.name.toLowerCase()} and an expert will get back to you within one working day.</p>
+          <h2 className={H2}>Have a question first?</h2>
+          <p className="mt-2 text-muted-foreground">Send us a message and an expert will get back to you within one working day.</p>
           {related.length > 0 && (
             <div className="mt-8">
-              <h3 className="mb-3 text-sm font-semibold tracking-wider text-muted-foreground uppercase">Related services</h3>
+              <h3 className="mb-3 font-semibold">Related services</h3>
               <ul className="space-y-2">
                 {related.map((r) => (
                   <li key={r.id}>
                     <Link href={`/services/${r.slug}`} className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 hover:border-primary/40">
-                      <ServiceIcon name={r.icon} className="size-5 text-primary" /><span className="flex-1 font-medium">{r.name}</span><ArrowRight className="size-4 text-muted-foreground" />
+                      <ServiceIcon className="size-5 text-link" /><span className="flex-1 font-medium">{r.name}</span><ArrowRight className="size-4 text-muted-foreground" />
                     </Link>
                   </li>
                 ))}
@@ -108,16 +118,11 @@ export default async function ServicePage({ params }: Props) {
           )}
         </div>
         <ContactForm services={all} defaultServiceId={s.id} />
-      </section>
+      </Section>
     </div>
   );
 }
 
-function Fact({ icon: Icon, label, value }: { icon: typeof Clock; label: string; value: string }) {
-  return (
-    <div className="flex items-start gap-3 rounded-2xl border bg-card p-4">
-      <Icon className="mt-0.5 size-5 text-primary" />
-      <div><div className="text-xs text-muted-foreground">{label}</div><div className="text-sm font-medium">{value}</div></div>
-    </div>
-  );
+function Bullets({ items }: { items: string[] }) {
+  return <ul className="list-disc space-y-2 pl-5 text-ink-body marker:text-link">{items.map((t, i) => <li key={i}>{t}</li>)}</ul>;
 }

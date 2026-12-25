@@ -1,65 +1,58 @@
 "use client";
 
-import {
-  BadgeCheck, Book, BookOpen, Building, Building2, CalendarCheck, Factory, FileCheck, FileSpreadsheet, FileText,
-  Landmark, type LucideIcon, MailWarning, Percent, Plane, Receipt, ShieldCheck, Users,
-} from "lucide-react";
+import { FileText, type LucideIcon, Paperclip } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { hoursLabel, label } from "@/lib/format";
-import type { Sla, Tone } from "@/lib/types";
+import { fileUrl } from "@/lib/api";
+import { fileSize, hoursLabel, PENDING_LABEL } from "@/lib/format";
+import type { FileRef, PendingWith, Sla, Tone } from "@/lib/types";
 
-const ICONS: Record<string, LucideIcon> = {
-  receipt: Receipt, "file-spreadsheet": FileSpreadsheet, plane: Plane, "calendar-check": CalendarCheck,
-  "mail-warning": MailWarning, landmark: Landmark, percent: Percent, "shield-check": ShieldCheck,
-  "book-open": BookOpen, building: Building, users: Users, factory: Factory, "file-check": FileCheck,
-  badge: BadgeCheck, book: Book, office: Building2,
-};
-
-export function ServiceIcon({ name, className }: { name: string | null | undefined; className?: string }) {
-  const Icon = (name && ICONS[name]) || FileText;
-  return <Icon className={className} aria-hidden />;
+export function ServiceIcon({ className }: { className?: string }) {
+  return <FileText className={className} aria-hidden />;
 }
 
 const TONE_CLASS: Record<Tone, string> = {
   neutral: "tone-muted", muted: "tone-muted", info: "tone-info", action: "tone-action", success: "tone-success",
-  danger: "tone-danger",
+  danger: "tone-danger", violet: "tone-violet",
 };
 
 export function Chip({ tone = "neutral", children, className, dot }: {
-  tone?: Tone | "violet"; children: React.ReactNode; className?: string; dot?: boolean;
+  tone?: Tone; children: React.ReactNode; className?: string; dot?: boolean;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap",
-      tone === "violet" ? "tone-violet" : TONE_CLASS[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-current/20",
+      TONE_CLASS[tone], className)}>
       {dot && <span className="size-1.5 rounded-full bg-current opacity-80" />}
       {children}
     </span>
   );
 }
 
-const STATUS_TONE: Record<string, Tone | "violet"> = {
-  submitted: "info", in_progress: "info", delivered: "success", closed: "muted", cancelled: "muted", draft: "muted",
-  pending: "violet", returned: "danger", approved: "success", not_started: "muted",
-  estimate_pending: "action", estimate_sent: "violet", estimate_approved: "success", estimate_rejected: "danger",
-  not_requested: "muted", partially_paid: "action", paid: "success", waived: "muted", issued: "action",
-  received: "info", verified: "success", rejected: "danger", open: "action", responded: "info",
-};
-
-/** Internal status chip for the staff workspace. */
-export function StatusChip({ value, className }: { value: string | null | undefined; className?: string }) {
-  if (!value || value === "not_required") return <span className="text-muted-foreground">—</span>;
-  return <Chip tone={STATUS_TONE[value] ?? "neutral"} className={className}>{label(value)}</Chip>;
+/** Small square tag (status type, ticket kind). */
+export function Tag({ tone = "neutral", children }: { tone?: Tone; children: React.ReactNode }) {
+  return <span className={cn("rounded-md px-1.5 py-0.5 text-2xs font-semibold whitespace-nowrap", TONE_CLASS[tone])}>{children}</span>;
 }
 
-export function SlaBadge({ sla, compact }: { sla: Sla; compact?: boolean }) {
+export const PENDING_TONE: Record<string, Tone> = {
+  agent: "info", finance: "danger", customer: "danger", reviewer: "violet", third_party: "danger", none: "success",
+};
+
+export function PendingChip({ value, team }: { value: PendingWith | string; team?: string }) {
+  const text = value === "agent" && team ? team : PENDING_LABEL[value] ?? value;
+  return <Chip tone={PENDING_TONE[value] ?? "neutral"}>{text}</Chip>;
+}
+
+/** "On time", "Late", "Paused · 3d left". Empty when there is no SLA. */
+export function slaText(sla: Sla): string {
+  if (sla.state === "none") return "";
+  if (sla.stopped) return sla.state === "met" ? "On time" : "Late";
+  return `${sla.paused ? "Paused · " : ""}${hoursLabel(sla.hours_left ?? null)}`;
+}
+
+export function SlaBadge({ sla }: { sla: Sla }) {
   if (sla.state === "none") return <span className="text-muted-foreground">—</span>;
-  const tone: Tone = sla.state === "breached" ? "danger" : sla.state === "at_risk" ? "action" : "success";
-  return (
-    <Chip tone={tone} dot className="tabular">
-      {sla.paused ? "Paused · " : ""}
-      {compact ? hoursLabel(sla.hours_left) : `${hoursLabel(sla.hours_left)}`}
-    </Chip>
-  );
+  if (sla.stopped) return <Chip tone={sla.state === "met" ? "success" : "danger"}>{slaText(sla)}</Chip>;
+  const tone: Tone = sla.paused ? "muted" : sla.state === "breached" ? "danger" : sla.state === "at_risk" ? "action" : "success";
+  return <Chip tone={tone} dot className="tabular">{slaText(sla)}</Chip>;
 }
 
 export function Empty({ icon: Icon, title, children, className }: {
@@ -84,19 +77,14 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Stat({ label: l, value, hint, tone, onClick, active }: {
-  label: string; value: React.ReactNode; hint?: string; tone?: Tone; onClick?: () => void; active?: boolean;
-}) {
-  const Comp = onClick ? "button" : "div";
+export function FileLink({ file, type, className }: { file: FileRef; type?: string | null; className?: string }) {
   return (
-    <Comp onClick={onClick} className={cn("rounded-lg border bg-card p-3 text-left transition-colors",
-      onClick && "hover:border-primary/40 hover:bg-accent/40", active && "border-primary ring-1 ring-primary/30")}>
-      <div className="text-xs font-medium text-muted-foreground">{l}</div>
-      <div className={cn("mt-1 text-2xl font-semibold tabular",
-        tone === "danger" && "text-[var(--tone-danger-fg)]", tone === "action" && "text-[var(--tone-action-fg)]")}>
-        {value}
-      </div>
-      {hint && <div className="mt-0.5 text-xs text-muted-foreground">{hint}</div>}
-    </Comp>
+    <a href={fileUrl(file.id)} target="_blank" rel="noreferrer"
+      className={cn("inline-flex min-w-0 items-center gap-1.5 text-sm text-primary hover:underline", className)}>
+      <Paperclip className="size-3.5 shrink-0" />
+      <span className="truncate">{file.filename}</span>
+      <span className="shrink-0 text-xs text-muted-foreground">{fileSize(file.size)}</span>
+      {type && <Tag tone="info">{type}</Tag>}
+    </a>
   );
 }

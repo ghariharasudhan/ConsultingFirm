@@ -1,98 +1,106 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, FileText, IndianRupee } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ServiceIcon } from "@/components/shared/bits";
+import { useState } from "react";
+import { FormError } from "@/components/shared/auth-frame";
+import { Card, PageShell } from "@/components/shared/kit";
+import {
+  type Draft, emptyDraft, NeedsStep, NeedsSummary, needsProblem, requestPayload, WizardSteps,
+} from "@/components/shared/request-form";
+import { Fees, Lines } from "@/components/shared/service-facts";
+import { AcceptedTypes } from "@/components/shared/typed-upload";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { api } from "@/lib/api";
+import { api, errorMessage, formData } from "@/lib/api";
+import { timelineDays } from "@/lib/format";
 import type { ServiceDetail } from "@/lib/types";
 
-export default function ServicePage() {
+export default function PortalService() {
   const { slug } = useParams<{ slug: string }>();
-  const { data: s } = useQuery({ queryKey: ["catalog", "service", slug], queryFn: () => api.get<ServiceDetail>(`/catalog/services/${slug}`) });
-  if (!s) return <Skeleton className="h-96 rounded-2xl" />;
+  const { data: s, isError } = useQuery({ queryKey: ["public-service", slug],
+    queryFn: () => api.get<ServiceDetail>(`/public/catalog/services/${encodeURIComponent(slug)}`) });
+  const [step, setStep] = useState(-1);
+  const [draft, setDraft] = useState<Draft>(emptyDraft);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<{ id: string; number: string } | null>(null);
+
+  if (isError) return <PageShell title="Service not found"><Link href="/portal/services" className="text-primary underline">All services</Link></PageShell>;
+  if (!s) return <Loader2 className="mx-auto size-6 animate-spin text-muted-foreground" />;
+
+  async function send() {
+    setBusy(true);
+    setError(null);
+    const { files, file_docs, file_types, ...needs } = requestPayload(s!, draft);
+    try {
+      setDone(await api.form<{ id: string; number: string }>("/portal/requests",
+        formData({ data: JSON.stringify({ service_id: s!.id, ...needs }), files, file_docs, file_types })));
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (done) {
+    return (
+      <div className="mx-auto max-w-lg rounded-3xl border bg-card p-8 text-center shadow-[var(--card-shadow)]">
+        <CheckCircle2 className="mx-auto size-12 text-[var(--tone-success-fg)]" />
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight">Request sent</h1>
+        <p className="mt-2 text-muted-foreground">Your request number is <b className="text-foreground">{done.number}</b>. Our expert will check your documents first.</p>
+        <Button asChild className="mt-6"><Link href={`/portal/requests/${done.id}`}>Open the request</Link></Button>
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <Link href="/portal/services" className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> All services
-      </Link>
-      <header className="flex flex-col gap-6 rounded-3xl border bg-card p-6 sm:flex-row sm:items-center sm:p-8">
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-secondary text-primary"><ServiceIcon name={s.icon} className="size-8" /></span>
-        <div className="flex-1">
-          <p className="text-sm font-medium text-primary">{s.category}</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{s.name}</h1>
-          <p className="mt-2 text-muted-foreground">{s.summary}</p>
+    <PageShell crumbs={[{ label: "Services", href: "/portal/services" }, { label: s.category.name }]} title={s.name} subtitle={s.summary}
+      actions={step < 0 && <Button onClick={() => setStep(0)}>Request this service <ArrowRight /></Button>}>
+      {step < 0 ? (
+        <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+          <Card title="About this service">
+            {s.description && <p className="text-sm whitespace-pre-line text-ink-body">{s.description}</p>}
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div><dt className="text-xs text-muted-foreground">Timeline</dt><dd className="font-medium">{timelineDays(s.timeline) ?? s.timeline.condition ?? "—"}{timelineDays(s.timeline) && s.timeline.condition && <span className="block text-xs font-normal text-muted-foreground">{s.timeline.condition}</span>}</dd></div>
+              <div><dt className="text-xs text-muted-foreground">Payment</dt><dd className="font-medium">{s.payment_text ?? "—"}</dd></div>
+            </dl>
+            {s.steps.length > 0 && (
+              <>
+                <h3 className="mt-6 mb-2 font-semibold">How we do it</h3>
+                <ol className="list-decimal space-y-1 pl-5 text-sm text-ink-body">{s.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
+              </>
+            )}
+            {s.fees.length > 0 && <><h3 className="mt-6 mb-2 font-semibold">Fees</h3><Fees fees={s.fees} /></>}
+            {s.eligibility.length > 0 && <><h3 className="mt-6 mb-2 font-semibold">Who can apply</h3><Lines items={s.eligibility} /></>}
+            {s.deadlines.length > 0 && <><h3 className="mt-6 mb-2 font-semibold">Time limits to know</h3><Lines items={s.deadlines} /></>}
+            {s.details.length > 0 && <><h3 className="mt-6 mb-2 font-semibold">Good to know</h3><Lines items={s.details} /></>}
+          </Card>
+          <Card title="Documents we need">
+            {s.documents.length ? (
+              <ul className="space-y-2 text-sm text-ink-body">
+                {s.documents.map((d) => <li key={d.id} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /><span>{d.name}{!d.required && <span className="text-muted-foreground"> (if applicable)</span>}{d.explanation && <span className="block text-xs text-muted-foreground">{d.explanation}</span>}<AcceptedTypes types={d.types} name={d.name} /></span></li>)}
+              </ul>
+            ) : <p className="text-sm text-muted-foreground">No documents needed to start.</p>}
+            <Button className="mt-6 w-full" onClick={() => setStep(0)}>Request this service</Button>
+          </Card>
         </div>
-      </header>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Fact icon={Clock} label="Typical timeline" value={s.timeline ?? `About ${s.turnaround_days} days`} />
-        <Fact icon={IndianRupee} label="Fee" value={s.fee_text ?? "On request"} />
-        <Fact icon={FileText} label="Documents" value={`${s.documents.filter((d) => d.mandatory).length} required`} />
-      </div>
-
-      <div className="mt-10 grid gap-10 md:grid-cols-[1.3fr_1fr]">
-        <div className="space-y-10">
-          <section>
-            <h2 className="text-lg font-semibold">About this service</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{s.description}</p>
-          </section>
-          <section>
-            <h2 className="text-lg font-semibold">How it works</h2>
-            <ol className="mt-4 space-y-0">
-              {[{ name: "You submit the request and documents" }, ...s.steps, { name: "We deliver the final documents to you" }].map((st, i, arr) => (
-                <li key={i} className="relative flex gap-4 pb-5 last:pb-0">
-                  {i < arr.length - 1 && <span className="absolute top-8 left-[15px] h-[calc(100%-1.5rem)] w-px bg-border" aria-hidden />}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-primary">{i + 1}</span>
-                  <span className="pt-1">{st.name}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-          {s.eligibility && (
-            <section>
-              <h2 className="text-lg font-semibold">Who needs this</h2>
-              <div className="mt-3 space-y-1.5 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{s.eligibility}</div>
-            </section>
-          )}
-        </div>
-
-        <aside className="md:sticky md:top-24 md:self-start">
-          <div className="rounded-3xl border bg-card p-6">
-            <h2 className="font-semibold">What you&apos;ll need</h2>
-            <ul className="mt-4 space-y-3">
-              {s.documents.map((d) => (
-                <li key={d.name} className="flex gap-2.5 text-sm">
-                  <CheckCircle2 className={d.mandatory ? "mt-0.5 size-4 shrink-0 text-primary" : "mt-0.5 size-4 shrink-0 text-muted-foreground/50"} />
-                  <span>
-                    {d.name}{!d.mandatory && <span className="text-muted-foreground"> (if applicable)</span>}
-                    {d.description && <span className="block text-xs text-muted-foreground">{d.description}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <Button asChild className="mt-6 h-12 w-full rounded-xl text-base">
-              <Link href={`/portal/services/${s.slug}/request`}>Start request <ArrowRight /></Link>
-            </Button>
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              {s.requires_estimate ? "We'll send you an estimate to approve before work starts." : "You can save and finish later."}
-            </p>
+      ) : (
+        <Card className="max-w-3xl">
+          <WizardSteps steps={["What you need", "Check and send"]} current={step} />
+          {step === 0 ? <NeedsStep service={s} draft={draft} onChange={setDraft} /> : <NeedsSummary service={s} draft={draft} />}
+          <div className="mt-6 space-y-3">
+            <FormError>{error}</FormError>
+            <div className="flex justify-between">
+              <Button variant="ghost" onClick={() => { setError(null); setStep(step - 1); }}><ArrowLeft /> Back</Button>
+              {step === 0
+                ? <Button onClick={() => { const p = needsProblem(s, draft); setError(p); if (!p) setStep(1); }}>Continue <ArrowRight /></Button>
+                : <Button onClick={send} disabled={busy}>{busy && <Loader2 className="animate-spin" />} Send request</Button>}
+            </div>
           </div>
-        </aside>
-      </div>
-    </div>
-  );
-}
-
-function Fact({ icon: Icon, label, value }: { icon: typeof Clock; label: string; value: string }) {
-  return (
-    <div className="flex items-start gap-3 rounded-2xl border bg-card p-4">
-      <Icon className="mt-0.5 size-5 text-primary" />
-      <div><div className="text-xs text-muted-foreground">{label}</div><div className="text-sm font-medium">{value}</div></div>
-    </div>
+        </Card>
+      )}
+    </PageShell>
   );
 }

@@ -8,6 +8,6 @@ export function useMe() {
   return useQuery({ queryKey: ["me"], queryFn: () => api.get<Me>("/auth/me"), staleTime: 5 * 60_000 });
 }
 
-export function hasRole(me: Me | undefined, ...roles: string[]) {
-  return !!me && (me.roles.includes("admin") || roles.some((r) => me.roles.includes(r)));
+export function can(me: Me | undefined, permission: string) {
+  return !!me?.permissions?.includes(permission);
 }

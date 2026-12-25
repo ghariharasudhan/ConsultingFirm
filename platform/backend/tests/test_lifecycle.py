@@ -1,147 +1,176 @@
-"""End-to-end lifecycle through the HTTP API, one test per configured flow."""
+"""The whole flow, through the API only: registration, approval, documents, estimate payment,
+work items, partial review, tickets, delivery and final payment."""
 
-from datetime import date
-
-from tests.conftest import pdf_file
-
-PRIYA = "priya@abc-enterprises.example"
-MEENA = "meena@kumarsons.example"
+from tests.conftest import form, pdf
+from tests.helpers import register_and_approve, world
 
 
-async def service_id(api, code):
-    return next(s["id"] for s in await api.get("/catalog/services") if s["code"] == code)
+async def status_of(api, rid):
+    return (await api.get(f"/work/requests/{rid}"))["status"]["code"]
 
 
-async def create_and_submit(cust, code, **extra):
-    created = await cust.post("/portal/requests", json={"service_id": await service_id(cust, code), **extra})
-    rid = created["id"]
-    detail = await cust.get(f"/portal/requests/{rid}")
-    for d in detail["documents"]:
-        if d["mandatory"]:
-            await cust.post(f"/portal/requests/{rid}/documents/{d['id']}/files", files=pdf_file(f"{d['name'][:20]}.pdf"))
-    await cust.post(f"/portal/requests/{rid}/submit")
-    return rid
+async def pay(w, cust, rid, amount="21240"):
+    await w["finance"].post(f"/work/requests/{rid}/payments/request", json={"amount": amount, "note": "In advance"})
+    assert (await w["agent"].get(f"/work/requests/{rid}"))["pending_with"] == "customer"
+    await cust.post(f"/portal/requests/{rid}/payments/report",
+                    data={"mode": "bank_transfer", "reference": "UTR 4521", "paid_on": "2026-12-01"})
+    assert (await w["agent"].get(f"/work/requests/{rid}"))["pending_with"] == "finance"
+    await w["finance"].post(f"/work/requests/{rid}/payments/confirm")
 
 
-async def pay_open_invoices(cust, fin, rid):
-    for inv in (await cust.get(f"/portal/requests/{rid}"))["invoices"]:
-        if inv["status"] == "issued":
-            await cust.post(f"/portal/invoices/{inv['id']}/payments",
-                            data={"amount": inv["total"], "paid_on": date.today().isoformat(), "mode": "upi",
-                                  "reference": "T1"})
-    for p in await fin.get("/finance/payments"):
-        if p["request_id"] == rid:
-            await fin.post(f"/finance/payments/{p['id']}/verify", json={})
+async def test_full_lifecycle(login, client):
+    w = await world(login, client)
+    agent, reviewer = w["agent"], w["reviewer"]
+    cust, rid, _ = await register_and_approve(w, client)
+
+    # The request is Submitted in the service team's queue, with the registration's document on it.
+    d = await agent.get(f"/work/requests/{rid}")
+    assert d["status"]["code"] == "submitted" and d["assignee"] is None and d["sla"]["state"] == "on_track"
+    fs = next(x for x in d["documents"] if x["name"] == "Audited financial statements")
+    assert [f["filename"] for f in fs["files"]] == ["FS.pdf"]
+    assert fs["files"][0]["document_type"] == "Financial statements (balance sheet, P&L)"
+    assert fs["explanation"] and [t["code"] for t in fs["types"]] == ["FINANCIAL_STATEMENTS", "AUDIT_REPORT"]
+    assert any(r["id"] == rid for r in await agent.get("/work/requests?view=team"))
+
+    # Agent: allocate, review documents, move on to Estimate Approval.
+    await agent.post(f"/work/requests/{rid}/allocate", json={})
+    await agent.post(f"/work/requests/{rid}/documents-done", expect=409)
+    for doc in d["documents"]:
+        await agent.post(f"/work/requests/{rid}/documents/{doc['id']}/review", json={"state": "reviewed"})
+    await agent.post(f"/work/requests/{rid}/documents-done")
+    assert await status_of(agent, rid) == "estimate"
+    assert (await cust.get(f"/portal/requests/{rid}"))["status"]["label"] == "Estimate waiting for your approval"
+
+    # Estimate Approval: the customer accepts the amount without paying; the advance is a separate step.
+    await cust.post(f"/portal/requests/{rid}/estimate/approve", expect=409)
+    await w["finance"].post(f"/work/requests/{rid}/payments/request", json={"amount": "21240"})
+    await cust.post(f"/portal/requests/{rid}/payments/report", expect=409,
+                    data={"mode": "upi", "reference": "X1", "paid_on": "2026-12-01"})
+    await cust.post(f"/portal/requests/{rid}/estimate/approve")
+    assert await status_of(agent, rid) == "advance"
+    await pay(w, cust, rid)
+    assert await status_of(agent, rid) == "in_progress"
+
+    # Work items: the checklist gates completion.
+    d = await agent.get(f"/work/requests/{rid}")
+    w1, w2 = d["work_items"]
+    await agent.post(f"/work/requests/{rid}/work-items/{w1['id']}/complete", expect=409)
+    await agent.patch(f"/work/requests/{rid}/work-items/{w1['id']}", json={"checklist": [True, True], "remarks": "Done"})
+    await agent.post(f"/work/requests/{rid}/work-items/{w1['id']}/files", data={"doc_type": "Working paper"},
+                     files={"file": pdf("reco.pdf")})
+    await agent.post(f"/work/requests/{rid}/work-items/{w1['id']}/complete")
+    await agent.post(f"/work/requests/{rid}/work-items/{w2['id']}/files", data={"doc_type": "Final document"},
+                     files={"file": pdf("GSTR-9 final.pdf")})
+    await agent.post(f"/work/requests/{rid}/work-items/{w2['id']}/complete")
+
+    # Partial review: send both, approve one, ask for changes on the other.
+    await agent.post(f"/work/requests/{rid}/review/send", json={"item_ids": [w1["id"], w2["id"]]})
+    assert await status_of(agent, rid) == "review"
+    await agent.post(f"/work/requests/{rid}/work-items/{w1['id']}/decision", json={"approve": True}, expect=403)
+    await reviewer.post(f"/work/requests/{rid}/work-items/{w1['id']}/decision", json={"approve": True})
+    out = await reviewer.post(f"/work/requests/{rid}/work-items/{w2['id']}/decision",
+                              json={"approve": False, "comment": "Table 7 is wrong"})
+    await reviewer.post(f"/work/requests/{rid}/review/finish")
+    d = await agent.get(f"/work/requests/{rid}")
+    assert d["status"]["code"] == "in_progress"
+    assert [i["state"] for i in d["work_items"]] == ["approved", "changes"]
+    t = next(t for t in d["tickets"] if t["id"] == out["ticket_id"])
+    assert t["kind"] == "internal" and t["state"] == "pending_agent"
+    # The customer never sees internal tickets.
+    assert all("Table 7" not in str(x) for x in (await cust.get(f"/portal/requests/{rid}"))["tickets"])
+
+    await agent.post(f"/work/requests/{rid}/deliver", json={"file_ids": [], "message": "x"}, expect=409)
+    await agent.post(f"/work/requests/{rid}/tickets/{t['id']}/reply", data={"body": "Fixed"})
+    await agent.post(f"/work/requests/{rid}/tickets/{t['id']}/close")
+    await agent.post(f"/work/requests/{rid}/work-items/{w2['id']}/complete")
+    await agent.post(f"/work/requests/{rid}/review/send", json={"item_ids": [w2["id"]]})
+    await reviewer.post(f"/work/requests/{rid}/work-items/{w2['id']}/decision", json={"approve": True})
+    await reviewer.post(f"/work/requests/{rid}/review/finish")
+
+    # Delivery: pick the files the customer gets.
+    d = await agent.get(f"/work/requests/{rid}")
+    final = next(f for i in d["work_items"] for f in i["files"] if f["doc_type"] == "Final document")
+    internal = next(f for i in d["work_items"] for f in i["files"] if f["doc_type"] == "Working paper")
+    await agent.post(f"/work/requests/{rid}/deliver", json={"file_ids": [final["link_id"]], "message": "Filed."})
+    assert await status_of(agent, rid) == "final_payment"
+    c = await cust.get(f"/portal/requests/{rid}")
+    assert [f["filename"] for f in c["deliverables"]] == ["GSTR-9 final.pdf"]
+    assert (await cust.c.get(f"/api/v1/files/{final['id']}")).status_code == 200
+    assert (await cust.c.get(f"/api/v1/files/{internal['id']}")).status_code == 404
+
+    await pay(w, cust, rid, "5000")
+    d = await agent.get(f"/work/requests/{rid}")
+    assert d["status"]["code"] == "completed" and d["sla"]["stopped"]
+    assert len(await cust.get("/portal/payments")) == 2
 
 
-async def complete_all_steps(staff, rid):
-    for _ in range(20):
-        d = await staff.get(f"/work/requests/{rid}")
-        current = next((s for s in d["steps"] if s["status"] == "in_progress"), None)
-        if not current:
-            return
-        await staff.post(f"/work/requests/{rid}/steps/{current['id']}/complete", json={"comment": "ok"})
+async def test_ticket_waiting_for_customer_pauses_and_resumes(login, client):
+    w = await world(login, client, review=False, final=False, estimate=False)
+    agent = w["agent"]
+    cust, rid, _ = await register_and_approve(w, client)
+    await agent.post(f"/work/requests/{rid}/allocate", json={})
+    for doc in (await agent.get(f"/work/requests/{rid}"))["documents"]:
+        await agent.post(f"/work/requests/{rid}/documents/{doc['id']}/review", json={"state": "reviewed"})
+    await agent.post(f"/work/requests/{rid}/documents-done")
+    assert await status_of(agent, rid) == "in_progress"  # no estimate, no advance
+
+    t = await agent.post(f"/work/requests/{rid}/tickets", data={
+        "kind": "external", "subject": "October register missing", "body": "Please upload October.", "wait": "true"})
+    d = await agent.get(f"/work/requests/{rid}")
+    assert d["status"]["code"] == "client_inputs" and d["pending_with"] == "customer" and d["sla"]["paused"]
+    c = await cust.get(f"/portal/requests/{rid}")
+    assert c["waiting_on_you"] and c["tickets"][0]["needs_reply"]
+    assert "Lakshmi" not in str(c)  # staff names stay internal
+    await cust.post(f"/portal/requests/{rid}/tickets/{t['id']}/reply", data={"body": "Uploaded"},
+                    files={"file": pdf("Oct.pdf")})
+    d = await agent.get(f"/work/requests/{rid}")
+    assert d["status"]["code"] == "in_progress" and not d["sla"]["paused"]
+
+    # Agent statuses can be picked by hand, and back.
+    await agent.post(f"/work/requests/{rid}/status", json={"code": "third_party"})
+    assert (await agent.get(f"/work/requests/{rid}"))["pending_with"] == "third_party"
+    await agent.post(f"/work/requests/{rid}/status", json={"code": "in_progress"})
+
+    # No review: complete work items are enough to deliver; no final payment -> Completed.
+    for item in (await agent.get(f"/work/requests/{rid}"))["work_items"]:
+        await agent.patch(f"/work/requests/{rid}/work-items/{item['id']}", json={"checklist": [True] * len(item["checklist"])})
+        await agent.post(f"/work/requests/{rid}/work-items/{item['id']}/files", data={"doc_type": "Acknowledgement"},
+                         files={"file": pdf(f"{item['name']}.pdf")})
+        await agent.post(f"/work/requests/{rid}/work-items/{item['id']}/complete")
+    files = [f["link_id"] for i in (await agent.get(f"/work/requests/{rid}"))["work_items"] for f in i["files"]]
+    await agent.post(f"/work/requests/{rid}/deliver", json={"file_ids": files, "message": ""})
+    assert await status_of(agent, rid) == "completed"
 
 
-async def test_advance_payment_flow(login):
-    cust, karthik, deepa = await login(PRIYA), await login("karthik"), await login("deepa")
-    rid = await create_and_submit(cust, "GST-REG")
-
-    d = await cust.get(f"/portal/requests/{rid}")
-    assert d["status"] == "Payment due" and len(d["invoices"]) == 1
-    inv = d["invoices"][0]
-    assert inv["cgst"] == inv["sgst"] and inv["igst"] == "0.00"  # intra-state customer
-
-    assert rid in [r["id"] for r in await karthik.get("/work/queue")]
-    await karthik.post(f"/work/requests/{rid}/allocate", json={})
-    for doc in (await karthik.get(f"/work/requests/{rid}"))["documents"]:
-        if doc["status"] == "received":
-            await karthik.post(f"/work/requests/{rid}/documents/{doc['id']}/verify", json={})
-
-    # First step can be done; the next is gated on the advance payment.
-    steps = (await karthik.get(f"/work/requests/{rid}"))["steps"]
-    await karthik.post(f"/work/requests/{rid}/steps/{steps[0]['id']}/complete", json={})
-    r = await karthik.c.post(f"/api/v1/work/requests/{rid}/steps/{steps[1]['id']}/complete", json={})
-    assert r.status_code == 409 and r.json()["error"]["code"] == "gate_closed"
-
-    await pay_open_invoices(cust, deepa, rid)
-    await complete_all_steps(karthik, rid)
-    await karthik.post(f"/work/requests/{rid}/deliverables", data={"title": "GSTIN certificate"}, files=pdf_file("reg06.pdf"))
-    await karthik.post(f"/work/requests/{rid}/deliver", json={})
-
-    d = await cust.get(f"/portal/requests/{rid}")
-    assert d["raw_status"] == "closed" and d["status"] == "Completed"
-    assert len(d["deliverables"]) == 1
-    assert any(e["summary"].startswith("Service delivered") for e in d["timeline"])
+async def test_existing_customer_requests_without_registering(login, client):
+    w = await world(login, client)
+    cust, _, email = await register_and_approve(w, client)
+    out = await cust.post("/portal/requests", data={**form({
+        "service_id": w["service_id"], "answers": [{"field_id": w["field_id"], "value": "2024-25"}]}),
+        "file_docs": ["Sales register"], "file_types": ["SALES_PURCHASE_REGISTER"]}, files=[("files", pdf("sales.pdf"))])
+    assert out["number"].startswith("SR-")
+    assert len(await cust.get("/portal/requests")) == 2
+    # Registering again with the same email is refused: they sign in instead.
+    anon = await client()
+    r = await anon.post("/public/registrations", expect=409, data=form({
+        "full_name": "Meena", "email": email.upper(), "phone": "9876543210", "customer_kind": "individual",
+        "service_id": w["service_id"], "answers": [{"field_id": w["field_id"], "value": "2025-26"}], "accept_terms": True}))
+    assert r["error"]["code"] == "email_taken"
 
 
-async def test_estimate_review_and_before_delivery_billing(login):
-    meena, suresh, rahul, deepa = await login(MEENA), await login("suresh"), await login("rahul"), await login("deepa")
-    rid = await create_and_submit(meena, "TAX-AUDIT", financial_year="2025-26")
-    assert (await meena.get(f"/portal/requests/{rid}"))["status"] == "Received – assigning an expert"
-
-    await rahul.post(f"/work/requests/{rid}/allocate", json={})
-    est = await deepa.post(f"/work/requests/{rid}/estimates", json={"amount": "50000", "discount": "5000"})
-    d = await meena.get(f"/portal/requests/{rid}")
-    assert d["status"] == "Estimate ready for approval"
-    assert d["estimates"][0]["total"] == "53100.00"  # (50000-5000) * 1.18
-    await meena.post(f"/portal/requests/{rid}/estimates/{est['id']}/approve")
-
-    await complete_all_steps(rahul, rid)
-    assert (await meena.get(f"/portal/requests/{rid}"))["invoices"] == []  # invoice waits for review
-    await rahul.post(f"/work/requests/{rid}/submit-review", json={"comment": "done"})
-
-    # The preparer may not approve their own work even though they are a reviewer.
-    r = await rahul.c.post(f"/api/v1/work/requests/{rid}/review/approve", json={})
-    assert r.status_code == 403 and r.json()["error"]["code"] == "segregation_of_duties"
-    await suresh.post(f"/work/requests/{rid}/review/approve", json={"comment": "fine"})
-
-    invs = (await meena.get(f"/portal/requests/{rid}"))["invoices"]
-    assert len(invs) == 1 and invs[0]["igst"] != "0.00"  # Karnataka customer → IGST
-    await rahul.post(f"/work/requests/{rid}/deliverables", data={"title": "Form 3CD"}, files=pdf_file("3cd.pdf"))
-    r = await rahul.c.post(f"/api/v1/work/requests/{rid}/deliver", json={})
-    assert r.status_code == 409 and "Payment" in r.json()["error"]["message"]
-    await pay_open_invoices(meena, deepa, rid)
-    await rahul.post(f"/work/requests/{rid}/deliver", json={})
-    assert (await meena.get(f"/portal/requests/{rid}"))["raw_status"] == "closed"
-
-
-async def test_query_round_trip_pauses_sla(login):
-    cust, karthik, deepa = await login(PRIYA), await login("karthik"), await login("deepa")
-    rid = await create_and_submit(cust, "GST-LUT", financial_year="2026-27")
-    await karthik.post(f"/work/requests/{rid}/allocate", json={})
-    due_before = (await karthik.get(f"/work/requests/{rid}"))["sla"]["due_at"]
-    q = await karthik.post(f"/work/requests/{rid}/queries", data={"subject": "Export turnover",
-                                                                  "body": "What was last year's export turnover?"})
-    d = await karthik.get(f"/work/requests/{rid}")
-    assert d["sla"]["paused"] is True and d["open_queries"] == 1
-    assert (await cust.get(f"/portal/requests/{rid}"))["status"] == "We have a question for you"
-
-    await cust.post(f"/portal/requests/{rid}/queries/{q['id']}/reply", data={"body": "About ₹2.1 crore."},
-                    files=[("files", ("summary.pdf", pdf_file()["file"][1], "application/pdf"))])
-    d = await karthik.get(f"/work/requests/{rid}")
-    assert d["sla"]["paused"] is False and d["sla"]["due_at"] >= due_before
-    assert d["queries"][0]["messages"][-1]["attachments"][0]["filename"] == "summary.pdf"
-
-
-async def test_rejected_document_and_extra_request(login):
-    cust, karthik = await login(PRIYA), await login("karthik")
-    rid = await create_and_submit(cust, "GST-REG")
-    await karthik.post(f"/work/requests/{rid}/allocate", json={})
-    doc = (await karthik.get(f"/work/requests/{rid}"))["documents"][0]
-    r = await karthik.c.post(f"/api/v1/work/requests/{rid}/documents/{doc['id']}/reject", json={})
-    assert r.status_code == 422  # a reason is required
-    await karthik.post(f"/work/requests/{rid}/documents/{doc['id']}/reject", json={"note": "Blurred scan"})
-    await karthik.post(f"/work/requests/{rid}/documents", json={"name": "Landlord NOC"})
-    d = await cust.get(f"/portal/requests/{rid}")
-    assert d["status"] == "Documents needed" and "Upload 2 documents" == d["next_action"]
-    await cust.post(f"/portal/requests/{rid}/documents/{doc['id']}/files", files=pdf_file("pan-v2.pdf"))
-    files = next(x for x in (await cust.get(f"/portal/requests/{rid}"))["documents"] if x["id"] == doc["id"])["files"]
-    assert [f["version"] for f in files] == [2, 1] and files[0]["is_current"] and not files[1]["is_current"]
-
-
-async def test_mandatory_documents_required_to_submit(login):
-    cust = await login(PRIYA)
-    created = await cust.post("/portal/requests", json={"service_id": await service_id(cust, "MSME")})
-    r = await cust.c.post(f"/api/v1/portal/requests/{created['id']}/submit")
-    assert r.status_code == 409 and r.json()["error"]["code"] == "documents_missing"
+async def test_rejected_registration_creates_nothing(login, client):
+    w = await world(login, client)
+    anon = await client()
+    reg = await anon.post("/public/registrations", data=form({
+        "full_name": "Ravi", "email": "ravi@cust.example.com", "phone": "9876543210", "customer_kind": "individual",
+        "service_id": w["service_id"], "answers": [{"field_id": w["field_id"], "value": "2025-26"}], "accept_terms": True}))
+    again = await anon.post("/public/registrations", expect=409, data=form({
+        "full_name": "Ravi", "email": "ravi@cust.example.com", "phone": "9876543210", "customer_kind": "individual",
+        "service_id": w["service_id"], "answers": [{"field_id": w["field_id"], "value": "2025-26"}], "accept_terms": True}))
+    assert again["error"]["code"] == "registration_pending"
+    items = (await w["approver"].get("/work/registrations"))["items"]
+    reg_id = next(r["id"] for r in items if r["number"] == reg["number"])
+    await w["approver"].post(f"/work/registrations/{reg_id}/reject", json={"reason": "PAN does not match"})
+    d = await w["approver"].get(f"/work/registrations/{reg_id}")
+    assert d["state"] == "rejected" and d["request"] is None
+    await w["approver"].post(f"/work/registrations/{reg_id}/approve", expect=409)

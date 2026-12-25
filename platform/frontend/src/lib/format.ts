@@ -1,3 +1,5 @@
+import type { Timeline } from "@/lib/types";
+
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
 const inr0 = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
@@ -57,45 +59,21 @@ export function initials(name: string | null | undefined): string {
     .join("");
 }
 
-/** Indian financial years, most recent first, e.g. "2026-27". */
-export function financialYears(count = 4): string[] {
-  const now = new Date();
-  const start = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
-  return Array.from({ length: count }, (_, i) => `${start - i}-${String(start - i + 1).slice(-2)}`);
+/** "7–10 working days". Null when the service has no fixed number of days (the condition says why). */
+export function timelineDays(t: Timeline): string | null {
+  const { min_days: a, max_days: b } = t;
+  if (a === null && b === null) return null;
+  if (b === 0) return "Instant";
+  const n = a !== null && b !== null ? (a === b ? `${a}` : `${a}–${b}`) : a !== null ? `${a}+` : `Up to ${b}`;
+  return `${n} ${t.working_days ? "working " : ""}day${n === "1" ? "" : "s"}`;
 }
 
-export const STATUS_LABELS: Record<string, string> = {
-  submitted: "In queue",
-  in_progress: "In progress",
-  delivered: "Delivered",
-  closed: "Closed",
-  cancelled: "Cancelled",
-  draft: "Draft",
-  not_required: "—",
-  not_started: "Not started",
-  pending: "Pending",
-  returned: "Returned",
-  approved: "Approved",
-  estimate_pending: "Estimate to prepare",
-  estimate_sent: "Estimate sent",
-  estimate_approved: "Estimate approved",
-  estimate_rejected: "Estimate rejected",
-  not_requested: "Not invoiced",
-  partially_paid: "Part paid",
-  paid: "Paid",
-  waived: "Waived",
-  issued: "Unpaid",
-  received: "Received",
-  verified: "Verified",
-  rejected: "Rejected",
-  open: "Open",
-  responded: "Responded",
-  submitted_payment: "To verify",
+export const PENDING_LABEL: Record<string, string> = {
+  agent: "Agent", finance: "Finance", customer: "Customer", reviewer: "Reviewer", third_party: "Third party", none: "Closed",
 };
 
-export const label = (s: string | null | undefined) => (s ? (STATUS_LABELS[s] ?? s.replace(/_/g, " ")) : "—");
-
-export const PAYMENT_MODE_LABELS: Record<string, string> = {
-  bank_transfer: "Bank transfer", upi: "UPI", cheque: "Cheque", card: "Card", cash: "Cash",
+export const STAGE_LABEL: Record<string, string> = {
+  estimate: "Estimate", advance: "Advance", pre_delivery: "Before delivery", final: "Final",
 };
-export const modeLabel = (m: string) => PAYMENT_MODE_LABELS[m] ?? m;
+
+export const KIND_LABEL: Record<string, string> = { business: "Business", individual: "Individual", trust: "Trust" };

@@ -1,4 +1,4 @@
-"""Password hashing and session tokens."""
+"""Password hashing, session tokens and one-time link tokens."""
 
 import base64
 import hashlib
@@ -16,6 +16,8 @@ _ALGORITHM = "HS256"
 
 # scrypt parameters (OWASP-recommended minimums for interactive logins).
 _N, _R, _P, _DKLEN = 2**15, 8, 1, 32
+
+MIN_PASSWORD_LENGTH = 10
 
 
 def hash_password(password: str) -> str:
@@ -37,6 +39,15 @@ def verify_password(password: str, stored: str | None) -> bool:
     return hmac.compare_digest(actual, expected)
 
 
+def password_problem(password: str) -> str | None:
+    """The reason a new password is not accepted, or None."""
+    if len(password) < MIN_PASSWORD_LENGTH:
+        return f"Use at least {MIN_PASSWORD_LENGTH} characters."
+    if not any(c.isalpha() for c in password) or not any(c.isdigit() for c in password):
+        return "Use at least one letter and one number."
+    return None
+
+
 def create_session_token(user_id: UUID) -> str:
     now = datetime.now(UTC)
     payload = {"sub": str(user_id), "iat": now, "exp": now + timedelta(minutes=settings.session_ttl_minutes)}
@@ -49,3 +60,13 @@ def decode_session_token(token: str) -> UUID | None:
         return UUID(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         return None
+
+
+def new_link_token() -> tuple[str, str]:
+    """A random token for an emailed link, and the hash that is stored. Only the hash is kept."""
+    raw = secrets.token_urlsafe(32)
+    return raw, hash_link_token(raw)
+
+
+def hash_link_token(raw: str) -> str:
+    return hashlib.sha256(raw.encode()).hexdigest()

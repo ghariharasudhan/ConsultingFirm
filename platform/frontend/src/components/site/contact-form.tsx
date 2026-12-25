@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { api, errorMessage } from "@/lib/api";
 import type { ServiceCard } from "@/lib/types";
@@ -41,16 +42,16 @@ export function ContactForm({ services, defaultServiceId }: { services: ServiceC
   return (
     <form onSubmit={submit} className="space-y-4 rounded-3xl border bg-card p-6 shadow-sm sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="c-name" label="Your name"><Input id="c-name" required minLength={2} value={form.name} onChange={set("name")} className="h-11" autoComplete="name" /></Field>
-        <Field id="c-email" label="Email"><Input id="c-email" type="email" required value={form.email} onChange={set("email")} className="h-11" autoComplete="email" /></Field>
-        <Field id="c-phone" label="Phone (optional)"><Input id="c-phone" type="tel" value={form.phone} onChange={set("phone")} className="h-11" autoComplete="tel" /></Field>
-        <Field id="c-company" label="Company (optional)"><Input id="c-company" value={form.company} onChange={set("company")} className="h-11" autoComplete="organization" /></Field>
+        <Field id="c-name" label="Your name"><Input id="c-name" required minLength={2} value={form.name} onChange={set("name")} autoComplete="name" /></Field>
+        <Field id="c-email" label="Email"><Input id="c-email" type="email" required value={form.email} onChange={set("email")} autoComplete="email" /></Field>
+        <Field id="c-phone" label="Phone (optional)"><Input id="c-phone" type="tel" value={form.phone} onChange={set("phone")} autoComplete="tel" /></Field>
+        <Field id="c-company" label="Company (optional)"><Input id="c-company" value={form.company} onChange={set("company")} autoComplete="organization" /></Field>
       </div>
       <Field id="c-service" label="What do you need help with?">
-        <select id="c-service" value={form.service_id} onChange={set("service_id")} className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm">
+        <NativeSelect id="c-service" value={form.service_id} onChange={set("service_id")}>
           <option value="">Not sure yet / something else</option>
           {services.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-        </select>
+        </NativeSelect>
       </Field>
       <Field id="c-msg" label="Message"><Textarea id="c-msg" required minLength={5} rows={4} value={form.message} onChange={set("message")} placeholder="Tell us a little about your business and what you need." /></Field>
       {/* Honeypot – hidden from people, filled by bots. */}
@@ -58,7 +59,7 @@ export function ContactForm({ services, defaultServiceId }: { services: ServiceC
       {error && <p className="rounded-lg tone-danger px-3 py-2 text-sm" role="alert">{error}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">We use your details only to respond to this enquiry.</p>
-        <Button type="submit" className="h-11 rounded-xl px-6" disabled={state === "sending"}>
+        <Button type="submit" disabled={state === "sending"}>
           {state === "sending" ? <Loader2 className="animate-spin" /> : <Send />} Send message
         </Button>
       </div>

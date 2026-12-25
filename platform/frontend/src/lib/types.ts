@@ -1,293 +1,309 @@
-// Shapes returned by the backend (app/services/views.py and endpoints).
+// Shapes returned by the backend (app/services/views.py and the endpoints).
 
-export type Tone = "neutral" | "info" | "action" | "success" | "muted" | "danger";
+export type Tone = "neutral" | "info" | "action" | "success" | "muted" | "danger" | "violet";
 
 export interface Me {
   id: string;
   email: string;
   full_name: string;
   kind: "staff" | "customer";
-  roles: string[];
   firm_name: string;
+  permissions?: string[];
   teams?: { id: string; name: string; is_lead: boolean }[];
-  organisations?: { id: string; name: string; is_admin: boolean }[];
+  customer?: { id: string; number: string; name: string } | null;
 }
 
-export interface Category {
-  id: string;
-  code: string;
-  name: string;
-  icon: string | null;
+// ---- catalog
+export interface Category { id: string; name: string; count: number }
+
+export interface Timeline { min_days: number | null; max_days: number | null; working_days: boolean; condition: string | null }
+
+/** A row of the document type master, e.g. PAN_CARD. */
+export interface DocType { code: string; name: string }
+
+export interface ServiceDocument { id: string; name: string; explanation: string | null; required: boolean; types: DocType[] }
+
+export interface Fee {
+  kind: "professional" | "government" | "late_fee" | "requirement";
+  label: string; amount_min: string | null; amount_max: string | null; unit: string | null; note: string | null;
 }
 
 export interface ServiceCard {
   id: string;
-  code: string;
   slug: string;
   name: string;
-  icon: string | null;
-  category: string;
-  category_code: string;
   summary: string;
-  timeline: string | null;
-  turnaround_days: number;
-  fee_text: string | null;
-  base_fee: string | null;
-  requires_estimate: boolean;
+  timeline: Timeline;
+  category: { id: string; name: string };
 }
+
+export interface ServiceField { id: string; label: string; kind: "text" | "choice"; options: string[]; required: boolean }
 
 export interface ServiceDetail extends ServiceCard {
-  description: string;
-  eligibility: string | null;
-  needs_financial_year: boolean;
-  payment_stage: string;
-  documents: { name: string; description: string | null; mandatory: boolean; cardinality: string }[];
-  steps: { name: string }[];
-}
-
-export interface FileRef {
-  id: string;
-  filename: string;
-  size: number;
-  content_type: string;
-  url: string;
-}
-
-export interface DocFile extends FileRef {
-  version: number;
-  uploaded_at: string;
-  uploaded_by: string | null;
-  is_current: boolean;
-}
-
-export interface RequestDoc {
-  id: string;
-  name: string;
   description: string | null;
-  mandatory: boolean;
-  cardinality: "single" | "multiple";
-  source: "checklist" | "requested";
-  status: "pending" | "received" | "verified" | "rejected";
-  review_note: string | null;
-  reviewed_by: string | null;
-  reviewed_at: string | null;
-  files: DocFile[];
+  payment_text: string | null;
+  fields: ServiceField[];
+  documents: ServiceDocument[];
+  steps: string[];
+  fees: Fee[];
+  eligibility: string[];
+  deadlines: string[];
+  details: string[];
 }
 
-export interface QueryMsg {
-  id: string;
-  body: string;
-  created_at: string;
-  author: string;
-  from_customer: boolean;
-  attachments: FileRef[];
-}
+// ---- shared
+export interface FileRef { id: string; filename: string; size: number; content_type: string; uploaded_at: string }
 
-export interface QueryThread {
-  id: string;
-  number: string;
-  subject: string;
-  status: "open" | "responded" | "closed";
-  due_date: string | null;
-  created_at: string;
-  closed_at: string | null;
-  raised_by: string;
-  messages: QueryMsg[];
-}
+export interface Answer { label: string; value: string }
 
-export interface Estimate {
+export interface Payment {
   id: string;
-  revision: number;
+  stage: "estimate" | "advance" | "pre_delivery" | "final";
   amount: string;
-  discount: string;
-  tax_rate: string;
-  tax_amount: string;
-  total: string;
-  scope_notes: string | null;
-  status: "draft" | "sent" | "approved" | "rejected" | "superseded";
-  sent_at: string | null;
-  decided_at: string | null;
-  rejection_reason: string | null;
-  created_at: string;
-}
-
-export interface PaymentRec {
-  id: string;
-  amount: string;
-  paid_on: string;
-  mode: string;
-  reference: string | null;
-  status: "submitted" | "verified" | "rejected";
   note: string | null;
-  proof: FileRef | null;
-}
-
-export interface Invoice {
-  id: string;
-  number: string;
-  request_id: string;
-  request_number?: string;
-  customer?: string;
-  description: string;
-  invoice_date: string;
-  due_date: string;
-  base_amount: string;
-  tax_rate: string;
-  cgst: string;
-  sgst: string;
-  igst: string;
-  total: string;
-  amount_paid: string;
-  outstanding: string;
-  status: "issued" | "partially_paid" | "paid" | "waived" | "cancelled";
-  trigger: string;
-  overdue: boolean;
-  payments: PaymentRec[];
-}
-
-export interface Deliverable {
-  id: string;
-  title: string;
-  created_at: string;
-  file: FileRef;
-}
-
-export interface TimelineItem {
-  id: string;
-  action: string;
-  summary: string;
-  at: string;
-  actor: string;
-}
-
-export interface CustomerRequestRow {
-  id: string;
-  number: string;
-  service: string;
-  service_slug: string;
-  category: string;
-  icon: string | null;
-  financial_year: string | null;
-  submitted_at: string | null;
-  created_at: string;
-  updated_at: string;
-  delivered_at: string | null;
-  status: string;
-  tone: Tone;
-  action_needed: boolean;
-  next_action: string | null;
-  is_open: boolean;
-  raw_status: string;
-}
-
-export interface CustomerRequestDetail extends CustomerRequestRow {
-  row_version: number;
-  description: string | null;
-  period: string | null;
-  priority: string;
-  organisation: string;
-  service_info: { timeline: string | null; turnaround_days: number; fee_text: string | null; requires_estimate: boolean };
-  progress: { label: string; done: boolean; current?: boolean; at?: string | null }[];
-  documents: RequestDoc[];
-  queries: QueryThread[];
-  estimates: Estimate[];
-  invoices: Invoice[];
-  deliverables: Deliverable[];
-  timeline: TimelineItem[];
+  state: "requested" | "reported" | "confirmed";
+  requested_at: string;
+  mode: string | null;
+  mode_label: string | null;
+  reference: string | null;
+  paid_on: string | null;
+  proof_file_id: string | null;
+  reported_at: string | null;
+  confirmed_at: string | null;
+  returned_note: string | null;
 }
 
 export interface Sla {
-  due_at: string | null;
-  state: "none" | "on_track" | "at_risk" | "breached";
-  hours_left: number | null;
-  paused: boolean;
+  state: "none" | "on_track" | "at_risk" | "breached" | "met" | "missed";
+  due_at?: string;
+  hours_left?: number;
+  paused?: boolean;
+  stopped?: boolean;
 }
+
+export interface TicketMessage { id: string; author: string; author_id?: string; side: "customer" | "staff"; body: string; file: FileRef | null; created_at: string }
+
+export interface RequestDocument {
+  id: string;
+  name: string;
+  explanation: string | null;
+  types: DocType[];
+  required: boolean;
+  review_state: "pending" | "reviewed" | "issue";
+  reviewed_by?: string | null;
+  reviewed_at: string | null;
+  files: (FileRef & { document_type: string | null })[];
+}
+
+// ---- customer portal
+export interface CustomerRow {
+  id: string;
+  number: string;
+  service_name: string;
+  status: { code: string; label: string };
+  closed: boolean;
+  submitted_at: string;
+  updated_at: string;
+  payment_due: string | null;
+  estimate_due: string | null;
+  questions: number;
+}
+
+export interface CustomerTicket {
+  id: string;
+  number: string;
+  subject: string;
+  state: string;
+  needs_reply: boolean;
+  created_at: string;
+  updated_at: string;
+  messages: TicketMessage[];
+}
+
+export interface CustomerRequest {
+  id: string;
+  number: string;
+  service_name: string;
+  status: { code: string; label: string };
+  waiting_on_you: boolean;
+  path: { code: string; label: string }[];
+  answers: Answer[];
+  urgency: string | null;
+  note: string | null;
+  submitted_at: string;
+  delivered_at: string | null;
+  delivery_message: string | null;
+  closed_at: string | null;
+  can_upload: boolean;
+  documents: RequestDocument[];
+  payments: Payment[];
+  current_payment_id: string | null;
+  deliverables: (FileRef & { doc_type: string })[];
+  tickets: CustomerTicket[];
+  timeline: { at: string; summary: string; by: string }[];
+}
+
+export interface CustomerPayment extends Payment { request: { id: string; number: string; service_name: string } }
+
+// ---- staff workspace
+export type PendingWith = "agent" | "finance" | "customer" | "reviewer" | "third_party" | "none";
 
 export interface StaffRow {
   id: string;
   number: string;
+  service_name: string;
   customer: string;
-  org_id: string;
-  service: string;
-  service_code: string;
-  category: string;
+  status: { code: string; name: string; kind: string };
+  pending_with: PendingWith;
   team: string;
-  team_id: string;
-  priority: "normal" | "urgent";
-  financial_year: string | null;
-  status: string;
-  review_status: string;
-  commercial_status: string;
-  payment_status: string;
   assignee: string | null;
   assignee_id: string | null;
-  current_step: string | null;
-  submitted_at: string | null;
+  submitted_at: string;
   updated_at: string;
   sla: Sla;
-  open_queries: number;
-  docs_pending: number;
-  row_version: number;
-  is_own_work?: boolean;
-  estimate?: Estimate | null;
+  open_tickets: number;
 }
 
-export interface Step {
+export interface WorkItemFile extends FileRef { link_id: string; doc_type: string; delivered: boolean; uploaded_by: string | null }
+
+export interface WorkItem {
   id: string;
   name: string;
-  status: "todo" | "in_progress" | "done";
-  sla_days: number;
-  started_at: string | null;
-  completed_at: string | null;
+  sort: number;
+  checklist: { label: string; done: boolean }[];
+  state: "open" | "complete" | "review" | "changes" | "approved";
+  remarks: string | null;
   completed_by: string | null;
-  comment: string | null;
+  completed_at: string | null;
+  files: WorkItemFile[];
 }
 
-export interface StaffRequestDetail extends StaffRow {
-  description: string | null;
-  period: string | null;
-  customer_info: {
-    name: string;
-    kind: string;
-    pan: string | null;
-    gstin: string | null;
-    email: string | null;
-    phone: string | null;
-    address: string | null;
-    contact: string;
-    contact_email: string;
-  };
-  config: {
-    requires_estimate: boolean;
-    requires_review: boolean;
-    payment_stage: string;
-    delivery_requires_payment: boolean;
-    turnaround_days: number;
-    base_fee: string | null;
-    tax_rate: string;
-    version: number;
-  };
-  steps: Step[];
-  work_gate: string | null;
-  delivery_blockers: string[];
-  prepared_by: string | null;
-  reviewer: string | null;
-  can_review: boolean;
-  reviews: { id: string; action: string; comment: string | null; by: string; at: string }[];
-  documents: RequestDoc[];
-  queries: QueryThread[];
-  notes: { id: string; body: string; author: string; at: string }[];
-  estimates: Estimate[];
-  invoices: Invoice[];
-  deliverables: Deliverable[];
-  timeline: TimelineItem[];
-}
-
-export interface NotificationItem {
+export interface StaffTicket {
   id: string;
-  title: string;
-  body: string | null;
+  number: string;
+  subject: string;
+  kind: "external" | "internal";
+  state: "pending_agent" | "pending_customer" | "pending_reviewer" | "closed";
+  waiting_for_customer: boolean;
+  document_id: string | null;
+  work_item_id: string | null;
   link: string | null;
-  read: boolean;
-  at: string;
+  created_at: string;
+  updated_at: string;
+  messages: TicketMessage[];
+}
+
+export interface StaffRequest {
+  id: string;
+  number: string;
+  service_name: string;
+  service_id: string;
+  status: { code: string; name: string; kind: string; customer_label: string };
+  pending_with: PendingWith;
+  path: { code: string; name: string }[];
+  team: { id: string; name: string };
+  assignee: { id: string; name: string } | null;
+  customer: { id: string; number: string; name: string; kind: string; email: string; phone: string | null; pan: string | null; gstin: string | null };
+  answers: Answer[];
+  urgency: string | null;
+  note: string | null;
+  submitted_at: string;
+  delivered_at: string | null;
+  delivery_message: string | null;
+  closed_at: string | null;
+  sla: Sla;
+  uses: { estimate: boolean; advance: boolean; review: boolean; pre_delivery: boolean; final: boolean };
+  documents: RequestDocument[];
+  payments: Payment[];
+  current_payment_id: string | null;
+  work_items: WorkItem[];
+  tickets: StaffTicket[];
+  history: { at: string; summary: string; by: string }[];
+  me: { is_agent: boolean; is_lead: boolean; in_team: boolean; finance: boolean; reviewer: boolean };
+  team_members: { id: string; name: string }[];
+  agent_moves: { code: string; name: string; pending_with: string; pauses_sla: boolean }[];
+  doc_types: string[];
+}
+
+// ---- approvals
+export interface RegistrationRow {
+  id: string;
+  number: string;
+  state: "pending" | "approved" | "rejected";
+  full_name: string;
+  email: string;
+  customer_kind: string;
+  business_name: string | null;
+  service_name: string;
+  created_at: string;
+  decided_at: string | null;
+}
+
+export interface RegistrationDetail extends RegistrationRow {
+  phone: string;
+  business_type: string | null;
+  pan: string | null;
+  gstin: string | null;
+  city: string | null;
+  state_name: string | null;
+  answers: Answer[];
+  urgency: string | null;
+  note: string | null;
+  documents: (FileRef & { name: string; document_type: string | null })[];
+  decided_by: string | null;
+  reject_reason: string | null;
+  request: { id: string; number: string } | null;
+  email_has_account: boolean;
+}
+
+// ---- admin
+export interface Team { id: string; name: string; description: string | null; is_active: boolean; members: number; categories: string[] }
+export interface Role { id: string; name: string; description: string | null; permissions: string[]; is_system: boolean; users: number }
+export interface StaffUser {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  is_active: boolean;
+  has_password: boolean;
+  last_login_at: string | null;
+  roles: { id: string; name: string }[];
+  teams: { team_id: string; name: string; is_lead: boolean }[];
+}
+export interface AdminCategory {
+  id: string; name: string; sort: number; services: number;
+  team_id: string | null;
+  teams: { team_id: string; name: string; services: number }[];
+}
+export interface AdminServiceRow {
+  id: string; name: string; slug: string; category: string; team: string; deployed: boolean; turnaround_days: number;
+  timeline: Timeline; priced: boolean;
+  uses: StaffRequest["uses"];
+}
+export interface AdminService extends Omit<ServiceDetail, "steps"> {
+  category_id: string;
+  team_id: string;
+  turnaround_days: number;
+  deployed: boolean;
+  sort: number;
+  uses_estimate: boolean;
+  uses_advance: boolean;
+  uses_review: boolean;
+  uses_pre_delivery: boolean;
+  uses_final: boolean;
+  steps: { name: string; checklist: string[] }[];
+}
+export interface DocumentTypeRow extends DocType { id: string; description: string | null; is_active: boolean; used: number }
+export interface StatusRow {
+  code: string;
+  name: string;
+  kind: "system" | "agent";
+  sort: number;
+  pending_with: string | null;
+  queue: "service_team" | "finance" | "review" | null;
+  pauses_sla: boolean;
+  customer_label: string;
+  is_active: boolean;
+  required: boolean;
+  open_requests: number;
 }

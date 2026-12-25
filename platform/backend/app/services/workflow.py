@@ -1,568 +1,580 @@
-"""Service request lifecycle. Every state change is an explicit command that
-checks permission and business gates, then writes the audit trail and
-notifications in the same transaction."""
+"""Service request lifecycle. Every change is an explicit command that checks who may do it
+and whether the request is in the right state, then writes the audit trail in the same transaction."""
 
 import uuid
-from datetime import date, timedelta
-from typing import BinaryIO
+from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import utcnow
 from app.core.errors import DomainError, Forbidden, InvalidInput, NotFound
-from app.core.storage import check_content_type, get_storage
 from app.models import (
-    Attachment, Deliverable, DocumentFile, InternalNote, Query, QueryMessage, RequestDocument, RequestStep,
-    ReviewEvent, Service, ServiceChecklistItem, ServiceRequest, ServiceStepItem, ServiceVersion, TeamMember,
-    UserRole,
+    Customer, DocumentType, Payment, RequestDocument, RequestDocumentFile, RequestDocumentType, Service, ServiceDocument,
+    ServiceRequest, ServiceStep, Status, StatusChange, StoredFile, TeamMember, Ticket, TicketMessage, User, WorkItem, WorkItemFile,
 )
-from app.models.enums import (
-    CommercialStatus, DocumentStatus, PaymentStage, PaymentStatus, QueryStatus, RequestStatus, ReviewStatus,
-    StaffRole, StepStatus,
-)
-from app.services import activity, billing
-from app.services.access import (
-    ensure_customer_of, ensure_lead, ensure_reviewer, ensure_team_member, ensure_team_worker,
-)
+from app.services import audit, permissions as P
+from app.services import statuses as S
 from app.services.actor import Actor
 from app.services.counters import next_request_number
+from app.services.doctypes import for_service_documents
 
-OPEN_STATES = {RequestStatus.SUBMITTED, RequestStatus.IN_PROGRESS}
-
-
-# --------------------------------------------------------------------------- helpers
-
-async def _version(db, req: ServiceRequest) -> ServiceVersion:
-    return await db.get(ServiceVersion, req.service_version_id)
+DOC_TYPES = ["Working paper", "Draft", "Final document", "Acknowledgement", "Other"]
+PAY_MODES = {"bank_transfer": "Bank transfer (UTR)", "cheque": "Cheque", "upi": "UPI"}
 
 
-async def steps_of(db, request_id: uuid.UUID) -> list[RequestStep]:
-    return list((await db.execute(
-        select(RequestStep).where(RequestStep.request_id == request_id).order_by(RequestStep.sort)
-    )).scalars())
+# ---------------------------------------------------------------- reading state
+
+async def current_payment(db: AsyncSession, req: ServiceRequest) -> Payment | None:
+    """The open payment of the payment status the request is in, if Finance has requested it."""
+    stage = S.PAYMENT_STAGE.get(req.status_code)
+    if not stage:
+        return None
+    return (await db.execute(
+        select(Payment).where(Payment.request_id == req.id, Payment.stage == stage, Payment.state != "confirmed")
+        .order_by(Payment.requested_at.desc()).limit(1)
+    )).scalar_one_or_none()
 
 
-async def documents_of(db, request_id: uuid.UUID) -> list[RequestDocument]:
-    return list((await db.execute(
-        select(RequestDocument).where(RequestDocument.request_id == request_id)
-        .order_by(RequestDocument.sort, RequestDocument.created_at)
-    )).scalars())
+def pending_with(req: ServiceRequest, status: Status, payment: Payment | None) -> str:
+    """Who the request is waiting for: agent | finance | customer | reviewer | third_party | none."""
+    code = req.status_code
+    if code in S.CLOSED:
+        return "none"
+    if code in S.PAYMENT_STAGE:
+        return "customer" if payment and payment.state == "requested" else "finance"
+    if code == S.REVIEW:
+        return "reviewer"
+    if status.kind == "agent":
+        return status.pending_with or "agent"
+    return "agent"
 
 
-async def team_user_ids(db, team_id: uuid.UUID, role: StaffRole | None = None) -> list[uuid.UUID]:
-    stmt = select(TeamMember.user_id).where(TeamMember.team_id == team_id)
-    if role:
-        stmt = stmt.join(UserRole, UserRole.user_id == TeamMember.user_id).where(UserRole.role == role)
-    return list((await db.execute(stmt)).scalars())
+def sla_stopped(req: ServiceRequest) -> bool:
+    return req.delivered_at is not None or req.status_code in S.CLOSED
 
 
-def _ensure_open(req: ServiceRequest) -> None:
-    if req.status not in OPEN_STATES:
-        raise DomainError("This request is not open for work.")
-
-
-def check_row_version(req: ServiceRequest, seen: int | None) -> None:
-    if seen is not None and seen != req.row_version:
-        raise DomainError("This request was changed by someone else. Refresh and try again.", code="stale")
-
-
-def _bump(req: ServiceRequest) -> None:
-    req.row_version = (req.row_version or 0) + 1
-
-
-async def work_gate(db, req: ServiceRequest) -> str | None:
-    """Reason work cannot progress past the first step, or None if it can."""
-    v = await _version(db, req)
-    if v.requires_estimate and req.commercial_status != CommercialStatus.ESTIMATE_APPROVED:
-        return "Waiting for the customer to approve the estimate."
-    if v.payment_stage == PaymentStage.ADVANCE and req.payment_status not in billing.SETTLED:
-        return "Waiting for the advance payment."
-    return None
-
-
-async def sync_sla_pause(db, req: ServiceRequest) -> None:
-    """Pause the SLA clock while we wait on the customer (open query or estimate
-    awaiting approval) if the service is configured to; resume and extend due date after."""
-    v = await _version(db, req)
-    if not v.sla_pauses_on_query or req.due_at is None:
-        return
-    await db.flush()
-    open_q = (await db.execute(
-        select(func.count()).select_from(Query).where(Query.request_id == req.id, Query.status == QueryStatus.OPEN)
-    )).scalar_one()
-    waiting = open_q > 0 or req.commercial_status == CommercialStatus.ESTIMATE_SENT
-    now = utcnow()
-    if waiting and req.sla_paused_at is None:
+async def refresh_sla(db: AsyncSession, req: ServiceRequest, now: datetime | None = None) -> None:
+    """Pause the SLA clock while the request waits on the customer, a payment or a third party; stop it at delivery."""
+    now = now or utcnow()
+    status = await db.get(Status, req.status_code)
+    pend = pending_with(req, status, await current_payment(db, req))
+    paused = sla_stopped(req) or status.pauses_sla or pend in {"customer", "third_party"}
+    if paused and req.sla_paused_at is None:
         req.sla_paused_at = now
-    elif not waiting and req.sla_paused_at is not None:
-        req.due_at = req.due_at + (now - req.sla_paused_at)
+    elif not paused and req.sla_paused_at is not None:
+        req.sla_paused_seconds += int((now - req.sla_paused_at).total_seconds())
         req.sla_paused_at = None
 
 
-# --------------------------------------------------------------------------- customer
+def sla_view(req: ServiceRequest, now: datetime | None = None) -> dict:
+    if req.submitted_at is None:
+        return {"state": "none"}
+    now = now or utcnow()
+    paused_s = req.sla_paused_seconds + (int((now - req.sla_paused_at).total_seconds()) if req.sla_paused_at else 0)
+    due = req.submitted_at + timedelta(days=req.turnaround_days, seconds=paused_s)
+    if sla_stopped(req):
+        end = req.delivered_at or req.closed_at or now
+        return {"state": "met" if end <= due else "missed", "due_at": due, "paused": False, "stopped": True}
+    hours_left = (due - now).total_seconds() / 3600
+    state = "breached" if hours_left < 0 else "at_risk" if hours_left < 24 else "on_track"
+    return {"state": state, "due_at": due, "hours_left": round(hours_left, 1), "paused": req.sla_paused_at is not None,
+            "stopped": False}
 
-async def create_draft(db, actor: Actor, *, service_id: uuid.UUID, org_id: uuid.UUID, priority: str,
-                       financial_year: str | None, period: str | None, description: str | None) -> ServiceRequest:
-    if not actor.is_customer or org_id not in actor.org_ids:
-        raise Forbidden("You can only raise requests for your own organisation.")
-    service = await db.get(Service, service_id)
-    if service is None or service.firm_id != actor.firm_id or not service.is_active or not service.current_version_id:
-        raise NotFound("Service not available.")
-    version = await db.get(ServiceVersion, service.current_version_id)
-    if version.needs_financial_year and not financial_year:
-        raise InvalidInput("Please choose the financial year this request is for.")
 
-    req = ServiceRequest(
-        firm_id=actor.firm_id, number=await next_request_number(db, actor.firm_id, date.today()), org_id=org_id,
-        created_by_id=actor.id, service_id=service.id, service_version_id=version.id, team_id=service.team_id,
-        priority=priority, financial_year=financial_year, period=period, description=description,
-        status=RequestStatus.DRAFT,
-        review_status=ReviewStatus.NOT_STARTED if version.requires_review else ReviewStatus.NOT_REQUIRED,
-        commercial_status=CommercialStatus.NOT_REQUIRED,
-        payment_status=PaymentStatus.NOT_REQUIRED if version.payment_stage == PaymentStage.NONE
-        else PaymentStatus.NOT_REQUESTED,
-    )
-    db.add(req)
-    await db.flush()
+# ---------------------------------------------------------------- access
 
-    # Copy the version's templates: later catalog edits never alter this request.
-    for item in (await db.execute(select(ServiceChecklistItem).where(ServiceChecklistItem.version_id == version.id)
-                                  .order_by(ServiceChecklistItem.sort))).scalars():
-        db.add(RequestDocument(request_id=req.id, name=item.name, description=item.description,
-                               mandatory=item.mandatory, cardinality=item.cardinality, sort=item.sort))
-    for item in (await db.execute(select(ServiceStepItem).where(ServiceStepItem.version_id == version.id)
-                                  .order_by(ServiceStepItem.sort))).scalars():
-        db.add(RequestStep(request_id=req.id, name=item.name, sort=item.sort, sla_days=item.sla_days))
-    await activity.record(db, actor, "request.created", f"Draft request created for {service.name}", request=req,
-                          customer_visible=True)
+def staff_can_view(actor: Actor, req: ServiceRequest) -> bool:
+    if not actor.is_staff:
+        return False
+    if actor.can(P.VIEW_ALL) or actor.can(P.PAYMENTS) or actor.can(P.REVIEW):
+        return True
+    return actor.can(P.WORK) and req.team_id in actor.team_ids
+
+
+def ensure_agent(actor: Actor, req: ServiceRequest) -> None:
+    """The caller is the agent the request is allocated to."""
+    if not (actor.can(P.WORK) and req.team_id in actor.team_ids):
+        raise Forbidden("Only the service team works on this request.")
+    if req.assignee_id != actor.id:
+        raise Forbidden("Allocate the request to yourself first.")
+
+
+def ensure_status(req: ServiceRequest, *codes: str) -> None:
+    if req.status_code not in codes:
+        raise DomainError("The request is not at a stage where this can be done. Refresh and try again.",
+                          code="wrong_status")
+
+
+async def load_for_staff(db: AsyncSession, actor: Actor, request_id: uuid.UUID, *, lock: bool = False) -> ServiceRequest:
+    q = select(ServiceRequest).where(ServiceRequest.id == request_id)
+    if lock:
+        q = q.with_for_update()
+    req = (await db.execute(q)).scalar_one_or_none()
+    if req is None or not staff_can_view(actor, req):
+        raise NotFound("Request not found.")
     return req
 
 
-async def update_draft(db, actor: Actor, req: ServiceRequest, **fields) -> None:
-    ensure_customer_of(actor, req)
-    if req.status != RequestStatus.DRAFT:
-        raise DomainError("Only a draft can be edited.")
-    for k, v in fields.items():
-        if v is not None:
-            setattr(req, k, v)
-    _bump(req)
+async def load_for_customer(db: AsyncSession, actor: Actor, request_id: uuid.UUID, *, lock: bool = False) -> ServiceRequest:
+    q = select(ServiceRequest).where(ServiceRequest.id == request_id)
+    if lock:
+        q = q.with_for_update()
+    req = (await db.execute(q)).scalar_one_or_none()
+    if req is None or not actor.is_customer or req.customer_id not in actor.customer_ids:
+        raise NotFound("Request not found.")
+    return req
 
 
-async def _store(file: BinaryIO, filename: str, content_type: str | None, prefix: str) -> tuple[str, str, int]:
-    ct = check_content_type(content_type, filename)
-    key, size = get_storage().save(file, prefix=prefix)
-    return key, ct, size
+# ---------------------------------------------------------------- moving status
 
-
-async def upload_document(db, actor: Actor, req: ServiceRequest, doc: RequestDocument, file: BinaryIO,
-                          filename: str, content_type: str | None) -> DocumentFile:
-    if doc.request_id != req.id:
-        raise NotFound("Document not found.")
-    if actor.is_customer:
-        ensure_customer_of(actor, req)
-    else:
-        ensure_team_worker(actor, req)
-    if req.status not in {RequestStatus.DRAFT, *OPEN_STATES}:
-        raise DomainError("Documents can no longer be changed on this request.")
-    if doc.status == DocumentStatus.VERIFIED and actor.is_customer:
-        raise DomainError("This document is already verified. Contact your expert if it needs replacing.")
-
-    key, ct, size = await _store(file, filename, content_type, f"requests/{req.id}/documents")
-    files = list((await db.execute(select(DocumentFile).where(DocumentFile.document_id == doc.id))).scalars())
-    if doc.cardinality == "single":
-        for f in files:
-            f.is_current = False
-    df = DocumentFile(document_id=doc.id, version=len(files) + 1, filename=filename[:255], content_type=ct,
-                      size=size, storage_key=key, uploaded_by_id=actor.id, uploaded_at=utcnow(), is_current=True)
-    db.add(df)
-    was = doc.status
-    doc.status = DocumentStatus.RECEIVED
-    doc.review_note = None if was == DocumentStatus.REJECTED else doc.review_note
-    await db.flush()
-    await activity.record(db, actor, "document.uploaded", f"Uploaded {filename} for {doc.name} (v{df.version})",
-                          request=req, entity="document", entity_id=doc.id, customer_visible=True)
-    if req.status in OPEN_STATES and actor.is_customer and req.assignee_id:
-        await activity.notify_staff(db, [req.assignee_id], req, f"{req.number}: new document uploaded",
-                                    f"{doc.name}: {filename}")
-    _bump(req)
-    return df
-
-
-async def submit(db, actor: Actor, req: ServiceRequest) -> None:
-    ensure_customer_of(actor, req)
-    if req.status != RequestStatus.DRAFT:
-        raise DomainError("This request has already been submitted.")
-    missing = [d.name for d in await documents_of(db, req.id) if d.mandatory and d.status == DocumentStatus.PENDING]
-    if missing:
-        raise DomainError("Please upload: " + ", ".join(missing), code="documents_missing")
-    v = await _version(db, req)
+async def move(db: AsyncSession, actor: Actor | None, req: ServiceRequest, to_code: str, note: str | None = None) -> None:
+    statuses = await S.all_statuses(db)
+    old, new = statuses[req.status_code], statuses[to_code]
     now = utcnow()
-    req.status = RequestStatus.SUBMITTED
-    req.submitted_at = now
-    req.due_at = now + timedelta(days=v.turnaround_days)
-    if v.requires_estimate:
-        req.commercial_status = CommercialStatus.ESTIMATE_PENDING
-    _bump(req)
-    await activity.record(db, actor, "request.submitted", "Request submitted", request=req, customer_visible=True)
-    await activity.notify_staff(db, await team_user_ids(db, req.team_id), req,
-                                f"New request {req.number} in your team queue")
-    if not v.requires_estimate:
-        await billing.issue_stage_invoice(db, req, v, PaymentStage.ADVANCE)
-
-
-async def cancel(db, actor: Actor, req: ServiceRequest, reason: str | None) -> None:
-    ensure_customer_of(actor, req)
-    if req.status not in {RequestStatus.DRAFT, RequestStatus.SUBMITTED}:
-        raise DomainError("Work has started on this request; please raise a query to cancel it.")
-    req.status = RequestStatus.CANCELLED
-    _bump(req)
-    await activity.record(db, actor, "request.cancelled", f"Request cancelled{': ' + reason if reason else ''}",
-                          request=req, customer_visible=True)
-
-
-async def reply_to_query(db, actor: Actor, req: ServiceRequest, q: Query, body: str,
-                         files: list[tuple[BinaryIO, str, str | None]]) -> QueryMessage:
-    if q.request_id != req.id:
-        raise NotFound("Query not found.")
-    if actor.is_customer:
-        ensure_customer_of(actor, req)
-    else:
-        ensure_team_member(actor, req)
-    if q.status == QueryStatus.CLOSED:
-        raise DomainError("This query is closed.")
-    if not body.strip() and not files:
-        raise InvalidInput("Write a reply or attach a file.")
-    msg = QueryMessage(query_id=q.id, author_id=actor.id, body=body.strip(), created_at=utcnow())
-    db.add(msg)
+    req.status_code = to_code
+    if to_code in S.CLOSED:
+        req.closed_at = now
+    db.add(StatusChange(request_id=req.id, from_code=old.code, to_code=to_code, note=note, actor_id=actor.id if actor else None,
+                        at=now))
     await db.flush()
-    for fh, name, ct in files:
-        await _attach(db, actor, req, "query_message", msg.id, fh, name, ct)
-    if actor.is_customer:
-        q.status = QueryStatus.RESPONDED
-        await activity.record(db, actor, "query.responded", f"Customer replied to {q.number}", request=req,
-                              entity="query", entity_id=q.id, customer_visible=True)
-        await activity.notify_staff(db, [req.assignee_id], req, f"{req.number}: customer replied to {q.number}")
-        await sync_sla_pause(db, req)
-    else:
-        q.status = QueryStatus.OPEN
-        await activity.record(db, actor, "query.followed_up", f"Follow-up on {q.number}", request=req,
-                              entity="query", entity_id=q.id, customer_visible=True)
-        await activity.notify_customer(db, req, f"{req.number}: follow-up on your query {q.number}")
-        await sync_sla_pause(db, req)
-    _bump(req)
-    return msg
+    await refresh_sla(db, req, now)
+    audit.record(db, actor, "status", f"{old.name} → {new.name}" + (f" · {note}" if note else ""), request_id=req.id)
+    if old.customer_label != new.customer_label:
+        audit.record(db, actor, "customer_status", new.customer_label, request_id=req.id, customer_visible=True)
 
 
-async def _attach(db, actor: Actor, req: ServiceRequest, owner_type: str, owner_id: uuid.UUID, fh: BinaryIO,
-                  filename: str, content_type: str | None) -> Attachment:
-    key, ct, size = await _store(fh, filename, content_type, f"requests/{req.id}/{owner_type}")
-    a = Attachment(owner_type=owner_type, owner_id=owner_id, request_id=req.id, filename=filename[:255],
-                   content_type=ct, size=size, storage_key=key, uploaded_by_id=actor.id, uploaded_at=utcnow())
-    db.add(a)
+# ---------------------------------------------------------------- creating a request
+
+async def create_request(db: AsyncSession, *, customer: Customer, service: Service, created_by: User,
+                         answers: list[dict], urgency: str | None, note: str | None) -> ServiceRequest:
+    """A new request, already Submitted: it lands in the service team's queue and the SLA clock starts."""
+    if not service.deployed:
+        raise InvalidInput("This service is not available right now.")
+    now = utcnow()
+    req = ServiceRequest(
+        number=await next_request_number(db, now.date()), customer_id=customer.id, service_id=service.id,
+        team_id=service.team_id, status_code=S.SUBMITTED, created_by_id=created_by.id, service_name=service.name,
+        uses_estimate=service.uses_estimate, uses_advance=service.uses_advance,
+        uses_review=service.uses_review, uses_pre_delivery=service.uses_pre_delivery, uses_final=service.uses_final,
+        turnaround_days=service.turnaround_days, answers=answers, urgency=urgency, note=note, submitted_at=now)
+    db.add(req)
     await db.flush()
-    return a
+    accepted = await for_service_documents(db, service.id)
+    for d in (await db.execute(select(ServiceDocument).where(ServiceDocument.service_id == service.id)
+                               .order_by(ServiceDocument.sort))).scalars():
+        doc = RequestDocument(request_id=req.id, name=d.name, explanation=d.explanation, required=d.required, sort=d.sort)
+        db.add(doc)
+        await db.flush()
+        db.add_all(RequestDocumentType(document_id=doc.id, document_type_id=t.id, sort=n) for n, t in enumerate(accepted[d.id]))
+    for s in (await db.execute(select(ServiceStep).where(ServiceStep.service_id == service.id)
+                               .order_by(ServiceStep.sort))).scalars():
+        db.add(WorkItem(request_id=req.id, name=s.name, sort=s.sort,
+                        checklist=[{"label": c, "done": False} for c in (s.checklist or [])]))
+    db.add(StatusChange(request_id=req.id, from_code=None, to_code=S.SUBMITTED, actor_id=created_by.id, at=now))
+    await db.flush()
+    return req
 
 
-async def attach_payment_proof(db, actor: Actor, req: ServiceRequest, fh: BinaryIO, filename: str,
-                               content_type: str | None) -> Attachment:
-    ensure_customer_of(actor, req)
-    return await _attach(db, actor, req, "payment", req.id, fh, filename, content_type)
+async def attach_document_file(db: AsyncSession, document: RequestDocument, file: StoredFile,
+                               document_type: DocumentType) -> None:
+    db.add(RequestDocumentFile(document_id=document.id, file_id=file.id, document_type_id=document_type.id))
+    if document.review_state == "issue":
+        document.review_state = "pending"  # a corrected file goes back for checking
+    await db.flush()
 
 
-# --------------------------------------------------------------------------- staff: allocation
+# ---------------------------------------------------------------- agent: intake
 
-async def allocate(db, actor: Actor, req: ServiceRequest, assignee_id: uuid.UUID | None = None,
-                   seen_version: int | None = None) -> None:
-    """Allocate to me (no assignee_id), or a team lead assigns/reassigns to someone."""
-    check_row_version(req, seen_version)
+async def allocate(db: AsyncSession, actor: Actor, req: ServiceRequest, assignee_id: uuid.UUID | None) -> None:
+    if req.status_code in S.CLOSED:
+        raise DomainError("This request is closed.", code="wrong_status")
     target = assignee_id or actor.id
-    if assignee_id and assignee_id != actor.id:
-        ensure_lead(actor, req.team_id)
-    else:
-        ensure_team_member(actor, req)
-        if req.assignee_id and req.assignee_id != actor.id:
-            raise DomainError("Already allocated to someone else.", code="already_allocated")
-    if req.status not in OPEN_STATES:
-        raise DomainError("Only open requests can be allocated.")
-    is_member = (await db.execute(
-        select(func.count()).select_from(TeamMember)
-        .where(TeamMember.team_id == req.team_id, TeamMember.user_id == target)
-    )).scalar_one()
-    if not is_member:
-        raise InvalidInput("The assignee must be a member of the request's team.")
-    previous = req.assignee_id
+    is_lead = req.team_id in actor.lead_team_ids or actor.can(P.VIEW_ALL)
+    if target == actor.id:
+        if not (actor.can(P.WORK) and req.team_id in actor.team_ids):
+            raise Forbidden("Only the service team works on this request.")
+        if req.assignee_id not in (None, actor.id) and not is_lead:
+            raise DomainError("This request is already allocated to someone else.", code="already_allocated")
+    elif not is_lead:
+        raise Forbidden("Only the team lead can allocate to someone else.")
+    member = (await db.execute(select(TeamMember).where(TeamMember.team_id == req.team_id,
+                                                        TeamMember.user_id == target))).scalar_one_or_none()
+    if member is None:
+        raise InvalidInput("That person is not in the service team.")
+    user = await db.get(User, target)
     req.assignee_id = target
-    if req.status == RequestStatus.SUBMITTED:
-        req.status = RequestStatus.IN_PROGRESS
-        steps = await steps_of(db, req.id)
-        if steps:
-            steps[0].status = StepStatus.IN_PROGRESS
-            steps[0].started_at = utcnow()
-            req.current_step_id = steps[0].id
-    _bump(req)
-    from app.models import User
-    target_user = await db.get(User, target)
-    verb = "reassigned" if previous else "allocated"
-    await activity.record(db, actor, f"request.{verb}", f"Request {verb} to {target_user.full_name}", request=req,
-                          data={"from": str(previous) if previous else None, "to": str(target)})
-    if previous is None:
-        await activity.record(db, actor, "request.started", "An expert has started working on your request",
-                              request=req, customer_visible=True)
-    await activity.notify_staff(db, [target], req, f"{req.number} assigned to you", exclude=actor.id)
+    audit.record(db, actor, "allocate", f"Allocated to {user.full_name}", request_id=req.id)
 
 
-# --------------------------------------------------------------------------- staff: documents
-
-async def review_document(db, actor: Actor, req: ServiceRequest, doc: RequestDocument, *, verify: bool,
-                          note: str | None) -> None:
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    if doc.request_id != req.id:
-        raise NotFound("Document not found.")
-    if doc.status != DocumentStatus.RECEIVED:
-        raise DomainError("Only a received document can be verified or rejected.")
-    if not verify and not (note and note.strip()):
-        raise InvalidInput("Tell the customer what is wrong with the document.")
-    doc.status = DocumentStatus.VERIFIED if verify else DocumentStatus.REJECTED
-    doc.review_note = note
-    doc.reviewed_by_id = actor.id
-    doc.reviewed_at = utcnow()
-    _bump(req)
-    if verify:
-        await activity.record(db, actor, "document.verified", f"{doc.name} verified", request=req,
-                              entity="document", entity_id=doc.id, customer_visible=True)
-    else:
-        await activity.record(db, actor, "document.rejected", f"{doc.name} needs to be re-uploaded: {note}",
-                              request=req, entity="document", entity_id=doc.id, customer_visible=True)
-        await activity.notify_customer(db, req, f"{req.number}: please re-upload {doc.name}", note)
+async def review_document(db: AsyncSession, actor: Actor, req: ServiceRequest, doc: RequestDocument, state: str) -> None:
+    ensure_agent(actor, req)
+    ensure_status(req, S.SUBMITTED)
+    if state not in {"reviewed", "pending"}:
+        raise InvalidInput("Unknown document state.")
+    doc.review_state = state
+    doc.reviewed_by_id, doc.reviewed_at = (actor.id, utcnow()) if state == "reviewed" else (None, None)
+    audit.record(db, actor, "document", f"{doc.name}: {'reviewed' if state == 'reviewed' else 'marked not reviewed'}",
+                 request_id=req.id)
 
 
-async def request_document(db, actor: Actor, req: ServiceRequest, name: str, description: str | None) -> RequestDocument:
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    sort = (await db.execute(select(func.coalesce(func.max(RequestDocument.sort), 0))
-                             .where(RequestDocument.request_id == req.id))).scalar_one() + 1
-    doc = RequestDocument(request_id=req.id, name=name, description=description, mandatory=True,
-                          source="requested", sort=sort, requested_by_id=actor.id)
-    db.add(doc)
+async def documents_done(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
+    """All customer documents checked: move to the first payment status or straight to work."""
+    ensure_agent(actor, req)
+    ensure_status(req, S.SUBMITTED)
+    docs = (await db.execute(select(RequestDocument).where(RequestDocument.request_id == req.id))).scalars().all()
+    if any(d.review_state != "reviewed" for d in docs):
+        raise DomainError("Mark every document Reviewed first.", code="documents_pending")
+    to = S.ESTIMATE if req.uses_estimate else S.ADVANCE if req.uses_advance else S.IN_PROGRESS
+    await move(db, actor, req, to, "documents reviewed")
+
+
+async def cancel(db: AsyncSession, actor: Actor, req: ServiceRequest, reason: str) -> None:
+    ensure_agent(actor, req)
+    ensure_status(req, *S.CANCELLABLE)
+    await move(db, actor, req, S.CANCELLED, reason)
+
+
+# ---------------------------------------------------------------- payments
+
+def ensure_finance(actor: Actor) -> None:
+    if not actor.can(P.PAYMENTS):
+        raise Forbidden("Only Finance handles payments.")
+
+
+async def request_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, amount: Decimal, note: str | None) -> Payment:
+    ensure_finance(actor)
+    stage = S.PAYMENT_STAGE.get(req.status_code)
+    if not stage:
+        raise DomainError("The request is not waiting for a payment.", code="wrong_status")
+    if await current_payment(db, req):
+        raise DomainError("An amount has already been sent to the customer.", code="already_requested")
+    if amount <= 0:
+        raise InvalidInput("Enter an amount above zero.")
+    p = Payment(request_id=req.id, stage=stage, amount=amount, note=note, state="requested", requested_by_id=actor.id,
+                requested_at=utcnow())
+    db.add(p)
     await db.flush()
-    _bump(req)
-    await activity.record(db, actor, "document.requested", f"Additional document requested: {name}", request=req,
-                          entity="document", entity_id=doc.id, customer_visible=True)
-    await activity.notify_customer(db, req, f"{req.number}: we need another document", name)
-    return doc
+    await refresh_sla(db, req)
+    what = "Estimate sent for approval" if stage == "estimate" else "Payment Requested"
+    audit.record(db, actor, "payment", f"{what} ₹{amount:,.2f}", request_id=req.id, customer_visible=True)
+    return p
 
 
-# --------------------------------------------------------------------------- staff: queries & notes
-
-async def raise_query(db, actor: Actor, req: ServiceRequest, *, subject: str, body: str,
-                      due_date: date | None, files: list[tuple[BinaryIO, str, str | None]]) -> Query:
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    count = (await db.execute(select(func.count()).select_from(Query).where(Query.request_id == req.id))).scalar_one()
-    q = Query(request_id=req.id, number=f"Q-{count + 1:03d}", subject=subject, status=QueryStatus.OPEN,
-              raised_by_id=actor.id, due_date=due_date)
-    db.add(q)
-    await db.flush()
-    msg = QueryMessage(query_id=q.id, author_id=actor.id, body=body, created_at=utcnow())
-    db.add(msg)
-    await db.flush()
-    for fh, name, ct in files:
-        await _attach(db, actor, req, "query_message", msg.id, fh, name, ct)
-    _bump(req)
-    await activity.record(db, actor, "query.raised", f"Query {q.number} raised: {subject}", request=req,
-                          entity="query", entity_id=q.id, customer_visible=True)
-    await activity.notify_customer(db, req, f"{req.number}: we have a question", subject)
-    await sync_sla_pause(db, req)
-    return q
+async def report_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, *, mode: str, reference: str,
+                         paid_on: date, proof: StoredFile | None) -> Payment:
+    p = await current_payment(db, req)
+    if p is None or p.stage == "estimate" or p.state != "requested":
+        raise DomainError("There is no payment waiting for you on this request.", code="wrong_status")
+    if mode not in PAY_MODES:
+        raise InvalidInput("Choose how you paid.")
+    if not reference.strip():
+        raise InvalidInput("Enter the UTR, cheque or UPI reference.")
+    if paid_on > utcnow().astimezone(UTC).date() + timedelta(days=1):
+        raise InvalidInput("The payment date cannot be in the future.")
+    p.state, p.mode, p.reference, p.paid_on = "reported", mode, reference.strip(), paid_on
+    p.proof_file_id = proof.id if proof else None
+    p.reported_by_id, p.reported_at, p.returned_note = actor.id, utcnow(), None
+    await refresh_sla(db, req)
+    audit.record(db, actor, "payment", f"Payment Made · {PAY_MODES[mode]} {p.reference}", request_id=req.id,
+                 customer_visible=True)
+    return p
 
 
-async def close_query(db, actor: Actor, req: ServiceRequest, q: Query) -> None:
-    ensure_team_worker(actor, req)
-    if q.request_id != req.id:
-        raise NotFound("Query not found.")
-    if q.status == QueryStatus.CLOSED:
-        return
-    q.status = QueryStatus.CLOSED
-    q.closed_at = utcnow()
-    _bump(req)
-    await activity.record(db, actor, "query.closed", f"Query {q.number} closed", request=req, entity="query",
-                          entity_id=q.id, customer_visible=True)
-    await sync_sla_pause(db, req)
+async def confirm_payment(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
+    ensure_finance(actor)
+    p = await current_payment(db, req)
+    if p is None or p.state != "reported":
+        raise DomainError("The customer has not recorded this payment yet.", code="wrong_status")
+    p.state, p.confirmed_by_id, p.confirmed_at = "confirmed", actor.id, utcnow()
+    audit.record(db, actor, "payment", f"Payment confirmed ₹{p.amount:,.2f}", request_id=req.id, customer_visible=True)
+    await move(db, actor, req, S.COMPLETED if req.status_code == S.FINAL_PAYMENT else S.IN_PROGRESS, "payment confirmed")
 
 
-async def add_note(db, actor: Actor, req: ServiceRequest, body: str) -> InternalNote:
-    ensure_team_member(actor, req)
-    if not body.strip():
-        raise InvalidInput("Note is empty.")
-    n = InternalNote(request_id=req.id, author_id=actor.id, body=body.strip(), created_at=utcnow())
-    db.add(n)
-    await db.flush()
-    await activity.record(db, actor, "note.added", "Internal note added", request=req, entity="note", entity_id=n.id)
-    return n
+async def approve_estimate(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
+    """The customer accepts the estimated amount. No money moves here: an advance, if the service takes one, comes next."""
+    ensure_status(req, S.ESTIMATE)
+    p = await current_payment(db, req)
+    if p is None:
+        raise DomainError("There is no estimate waiting for you on this request.", code="wrong_status")
+    p.state, p.confirmed_by_id, p.confirmed_at = "confirmed", actor.id, utcnow()
+    audit.record(db, actor, "payment", f"Estimate approved ₹{p.amount:,.2f}", request_id=req.id, customer_visible=True)
+    await move(db, actor, req, S.ADVANCE if req.uses_advance else S.IN_PROGRESS, "estimate approved")
 
 
-# --------------------------------------------------------------------------- staff: workflow
-
-async def complete_step(db, actor: Actor, req: ServiceRequest, step: RequestStep, comment: str | None,
-                        seen_version: int | None = None) -> None:
-    check_row_version(req, seen_version)
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    if step.request_id != req.id or step.id != req.current_step_id or step.status != StepStatus.IN_PROGRESS:
-        raise DomainError("Only the current step can be completed.")
-    steps = await steps_of(db, req.id)
-    idx = next(i for i, s in enumerate(steps) if s.id == step.id)
-    if idx > 0 or len(steps) == 1:
-        gate = await work_gate(db, req)
-        if gate:
-            raise DomainError(gate, code="gate_closed")
-    if req.review_status == ReviewStatus.PENDING:
-        raise DomainError("The request is with the reviewer.")
-    now = utcnow()
-    step.status = StepStatus.DONE
-    step.completed_at = now
-    step.completed_by_id = actor.id
-    step.comment = comment
-    nxt = steps[idx + 1] if idx + 1 < len(steps) else None
-    if nxt:
-        nxt.status = StepStatus.IN_PROGRESS
-        nxt.started_at = now
-        req.current_step_id = nxt.id
-    else:
-        req.current_step_id = None
-    _bump(req)
-    await activity.record(db, actor, "step.completed", f"Step completed: {step.name}", request=req, entity="step",
-                          entity_id=step.id, data={"comment": comment} if comment else None, customer_visible=True)
-    if nxt is None:
-        await _on_work_complete(db, actor, req)
+async def return_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, note: str) -> None:
+    """Finance could not find the payment: it goes back to the customer."""
+    ensure_finance(actor)
+    p = await current_payment(db, req)
+    if p is None or p.state != "reported":
+        raise DomainError("The customer has not recorded this payment yet.", code="wrong_status")
+    p.state, p.returned_note = "requested", note
+    await refresh_sla(db, req)
+    audit.record(db, actor, "payment", f"Payment not found: {note}", request_id=req.id, customer_visible=True)
 
 
-async def _on_work_complete(db, actor: Actor, req: ServiceRequest) -> None:
-    v = await _version(db, req)
-    if v.requires_review:
-        return  # invoice (if before_delivery) waits for review approval
-    await billing.issue_stage_invoice(db, req, v, PaymentStage.BEFORE_DELIVERY)
+# ---------------------------------------------------------------- work items
+
+def ensure_work(actor: Actor, req: ServiceRequest) -> None:
+    ensure_agent(actor, req)
+    ensure_status(req, S.IN_PROGRESS)
 
 
-async def reopen_step(db, actor: Actor, req: ServiceRequest, step: RequestStep) -> None:
-    """Move work back to an earlier step (e.g. after the reviewer returns it)."""
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    if req.review_status == ReviewStatus.PENDING:
-        raise DomainError("The request is with the reviewer.")
-    steps = await steps_of(db, req.id)
-    if step.request_id != req.id or step.status != StepStatus.DONE:
-        raise DomainError("Only a completed step can be reopened.")
-    for s in steps:
-        if s.sort >= step.sort:
-            s.status = StepStatus.TODO
-            s.completed_at = None
-            s.completed_by_id = None
-    step.status = StepStatus.IN_PROGRESS
-    step.started_at = utcnow()
-    req.current_step_id = step.id
-    if req.review_status == ReviewStatus.APPROVED:
-        req.review_status = ReviewStatus.NOT_STARTED
-    _bump(req)
-    await activity.record(db, actor, "step.reopened", f"Step reopened: {step.name}", request=req, entity="step",
-                          entity_id=step.id)
+def ensure_item_editable(item: WorkItem) -> None:
+    if item.state not in {"open", "changes"}:
+        raise DomainError("Reopen the work item to change it.", code="item_locked")
 
 
-async def submit_for_review(db, actor: Actor, req: ServiceRequest, comment: str | None) -> None:
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    v = await _version(db, req)
-    if not v.requires_review:
-        raise DomainError("This service does not need internal review.")
-    if any(s.status != StepStatus.DONE for s in await steps_of(db, req.id)):
-        raise DomainError("Complete all workflow steps before submitting for review.")
-    if req.review_status in {ReviewStatus.PENDING, ReviewStatus.APPROVED}:
-        raise DomainError("Already submitted for review.")
-    req.review_status = ReviewStatus.PENDING
-    req.prepared_by_id = req.assignee_id or actor.id
-    db.add(ReviewEvent(request_id=req.id, actor_id=actor.id, action="submitted", comment=comment, created_at=utcnow()))
-    _bump(req)
-    await activity.record(db, actor, "review.submitted", "Submitted for internal review", request=req, data={"comment": comment})
-    await activity.notify_staff(db, await team_user_ids(db, req.team_id, StaffRole.REVIEWER), req,
-                                f"{req.number} is ready for your review", comment, exclude=actor.id)
+async def item_for(db: AsyncSession, req: ServiceRequest, item_id: uuid.UUID) -> WorkItem:
+    item = await db.get(WorkItem, item_id)
+    if item is None or item.request_id != req.id:
+        raise NotFound("Work item not found.")
+    return item
 
 
-async def review_decision(db, actor: Actor, req: ServiceRequest, *, approve: bool, comment: str | None) -> None:
+async def complete_item(db: AsyncSession, actor: Actor, req: ServiceRequest, item: WorkItem) -> None:
+    ensure_work(actor, req)
+    ensure_item_editable(item)
+    if any(not c.get("done") for c in item.checklist or []):
+        raise DomainError("Tick every checklist item first.", code="checklist_open")
+    item.state, item.completed_by_id, item.completed_at = "complete", actor.id, utcnow()
+    audit.record(db, actor, "work_item", f"Work item {item.name} marked complete", request_id=req.id)
+
+
+async def reopen_item(db: AsyncSession, actor: Actor, req: ServiceRequest, item: WorkItem) -> None:
+    ensure_work(actor, req)
+    if item.state != "complete":
+        raise DomainError("Only a completed item that is not in review can be reopened.", code="item_locked")
+    item.state, item.completed_by_id, item.completed_at = "open", None, None
+    audit.record(db, actor, "work_item", f"Work item {item.name} reopened", request_id=req.id)
+
+
+async def change_status(db: AsyncSession, actor: Actor, req: ServiceRequest, to_code: str, note: str | None) -> None:
+    """The agent's manual moves: Work In Progress <-> agent statuses."""
+    ensure_agent(actor, req)
+    statuses = await S.all_statuses(db)
+    cur, to = statuses[req.status_code], statuses.get(to_code)
+    if to is None or not to.is_active:
+        raise InvalidInput("Unknown status.")
+    from_ok = cur.code == S.IN_PROGRESS or cur.kind == "agent"
+    to_ok = to.code == S.IN_PROGRESS or to.kind == "agent"
+    if not (from_ok and to_ok) or to.code == cur.code:
+        raise DomainError(f"You cannot move from {cur.name} to {to.name} here.", code="wrong_status")
+    if cur.code == S.CLIENT_INPUTS and to.code != S.CLIENT_INPUTS:
+        for t in (await db.execute(select(Ticket).where(Ticket.request_id == req.id, Ticket.waiting_for_customer.is_(True)))).scalars():
+            t.waiting_for_customer = False
+    await move(db, actor, req, to.code, note)
+
+
+async def send_for_review(db: AsyncSession, actor: Actor, req: ServiceRequest, item_ids: list[uuid.UUID]) -> None:
+    ensure_work(actor, req)
+    if not req.uses_review:
+        raise DomainError("This service has no review step.", code="no_review")
+    items = [await item_for(db, req, i) for i in item_ids]
+    if not items:
+        raise InvalidInput("Pick at least one completed work item.")
+    if any(i.state != "complete" for i in items):
+        raise DomainError("Only completed work items can go for review.", code="item_not_complete")
+    for i in items:
+        i.state = "review"
+    await move(db, actor, req, S.REVIEW, f"{len(items)} work item{'s' if len(items) > 1 else ''}")
+
+
+def ensure_reviewer(actor: Actor, req: ServiceRequest) -> None:
+    if not actor.can(P.REVIEW):
+        raise Forbidden("Only reviewers can do this.")
+    if req.assignee_id == actor.id:
+        raise Forbidden("You cannot review your own work.")
+
+
+async def decide_item(db: AsyncSession, actor: Actor, req: ServiceRequest, item: WorkItem, approve: bool,
+                      comment: str | None) -> Ticket | None:
     ensure_reviewer(actor, req)
-    _ensure_open(req)
-    if req.review_status != ReviewStatus.PENDING:
-        raise DomainError("This request is not awaiting review.")
-    if actor.id in {req.prepared_by_id, req.assignee_id}:
-        raise Forbidden("You prepared this work, so someone else must review it.", code="segregation_of_duties")
-    if not approve and not (comment and comment.strip()):
-        raise InvalidInput("Explain what needs correcting.")
-    req.review_status = ReviewStatus.APPROVED if approve else ReviewStatus.RETURNED
-    req.reviewer_id = actor.id
-    db.add(ReviewEvent(request_id=req.id, actor_id=actor.id, action="approved" if approve else "returned",
-                       comment=comment, created_at=utcnow()))
-    _bump(req)
-    await activity.record(db, actor, "review.approved" if approve else "review.returned",
-                          "Review approved" if approve else f"Returned for correction: {comment}", request=req)
-    await activity.notify_staff(db, [req.assignee_id], req,
-                                f"{req.number}: review {'approved' if approve else 'returned for correction'}", comment)
+    ensure_status(req, S.REVIEW)
+    if item.state != "review":
+        raise DomainError("This work item is not in review.", code="item_not_in_review")
     if approve:
-        await billing.issue_stage_invoice(db, req, await _version(db, req), PaymentStage.BEFORE_DELIVERY)
+        item.state = "approved"
+        audit.record(db, actor, "review", f"Approved: {item.name}", request_id=req.id)
+        return None
+    if not (comment or "").strip():
+        raise InvalidInput("Say what needs to change.")
+    item.state = "changes"
+    audit.record(db, actor, "review", f"Changes requested: {item.name}", request_id=req.id)
+    return await open_ticket(db, actor, req, kind="internal", subject=f"Review: {item.name}", body=comment.strip(),
+                             work_item_id=item.id)
 
 
-# --------------------------------------------------------------------------- staff: delivery
+async def finish_review(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
+    ensure_reviewer(actor, req)
+    ensure_status(req, S.REVIEW)
+    items = (await db.execute(select(WorkItem).where(WorkItem.request_id == req.id))).scalars().all()
+    if any(i.state == "review" for i in items):
+        raise DomainError("Approve or comment on every work item in review first.", code="review_open")
+    approved = sum(i.state == "approved" for i in items)
+    changes = sum(i.state == "changes" for i in items)
+    await move(db, actor, req, S.IN_PROGRESS, f"{approved} approved, {changes} change{'s' if changes != 1 else ''} requested")
 
-async def add_deliverable(db, actor: Actor, req: ServiceRequest, title: str, fh: BinaryIO, filename: str,
-                          content_type: str | None) -> Deliverable:
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    a = await _attach(db, actor, req, "deliverable", req.id, fh, filename, content_type)
-    d = Deliverable(request_id=req.id, title=title or filename, attachment_id=a.id, created_by_id=actor.id,
-                    created_at=utcnow())
-    db.add(d)
+
+def work_ready(req: ServiceRequest, items: list[WorkItem]) -> bool:
+    done = {"approved"} if req.uses_review else {"complete", "approved"}
+    return bool(items) and all(i.state in done for i in items)
+
+
+async def request_pre_delivery(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
+    ensure_work(actor, req)
+    if not req.uses_pre_delivery:
+        raise DomainError("This service has no pre-delivery payment.", code="no_pre_delivery")
+    if await _paid(db, req, "pre_delivery"):
+        raise DomainError("The pre-delivery payment is already confirmed.", code="already_paid")
+    items = (await db.execute(select(WorkItem).where(WorkItem.request_id == req.id))).scalars().all()
+    if not work_ready(req, items):
+        raise DomainError("Finish the work first.", code="work_open")
+    await move(db, actor, req, S.PRE_DELIVERY)
+
+
+async def _paid(db: AsyncSession, req: ServiceRequest, stage: str) -> bool:
+    return bool((await db.execute(select(func.count()).select_from(Payment).where(
+        Payment.request_id == req.id, Payment.stage == stage, Payment.state == "confirmed"))).scalar())
+
+
+async def deliver(db: AsyncSession, actor: Actor, req: ServiceRequest, file_ids: list[uuid.UUID], message: str) -> None:
+    ensure_work(actor, req)
+    items = (await db.execute(select(WorkItem).where(WorkItem.request_id == req.id))).scalars().all()
+    if not work_ready(req, items):
+        raise DomainError("Every work item must be approved before delivery." if req.uses_review
+                          else "Every work item must be complete before delivery.", code="work_open")
+    if req.uses_pre_delivery and not await _paid(db, req, "pre_delivery"):
+        raise DomainError("The pre-delivery payment must be confirmed first.", code="payment_due")
+    if not file_ids:
+        raise InvalidInput("Pick at least one file for the customer.")
+    links = (await db.execute(select(WorkItemFile).join(WorkItem, WorkItem.id == WorkItemFile.work_item_id)
+                              .where(WorkItem.request_id == req.id, WorkItemFile.id.in_(file_ids)))).scalars().all()
+    if len(links) != len(set(file_ids)):
+        raise InvalidInput("Some files do not belong to this request.")
+    for link in links:
+        link.delivered = True
+        (await db.get(StoredFile, link.file_id)).customer_visible = True
+    req.delivered_at, req.delivery_message = utcnow(), message.strip() or None
+    audit.record(db, actor, "deliver", f"Delivered {len(links)} file{'s' if len(links) > 1 else ''}", request_id=req.id,
+                 customer_visible=True)
+    await move(db, actor, req, S.FINAL_PAYMENT if req.uses_final else S.COMPLETED)
+
+
+# ---------------------------------------------------------------- tickets
+
+async def _next_ticket_number(db: AsyncSession, req: ServiceRequest) -> str:
+    n = (await db.execute(select(func.count()).select_from(Ticket).where(Ticket.request_id == req.id))).scalar()
+    return f"T-{n + 1:03d}"
+
+
+def _staff_side(actor: Actor, req: ServiceRequest) -> str:
+    return "reviewer" if actor.can(P.REVIEW) and req.assignee_id != actor.id else "agent"
+
+
+async def open_ticket(db: AsyncSession, actor: Actor, req: ServiceRequest, *, kind: str, subject: str, body: str,
+                      document_id: uuid.UUID | None = None, work_item_id: uuid.UUID | None = None,
+                      wait: bool = False, file: StoredFile | None = None) -> Ticket:
+    if req.status_code in S.CLOSED:
+        raise DomainError("This request is closed.", code="wrong_status")
+    if kind not in {"external", "internal"}:
+        raise InvalidInput("Choose external or internal.")
+    side = _staff_side(actor, req)
+    if side == "agent":
+        ensure_agent(actor, req)
+    if not subject.strip() or not body.strip():
+        raise InvalidInput("Enter a subject and a message.")
+    if document_id:
+        doc = await db.get(RequestDocument, document_id)
+        if doc is None or doc.request_id != req.id:
+            raise NotFound("Document not found.")
+        if kind == "external" and req.status_code == S.SUBMITTED:
+            doc.review_state = "issue"
+    if work_item_id and (await item_for(db, req, work_item_id)) is None:
+        raise NotFound("Work item not found.")
+    now = utcnow()
+    state = "pending_customer" if kind == "external" else ("pending_agent" if side == "reviewer" else "pending_reviewer")
+    t = Ticket(request_id=req.id, number=await _next_ticket_number(db, req), subject=subject.strip()[:200], kind=kind,
+               state=state, document_id=document_id, work_item_id=work_item_id, raised_by_id=actor.id, created_at=now,
+               updated_at=now)
+    db.add(t)
     await db.flush()
-    a.owner_id = d.id
-    await activity.record(db, actor, "deliverable.added", f"Deliverable uploaded: {d.title}", request=req,
-                          entity="deliverable", entity_id=d.id)
-    return d
+    db.add(TicketMessage(ticket_id=t.id, author_id=actor.id, body=body.strip(), file_id=file.id if file else None,
+                         created_at=now))
+    audit.record(db, actor, "ticket", f"{t.number} raised ({kind}): {t.subject}", request_id=req.id)
+    if wait:
+        await set_waiting(db, actor, req, t, True)
+    return t
 
 
-async def delivery_blockers(db, req: ServiceRequest) -> list[str]:
-    v = await _version(db, req)
-    out = []
-    if any(s.status != StepStatus.DONE for s in await steps_of(db, req.id)):
-        out.append("All workflow steps must be completed.")
-    if v.requires_review and req.review_status != ReviewStatus.APPROVED:
-        out.append("Internal review must be approved.")
-    has_deliverable = (await db.execute(
-        select(func.count()).select_from(Deliverable).where(Deliverable.request_id == req.id)
-    )).scalar_one()
-    if not has_deliverable:
-        out.append("Upload at least one deliverable.")
-    open_q = (await db.execute(select(func.count()).select_from(Query).where(
-        Query.request_id == req.id, Query.status != QueryStatus.CLOSED))).scalar_one()
-    if open_q:
-        out.append("Close all open queries.")
-    if (v.delivery_requires_payment and v.payment_stage != PaymentStage.AFTER_DELIVERY
-            and req.payment_status not in billing.SETTLED):
-        out.append("Payment must be received before delivery.")
-    return out
+async def ticket_for(db: AsyncSession, req: ServiceRequest, ticket_id: uuid.UUID, *, customer: bool = False) -> Ticket:
+    t = await db.get(Ticket, ticket_id)
+    if t is None or t.request_id != req.id or (customer and t.kind != "external"):
+        raise NotFound("Ticket not found.")
+    return t
 
 
-async def deliver(db, actor: Actor, req: ServiceRequest, comment: str | None, seen_version: int | None = None) -> None:
-    check_row_version(req, seen_version)
-    ensure_team_worker(actor, req)
-    _ensure_open(req)
-    blockers = await delivery_blockers(db, req)
-    if blockers:
-        raise DomainError(" ".join(blockers), code="delivery_blocked")
-    req.status = RequestStatus.DELIVERED
-    req.delivered_at = utcnow()
-    _bump(req)
-    await activity.record(db, actor, "request.delivered", "Service delivered" + (f": {comment}" if comment else ""),
-                          request=req, customer_visible=True)
-    await activity.notify_customer(db, req, f"{req.number} has been delivered", "Your documents are ready to download.")
-    await billing.issue_stage_invoice(db, req, await _version(db, req), PaymentStage.AFTER_DELIVERY)
-    await billing.refresh_payment_status(db, req)
-    await billing.maybe_close(db, req)
+async def staff_reply(db: AsyncSession, actor: Actor, req: ServiceRequest, t: Ticket, body: str,
+                      file: StoredFile | None) -> None:
+    if t.state == "closed":
+        raise DomainError("This ticket is closed.", code="ticket_closed")
+    side = _staff_side(actor, req)
+    if side == "agent":
+        ensure_agent(actor, req)
+    if not body.strip():
+        raise InvalidInput("Write a message.")
+    now = utcnow()
+    db.add(TicketMessage(ticket_id=t.id, author_id=actor.id, body=body.strip(), file_id=file.id if file else None,
+                         created_at=now))
+    t.state = "pending_customer" if t.kind == "external" else ("pending_agent" if side == "reviewer" else "pending_reviewer")
+    t.updated_at = now
+
+
+async def customer_reply(db: AsyncSession, actor: Actor, req: ServiceRequest, t: Ticket, body: str,
+                         file: StoredFile | None) -> None:
+    if t.state == "closed":
+        raise DomainError("This question is closed.", code="ticket_closed")
+    if not body.strip() and file is None:
+        raise InvalidInput("Write a reply or attach a file.")
+    now = utcnow()
+    db.add(TicketMessage(ticket_id=t.id, author_id=actor.id, body=body.strip(), file_id=file.id if file else None,
+                         created_at=now))
+    t.state, t.updated_at = "pending_agent", now
+    audit.record(db, actor, "ticket", f"Customer replied on {t.number}", request_id=req.id)
+    if t.waiting_for_customer:
+        t.waiting_for_customer = False
+        await _resume_if_no_wait(db, actor, req, f"customer replied on {t.number}")
+
+
+async def _resume_if_no_wait(db: AsyncSession, actor: Actor, req: ServiceRequest, note: str) -> None:
+    others = (await db.execute(select(func.count()).select_from(Ticket).where(
+        Ticket.request_id == req.id, Ticket.waiting_for_customer.is_(True)))).scalar()
+    if not others and req.status_code == S.CLIENT_INPUTS:
+        await move(db, actor, req, S.IN_PROGRESS, note)
+
+
+async def set_waiting(db: AsyncSession, actor: Actor, req: ServiceRequest, t: Ticket, on: bool) -> None:
+    """An external ticket marked 'waiting for customer' moves the request to Client Inputs (SLA pauses)."""
+    ensure_agent(actor, req)
+    if t.kind != "external" or t.state == "closed":
+        raise DomainError("Only an open customer ticket can wait for the customer.", code="ticket_closed")
+    ensure_status(req, S.IN_PROGRESS, S.CLIENT_INPUTS)
+    t.waiting_for_customer = on
+    await db.flush()
+    if on and req.status_code == S.IN_PROGRESS:
+        await move(db, actor, req, S.CLIENT_INPUTS, f"{t.number} waiting for customer")
+    elif not on:
+        await _resume_if_no_wait(db, actor, req, f"{t.number} no longer waiting")
+
+
+async def close_ticket(db: AsyncSession, actor: Actor, req: ServiceRequest, t: Ticket) -> None:
+    if _staff_side(actor, req) == "agent":
+        ensure_agent(actor, req)
+    if t.state == "closed":
+        return
+    t.state, t.closed_at, t.updated_at = "closed", utcnow(), utcnow()
+    audit.record(db, actor, "ticket", f"{t.number} closed", request_id=req.id)
+    if t.waiting_for_customer:
+        t.waiting_for_customer = False
+        await _resume_if_no_wait(db, actor, req, f"{t.number} closed")

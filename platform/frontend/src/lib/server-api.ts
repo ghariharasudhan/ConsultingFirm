@@ -21,4 +21,4 @@ export const publicServices = async () => (await get<ServiceCard[]>("/public/cat
 export const publicCategories = async () => (await get<Category[]>("/public/catalog/categories")) ?? [];
 export const publicService = (slug: string) => get<ServiceDetail>(`/public/catalog/services/${encodeURIComponent(slug)}`);
 export const siteConfig = async () =>
-  (await get<{ firm_name: string }>("/auth/config")) ?? { firm_name: "Acme Advisory" };
+  (await get<{ firm_name: string }>("/auth/config")) ?? { firm_name: "BRR Consultancy" };

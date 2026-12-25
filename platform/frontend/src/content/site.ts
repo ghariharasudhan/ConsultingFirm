@@ -1,3 +1,13 @@
+import type { StaticImageData } from "next/image";
+import northwindFoods from "./clients/northwind-foods.svg";
+import bluepeakTextiles from "./clients/bluepeak-textiles.svg";
+import kaveriLogistics from "./clients/kaveri-logistics.svg";
+import lumenHealth from "./clients/lumen-health.svg";
+import orbitSoftware from "./clients/orbit-software.svg";
+import saffronExports from "./clients/saffron-exports.svg";
+import greenleafTrust from "./clients/greenleaf-trust.svg";
+import meridianRealty from "./clients/meridian-realty.svg";
+
 /**
  * Website copy that isn't in the service catalog.
  *
@@ -9,15 +19,15 @@
 
 export const SITE = {
   tagline: "Chartered accountants & company secretaries",
-  heroTitle: "Tax, audit and compliance — done right, on time.",
+  heroTitle: "Tax, audit and compliance",
+  heroTitleEnd: "done right, on time.",
   heroText:
     "From registering your business to annual audits, our qualified team handles the paperwork, deadlines and filings so you can run your business. Track every step online.",
-  email: "hello@acme-advisory.example",
-  phone: "+91 44 4000 0000",
+  email: "hello@brrconsultancy.example",
+  phones: ["+91 98410 73233", "+91 98410 33386"],
   whatsapp: "+91 90000 00000",
-  address: ["2nd Floor, 14 Cathedral Road", "Chennai, Tamil Nadu 600086"],
+  address: ["513D, Phase II, 5th Floor, Spencer Plaza Office Complex", "769 Anna Salai, Mount Road, Chennai 600002"],
   hours: "Mon–Sat, 9:30 am – 6:30 pm",
-  founded: 2009,
 };
 
 export const STATS = [
@@ -43,8 +53,11 @@ export const WHY = [
   { icon: "bell", title: "We remember the deadlines", text: "Recurring filings are scheduled and you're reminded well before they fall due." },
 ];
 
-export const LEADERS = [
-  { name: "R. Srinivasan", role: "Managing Partner", creds: "FCA, DISA", bio: "Leads the audit and assurance practice; 25 years across manufacturing and family businesses." },
+/** In order of seniority: the first is the head of the firm. The last four are sample people. */
+export const LEADERS: { name: string; role: string; creds?: string; bio: string }[] = [
+  { name: "V. Rajalakshmi", role: "Principal", creds: "Chartered Accountant", bio: "Heads the firm. GST audit, internal audit, statutory audit, tax audit and indirect tax advisory." },
+  { name: "Rengaraj", role: "Leadership team", bio: "Works with clients on audit, tax and compliance, staying involved from the first discussion to the final delivery." },
+  { name: "R. Srinivasan", role: "Partner – Audit & Assurance", creds: "FCA, DISA", bio: "Leads the audit and assurance practice; 25 years across manufacturing and family businesses." },
   { name: "Meera Krishnan", role: "Partner – Direct Tax", creds: "FCA, LLB", bio: "Advises on income tax, tax audits and litigation; former tax consultant with a Big Four firm." },
   { name: "Arvind Natarajan", role: "Partner – GST & Indirect Tax", creds: "ACA, ACMA", bio: "Heads GST registrations, returns, audits and departmental representation." },
   { name: "Sangeetha Raman", role: "Head – Corporate Compliance", creds: "FCS", bio: "Company secretary handling incorporations, ROC filings and board compliance." },
@@ -54,9 +67,16 @@ export const INDUSTRIES = [
   "Manufacturing", "Retail & e-commerce", "IT & SaaS", "Healthcare", "Real estate", "Startups", "Exporters", "NGOs & trusts",
 ];
 
-export const CLIENTS = [
-  "Northwind Foods", "Bluepeak Textiles", "Kaveri Logistics", "Lumen Health", "Orbit Software", "Saffron Exports",
-  "Greenleaf Trust", "Meridian Realty",
+/** Sample clients with stand-in logos. For a real one: save its logo (SVG or PNG) in ./clients, import it above, add a line here. */
+export const CLIENTS: { name: string; logo: StaticImageData }[] = [
+  { name: "Northwind Foods", logo: northwindFoods },
+  { name: "Bluepeak Textiles", logo: bluepeakTextiles },
+  { name: "Kaveri Logistics", logo: kaveriLogistics },
+  { name: "Lumen Health", logo: lumenHealth },
+  { name: "Orbit Software", logo: orbitSoftware },
+  { name: "Saffron Exports", logo: saffronExports },
+  { name: "Greenleaf Trust", logo: greenleafTrust },
+  { name: "Meridian Realty", logo: meridianRealty },
 ];
 
 export const FAQ = [

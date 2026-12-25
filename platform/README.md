@@ -2,14 +2,15 @@
 
 One application, three experiences:
 
-| Path | Who | Design intent |
+| Path | Who | Purpose |
 |---|---|---|
-| `/` | Public visitors | Marketing website: services (live from the catalogue), about, leadership, clients, FAQ, contact form. Login is in the top bar. |
-| `/portal` | Customers | Simple and guided: one main action per screen, plain-language status |
-| `/work` | Service team member, reviewer, team lead, finance | Efficient: compact tables, keyboard shortcuts, split views |
+| `/` | Public visitors | Website: services (live from the catalog), contact form, "Request a service" |
+| `/request` | Anyone | Existing customers sign in; new customers register together with their first request |
+| `/portal` | Customers | Their requests, documents, payments and tickets |
+| `/work` | Staff | My work, team queue, finance, review, customer approvals, and admin screens |
 
 Stack, following `C:\dev\ProjectGovernance`:
-- **Backend:** FastAPI, SQLAlchemy 2 async, Postgres (SQLite for local dev), Alembic, APScheduler
+- **Backend:** FastAPI, SQLAlchemy 2 async, Postgres (SQLite for local dev), Alembic
 - **Frontend:** Next.js 16, React 19, Tailwind 4, shadcn/ui, TanStack Query
 
 The browser only ever calls `/api/v1/*` on the Next.js origin, and Next forwards those calls to FastAPI.
@@ -22,7 +23,7 @@ cd backend
 py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt
 cp .env.example .env                      # SQLite by default; set DATABASE_URL for Postgres
 .venv/Scripts/alembic upgrade head
-.venv/Scripts/python -m app.seed.dev      # dev data: 10 staff, 4 customers, 15 requests
+.venv/Scripts/python -m app.seed.admin --email you@firm.com --name "Your Name"
 .venv/Scripts/python -m uvicorn app.main:app --reload --reload-dir app --port 8000
 
 # frontend (terminal 2)
@@ -32,20 +33,25 @@ cp .env.example .env.local
 npm run dev                               # http://localhost:3000
 ```
 
-### Dev accounts
+The seed creates the system statuses, the Administrator role, one admin user and the **service catalog** (101 document types, 3 teams, 10 categories, 228 services, from `app/seed/catalog_data.json`). It creates no staff, customers or requests.
+It prints a link for setting the admin's password; pass `--password` (or set `ADMIN_PASSWORD`) to set one directly.
+To load or top up the catalog on its own: `python -m app.seed.catalog`. It only adds what is missing, so admin edits are kept; `--refresh` overwrites the services in the file with the file's version, except their team and deployed flag.
 
-The login page lists all dev accounts.
+Customers see only **published** services (the `deployed` column). 14 are published after a fresh load.
 
-- **Customers:** `priya@abc-enterprises.example`, `meena@kumarsons.example`, `arjun.mehta@example.com`. Password `Welcome@123`.
-- **Staff:** email-only sign-in at `@acme-advisory.example`, for example `karthik`, `lakshmi` (lead), `deepa` (finance). This is only available when `AUTH_TYPE=no_password`. Staging and prod refuse to start with that setting; they use `AUTH_TYPE=entra`.
+### Setting up data by hand
 
-To reset the dev data:
+Sign in as the admin, then:
 
-```bash
-rm dev.db
-alembic upgrade head
-python -m app.seed.dev
-```
+1. **Staff, teams & roles**: add roles (sets of permissions) and staff, and put staff in the loaded teams. Each new user gets a set-password link.
+2. **Services**: review a loaded service (questions, documents, fees, timeline, workflow steps, the statuses it uses), set your own fees, then press **Publish service**. The loaded fees are reference prices.
+   **Document types** is the master list customers choose from when uploading.
+3. **Status master**: add any extra agent statuses (for example "Waiting at department").
+4. Open `/request` in a private window and register as a new customer. The registration appears under **Customer approvals**; approving it creates the customer, their user ID and the service request together.
+
+### Emails
+
+With no `SMTP_HOST`, emails are written to the backend log, and in development the screens also show the links (set password, reset password) that the email would carry. Production refuses to start without `SMTP_HOST`.
 
 ### Checks
 
@@ -56,60 +62,63 @@ cd frontend && npx tsc --noEmit && npx eslint src
 
 ## How it is built
 
-### Configuration drives behaviour
+### Sign-in
 
-Each service has immutable, numbered **versions**. When a request is created, it copies that version's document checklist and workflow steps. Each version carries the gates that control the request:
+Customers and staff sign in with email and password (scrypt hashes, session cookie). Passwords are set via one-time links (48 hours) sent on approval, on staff creation and on "forgot password".
 
-- `requires_estimate`
-- `requires_review` (maker–checker)
-- `payment_stage`: advance, before delivery, after delivery, or none
-- `delivery_requires_payment`
-- `sla_pauses_on_query`
+### Statuses and workflow
 
-Invoices are issued automatically at the configured stage.
+One configurable status list serves every service (`app/services/statuses.py`, editable under Status master):
 
-### Status
+Submitted → Estimate Approval → Advance Payment → Work In Progress ↔ agent statuses → Review → Pre-Delivery Payment → Final Payment / Completed.
 
-A request has separate status dimensions: request, review, commercial, payment and current step. The customer sees one plain-language label derived from them in `app/services/status.py`.
+Each service turns the optional statuses on or off. A request copies the service's flags, steps and SLA when it is created, so later edits to the service don't change requests already running.
+
+- **Estimate:** Finance sends the amount and the customer approves it; no money moves. Estimate Approval and Advance Payment are switched on separately per service.
+- **Payments:** Finance requests an amount, the customer reports the payment (mode, reference, proof), and Finance confirms it or returns it as not found.
+- **Work items:** one per workflow step, with a checklist, files, remarks and partial review.
+- **Tickets:** external (with the customer) or internal. Waiting for the customer pauses the SLA.
+- **SLA:** computed on read, and paused while the request waits for the customer or a third party.
+
+### Service catalog tables
+
+| Table | Holds |
+|---|---|
+| `services` | Name, texts, `deployed`, timeline (`timeline_min_days`, `timeline_max_days`, working or calendar days, `timeline_condition`), SLA days, statuses used |
+| `document_types` | Master list: code, name, description |
+| `service_documents` + `service_document_types` | Each document asked for, its explanation, and the document types it accepts |
+| `service_fees` | Fee lines with numeric amounts (`professional`, `government`, `late_fee`, `requirement`); an empty amount means "on request" |
+| `service_steps`, `service_fields`, `service_notes` | Workflow steps, questions, and eligibility / deadline / detail lines |
+
+Each uploaded file stores the document type the customer chose (`request_document_files.document_type_id`). A request copies the documents, explanations and accepted types when it is created.
 
 ### Rules live in `backend/app/services/`
 
 | File | Contents |
 |---|---|
 | `workflow.py` | Lifecycle commands |
-| `billing.py` | Estimates, invoices and payments |
-| `access.py` | Authorisation |
+| `registrations.py` | Approve or reject a new customer |
+| `accounts.py` | Password links |
+| `doctypes.py` | Document types a document accepts, and checking the one chosen at upload |
 | `views.py` | Read models; customer and staff views are built separately |
-
-Every command:
-1. checks permission and business gates,
-2. writes the audit trail and notifications in the same transaction,
-3. rejects edits based on stale data (`row_version`).
+| `actor.py`, `permissions.py` | Who may do what |
 
 ### Security
 
-- Every route requires a session; a test enforces this.
-- Customers are scoped to their own organisation; staff are scoped to their team; finance sees every team.
-- Internal notes are stored in a separate table from customer queries.
-- Files are served only after an authorisation check, and every view is logged.
+- Every route requires a session except the public ones; a test enforces this.
+- Customers see only their own customer's requests. Staff see their teams' requests, or all requests with the `view_all` permission.
+- Files are served only after an access check.
 
 ## Public website
 
-- **Pages:** `src/app/(site)/`. These are server-rendered so search engines index them, and the catalogue is re-read every 5 minutes.
-- **Copy outside the catalogue** (tagline, stats, leadership, clients, FAQ, address): `src/content/site.ts`. **All of it is placeholder** and must be replaced with the firm's real details before launch. Clients' names need their permission.
-- **Contact form:** posts to `POST /api/v1/public/enquiries`, which stores the enquiry and alerts team leads and finance in-app. It has a hidden bot trap and a per-IP limit; production should add a shared rate limit at the load balancer.
+- **Pages:** `src/app/(site)/`. They are server-rendered and re-read the catalog every 5 minutes.
+- **Copy outside the catalog** (tagline, stats, leadership, clients, FAQ, address): `src/content/site.ts`. **It is placeholder** and must be replaced before launch.
 
 ## Not done yet
 
-- Website: staff screen to work through enquiries; self-service client sign-up (today a new client contacts the firm and staff create the login); privacy, terms and refund pages; real logo and images
-
 - S3 storage backend (only the interface exists)
-- Email delivery of notifications (in-app works)
-- Customer email OTP and password reset
-- Inviting co-users
-- Admin screens (role 6): the catalog is loaded from `app/seed/catalog_data.py`
 - Payment gateway
+- Staff screen for website enquiries (today they are emailed to approvers)
+- Inviting extra users for a customer
+- Sample customers and requests for demos
 - Playwright end-to-end tests
-- Postgres row-level security as a second layer of defence
-
-Before go-live, review the service descriptions and fees. They come from market research (`kanakkupillai-services-master.csv`) and need rewriting in the firm's own voice and pricing.

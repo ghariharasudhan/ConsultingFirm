@@ -1,4 +1,4 @@
-"""The authenticated caller plus everything authorization needs, loaded once per request."""
+"""The signed-in caller plus everything authorization needs, loaded once per request."""
 
 import uuid
 from dataclasses import dataclass, field
@@ -6,47 +6,44 @@ from dataclasses import dataclass, field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import OrgMember, TeamMember, User, UserRole
-from app.models.enums import StaffRole, UserKind
+from app.models import CustomerUser, Role, TeamMember, User, UserRole
 
 
 @dataclass
 class Actor:
     user: User
-    roles: set[str] = field(default_factory=set)
+    permissions: set[str] = field(default_factory=set)
     team_ids: set[uuid.UUID] = field(default_factory=set)
     lead_team_ids: set[uuid.UUID] = field(default_factory=set)
-    org_ids: set[uuid.UUID] = field(default_factory=set)
-    admin_org_ids: set[uuid.UUID] = field(default_factory=set)
+    customer_ids: set[uuid.UUID] = field(default_factory=set)
 
     @property
     def id(self) -> uuid.UUID:
         return self.user.id
 
     @property
-    def firm_id(self) -> uuid.UUID:
-        return self.user.firm_id
+    def name(self) -> str:
+        return self.user.full_name
 
     @property
     def is_customer(self) -> bool:
-        return self.user.kind == UserKind.CUSTOMER
+        return self.user.kind == "customer"
 
     @property
     def is_staff(self) -> bool:
-        return self.user.kind == UserKind.STAFF
+        return self.user.kind == "staff"
 
-    def has(self, *roles: StaffRole) -> bool:
-        return self.is_staff and bool(self.roles & {r.value for r in roles})
-
-    @property
-    def is_finance(self) -> bool:
-        return self.has(StaffRole.FINANCE, StaffRole.ADMIN)
+    def can(self, permission: str) -> bool:
+        return self.is_staff and permission in self.permissions
 
 
 async def load_actor(db: AsyncSession, user: User) -> Actor:
     actor = Actor(user=user)
-    if user.kind == UserKind.STAFF:
-        actor.roles = set((await db.execute(select(UserRole.role).where(UserRole.user_id == user.id))).scalars())
+    if user.kind == "staff":
+        for perms in (await db.execute(
+            select(Role.permissions).join(UserRole, UserRole.role_id == Role.id).where(UserRole.user_id == user.id)
+        )).scalars():
+            actor.permissions.update(perms or [])
         for team_id, is_lead in (await db.execute(
             select(TeamMember.team_id, TeamMember.is_lead).where(TeamMember.user_id == user.id)
         )).all():
@@ -54,10 +51,7 @@ async def load_actor(db: AsyncSession, user: User) -> Actor:
             if is_lead:
                 actor.lead_team_ids.add(team_id)
     else:
-        for org_id, is_admin in (await db.execute(
-            select(OrgMember.org_id, OrgMember.is_admin).where(OrgMember.user_id == user.id)
-        )).all():
-            actor.org_ids.add(org_id)
-            if is_admin:
-                actor.admin_org_ids.add(org_id)
+        actor.customer_ids = set((await db.execute(
+            select(CustomerUser.customer_id).where(CustomerUser.user_id == user.id)
+        )).scalars())
     return actor

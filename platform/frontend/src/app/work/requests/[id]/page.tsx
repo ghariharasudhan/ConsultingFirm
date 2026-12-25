@@ -1,216 +1,390 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, Lock, UserPlus } from "lucide-react";
-import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { SlaBadge, StatusChip } from "@/components/shared/bits";
+import { ChevronDown, Loader2, MessageSquare } from "lucide-react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useState } from "react";
+import { Chip, FileLink, PENDING_TONE, PendingChip, SlaBadge, Tag } from "@/components/shared/bits";
+import { Card, Facts, Field, NextStep, PageShell, SectionTitle, type Step, Stepper } from "@/components/shared/kit";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  ActivityPanel, CommercialsPanel, DeliveryPanel, DocumentsPanel, NotesPanel, QueriesPanel, WorkflowPanel,
-} from "@/components/work/workspace-panels";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { type DrawerState, TicketsDrawer } from "@/components/work/tickets-drawer";
+import { ITEM_STATE, WorkItems } from "@/components/work/work-items";
 import { useAction } from "@/hooks/use-action";
-import { hasRole, useMe } from "@/hooks/use-me";
 import { api } from "@/lib/api";
-import { date, dateTime, label } from "@/lib/format";
-import type { StaffRequestDetail } from "@/lib/types";
+import { date, dateTime, KIND_LABEL, money, PENDING_LABEL, shortDate, STAGE_LABEL } from "@/lib/format";
+import type { StaffRequest } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const TABS = ["overview", "documents", "workflow", "queries", "notes", "commercials", "delivery", "activity"] as const;
-type Tab = (typeof TABS)[number];
+const PAYMENT_STATUSES = ["estimate", "advance", "pre_delivery", "final_payment"];
+const DOC_STATE = { pending: ["Not reviewed", "muted"], reviewed: ["Reviewed", "success"], issue: ["Issue · ticket", "danger"] } as const;
 
 export default function Workspace() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
-  const { data: me } = useMe();
-  const { data: r, error } = useQuery({ queryKey: ["work", "request", id], queryFn: () => api.get<StaffRequestDetail>(`/work/requests/${id}`) });
-  const [tab, setTab] = useState<Tab>("overview");
+  const { data: r, isError } = useQuery({ queryKey: ["work", "request", id], queryFn: () => api.get<StaffRequest>(`/work/requests/${id}`) });
+  const [drawer, setDrawer] = useState<DrawerState>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  if (isError) return <PageShell title="Request not found"><Link href="/work" className="text-primary underline">My work</Link></PageShell>;
+  if (!r) return <Loader2 className="mx-auto mt-10 size-6 animate-spin text-muted-foreground" />;
+  return <Screen key={r.id} r={r} drawer={drawer} setDrawer={setDrawer} selected={selected} setSelected={setSelected} />;
+}
 
-  const isLeadHere = !!r && !!me?.teams?.some((t) => t.id === r.team_id && t.is_lead);
-  const { data: members } = useQuery({
-    queryKey: ["work", "members", r?.team_id],
-    queryFn: () => api.get<{ id: string; name: string }[]>(`/work/team/members?team_id=${r!.team_id}`),
-    enabled: isLeadHere,
-  });
-  const allocate = useAction((assignee_id?: string) => api.post(`/work/requests/${id}/allocate`, { assignee_id: assignee_id ?? null, row_version: r?.row_version }),
-    { success: "Assignment updated" });
+function Screen({ r, drawer, setDrawer, selected, setSelected }: {
+  r: StaffRequest; drawer: DrawerState; setDrawer: (d: DrawerState) => void; selected: Set<string>; setSelected: (s: Set<string>) => void;
+}) {
+  const base = `/work/requests/${r.id}`;
+  const code = r.status.code;
+  const closed = code === "completed" || code === "cancelled";
+  const waiting = r.pending_with === "customer" || r.pending_with === "third_party";
+  const openTickets = r.tickets.filter((t) => t.state !== "closed").length;
+  const payment = r.payments.find((p) => p.id === r.current_payment_id);
+  const readyStates = r.uses.review ? ["approved"] : ["complete", "approved"];
+  const workReady = r.work_items.length > 0 && r.work_items.every((i) => readyStates.includes(i.state));
+  const preDeliveryPaid = r.payments.some((p) => p.stage === "pre_delivery" && p.state === "confirmed");
+  const pastIntake = !["submitted", "estimate", "advance"].includes(code) || r.work_items.some((i) => i.state !== "open");
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
-      const n = Number(e.key);
-      if (n >= 1 && n <= TABS.length) setTab(TABS[n - 1]);
-      if (e.key === "Escape" && !document.querySelector("[role=dialog]")) router.back();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
+  const allocate = useAction((assignee_id?: string) => api.post(`${base}/allocate`, { assignee_id }), { success: "Allocated" });
+  const move = useAction((c: string) => api.post(`${base}/status`, { code: c }), { success: "Status changed" });
+  const docsDone = useAction(() => api.post(`${base}/documents-done`), { success: "Moved on" });
+  const sendReview = useAction(() => api.post(`${base}/review/send`, { item_ids: [...selected] }),
+    { success: "Sent for review", onDone: () => setSelected(new Set()) });
+  const preDelivery = useAction(() => api.post(`${base}/pre-delivery`), { success: "Sent to Finance for the pre-delivery payment" });
+  const cancel = useAction((reason: string) => api.post(`${base}/cancel`, { reason }), { success: "Request cancelled" });
 
-  if (error) return <p className="text-sm text-muted-foreground">Request not found or you don&apos;t have access.</p>;
-  if (!r || !me) return <Skeleton className="h-[70vh]" />;
-
-  const open = ["submitted", "in_progress"].includes(r.status);
-  const canWork = open && (r.assignee_id === me.id || isLeadHere);
-  const canBill = hasRole(me, "finance") || canWork;
-  const isReviewer = hasRole(me, "reviewer") && !!me.teams?.some((t) => t.id === r.team_id);
-  const inTeam = !!me.teams?.some((t) => t.id === r.team_id);
-  const counts: Partial<Record<Tab, number>> = {
-    documents: r.documents.filter((d) => d.status === "received").length,
-    queries: r.queries.filter((q) => q.status !== "closed").length,
-    notes: r.notes.length,
-  };
+  // Stepper: agent statuses (Client Inputs, Third Party, …) sit on the Work In Progress step.
+  const onPath = r.path.findIndex((p) => p.code === code);
+  const cur = onPath >= 0 ? onPath : r.path.findIndex((p) => p.code === "in_progress");
+  const steps: Step[] = r.path.map((p, i) => ({
+    label: p.name,
+    state: code === "completed" || i < cur ? "done" : i === cur && !closed ? (waiting ? "waiting" : "current") : "todo",
+    sub: i === cur && !closed ? `${onPath < 0 ? `${r.status.name} · ` : ""}Pending with ${r.pending_with === "agent" && !r.assignee ? r.team.name : PENDING_LABEL[r.pending_with]}` : undefined,
+  }));
 
   return (
-    <div className="-m-4 flex min-h-[calc(100dvh-3rem)] flex-col lg:-m-5">
-      <div className="border-b bg-card px-4 py-3 lg:px-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <button onClick={() => router.back()} className="text-muted-foreground hover:text-foreground" aria-label="Back"><ArrowLeft className="size-4" /></button>
-          <span className="font-mono text-xs text-muted-foreground">{r.number}</span>
-          {r.priority === "urgent" && <span className="flex items-center gap-1 text-xs font-medium text-[var(--tone-danger-fg)]"><AlertTriangle className="size-3.5" />Urgent</span>}
-          <h1 className="text-base font-semibold">{r.customer} <span className="font-normal text-muted-foreground">· {r.service}{r.financial_year ? ` · FY ${r.financial_year}` : ""}</span></h1>
-          <div className="ml-auto flex items-center gap-2">
-            {!r.assignee_id && open && inTeam && <Button size="sm" onClick={() => allocate.mutate(undefined)} disabled={allocate.isPending}><UserPlus /> Allocate to me</Button>}
-            {isLeadHere && open && members && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild><Button size="sm" variant="outline">{r.assignee ? `Assigned: ${r.assignee}` : "Assign"}</Button></DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuLabel className="text-xs">Assign to</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  {members.map((m) => (
-                    <DropdownMenuItem key={m.id} disabled={m.id === r.assignee_id} onSelect={() => allocate.mutate(m.id)}>{m.name}</DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
-            {!isLeadHere && r.assignee && <span className="text-xs text-muted-foreground">Assigned to <strong className="text-foreground">{r.assignee}</strong></span>}
-          </div>
-        </div>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
-          <Dim k="Status"><StatusChip value={r.status} /></Dim>
-          <Dim k="Step">{r.current_step ?? "—"}</Dim>
-          {r.config.requires_review && <Dim k="Review"><StatusChip value={r.review_status} /></Dim>}
-          {r.config.requires_estimate && <Dim k="Commercial"><StatusChip value={r.commercial_status} /></Dim>}
-          <Dim k="Payment"><StatusChip value={r.payment_status} /></Dim>
-          <Dim k="SLA"><SlaBadge sla={r.sla} /> <span className="text-muted-foreground">due {dateTime(r.sla.due_at)}</span></Dim>
-          {!canWork && open && <span className="flex items-center gap-1 text-muted-foreground"><Lock className="size-3" /> Read-only – not assigned to you</span>}
-        </div>
-      </div>
+    <PageShell crumbs={[{ label: "My work", href: "/work" }, { label: r.number }]} title={r.service_name}
+      subtitle={<>{r.number} · {r.customer.name} · submitted {date(r.submitted_at)}</>}
+      actions={
+        <>
+          <Chip tone={closed ? "success" : PENDING_TONE[r.pending_with]} className="px-3 py-1 text-sm">{r.status.name}</Chip>
+          {!closed && <PendingChip value={r.pending_with} team={r.assignee ? undefined : r.team.name} />}
+          <Button variant="outline" onClick={() => setDrawer({ view: "list" })}>
+            <MessageSquare /> Tickets{openTickets > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">{openTickets}</span>}
+          </Button>
+          {r.me.in_team && !closed && !r.assignee && <Button onClick={() => allocate.mutate(undefined)} disabled={allocate.isPending}>Allocate to me</Button>}
+          {r.me.is_lead && !closed && r.team_members.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild><Button variant="outline">{r.assignee ? r.assignee.name : "Allocate"} <ChevronDown /></Button></DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Allocate to</DropdownMenuLabel>
+                {r.team_members.map((m) => <DropdownMenuItem key={m.id} onSelect={() => allocate.mutate(m.id)}>{m.name}</DropdownMenuItem>)}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {!r.me.is_lead && r.assignee && <span className="text-sm text-muted-foreground">Agent: <b className="text-foreground">{r.assignee.name}</b></span>}
+          {r.me.is_agent && r.agent_moves.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild><Button>Change status <ChevronDown /></Button></DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-72">
+                {r.agent_moves.map((m) => (
+                  <DropdownMenuItem key={m.code} onSelect={() => move.mutate(m.code)} className="flex-col items-start gap-0">
+                    <span className="font-medium">{m.name}</span>
+                    <span className="text-xs text-muted-foreground">Pending with {PENDING_LABEL[m.pending_with] ?? m.pending_with}{m.pauses_sla ? " · SLA pauses" : ""}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {r.me.is_agent && ["submitted", "estimate", "advance"].includes(code) && (
+            <CancelRequest busy={cancel.isPending} onCancel={(reason) => cancel.mutate(reason)} />
+          )}
+        </>
+      }>
+      <Card><Stepper steps={steps} /></Card>
 
-      <div className="flex gap-0.5 overflow-x-auto border-b bg-card px-3 lg:px-4" role="tablist">
-        {TABS.map((t, i) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={cn("-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2 text-[13px] capitalize",
-              tab === t ? "border-primary font-medium" : "border-transparent text-muted-foreground hover:text-foreground")}>
-            <kbd className="hidden font-mono text-[10px] text-muted-foreground/70 xl:inline">{i + 1}</kbd>
-            {t === "notes" ? "Internal notes" : t}
-            {!!counts[t] && <span className="rounded bg-muted px-1 text-[11px] tabular">{counts[t]}</span>}
-          </button>
-        ))}
-      </div>
+      <NextStepFor r={r} workReady={workReady} preDeliveryPaid={preDeliveryPaid} className="mt-4" />
 
-      <div className="grid flex-1 gap-0 xl:grid-cols-[1fr_300px]">
-        <div className="min-w-0 p-4 lg:p-5">
-          {tab === "overview" && <Overview r={r} go={setTab} />}
-          {tab === "documents" && <DocumentsPanel r={r} canWork={canWork} />}
-          {tab === "workflow" && <WorkflowPanel r={r} canWork={canWork} isReviewer={isReviewer} />}
-          {tab === "queries" && <QueriesPanel r={r} canWork={canWork} />}
-          {tab === "notes" && <NotesPanel r={r} />}
-          {tab === "commercials" && <CommercialsPanel r={r} canBill={canBill && open} />}
-          {tab === "delivery" && <DeliveryPanel r={r} canWork={canWork} />}
-          {tab === "activity" && <ActivityPanel r={r} />}
+      <div className="mt-2 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0">
+          <SectionTitle hint={`${r.documents.filter((d) => d.review_state === "reviewed").length} of ${r.documents.length} reviewed`}
+            actions={r.me.is_agent && code === "submitted" && (
+              <Button size="sm" disabled={docsDone.isPending || r.documents.some((d) => d.review_state !== "reviewed")} onClick={() => docsDone.mutate()}>
+                Move to {r.uses.estimate ? "Estimate Approval" : r.uses.advance ? "Advance Payment" : "Work In Progress"}
+              </Button>
+            )}>Customer documents</SectionTitle>
+          <Documents r={r} onIssue={(docId, name) => setDrawer({ view: "new", kind: "external", subject: `${name}: `, documentId: docId })} />
+
+          {(PAYMENT_STATUSES.includes(code) || r.payments.length > 0) && (
+            <>
+              <SectionTitle>Payments</SectionTitle>
+              <Payments r={r} current={payment} />
+            </>
+          )}
+
+          {pastIntake && (
+            <>
+              <SectionTitle hint={`${r.work_items.filter((i) => readyStates.includes(i.state)).length} of ${r.work_items.length} done`}
+                actions={r.me.is_agent && code === "in_progress" && (
+                  <>
+                    {r.uses.review && <Button size="sm" variant="outline" disabled={!selected.size || sendReview.isPending} onClick={() => sendReview.mutate()}>Send {selected.size || ""} to review</Button>}
+                    {r.uses.pre_delivery && !preDeliveryPaid && <Button size="sm" variant="outline" disabled={!workReady || preDelivery.isPending} onClick={() => preDelivery.mutate()}>Ask for pre-delivery payment</Button>}
+                  </>
+                )}>Work items</SectionTitle>
+              <WorkItems r={r} selected={selected} onTicket={(itemId) => setDrawer({ view: "new", workItemId: itemId, kind: r.me.reviewer ? "internal" : "external" })}
+                onSelect={(itemId, on) => { const n = new Set(selected); if (on) n.add(itemId); else n.delete(itemId); setSelected(n); }} />
+            </>
+          )}
+
+          {code === "review" && <ReviewPanel r={r} onTicket={(tid) => setDrawer({ view: "thread", id: tid })} />}
+
+          {r.me.is_agent && code === "in_progress" && workReady && (!r.uses.pre_delivery || preDeliveryPaid) && <Delivery r={r} />}
+
+          {r.delivered_at && (
+            <>
+              <SectionTitle hint={dateTime(r.delivered_at)}>Delivered</SectionTitle>
+              <Card>
+                {r.delivery_message && <p className="mb-3 text-sm whitespace-pre-line">{r.delivery_message}</p>}
+                <ul className="space-y-1.5">{r.work_items.flatMap((i) => i.files.filter((f) => f.delivered)).map((f) => <li key={f.link_id}><FileLink file={f} /></li>)}</ul>
+              </Card>
+            </>
+          )}
         </div>
-        <aside className="space-y-4 border-l bg-card/50 p-4 text-[13px]">
-          <section>
-            <h2 className="mb-2 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">Customer</h2>
-            <div className="font-medium">{r.customer_info.name}</div>
-            <div className="text-xs text-muted-foreground capitalize">{r.customer_info.kind}</div>
-            <dl className="mt-2 space-y-1 text-xs">
-              {[["Contact", `${r.customer_info.contact}`], ["Email", r.customer_info.contact_email], ["Phone", r.customer_info.phone], ["PAN", r.customer_info.pan], ["GSTIN", r.customer_info.gstin]].map(([k, v]) => v && (
-                <div key={k} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="truncate text-right font-mono">{v}</dd></div>
+
+        <aside className="space-y-4 xl:sticky xl:top-6">
+          <Card title="Customer" subtitle={r.customer.number}>
+            <Facts className="sm:grid-cols-1" items={[["Name", r.customer.name], ["Type", KIND_LABEL[r.customer.kind]], ["Email", r.customer.email],
+              ["Phone", r.customer.phone], ["PAN", r.customer.pan], ["GSTIN", r.customer.gstin]]} />
+          </Card>
+          <Card title="Request">
+            <Facts className="sm:grid-cols-1" items={[...r.answers.map((a) => [a.label, a.value] as [string, string]),
+              ["Urgency", r.urgency], ["Team", r.team.name], ["SLA", <SlaBadge key="sla" sla={r.sla} />],
+              ["Due", r.sla.due_at ? dateTime(r.sla.due_at) : null]]} />
+            {r.note && <p className="mt-3 rounded-lg bg-muted/60 p-3 text-sm whitespace-pre-line">{r.note}</p>}
+          </Card>
+          <Card title="History" bodyClassName="max-h-[420px] overflow-y-auto">
+            <ol className="space-y-3">
+              {r.history.map((e, i) => (
+                <li key={i} className="text-sm">
+                  <div>{e.summary}</div>
+                  <div className="text-xs text-muted-foreground">{e.by} · {dateTime(e.at)}</div>
+                </li>
               ))}
-            </dl>
-          </section>
-          <section>
-            <h2 className="mb-2 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">Service rules · v{r.config.version}</h2>
-            <ul className="space-y-1 text-xs">
-              <li>Turnaround {r.config.turnaround_days} days</li>
-              <li>{r.config.requires_estimate ? "Estimate approval before work" : `Fixed fee${r.config.base_fee ? ` ₹${Number(r.config.base_fee).toLocaleString("en-IN")}` : ""}`}</li>
-              <li>Billing: {label(r.config.payment_stage)}</li>
-              {r.config.requires_review && <li>Maker–checker review required</li>}
-              {r.config.delivery_requires_payment && r.config.payment_stage !== "after_delivery" && <li>Delivery after payment</li>}
-            </ul>
-          </section>
-          <section>
-            <h2 className="mb-2 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">Dates</h2>
-            <dl className="space-y-1 text-xs">
-              <div className="flex justify-between"><dt className="text-muted-foreground">Received</dt><dd>{date(r.submitted_at)}</dd></div>
-              <div className="flex justify-between"><dt className="text-muted-foreground">SLA due</dt><dd>{date(r.sla.due_at)}</dd></div>
-            </dl>
-          </section>
+            </ol>
+          </Card>
         </aside>
       </div>
-    </div>
+
+      <TicketsDrawer r={r} state={drawer} onState={setDrawer} />
+    </PageShell>
   );
 }
 
-function Dim({ k, children }: { k: string; children: React.ReactNode }) {
-  return <span className="flex items-center gap-1.5"><span className="text-muted-foreground">{k}</span>{children}</span>;
+function NextStepFor({ r, workReady, preDeliveryPaid, className }: { r: StaffRequest; workReady: boolean; preDeliveryPaid: boolean; className?: string }) {
+  const c = r.status.code;
+  const p = r.payments.find((x) => x.id === r.current_payment_id);
+  let text: React.ReactNode = null;
+  let tone: "info" | "danger" | "success" | "action" = "info";
+  if (c === "completed") { text = "This request is completed."; tone = "success"; }
+  else if (c === "cancelled") { text = "This request was cancelled."; tone = "success"; }
+  else if (c === "submitted" && !r.assignee) text = r.me.in_team ? "Allocate the request to yourself to start reviewing the documents." : `Waiting for someone in ${r.team.name} to pick it up.`;
+  else if (c === "submitted") text = r.me.is_agent ? "Check each customer document. Mark it Reviewed, or raise an issue (a ticket to the customer). Then move the request on." : `${r.assignee?.name} is checking the documents.`;
+  else if (["estimate", "advance", "pre_delivery", "final_payment"].includes(c)) {
+    if (!p && c === "estimate") text = r.me.finance ? "Enter the estimated amount and send it to the customer for approval." : "Waiting for Finance to send the estimate.";
+    else if (!p) text = r.me.finance ? "Enter the amount and request the payment from the customer." : "Waiting for Finance to request the payment.";
+    else if (c === "estimate") { text = `Estimate of ${money(p.amount)} sent. Waiting for the customer to approve it.`; tone = "danger"; }
+    else if (p.state === "requested") { text = `Payment of ${money(p.amount)} requested. Waiting for the customer to pay and record it.`; tone = "danger"; }
+    else text = r.me.finance ? `The customer recorded ${p.mode_label} ${p.reference}. Check the bank, then confirm.` : "Finance is checking the customer's payment.";
+  } else if (c === "review") text = r.me.reviewer ? "Approve each work item, or ask for changes. Then finish the review." : "With the reviewer.";
+  else if (r.pending_with === "customer") { text = "Waiting for the customer. The SLA is paused."; tone = "danger"; }
+  else if (r.pending_with === "third_party") { text = `${r.status.name}: waiting on a third party. The SLA is paused.`; tone = "danger"; }
+  else if (c === "in_progress" || r.status.kind === "agent") {
+    if (!r.me.is_agent) text = `${r.assignee?.name ?? "The agent"} is working on it.`;
+    else if (workReady && r.uses.pre_delivery && !preDeliveryPaid) text = "All work is done. Ask Finance for the pre-delivery payment.";
+    else if (workReady) text = "All work is done. Pick the files for the customer and deliver.";
+    else if (r.uses.review) text = "Work through each item: checklist, files, remarks, then Mark complete. Select completed items and send them to review.";
+    else text = "Work through each item: checklist, files, remarks, then Mark complete. When all are complete you can deliver.";
+  }
+  if (!text) return null;
+  return <NextStep tone={tone} className={className}>{text}</NextStep>;
 }
 
-function Overview({ r, go }: { r: StaffRequestDetail; go: (t: Tab) => void }) {
-  const toReview = r.documents.filter((d) => d.status === "received").length;
-  const awaitingCustomer = r.documents.filter((d) => d.mandatory && ["pending", "rejected"].includes(d.status)).length;
-  const openQ = r.queries.filter((q) => q.status === "open").length;
-  const replied = r.queries.filter((q) => q.status === "responded").length;
-  const next: [string, Tab][] = [];
-  if (r.status === "submitted") next.push(["Allocate this request to start work", "overview"]);
-  if (toReview) next.push([`Review ${toReview} uploaded document${toReview > 1 ? "s" : ""}`, "documents"]);
-  if (replied) next.push([`Customer replied to ${replied} quer${replied > 1 ? "ies" : "y"}`, "queries"]);
-  if (r.commercial_status === "estimate_pending" || r.commercial_status === "estimate_rejected") next.push(["Prepare and send the estimate", "commercials"]);
-  if (r.review_status === "returned") next.push(["Reviewer returned the work – see comments", "workflow"]);
-  if (r.current_step && !r.work_gate) next.push([`Current step: ${r.current_step}`, "workflow"]);
-  if (r.work_gate) next.push([r.work_gate, "commercials"]);
-  if (!r.current_step && r.status === "in_progress" && r.delivery_blockers.length === 0) next.push(["Everything is ready – deliver to the customer", "delivery"]);
-
+function Documents({ r, onIssue }: { r: StaffRequest; onIssue: (docId: string, name: string) => void }) {
+  const review = useAction(({ doc, state }: { doc: string; state: string }) => api.post(`/work/requests/${r.id}/documents/${doc}/review`, { state }));
+  const editable = r.me.is_agent && r.status.code === "submitted";
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section className="rounded-lg border bg-card p-3 lg:col-span-2">
-        <h3 className="mb-2 text-sm font-semibold">Next up</h3>
-        {next.length ? (
-          <ul className="space-y-1">
-            {next.map(([t, tab]) => (
-              <li key={t}><button onClick={() => go(tab)} className="w-full rounded px-2 py-1 text-left text-[13px] hover:bg-muted">→ {t}</button></li>
-            ))}
-          </ul>
-        ) : <p className="text-xs text-muted-foreground">{["delivered", "closed"].includes(r.status) ? "Delivered." : "Waiting on the customer."}</p>}
-      </section>
-      <section className="rounded-lg border bg-card p-3">
-        <h3 className="mb-2 text-sm font-semibold">Customer&apos;s note</h3>
-        <p className="text-[13px] whitespace-pre-wrap text-muted-foreground">{r.description || "—"}</p>
-        {r.period && <p className="mt-2 text-xs">Period: {r.period}</p>}
-      </section>
-      <section className="rounded-lg border bg-card p-3">
-        <h3 className="mb-2 text-sm font-semibold">At a glance</h3>
-        <dl className="grid grid-cols-2 gap-2 text-[13px]">
-          <Glance k="Documents verified" v={`${r.documents.filter((d) => d.status === "verified").length}/${r.documents.length}`} onClick={() => go("documents")} />
-          <Glance k="Awaiting from customer" v={awaitingCustomer} onClick={() => go("documents")} />
-          <Glance k="Open queries" v={openQ} onClick={() => go("queries")} />
-          <Glance k="Steps done" v={`${r.steps.filter((s) => s.status === "done").length}/${r.steps.length}`} onClick={() => go("workflow")} />
-        </dl>
-      </section>
-    </div>
+    <Card bodyClassName="p-0">
+      <ul className="divide-y">
+        {r.documents.length === 0 && <li className="px-5 py-4 text-sm text-muted-foreground">This service asks for no documents.</li>}
+        {r.documents.map((d) => {
+          const [label, tone] = DOC_STATE[d.review_state];
+          return (
+            <li key={d.id} className="flex flex-wrap items-start gap-3 px-5 py-3.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 font-medium">{d.name}{!d.required && <span className="text-xs font-normal text-muted-foreground">optional</span>}</div>
+                {d.explanation && <p className="text-xs text-muted-foreground">{d.explanation}</p>}
+                <div className="mt-1 flex flex-col gap-1">
+                  {d.files.length ? d.files.map((f) => <FileLink key={f.id} file={f} type={f.document_type} />) : <span className="text-sm text-muted-foreground">Not uploaded</span>}
+                </div>
+                {d.reviewed_by && <div className="mt-1 text-xs text-muted-foreground">{d.reviewed_by} · {shortDate(d.reviewed_at)}</div>}
+              </div>
+              <Chip tone={tone}>{label}</Chip>
+              {editable && (
+                <div className="flex gap-1.5">
+                  {d.review_state !== "reviewed"
+                    ? <Button size="sm" variant="outline" onClick={() => review.mutate({ doc: d.id, state: "reviewed" })}>Reviewed</Button>
+                    : <Button size="sm" variant="ghost" onClick={() => review.mutate({ doc: d.id, state: "pending" })}>Undo</Button>}
+                  <Button size="sm" variant="ghost" className="text-[var(--tone-danger-fg)]" onClick={() => onIssue(d.id, d.name)}>Raise issue</Button>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </Card>
   );
 }
 
-function Glance({ k, v, onClick }: { k: string; v: React.ReactNode; onClick: () => void }) {
+function Payments({ r, current }: { r: StaffRequest; current: StaffRequest["payments"][number] | undefined }) {
+  const base = `/work/requests/${r.id}/payments`;
+  const [amount, setAmount] = useState("");
+  const [note, setNote] = useState("");
+  const [returnNote, setReturnNote] = useState("");
+  const request = useAction(() => api.post(`${base}/request`, { amount, note: note || null }), { success: r.status.code === "estimate" ? "Estimate sent" : "Payment requested" });
+  const confirm = useAction(() => api.post(`${base}/confirm`), { success: "Payment confirmed" });
+  const ret = useAction(() => api.post(`${base}/return`, { note: returnNote }), { success: "Sent back to the customer" });
+  const inPayment = PAYMENT_STATUSES.includes(r.status.code);
   return (
-    <button onClick={onClick} className="rounded-md bg-muted/60 px-2 py-1.5 text-left hover:bg-muted">
-      <dt className="text-[11px] text-muted-foreground">{k}</dt><dd className="text-base font-semibold tabular">{v}</dd>
-    </button>
+    <Card>
+      {inPayment && r.me.finance && !current && (
+        <form className="mb-4 grid gap-3 sm:grid-cols-[180px_1fr_auto] sm:items-end" onSubmit={(e) => { e.preventDefault(); request.mutate(); }}>
+          <Field label="Amount (₹)" required><Input type="number" min="1" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} required /></Field>
+          <Field label="Note to the customer"><Input value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} placeholder="What the amount covers" /></Field>
+          <Button type="submit" disabled={request.isPending || !amount}>{r.status.code === "estimate" ? "Send estimate" : "Payment Requested"}</Button>
+        </form>
+      )}
+      {inPayment && r.me.finance && current?.state === "reported" && (
+        <div className="mb-4 rounded-xl tone-info p-4">
+          <div className="text-sm text-foreground">Customer recorded <b>{current.mode_label} {current.reference}</b> on {date(current.paid_on)} for <b>{money(current.amount)}</b>.
+            {current.proof_file_id && <> <a className="text-primary underline" href={`/api/v1/files/${current.proof_file_id}`} target="_blank" rel="noreferrer">View proof</a></>}</div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Button onClick={() => confirm.mutate()} disabled={confirm.isPending}>Payment confirmed</Button>
+            <Input className="max-w-64 bg-card" value={returnNote} onChange={(e) => setReturnNote(e.target.value)} placeholder="Why it was not found" />
+            <Button variant="outline" className="bg-card" disabled={returnNote.trim().length < 3 || ret.isPending} onClick={() => ret.mutate()}>Not found in bank</Button>
+          </div>
+        </div>
+      )}
+      {r.payments.length === 0 ? <p className="text-sm text-muted-foreground">Nothing sent to the customer yet.</p> : (
+        <ul className="divide-y text-sm">
+          {r.payments.map((p) => (
+            <li key={p.id} className="flex flex-wrap items-center gap-3 py-2.5">
+              <span className="w-32 font-medium">{STAGE_LABEL[p.stage]}</span>
+              <span className="font-semibold tabular">{money(p.amount)}</span>
+              <span className="flex-1 text-muted-foreground">{p.reference ? `${p.mode_label} ${p.reference} · paid ${date(p.paid_on)}` : p.note}</span>
+              <Chip tone={p.state === "confirmed" ? "success" : p.state === "reported" ? "info" : "danger"}>
+                {p.state === "confirmed" ? `${p.stage === "estimate" ? "Approved" : "Confirmed"} ${shortDate(p.confirmed_at)}` : p.state === "reported" ? "Payment Made" : p.stage === "estimate" ? "Awaiting approval" : "Payment Requested"}</Chip>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function ReviewPanel({ r, onTicket }: { r: StaffRequest; onTicket: (ticketId: string) => void }) {
+  const base = `/work/requests/${r.id}`;
+  const [comments, setComments] = useState<Record<string, string>>({});
+  const decide = useAction(({ item, approve }: { item: string; approve: boolean }) =>
+    api.post<{ ticket_id: string | null }>(`${base}/work-items/${item}/decision`, { approve, comment: comments[item] || null }),
+  { onDone: (res) => res.ticket_id && onTicket(res.ticket_id) });
+  const finish = useAction(() => api.post(`${base}/review/finish`), { success: "Review finished" });
+  const items = r.work_items.filter((i) => ["review", "approved", "changes"].includes(i.state));
+  const open = items.some((i) => i.state === "review");
+  return (
+    <>
+      <SectionTitle hint="partial review: only the items sent are checked"
+        actions={r.me.reviewer && <Button size="sm" disabled={open || finish.isPending} onClick={() => finish.mutate()}>Finish review</Button>}>Review</SectionTitle>
+      <Card bodyClassName="p-0">
+        <ul className="divide-y">
+          {items.map((i) => {
+            const [label, tone] = ITEM_STATE[i.state];
+            return (
+              <li key={i.id} className="space-y-2 px-5 py-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="flex-1 font-medium">{i.name}</span>
+                  <span className="text-xs text-muted-foreground">{i.files.length} file{i.files.length === 1 ? "" : "s"}</span>
+                  <Chip tone={tone}>{label}</Chip>
+                </div>
+                {i.remarks && <p className="text-sm text-muted-foreground">{i.remarks}</p>}
+                <div className="flex flex-wrap gap-2">{i.files.map((f) => <span key={f.link_id} className="flex items-center gap-1.5"><Tag>{f.doc_type}</Tag><FileLink file={f} /></span>)}</div>
+                {r.me.reviewer && i.state === "review" && (
+                  <div className="flex flex-wrap items-start gap-2 pt-1">
+                    <Textarea rows={1} className={cn("min-h-9 flex-1")} placeholder="What needs to change (for Ask for changes)" value={comments[i.id] ?? ""}
+                      onChange={(e) => setComments({ ...comments, [i.id]: e.target.value })} />
+                    <Button size="sm" variant="outline" disabled={!comments[i.id]?.trim() || decide.isPending} onClick={() => decide.mutate({ item: i.id, approve: false })}>Ask for changes</Button>
+                    <Button size="sm" disabled={decide.isPending} onClick={() => decide.mutate({ item: i.id, approve: true })}>Approve</Button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+    </>
+  );
+}
+
+function Delivery({ r }: { r: StaffRequest }) {
+  const files = r.work_items.flatMap((i) => i.files.map((f) => ({ ...f, item: i.name })));
+  const [picked, setPicked] = useState<Set<string>>(() => new Set(files.filter((f) => f.doc_type === "Final document" || f.doc_type === "Acknowledgement").map((f) => f.link_id)));
+  const [message, setMessage] = useState(`Your ${r.service_name} is complete. The documents are attached.`);
+  const deliver = useAction(() => api.post(`/work/requests/${r.id}/deliver`, { file_ids: [...picked], message }), { success: "Delivered to the customer" });
+  return (
+    <>
+      <SectionTitle hint={`${picked.size} file${picked.size === 1 ? "" : "s"} for the customer`}>Delivery</SectionTitle>
+      <Card>
+        <ul className="space-y-1.5">
+          {files.map((f) => (
+            <li key={f.link_id}>
+              <label className="flex items-center gap-2.5 text-sm">
+                <input type="checkbox" checked={picked.has(f.link_id)} onChange={(e) => {
+                  const n = new Set(picked); if (e.target.checked) n.add(f.link_id); else n.delete(f.link_id); setPicked(n);
+                }} />
+                <span className="min-w-0 flex-1 truncate">{f.filename} <span className="text-xs text-muted-foreground">· {f.item} · {f.doc_type}</span></span>
+                <span className={cn("text-xs", picked.has(f.link_id) ? "text-[var(--tone-success-fg)]" : "text-muted-foreground")}>{picked.has(f.link_id) ? "Shared with customer" : "Internal"}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <Field label="Message to the customer" className="mt-4"><Textarea rows={3} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} /></Field>
+        <div className="mt-4 flex items-center justify-end gap-3">
+          <span className="text-xs text-muted-foreground">{r.uses.final ? "Goes to Final Payment next." : "Completes the request."}</span>
+          <Button disabled={!picked.size || deliver.isPending} onClick={() => deliver.mutate()}>Deliver</Button>
+        </div>
+      </Card>
+    </>
+  );
+}
+
+function CancelRequest({ onCancel, busy }: { onCancel: (reason: string) => void; busy: boolean }) {
+  const [reason, setReason] = useState("");
+  return (
+    <Dialog>
+      <DialogTrigger asChild><Button variant="ghost" className="text-[var(--tone-danger-fg)]">Cancel request</Button></DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Cancel this request?</DialogTitle>
+          <DialogDescription>The customer is told, with the reason you give.</DialogDescription>
+        </DialogHeader>
+        <Textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} placeholder="Reason" />
+        <DialogFooter>
+          <Button variant="destructive" disabled={reason.trim().length < 3 || busy} onClick={() => onCancel(reason.trim())}>Cancel request</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

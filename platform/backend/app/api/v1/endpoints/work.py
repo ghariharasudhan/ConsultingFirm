@@ -1,416 +1,339 @@
-"""Staff workspace API (/work): team member, reviewer and team lead."""
+"""Staff workspace API (/work): agents, Finance and reviewers on one request screen."""
 
 import uuid
-from collections import Counter as Tally
-from datetime import date, timedelta
 from decimal import Decimal
 
-from fastapi import APIRouter, Depends, File, Form, Query as Q, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
 from pydantic import BaseModel, Field
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import staff, staff_with
-from app.core.db import get_db, utcnow
-from app.core.errors import NotFound
-from app.models import Estimate, Organisation, Query, RequestDocument, RequestStep, ServiceRequest, TeamMember, User, UserRole
-from app.models.enums import RequestStatus, ReviewStatus, StaffRole
-from app.services import billing, views, workflow
-from app.services.access import ensure_lead, get_request, scope_requests
+from app.api.deps import staff
+from app.core.config import settings
+from app.core.db import get_db
+from app.core.errors import Forbidden, InvalidInput, NotFound
+from app.models import CustomerUser, RequestDocument, ServiceRequest, User, WorkItemFile
+from app.services import audit, email, permissions as P
+from app.services import statuses as S
+from app.services import views, workflow as W
 from app.services.actor import Actor
+from app.services.files import save_upload
 
-router = APIRouter(prefix="/work", tags=["work"])
-OPEN = [RequestStatus.SUBMITTED, RequestStatus.IN_PROGRESS]
-
-
-class Seen(BaseModel):
-    row_version: int | None = None
+router = APIRouter(prefix="/work", tags=["work"], dependencies=[Depends(staff)])
 
 
-class Allocate(Seen):
-    assignee_id: uuid.UUID | None = None
+async def _tell_customer(db: AsyncSession, tasks: BackgroundTasks, req: ServiceRequest, subject: str, body: str) -> None:
+    for addr in (await db.execute(select(User.email).join(CustomerUser, CustomerUser.user_id == User.id)
+                                  .where(CustomerUser.customer_id == req.customer_id, User.is_active.is_(True)))).scalars():
+        email.send(tasks, addr, f"{req.number}: {subject}",
+                   f"{body}\n\nOpen your request: {settings.frontend_base_url}/portal/requests/{req.id}")
 
 
-class BulkAssign(BaseModel):
-    request_ids: list[uuid.UUID] = Field(min_length=1, max_length=100)
-    assignee_id: uuid.UUID
-
-
-class DocDecision(BaseModel):
-    note: str | None = Field(default=None, max_length=1000)
-
-
-class NewDocRequest(BaseModel):
-    name: str = Field(min_length=2, max_length=200)
-    description: str | None = Field(default=None, max_length=500)
-
-
-class Note(BaseModel):
-    body: str = Field(min_length=1, max_length=8000)
-
-
-class Comment(Seen):
-    comment: str | None = Field(default=None, max_length=4000)
-
-
-class EstimateIn(BaseModel):
-    amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
-    discount: Decimal = Field(default=Decimal("0"), ge=0, max_digits=12, decimal_places=2)
-    tax_rate: Decimal = Field(default=Decimal("18"), ge=0, le=28)
-    scope_notes: str | None = Field(default=None, max_length=4000)
-    send: bool = True
-
-
-class InvoiceIn(BaseModel):
-    base_amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
-    tax_rate: Decimal = Field(default=Decimal("18"), ge=0, le=28)
-    description: str = Field(min_length=2, max_length=300)
-    due_days: int = Field(default=7, ge=0, le=90)
-
-
-async def _rows(db, actor, stmt) -> list[dict]:
-    reqs = list((await db.execute(scope_requests(stmt, actor))).scalars())
-    return await views.staff_request_rows(db, reqs)
-
-
-def _by_due(rows):
-    return sorted(rows, key=lambda r: (r["sla"]["due_at"] or "9999", r["priority"] != "urgent"))
-
-
-# --------------------------------------------------------------------------- lists
-
-@router.get("/summary")
-async def summary(actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    team_ids = list(actor.team_ids)
-    mine = _by_due(await _rows(db, actor, select(ServiceRequest).where(
-        ServiceRequest.assignee_id == actor.id, ServiceRequest.status.in_(OPEN))))
-    queue = _by_due(await _rows(db, actor, select(ServiceRequest).where(
-        ServiceRequest.team_id.in_(team_ids), ServiceRequest.assignee_id.is_(None),
-        ServiceRequest.status == RequestStatus.SUBMITTED))) if team_ids else []
-    review = []
-    if actor.has(StaffRole.REVIEWER) and team_ids:
-        review = [r for r in await _rows(db, actor, select(ServiceRequest).where(
-            ServiceRequest.team_id.in_(team_ids), ServiceRequest.review_status == ReviewStatus.PENDING))
-            if r["assignee_id"] != str(actor.id)]
-    today_end = (utcnow() + timedelta(days=1)).isoformat()
-    return {
-        "counts": {
-            "my_work": len(mine), "queue": len(queue), "pending_review": len(review),
-            "waiting_customer": sum(1 for r in mine if r["open_queries"] or r["commercial_status"] == "estimate_sent"),
-            "due_today": sum(1 for r in mine if r["sla"]["state"] != "breached" and r["sla"]["due_at"] and r["sla"]["due_at"] < today_end),
-            "overdue": sum(1 for r in mine if r["sla"]["state"] == "breached"),
-            "returned": sum(1 for r in mine if r["review_status"] == "returned"),
-        },
-        "my_work": mine[:8], "queue": queue[:8], "review": review[:8],
-    }
-
-
-@router.get("/queue")
-async def queue(team_id: uuid.UUID | None = None, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    teams = [team_id] if team_id and team_id in actor.team_ids else list(actor.team_ids)
-    if not teams:
-        return []
-    return _by_due(await _rows(db, actor, select(ServiceRequest).where(
-        ServiceRequest.team_id.in_(teams), ServiceRequest.assignee_id.is_(None),
-        ServiceRequest.status == RequestStatus.SUBMITTED)))
-
-
-@router.get("/my")
-async def my_work(include_done: bool = False, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    stmt = select(ServiceRequest).where(ServiceRequest.assignee_id == actor.id)
-    if not include_done:
-        stmt = stmt.where(ServiceRequest.status.in_(OPEN))
-    return _by_due(await _rows(db, actor, stmt))
-
+# ---------------------------------------------------------------- lists
 
 @router.get("/requests")
-async def search_requests(
-    q: str | None = None, status: str | None = None, team_id: uuid.UUID | None = None,
-    assignee_id: str | None = None, sla: str | None = None, limit: int = Q(default=200, le=500),
-    actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db),
-):
-    stmt = select(ServiceRequest).where(ServiceRequest.status != RequestStatus.DRAFT)
-    if status == "open":
-        stmt = stmt.where(ServiceRequest.status.in_(OPEN))
-    elif status:
-        stmt = stmt.where(ServiceRequest.status == status)
-    if team_id:
-        stmt = stmt.where(ServiceRequest.team_id == team_id)
-    if assignee_id == "none":
-        stmt = stmt.where(ServiceRequest.assignee_id.is_(None))
-    elif assignee_id:
-        stmt = stmt.where(ServiceRequest.assignee_id == uuid.UUID(assignee_id))
-    if q:
-        like = f"%{q.strip()}%"
-        stmt = stmt.join(Organisation, Organisation.id == ServiceRequest.org_id).where(
-            or_(ServiceRequest.number.ilike(like), Organisation.name.ilike(like)))
-    stmt = stmt.order_by(ServiceRequest.updated_at.desc()).limit(limit)
-    rows = await _rows(db, actor, stmt)
-    if sla:
-        rows = [r for r in rows if r["sla"]["state"] == sla]
-    return rows
+async def list_requests(view: str = "my", include_closed: bool = False, actor: Actor = Depends(staff),
+                        db: AsyncSession = Depends(get_db)):
+    q = select(ServiceRequest)
+    if view == "my":
+        # Also the unallocated ones this person has to allocate: a lead's teams, or every team with view_all.
+        to_allocate = and_(ServiceRequest.assignee_id.is_(None), ServiceRequest.status_code.not_in(S.CLOSED))
+        if not actor.can(P.VIEW_ALL):
+            to_allocate = and_(to_allocate, ServiceRequest.team_id.in_(actor.lead_team_ids))
+        q = q.where(or_(ServiceRequest.assignee_id == actor.id, to_allocate))
+    elif view == "team":
+        if not actor.team_ids:
+            return []
+        q = q.where(ServiceRequest.team_id.in_(actor.team_ids))
+    elif view == "finance":
+        if not actor.can(P.PAYMENTS):
+            raise Forbidden("Only Finance sees this queue.")
+        q = q.where(ServiceRequest.status_code.in_(S.PAYMENT_STAGE))
+    elif view == "review":
+        if not actor.can(P.REVIEW):
+            raise Forbidden("Only reviewers see this queue.")
+        q = q.where(ServiceRequest.status_code == S.REVIEW,
+                    or_(ServiceRequest.assignee_id.is_(None), ServiceRequest.assignee_id != actor.id))
+    elif view == "all":
+        if not actor.can(P.VIEW_ALL):
+            raise Forbidden("You can only see your teams' requests.")
+    else:
+        raise InvalidInput("Unknown view.")
+    if not include_closed:
+        q = q.where(ServiceRequest.status_code.not_in(S.CLOSED))
+    reqs = (await db.execute(q.order_by(ServiceRequest.submitted_at.desc()).limit(500))).scalars().all()
+    return await views.staff_rows(db, reqs)
 
 
 @router.get("/requests/{request_id}")
-async def request_detail(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    return await views.staff_request_detail(db, await get_request(db, actor, request_id), actor.id)
+async def get_request(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    return await views.staff_detail(db, actor, await W.load_for_staff(db, actor, request_id))
 
 
-# --------------------------------------------------------------------------- allocation
+async def _req(db: AsyncSession, actor: Actor, request_id: uuid.UUID) -> ServiceRequest:
+    return await W.load_for_staff(db, actor, request_id, lock=True)
+
+
+# ---------------------------------------------------------------- intake
+
+class AllocateIn(BaseModel):
+    assignee_id: uuid.UUID | None = None
+
 
 @router.post("/requests/{request_id}/allocate")
-async def allocate(request_id: uuid.UUID, body: Allocate, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.allocate(db, actor, req, body.assignee_id, body.row_version)
+async def allocate(request_id: uuid.UUID, body: AllocateIn, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.allocate(db, actor, await _req(db, actor, request_id), body.assignee_id)
     return {"ok": True}
 
 
-@router.post("/requests/bulk-assign")
-async def bulk_assign(body: BulkAssign, actor: Actor = Depends(staff_with(StaffRole.TEAM_LEAD)),
-                      db: AsyncSession = Depends(get_db)):
-    for rid in body.request_ids:
-        req = await get_request(db, actor, rid, for_update=True)
-        await workflow.allocate(db, actor, req, body.assignee_id)
-    return {"ok": True, "count": len(body.request_ids)}
+class DocReviewIn(BaseModel):
+    state: str
 
 
-# --------------------------------------------------------------------------- documents
-
-async def _doc(db, req, document_id) -> RequestDocument:
+@router.post("/requests/{request_id}/documents/{document_id}/review")
+async def review_document(request_id: uuid.UUID, document_id: uuid.UUID, body: DocReviewIn, actor: Actor = Depends(staff),
+                          db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
     doc = await db.get(RequestDocument, document_id)
     if doc is None or doc.request_id != req.id:
         raise NotFound("Document not found.")
-    return doc
-
-
-@router.post("/requests/{request_id}/documents/{document_id}/verify")
-async def verify_document(request_id: uuid.UUID, document_id: uuid.UUID, body: DocDecision,
-                          actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.review_document(db, actor, req, await _doc(db, req, document_id), verify=True, note=body.note)
+    await W.review_document(db, actor, req, doc, body.state)
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/documents/{document_id}/reject")
-async def reject_document(request_id: uuid.UUID, document_id: uuid.UUID, body: DocDecision,
-                          actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.review_document(db, actor, req, await _doc(db, req, document_id), verify=False, note=body.note)
+@router.post("/requests/{request_id}/documents-done")
+async def documents_done(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.documents_done(db, actor, await _req(db, actor, request_id))
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/documents", status_code=201)
-async def request_document(request_id: uuid.UUID, body: NewDocRequest, actor: Actor = Depends(staff),
+class ReasonIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=500)
+
+
+@router.post("/requests/{request_id}/cancel")
+async def cancel(request_id: uuid.UUID, body: ReasonIn, tasks: BackgroundTasks, actor: Actor = Depends(staff),
+                 db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    await W.cancel(db, actor, req, body.reason)
+    await _tell_customer(db, tasks, req, "request cancelled", f"Your request {req.number} was cancelled.\n\n{body.reason}")
+    return {"ok": True}
+
+
+class StatusIn(BaseModel):
+    code: str
+    note: str | None = Field(default=None, max_length=500)
+
+
+@router.post("/requests/{request_id}/status")
+async def change_status(request_id: uuid.UUID, body: StatusIn, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.change_status(db, actor, await _req(db, actor, request_id), body.code, body.note)
+    return {"ok": True}
+
+
+# ---------------------------------------------------------------- payments
+
+class PaymentRequestIn(BaseModel):
+    amount: Decimal = Field(gt=0, max_digits=14, decimal_places=2)
+    note: str | None = Field(default=None, max_length=500)
+
+
+@router.post("/requests/{request_id}/payments/request")
+async def request_payment(request_id: uuid.UUID, body: PaymentRequestIn, tasks: BackgroundTasks,
+                          actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    p = await W.request_payment(db, actor, req, body.amount, body.note)
+    await _tell_customer(db, tasks, req, "payment due", f"Please pay ₹{p.amount:,.2f} for {req.service_name}."
+                         + (f"\n\n{p.note}" if p.note else "") + "\n\nRecord the payment in the portal once it is made.")
+    return {"ok": True}
+
+
+@router.post("/requests/{request_id}/payments/confirm")
+async def confirm_payment(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.confirm_payment(db, actor, await _req(db, actor, request_id))
+    return {"ok": True}
+
+
+class NoteIn(BaseModel):
+    note: str = Field(min_length=3, max_length=500)
+
+
+@router.post("/requests/{request_id}/payments/return")
+async def return_payment(request_id: uuid.UUID, body: NoteIn, tasks: BackgroundTasks, actor: Actor = Depends(staff),
+                         db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    await W.return_payment(db, actor, req, body.note)
+    await _tell_customer(db, tasks, req, "we could not find your payment", body.note)
+    return {"ok": True}
+
+
+# ---------------------------------------------------------------- work items
+
+class ItemPatch(BaseModel):
+    checklist: list[bool] | None = None
+    remarks: str | None = Field(default=None, max_length=4000)
+
+
+@router.patch("/requests/{request_id}/work-items/{item_id}")
+async def update_item(request_id: uuid.UUID, item_id: uuid.UUID, body: ItemPatch, actor: Actor = Depends(staff),
+                      db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    W.ensure_work(actor, req)
+    item = await W.item_for(db, req, item_id)
+    W.ensure_item_editable(item)
+    if body.checklist is not None:
+        if len(body.checklist) != len(item.checklist or []):
+            raise InvalidInput("The checklist has changed. Refresh and try again.")
+        item.checklist = [{"label": c["label"], "done": d} for c, d in zip(item.checklist, body.checklist, strict=True)]
+    if body.remarks is not None:
+        item.remarks = body.remarks.strip() or None
+    return {"ok": True}
+
+
+@router.post("/requests/{request_id}/work-items/{item_id}/files", status_code=201)
+async def add_item_file(request_id: uuid.UUID, item_id: uuid.UUID, file: UploadFile = File(...),
+                        doc_type: str = Form(...), actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    W.ensure_work(actor, req)
+    item = await W.item_for(db, req, item_id)
+    W.ensure_item_editable(item)
+    if doc_type not in W.DOC_TYPES:
+        raise InvalidInput("Pick a document type.")
+    f = await save_upload(db, file, uploaded_by=actor.id, request_id=req.id)
+    db.add(WorkItemFile(work_item_id=item.id, file_id=f.id, doc_type=doc_type))
+    audit.record(db, actor, "work_item", f"{item.name}: uploaded {f.filename} ({doc_type})", request_id=req.id)
+    return {"ok": True}
+
+
+@router.delete("/requests/{request_id}/work-items/{item_id}/files/{link_id}")
+async def remove_item_file(request_id: uuid.UUID, item_id: uuid.UUID, link_id: uuid.UUID, actor: Actor = Depends(staff),
                            db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    doc = await workflow.request_document(db, actor, req, body.name, body.description)
-    return {"id": str(doc.id)}
+    req = await _req(db, actor, request_id)
+    W.ensure_work(actor, req)
+    item = await W.item_for(db, req, item_id)
+    W.ensure_item_editable(item)
+    link = await db.get(WorkItemFile, link_id)
+    if link is None or link.work_item_id != item.id:
+        raise NotFound("File not found.")
+    await db.delete(link)
+    audit.record(db, actor, "work_item", f"{item.name}: removed a file", request_id=req.id)
+    return {"ok": True}
 
 
-@router.post("/requests/{request_id}/documents/{document_id}/files", status_code=201)
-async def staff_upload(request_id: uuid.UUID, document_id: uuid.UUID, file: UploadFile = File(...),
-                       actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    df = await workflow.upload_document(db, actor, req, await _doc(db, req, document_id), file.file,
-                                        file.filename or "file", file.content_type)
-    return {"id": str(df.id)}
+@router.post("/requests/{request_id}/work-items/{item_id}/complete")
+async def complete_item(request_id: uuid.UUID, item_id: uuid.UUID, actor: Actor = Depends(staff),
+                        db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    await W.complete_item(db, actor, req, await W.item_for(db, req, item_id))
+    return {"ok": True}
 
 
-# --------------------------------------------------------------------------- queries & notes
-
-@router.post("/requests/{request_id}/queries", status_code=201)
-async def raise_query(request_id: uuid.UUID, subject: str = Form(..., min_length=3, max_length=200),
-                      body: str = Form(..., min_length=1, max_length=8000), due_date: date | None = Form(None),
-                      files: list[UploadFile] = File(default=[]), actor: Actor = Depends(staff),
+@router.post("/requests/{request_id}/work-items/{item_id}/reopen")
+async def reopen_item(request_id: uuid.UUID, item_id: uuid.UUID, actor: Actor = Depends(staff),
                       db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    q = await workflow.raise_query(db, actor, req, subject=subject, body=body, due_date=due_date,
-                                   files=[(f.file, f.filename or "file", f.content_type) for f in files])
-    return {"id": str(q.id), "number": q.number}
-
-
-@router.post("/requests/{request_id}/queries/{query_id}/reply", status_code=201)
-async def follow_up(request_id: uuid.UUID, query_id: uuid.UUID, body: str = Form(""),
-                    files: list[UploadFile] = File(default=[]), actor: Actor = Depends(staff),
-                    db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    q = await db.get(Query, query_id)
-    if q is None:
-        raise NotFound("Query not found.")
-    await workflow.reply_to_query(db, actor, req, q, body, [(f.file, f.filename or "file", f.content_type) for f in files])
+    req = await _req(db, actor, request_id)
+    await W.reopen_item(db, actor, req, await W.item_for(db, req, item_id))
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/queries/{query_id}/close")
-async def close_query(request_id: uuid.UUID, query_id: uuid.UUID, actor: Actor = Depends(staff),
-                      db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    q = await db.get(Query, query_id)
-    if q is None:
-        raise NotFound("Query not found.")
-    await workflow.close_query(db, actor, req, q)
+# ---------------------------------------------------------------- review and delivery
+
+class ItemsIn(BaseModel):
+    item_ids: list[uuid.UUID]
+
+
+@router.post("/requests/{request_id}/review/send")
+async def send_review(request_id: uuid.UUID, body: ItemsIn, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.send_for_review(db, actor, await _req(db, actor, request_id), body.item_ids)
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/notes", status_code=201)
-async def add_note(request_id: uuid.UUID, body: Note, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id)
-    n = await workflow.add_note(db, actor, req, body.body)
-    return {"id": str(n.id)}
+class DecisionIn(BaseModel):
+    approve: bool
+    comment: str | None = Field(default=None, max_length=4000)
 
 
-# --------------------------------------------------------------------------- workflow & review
+@router.post("/requests/{request_id}/work-items/{item_id}/decision")
+async def decide(request_id: uuid.UUID, item_id: uuid.UUID, body: DecisionIn, actor: Actor = Depends(staff),
+                 db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    t = await W.decide_item(db, actor, req, await W.item_for(db, req, item_id), body.approve, body.comment)
+    return {"ticket_id": t.id if t else None}
 
-async def _step(db, req, step_id) -> RequestStep:
-    s = await db.get(RequestStep, step_id)
-    if s is None or s.request_id != req.id:
-        raise NotFound("Step not found.")
-    return s
 
-
-@router.post("/requests/{request_id}/steps/{step_id}/complete")
-async def complete_step(request_id: uuid.UUID, step_id: uuid.UUID, body: Comment, actor: Actor = Depends(staff),
-                        db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.complete_step(db, actor, req, await _step(db, req, step_id), body.comment, body.row_version)
+@router.post("/requests/{request_id}/review/finish")
+async def finish_review(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.finish_review(db, actor, await _req(db, actor, request_id))
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/steps/{step_id}/reopen")
-async def reopen_step(request_id: uuid.UUID, step_id: uuid.UUID, actor: Actor = Depends(staff),
-                      db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.reopen_step(db, actor, req, await _step(db, req, step_id))
+@router.post("/requests/{request_id}/pre-delivery")
+async def pre_delivery(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    await W.request_pre_delivery(db, actor, await _req(db, actor, request_id))
     return {"ok": True}
 
 
-@router.post("/requests/{request_id}/submit-review")
-async def submit_review(request_id: uuid.UUID, body: Comment, actor: Actor = Depends(staff),
-                        db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.submit_for_review(db, actor, req, body.comment)
-    return {"ok": True}
-
-
-@router.post("/requests/{request_id}/review/approve")
-async def review_approve(request_id: uuid.UUID, body: Comment, actor: Actor = Depends(staff_with(StaffRole.REVIEWER)),
-                         db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.review_decision(db, actor, req, approve=True, comment=body.comment)
-    return {"ok": True}
-
-
-@router.post("/requests/{request_id}/review/return")
-async def review_return(request_id: uuid.UUID, body: Comment, actor: Actor = Depends(staff_with(StaffRole.REVIEWER)),
-                        db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.review_decision(db, actor, req, approve=False, comment=body.comment)
-    return {"ok": True}
-
-
-@router.get("/review/queue")
-async def review_queue(actor: Actor = Depends(staff_with(StaffRole.REVIEWER)), db: AsyncSession = Depends(get_db)):
-    if not actor.team_ids:
-        return []
-    rows = await _rows(db, actor, select(ServiceRequest).where(
-        ServiceRequest.team_id.in_(actor.team_ids), ServiceRequest.review_status == ReviewStatus.PENDING))
-    for r in rows:
-        r["is_own_work"] = r["assignee_id"] == str(actor.id)
-    return _by_due(rows)
-
-
-# --------------------------------------------------------------------------- commercial
-
-@router.post("/requests/{request_id}/estimates", status_code=201)
-async def create_estimate(request_id: uuid.UUID, body: EstimateIn, actor: Actor = Depends(staff),
-                          db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    est = await billing.create_estimate(db, actor, req, amount=body.amount, discount=body.discount,
-                                        tax_rate=body.tax_rate, scope_notes=body.scope_notes, send=body.send)
-    return {"id": str(est.id), "revision": est.revision}
-
-
-@router.post("/requests/{request_id}/estimates/{estimate_id}/send")
-async def send_estimate(request_id: uuid.UUID, estimate_id: uuid.UUID, actor: Actor = Depends(staff),
-                        db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    est = await db.get(Estimate, estimate_id)
-    if est is None or est.request_id != req.id:
-        raise NotFound("Estimate not found.")
-    await billing.send_estimate(db, actor, req, est)
-    return {"ok": True}
-
-
-@router.post("/requests/{request_id}/invoices", status_code=201)
-async def create_invoice(request_id: uuid.UUID, body: InvoiceIn, actor: Actor = Depends(staff),
-                         db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    inv = await billing.issue_invoice(db, actor, req, base_amount=body.base_amount, tax_rate=body.tax_rate,
-                                      description=body.description, due_days=body.due_days)
-    return {"id": str(inv.id), "number": inv.number}
-
-
-# --------------------------------------------------------------------------- delivery
-
-@router.post("/requests/{request_id}/deliverables", status_code=201)
-async def add_deliverable(request_id: uuid.UUID, title: str = Form("", max_length=200), file: UploadFile = File(...),
-                          actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    d = await workflow.add_deliverable(db, actor, req, title, file.file, file.filename or "file", file.content_type)
-    return {"id": str(d.id)}
+class DeliverIn(BaseModel):
+    file_ids: list[uuid.UUID]  # work item file link ids
+    message: str = Field(default="", max_length=4000)
 
 
 @router.post("/requests/{request_id}/deliver")
-async def deliver(request_id: uuid.UUID, body: Comment, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    req = await get_request(db, actor, request_id, for_update=True)
-    await workflow.deliver(db, actor, req, body.comment, body.row_version)
+async def deliver(request_id: uuid.UUID, body: DeliverIn, tasks: BackgroundTasks, actor: Actor = Depends(staff),
+                  db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    await W.deliver(db, actor, req, body.file_ids, body.message)
+    await _tell_customer(db, tasks, req, "delivered", (body.message.strip() or f"Your {req.service_name} is ready.")
+                         + "\n\nThe files are in the portal.")
     return {"ok": True}
 
 
-# --------------------------------------------------------------------------- team lead
+# ---------------------------------------------------------------- tickets
 
-@router.get("/team/members")
-async def team_members(team_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    if team_id not in actor.team_ids:
-        raise NotFound("Team not found.")
-    rows = (await db.execute(
-        select(User, TeamMember.is_lead).join(TeamMember, TeamMember.user_id == User.id)
-        .where(TeamMember.team_id == team_id, User.is_active.is_(True)).order_by(User.full_name)
-    )).all()
-    roles: dict[uuid.UUID, list[str]] = {}
-    for uid, role in (await db.execute(select(UserRole.user_id, UserRole.role)
-                                       .where(UserRole.user_id.in_([u.id for u, _ in rows])))).all():
-        roles.setdefault(uid, []).append(role)
-    return [{"id": str(u.id), "name": u.full_name, "email": u.email, "is_lead": lead, "roles": sorted(roles.get(u.id, []))}
-            for u, lead in rows]
+@router.post("/requests/{request_id}/tickets", status_code=201)
+async def open_ticket(request_id: uuid.UUID, tasks: BackgroundTasks, kind: str = Form(...),
+                      subject: str = Form(..., max_length=200), body: str = Form(..., max_length=4000),
+                      document_id: uuid.UUID | None = Form(default=None), work_item_id: uuid.UUID | None = Form(default=None),
+                      wait: bool = Form(default=False), file: UploadFile | None = File(default=None),
+                      actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    f = await save_upload(db, file, uploaded_by=actor.id, request_id=req.id, customer_visible=kind == "external") \
+        if file else None
+    t = await W.open_ticket(db, actor, req, kind=kind, subject=subject, body=body, document_id=document_id,
+                            work_item_id=work_item_id, wait=wait, file=f)
+    if kind == "external":
+        await _tell_customer(db, tasks, req, "we have a question", f"{t.subject}\n\n{body.strip()}")
+    return {"id": t.id}
 
 
-@router.get("/team/dashboard")
-async def team_dashboard(team_id: uuid.UUID, actor: Actor = Depends(staff_with(StaffRole.TEAM_LEAD)),
-                         db: AsyncSession = Depends(get_db)):
-    ensure_lead(actor, team_id)
-    rows = await _rows(db, actor, select(ServiceRequest).where(
-        ServiceRequest.team_id == team_id, ServiceRequest.status != RequestStatus.DRAFT))
-    open_rows = [r for r in rows if r["status"] in {"submitted", "in_progress"}]
-    members = await team_members(team_id, actor, db)
-    load = Tally(r["assignee_id"] for r in open_rows if r["assignee_id"])
-    breached = Tally(r["assignee_id"] for r in open_rows if r["assignee_id"] and r["sla"]["state"] == "breached")
-    week_ago = (utcnow() - timedelta(days=7)).isoformat()
-    return {
-        "counts": {
-            "open": len(open_rows), "unassigned": sum(1 for r in open_rows if not r["assignee_id"]),
-            "at_risk": sum(1 for r in open_rows if r["sla"]["state"] == "at_risk"),
-            "breached": sum(1 for r in open_rows if r["sla"]["state"] == "breached"),
-            "pending_review": sum(1 for r in open_rows if r["review_status"] == "pending"),
-            "waiting_customer": sum(1 for r in open_rows if r["open_queries"] or r["commercial_status"] == "estimate_sent"),
-            "delivered_7d": sum(1 for r in rows if r["status"] in {"delivered", "closed"} and (r["updated_at"] or "") >= week_ago),
-        },
-        "workload": [{"id": m["id"], "name": m["name"], "open": load.get(m["id"], 0),
-                      "breached": breached.get(m["id"], 0)} for m in members],
-        "by_status": [{"label": k, "count": v} for k, v in Tally(
-            "Unassigned" if not r["assignee_id"] else
-            "Awaiting review" if r["review_status"] == "pending" else
-            "Waiting on customer" if r["open_queries"] or r["commercial_status"] == "estimate_sent" else
-            "In progress" for r in open_rows).most_common()],
-        "attention": _by_due([r for r in open_rows if r["sla"]["state"] in {"breached", "at_risk"} or not r["assignee_id"]])[:12],
-    }
+@router.post("/requests/{request_id}/tickets/{ticket_id}/reply")
+async def reply(request_id: uuid.UUID, ticket_id: uuid.UUID, tasks: BackgroundTasks, body: str = Form(..., max_length=4000),
+                file: UploadFile | None = File(default=None), actor: Actor = Depends(staff),
+                db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    t = await W.ticket_for(db, req, ticket_id)
+    f = await save_upload(db, file, uploaded_by=actor.id, request_id=req.id, customer_visible=t.kind == "external") \
+        if file else None
+    await W.staff_reply(db, actor, req, t, body, f)
+    if t.kind == "external":
+        await _tell_customer(db, tasks, req, f"reply on {t.subject}", body.strip())
+    return {"ok": True}
+
+
+class WaitIn(BaseModel):
+    on: bool
+
+
+@router.post("/requests/{request_id}/tickets/{ticket_id}/wait")
+async def wait(request_id: uuid.UUID, ticket_id: uuid.UUID, body: WaitIn, actor: Actor = Depends(staff),
+               db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    await W.set_waiting(db, actor, req, await W.ticket_for(db, req, ticket_id), body.on)
+    return {"ok": True}
+
+
+@router.post("/requests/{request_id}/tickets/{ticket_id}/close")
+async def close(request_id: uuid.UUID, ticket_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    req = await _req(db, actor, request_id)
+    await W.close_ticket(db, actor, req, await W.ticket_for(db, req, ticket_id))
+    return {"ok": True}
