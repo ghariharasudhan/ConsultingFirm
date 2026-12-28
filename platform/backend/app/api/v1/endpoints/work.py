@@ -1,19 +1,20 @@
 """Staff workspace API (/work): agents, Finance and reviewers on one request screen."""
 
 import uuid
+from datetime import date
 from decimal import Decimal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, UploadFile
 from pydantic import BaseModel, Field
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select, true
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import staff
 from app.core.config import settings
 from app.core.db import get_db
 from app.core.errors import Forbidden, InvalidInput, NotFound
-from app.models import CustomerUser, RequestDocument, ServiceRequest, User, WorkItemFile
-from app.services import audit, email, permissions as P
+from app.models import CustomerUser, Payment, RequestDocument, ServiceRequest, User, WorkItemFile
+from app.services import audit, customers, doctypes, email, intake, permissions as P
 from app.services import statuses as S
 from app.services import views, workflow as W
 from app.services.actor import Actor
@@ -31,38 +32,71 @@ async def _tell_customer(db: AsyncSession, tasks: BackgroundTasks, req: ServiceR
 
 # ---------------------------------------------------------------- lists
 
-@router.get("/requests")
-async def list_requests(view: str = "my", include_closed: bool = False, actor: Actor = Depends(staff),
-                        db: AsyncSession = Depends(get_db)):
-    q = select(ServiceRequest)
+def _in_view(actor: Actor, view: str):
+    """The condition for the requests in one of the lists, closed ones included."""
     if view == "my":
-        # Also the unallocated ones this person has to allocate: a lead's teams, or every team with view_all.
+        # What this person has to act on, whatever their role: requests allocated to them, unallocated ones they allocate
+        # (a lead's teams, or every team with view_all), payments for Finance and reviews for reviewers.
         to_allocate = and_(ServiceRequest.assignee_id.is_(None), ServiceRequest.status_code.not_in(S.CLOSED))
         if not actor.can(P.VIEW_ALL):
             to_allocate = and_(to_allocate, ServiceRequest.team_id.in_(actor.lead_team_ids))
-        q = q.where(or_(ServiceRequest.assignee_id == actor.id, to_allocate))
-    elif view == "team":
-        if not actor.team_ids:
-            return []
-        q = q.where(ServiceRequest.team_id.in_(actor.team_ids))
-    elif view == "finance":
-        if not actor.can(P.PAYMENTS):
-            raise Forbidden("Only Finance sees this queue.")
-        q = q.where(ServiceRequest.status_code.in_(S.PAYMENT_STAGE))
-    elif view == "review":
-        if not actor.can(P.REVIEW):
-            raise Forbidden("Only reviewers see this queue.")
-        q = q.where(ServiceRequest.status_code == S.REVIEW,
-                    or_(ServiceRequest.assignee_id.is_(None), ServiceRequest.assignee_id != actor.id))
-    elif view == "all":
+        mine = [ServiceRequest.assignee_id == actor.id, to_allocate]
+        if actor.can(P.PAYMENTS):
+            mine.append(ServiceRequest.status_code.in_(S.PAYMENT_STAGE))
+        if actor.can(P.REVIEW):
+            mine.append(and_(ServiceRequest.status_code == S.REVIEW,
+                             or_(ServiceRequest.assignee_id.is_(None), ServiceRequest.assignee_id != actor.id)))
+        return or_(*mine)
+    if view == "team":
+        return ServiceRequest.team_id.in_(actor.team_ids)
+    if view == "all":
         if not actor.can(P.VIEW_ALL):
             raise Forbidden("You can only see your teams' requests.")
-    else:
-        raise InvalidInput("Unknown view.")
+        return true()
+    raise InvalidInput("Unknown view.")
+
+
+@router.get("/requests")
+async def list_requests(view: str = "my", include_closed: bool = False, actor: Actor = Depends(staff),
+                        db: AsyncSession = Depends(get_db)):
+    q = select(ServiceRequest).where(_in_view(actor, view))
     if not include_closed:
         q = q.where(ServiceRequest.status_code.not_in(S.CLOSED))
     reqs = (await db.execute(q.order_by(ServiceRequest.submitted_at.desc()).limit(500))).scalars().all()
     return await views.staff_rows(db, reqs)
+
+
+@router.get("/counts")
+async def counts(actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    """Open requests in each list, for the menu."""
+    out = {}
+    for view in ("my", "team", "all"):
+        if view == "all" and not actor.can(P.VIEW_ALL):
+            out[view] = 0
+            continue
+        out[view] = (await db.execute(select(func.count()).select_from(ServiceRequest).where(
+            _in_view(actor, view), ServiceRequest.status_code.not_in(S.CLOSED)))).scalar_one()
+    return out
+
+
+class NewCustomerRequest(intake.NewRequest):
+    customer_id: uuid.UUID
+    source: str
+
+
+@router.post("/requests", status_code=201)
+async def create_request(tasks: BackgroundTasks, data: str = Form(...), files: list[UploadFile] = File(default=[]),
+                         file_docs: list[str] = Form(default=[]), file_types: list[str] = Form(default=[]),
+                         actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    """Staff create a request the customer sent by email, phone or WhatsApp. It shows in the customer's portal like their own."""
+    body = intake.parse(NewCustomerRequest, data)
+    customer = await customers.load(db, actor, body.customer_id, edit=True)
+    req = await intake.submit(db, actor, customer, body, files, file_docs, file_types, source=body.source)
+    await _tell_customer(db, tasks, req, "request created for you",
+                         f"We have created request {req.number} for {req.service_name}, as you asked us "
+                         f"(received by: {customers.SOURCES[body.source]}).\n\nIf you did not ask for this, please tell us straight away.")
+    # The service may belong to another team, whose requests this person cannot open.
+    return {"id": req.id, "number": req.number, "can_open": W.staff_can_view(actor, req)}
 
 
 @router.get("/requests/{request_id}")
@@ -98,6 +132,28 @@ async def review_document(request_id: uuid.UUID, document_id: uuid.UUID, body: D
     if doc is None or doc.request_id != req.id:
         raise NotFound("Document not found.")
     await W.review_document(db, actor, req, doc, body.state)
+    return {"ok": True}
+
+
+@router.post("/requests/{request_id}/documents/{document_id}/files", status_code=201)
+async def add_received_document(request_id: uuid.UUID, document_id: uuid.UUID, file: UploadFile = File(...),
+                                document_type: str = Form(...), source: str = Form(...), actor: Actor = Depends(staff),
+                                db: AsyncSession = Depends(get_db)):
+    """The agent adds a file the customer sent outside the portal (WhatsApp, email, on paper)."""
+    req = await _req(db, actor, request_id)
+    W.ensure_agent(actor, req)
+    if req.status_code in S.CLOSED or req.delivered_at:
+        raise InvalidInput("This request is closed for uploads.")
+    how = customers.check_source(source)
+    doc = await db.get(RequestDocument, document_id)
+    if doc is None or doc.request_id != req.id:
+        raise NotFound("Document not found.")
+    accepted = (await doctypes.for_request_documents(db, [doc.id]))[doc.id] or [await doctypes.other_type(db)]
+    t = doctypes.pick(doc.name, accepted, document_type)
+    f = await save_upload(db, file, uploaded_by=actor.id, request_id=req.id, customer_visible=True)
+    await W.attach_document_file(db, doc, f, t)
+    audit.record(db, actor, "document", f"Added {f.filename} ({t.name}) for {doc.name}, received by {how}", request_id=req.id,
+                 customer_visible=True)
     return {"ok": True}
 
 
@@ -143,14 +199,59 @@ async def request_payment(request_id: uuid.UUID, body: PaymentRequestIn, tasks: 
                           actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
     req = await _req(db, actor, request_id)
     p = await W.request_payment(db, actor, req, body.amount, body.note)
+    if p.stage == "estimate":
+        await _tell_customer(db, tasks, req, "estimate for your approval", f"Our estimate for {req.service_name} is ₹{p.amount:,.2f}."
+                             + (f"\n\n{p.note}" if p.note else "") + "\n\nPlease approve it in the portal. No payment is needed at this step.")
+        return {"ok": True}
     await _tell_customer(db, tasks, req, "payment due", f"Please pay ₹{p.amount:,.2f} for {req.service_name}."
                          + (f"\n\n{p.note}" if p.note else "") + "\n\nRecord the payment in the portal once it is made.")
     return {"ok": True}
 
 
+async def _acknowledge(db: AsyncSession, tasks: BackgroundTasks, req: ServiceRequest, p: Payment) -> None:
+    await _tell_customer(db, tasks, req, "payment received",
+                         f"Thank you. We have received your payment of ₹{p.amount:,.2f} for {req.service_name} "
+                         f"({W.PAY_MODES[p.mode]} {p.reference}).")
+
+
 @router.post("/requests/{request_id}/payments/confirm")
-async def confirm_payment(request_id: uuid.UUID, actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
-    await W.confirm_payment(db, actor, await _req(db, actor, request_id))
+async def confirm_payment(request_id: uuid.UUID, tasks: BackgroundTasks, actor: Actor = Depends(staff),
+                          db: AsyncSession = Depends(get_db)):
+    """Finance acknowledges the payment the customer recorded; the request moves on."""
+    req = await _req(db, actor, request_id)
+    await _acknowledge(db, tasks, req, await W.confirm_payment(db, actor, req))
+    return {"ok": True}
+
+
+@router.post("/requests/{request_id}/payments/record")
+async def record_payment(request_id: uuid.UUID, tasks: BackgroundTasks, mode: str = Form(...),
+                         reference: str = Form(..., max_length=100), paid_on: date = Form(...), source: str = Form(...),
+                         proof: UploadFile | None = File(default=None), actor: Actor = Depends(staff),
+                         db: AsyncSession = Depends(get_db)):
+    """A payment the customer told us about outside the portal, already seen in the bank."""
+    req = await _req(db, actor, request_id)
+    W.ensure_finance(actor)
+    how = customers.check_source(source)
+    f = await save_upload(db, proof, uploaded_by=actor.id, request_id=req.id, customer_visible=True) if proof else None
+    await _acknowledge(db, tasks, req, await W.record_payment(db, actor, req, mode=mode, reference=reference, paid_on=paid_on,
+                                                              proof=f, how=how))
+    return {"ok": True}
+
+
+class EstimateApprovedIn(BaseModel):
+    source: str
+
+
+@router.post("/requests/{request_id}/estimate/approved")
+async def estimate_approved(request_id: uuid.UUID, body: EstimateApprovedIn, tasks: BackgroundTasks,
+                            actor: Actor = Depends(staff), db: AsyncSession = Depends(get_db)):
+    """The customer approved the estimate outside the portal; Finance records it and the customer gets an email saying so."""
+    req = await _req(db, actor, request_id)
+    how = customers.check_source(body.source)
+    p = await W.approve_estimate(db, actor, req, how)
+    await _tell_customer(db, tasks, req, "estimate approved",
+                         f"We have recorded your approval of the estimate of ₹{p.amount:,.2f} for {req.service_name}, given by {how}."
+                         "\n\nIf you did not approve it, please tell us straight away.")
     return {"ok": True}
 
 

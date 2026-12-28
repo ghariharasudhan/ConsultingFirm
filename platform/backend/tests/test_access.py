@@ -23,7 +23,7 @@ def _dependency_names(route: APIRoute) -> set[str]:
 
 def test_every_route_requires_a_session():
     unprotected = [r.path for r in app.routes if isinstance(r, APIRoute) and r.path not in PUBLIC
-                   and "get_actor" not in _dependency_names(r)]
+                   and not {"get_actor", "get_signed_in"} & _dependency_names(r)]
     assert unprotected == []
 
 

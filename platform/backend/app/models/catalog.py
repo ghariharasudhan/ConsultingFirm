@@ -16,8 +16,6 @@ class ServiceCategory(IdMixin, TimestampMixin, Base):
 
     name: Mapped[str] = mapped_column(String(120), unique=True)
     sort: Mapped[int] = mapped_column(Integer, default=0)
-    # The team that does this category. Service.team_id decides where requests go; a service may differ from its category.
-    team_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("teams.id", name="fk_service_categories_team_id"), index=True)
 
 
 class DocumentType(IdMixin, TimestampMixin, Base):

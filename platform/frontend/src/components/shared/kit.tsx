@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronRight, type LucideIcon, Search } from "lucide-react";
+import { Check, ChevronRight, Lock, type LucideIcon, Search } from "lucide-react";
 import Link from "next/link";
 import { Children } from "react";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -141,6 +141,15 @@ export function NextStep({ title = "Next step", children, tone = "info", classNa
   );
 }
 
+/** Says why the content below can be read but not worked on. */
+export function ViewOnly({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="tone-muted flex items-start gap-2 rounded-xl border border-dashed border-current/30 px-4 py-2.5 text-sm">
+      <Lock className="mt-0.5 size-4 shrink-0" aria-hidden /><span><b className="font-semibold">View only.</b> {children}</span>
+    </p>
+  );
+}
+
 /** Table card; lists use ListTable, which adds export and page numbers. Header cells are styled once in globals.css; the last column holds RowActions when there are any. */
 export function DataTable({ children, className, header, footer }: {
   children: React.ReactNode; className?: string; header?: React.ReactNode; footer?: React.ReactNode;
@@ -237,9 +246,10 @@ export function Pills<T extends string>({ value, options, onChange, className }:
   );
 }
 
-/** Vertical tabs on the left, the chosen one's content on the right (CRM list-detail). On narrow screens the tabs become a strip on top. */
+/** Vertical tabs on the left, the chosen one's content on the right (CRM list-detail). `locked` marks one the viewer can open
+ *  but not work in. On narrow screens the tabs become a strip on top. */
 export function ListDetail<T extends string>({ label, items, selectedId, onSelect, children }: {
-  label: string; items: { id: T; label: string; meta?: string; count?: number }[]; selectedId: T; onSelect: (id: T) => void; children: React.ReactNode;
+  label: string; items: { id: T; label: string; meta?: string; count?: number; locked?: boolean }[]; selectedId: T; onSelect: (id: T) => void; children: React.ReactNode;
 }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -248,13 +258,14 @@ export function ListDetail<T extends string>({ label, items, selectedId, onSelec
           const on = item.id === selectedId;
           return (
             <button key={item.id} type="button" aria-current={on ? "true" : undefined} onClick={() => onSelect(item.id)}
-              className={cn("flex min-w-48 shrink-0 items-center gap-3 rounded-[10px] border px-3.5 py-2.5 text-left transition-colors lg:min-w-0",
+              className={cn("relative flex min-w-48 shrink-0 items-center gap-3 rounded-[10px] border px-3.5 py-2.5 text-left transition-colors lg:min-w-0",
                 on ? "border-primary bg-primary text-primary-foreground" : "border-glass-line bg-glass-card hover:bg-accent")}>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">{item.label}</span>
+                <span className={cn("block truncate text-sm font-semibold", item.locked && !on && "text-muted-foreground")}>{item.label}</span>
                 {item.meta && <span className={cn("block truncate text-xs", on ? "opacity-80" : "text-muted-foreground")}>{item.meta}</span>}
               </span>
-              {item.count !== undefined && (
+              {item.locked && <><Lock className={cn("size-3.5 shrink-0", !on && "text-muted-foreground")} aria-hidden /><span className="sr-only">View only</span></>}
+              {item.count !== undefined && !(item.locked && !item.count) && (
                 <span className={cn("inline-grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-2xs font-semibold tabular",
                   on ? "bg-primary-foreground/20" : "bg-secondary text-secondary-foreground")}>{item.count}</span>
               )}
@@ -289,16 +300,45 @@ export function Row({ label, hint, htmlFor, required, children }: {
   );
 }
 
+/** A numbered white card of fields in a drawer (CRM "Edit Value & forecast"). Fields sit two per row;
+ *  give one className="sm:col-span-2" for the full width, or pass columns={1}. */
+export function FormSection({ n, title, note, columns = 2, children }: {
+  n?: number; title: string; note?: React.ReactNode; columns?: 1 | 2; children: React.ReactNode;
+}) {
+  return (
+    <section aria-label={title} className="flex flex-col gap-[18px] rounded-2xl border border-glass-line bg-glass-card p-5 shadow-card backdrop-blur-[14px] sm:p-6 [&_[data-slot=field-hint]]:italic [&_[data-slot=field-label]]:block [&_[data-slot=field-label]]:font-bold [&_[data-slot=field-label]]:tracking-wide">
+      <div className="flex items-start gap-3">
+        {n !== undefined && <span aria-hidden className="inline-grid size-[26px] flex-none place-items-center rounded-full tone-info text-xs font-semibold">{n}</span>}
+        <div className="min-w-0 flex-1">
+          <h2 className="mt-0.5 text-md font-semibold">{title}</h2>
+          {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
+        </div>
+      </div>
+      <div className={cn("grid items-start gap-x-6 gap-y-[18px]", columns === 2 && "sm:grid-cols-2")}>{children}</div>
+    </section>
+  );
+}
+
+/** A tick box in a FormSection, with an optional explanation under it. */
+export function CheckField({ label, hint, className, ...props }: { label: React.ReactNode; hint?: React.ReactNode } & React.ComponentProps<"input">) {
+  return (
+    <label className={cn("flex items-start gap-2 text-sm", className)}>
+      <input type="checkbox" className="mt-0.5 shrink-0" {...props} />
+      <span>{label}{hint && <span data-slot="field-hint" className="block text-xs text-muted-foreground">{hint}</span>}</span>
+    </label>
+  );
+}
+
 /** Label + control + hint. */
 export function Field({ label, hint, error, children, className, required }: {
   label: string; hint?: React.ReactNode; error?: string | null; children: React.ReactNode; className?: string; required?: boolean;
 }) {
   return (
     <label className={cn("block space-y-1.5", className)}>
-      <span className="text-sm font-medium">{label}{required && <span className="text-[var(--tone-danger-fg)]"> *</span>}</span>
+      <span data-slot="field-label" className="text-sm font-medium">{label}{required && <span className="text-[var(--tone-danger-fg)]"> *</span>}</span>
       {children}
       {error ? <span className="block text-xs text-[var(--tone-danger-fg)]">{error}</span>
-        : hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
+        : hint ? <span data-slot="field-hint" className="block text-xs text-muted-foreground">{hint}</span> : null}
     </label>
   );
 }

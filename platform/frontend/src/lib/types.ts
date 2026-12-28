@@ -9,6 +9,8 @@ export interface Me {
   kind: "staff" | "customer";
   firm_name: string;
   permissions?: string[];
+  can_work_as?: boolean;
+  signed_in_user?: { id: string; full_name: string } | null; // set while an administrator works as this person
   teams?: { id: string; name: string; is_lead: boolean }[];
   customer?: { id: string; number: string; name: string } | null;
 }
@@ -95,6 +97,9 @@ export interface RequestDocument {
   files: (FileRef & { document_type: string | null })[];
 }
 
+/** Who created a request. `source` is how it reached us when staff created it; `name` is only sent to staff. */
+export interface Origin { by: "customer" | "staff"; source: string | null; name?: string | null }
+
 // ---- customer portal
 export interface CustomerRow {
   id: string;
@@ -102,6 +107,7 @@ export interface CustomerRow {
   service_name: string;
   status: { code: string; label: string };
   closed: boolean;
+  origin: Origin;
   submitted_at: string;
   updated_at: string;
   payment_due: string | null;
@@ -126,6 +132,7 @@ export interface CustomerRequest {
   service_name: string;
   status: { code: string; label: string };
   waiting_on_you: boolean;
+  origin: Origin;
   path: { code: string; label: string }[];
   answers: Answer[];
   urgency: string | null;
@@ -162,6 +169,7 @@ export interface StaffRow {
   updated_at: string;
   sla: Sla;
   open_tickets: number;
+  origin: Origin;
 }
 
 export interface WorkItemFile extends FileRef { link_id: string; doc_type: string; delivered: boolean; uploaded_by: string | null }
@@ -203,6 +211,7 @@ export interface StaffRequest {
   path: { code: string; name: string }[];
   team: { id: string; name: string };
   assignee: { id: string; name: string } | null;
+  origin: Origin;
   customer: { id: string; number: string; name: string; kind: string; email: string; phone: string | null; pan: string | null; gstin: string | null };
   answers: Answer[];
   urgency: string | null;
@@ -221,8 +230,26 @@ export interface StaffRequest {
   history: { at: string; summary: string; by: string }[];
   me: { is_agent: boolean; is_lead: boolean; in_team: boolean; finance: boolean; reviewer: boolean };
   team_members: { id: string; name: string }[];
+  /** Who can review this request: never its own agent. */
+  reviewers: string[];
   agent_moves: { code: string; name: string; pending_with: string; pauses_sla: boolean }[];
   doc_types: string[];
+}
+
+// ---- customers, for staff
+export interface StaffCustomerRow {
+  id: string; number: string; name: string; kind: string; email: string; phone: string | null; pan: string | null; gstin: string | null;
+  city: string | null; state: string | null; requests: number; active_requests: number;
+}
+
+export interface StaffCustomer extends Omit<StaffCustomerRow, "requests" | "active_requests"> {
+  business_type: string | null;
+  created_at: string;
+  contact_name: string | null;
+  login: { email: string; has_password: boolean; last_login_at: string | null } | null;
+  can_edit: boolean;
+  requests: StaffRow[];
+  updates: { id: string; source: string; note: string | null; changes: { label: string; from: string | null; to: string | null }[]; by: string; at: string }[];
 }
 
 // ---- approvals
@@ -257,7 +284,7 @@ export interface RegistrationDetail extends RegistrationRow {
 }
 
 // ---- admin
-export interface Team { id: string; name: string; description: string | null; is_active: boolean; members: number; categories: string[] }
+export interface Team { id: string; name: string; description: string | null; is_active: boolean; members: number; categories: { name: string; services: number }[] }
 export interface Role { id: string; name: string; description: string | null; permissions: string[]; is_system: boolean; users: number }
 export interface StaffUser {
   id: string;
@@ -272,7 +299,6 @@ export interface StaffUser {
 }
 export interface AdminCategory {
   id: string; name: string; sort: number; services: number;
-  team_id: string | null;
   teams: { team_id: string; name: string; services: number }[];
 }
 export interface AdminServiceRow {

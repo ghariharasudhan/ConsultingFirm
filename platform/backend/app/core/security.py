@@ -4,6 +4,7 @@ import base64
 import hashlib
 import hmac
 import secrets
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
@@ -48,16 +49,26 @@ def password_problem(password: str) -> str | None:
     return None
 
 
-def create_session_token(user_id: UUID) -> str:
+@dataclass
+class SessionClaims:
+    user_id: UUID
+    acting_as: UUID | None = None  # "Work as": the staff member the signed-in administrator works as
+    remember: bool = True          # keep the cookie after the browser closes
+
+
+def create_session_token(user_id: UUID, acting_as: UUID | None = None, remember: bool = True) -> str:
     now = datetime.now(UTC)
-    payload = {"sub": str(user_id), "iat": now, "exp": now + timedelta(minutes=settings.session_ttl_minutes)}
+    payload = {"sub": str(user_id), "iat": now, "exp": now + timedelta(minutes=settings.session_ttl_minutes), "rem": remember}
+    if acting_as:
+        payload["act"] = str(acting_as)
     return jwt.encode(payload, settings.session_secret, algorithm=_ALGORITHM)
 
 
-def decode_session_token(token: str) -> UUID | None:
+def decode_session_token(token: str) -> SessionClaims | None:
     try:
         payload = jwt.decode(token, settings.session_secret, algorithms=[_ALGORITHM])
-        return UUID(payload["sub"])
+        act = payload.get("act")
+        return SessionClaims(UUID(payload["sub"]), UUID(act) if act else None, bool(payload.get("rem", True)))
     except (jwt.PyJWTError, KeyError, ValueError):
         return None
 

@@ -36,7 +36,8 @@ async def test_full_lifecycle(login, client):
     await agent.post(f"/work/requests/{rid}/allocate", json={})
     await agent.post(f"/work/requests/{rid}/documents-done", expect=409)
     for doc in d["documents"]:
-        await agent.post(f"/work/requests/{rid}/documents/{doc['id']}/review", json={"state": "reviewed"})
+        await agent.post(f"/work/requests/{rid}/documents/{doc['id']}/review", json={"state": "reviewed"},
+                         expect=None if doc["files"] else 409)
     await agent.post(f"/work/requests/{rid}/documents-done")
     assert await status_of(agent, rid) == "estimate"
     assert (await cust.get(f"/portal/requests/{rid}"))["status"]["label"] == "Estimate waiting for your approval"
@@ -62,6 +63,8 @@ async def test_full_lifecycle(login, client):
     await agent.post(f"/work/requests/{rid}/work-items/{w2['id']}/files", data={"doc_type": "Final document"},
                      files={"file": pdf("GSTR-9 final.pdf")})
     await agent.post(f"/work/requests/{rid}/work-items/{w2['id']}/complete")
+
+    assert any("Ramesh" in n for n in (await agent.get(f"/work/requests/{rid}"))["reviewers"])
 
     # Partial review: send both, approve one, ask for changes on the other.
     await agent.post(f"/work/requests/{rid}/review/send", json={"item_ids": [w1["id"], w2["id"]]})
@@ -109,7 +112,7 @@ async def test_ticket_waiting_for_customer_pauses_and_resumes(login, client):
     agent = w["agent"]
     cust, rid, _ = await register_and_approve(w, client)
     await agent.post(f"/work/requests/{rid}/allocate", json={})
-    for doc in (await agent.get(f"/work/requests/{rid}"))["documents"]:
+    for doc in [x for x in (await agent.get(f"/work/requests/{rid}"))["documents"] if x["files"]]:
         await agent.post(f"/work/requests/{rid}/documents/{doc['id']}/review", json={"state": "reviewed"})
     await agent.post(f"/work/requests/{rid}/documents-done")
     assert await status_of(agent, rid) == "in_progress"  # no estimate, no advance
@@ -174,3 +177,23 @@ async def test_rejected_registration_creates_nothing(login, client):
     d = await w["approver"].get(f"/work/registrations/{reg_id}")
     assert d["state"] == "rejected" and d["request"] is None
     await w["approver"].post(f"/work/registrations/{reg_id}/approve", expect=409)
+
+
+async def test_the_last_work_is_not_sent_for_review_without_a_file(login, client):
+    """Approved items are locked, so approving everything with no file would leave nothing to deliver."""
+    w = await world(login, client, estimate=False)
+    agent = w["agent"]
+    _, rid, _ = await register_and_approve(w, client)
+    url = f"/work/requests/{rid}"
+    await agent.post(f"{url}/allocate", json={})
+    for doc in [x for x in (await agent.get(url))["documents"] if x["files"]]:
+        await agent.post(f"{url}/documents/{doc['id']}/review", json={"state": "reviewed"})
+    await agent.post(f"{url}/documents-done")
+    one, two = (await agent.get(url))["work_items"]
+    await agent.patch(f"{url}/work-items/{one['id']}", json={"checklist": [True, True]})
+    for i in (one, two):
+        await agent.post(f"{url}/work-items/{i['id']}/complete")
+    r = await agent.post(f"{url}/review/send", json={"item_ids": [one["id"], two["id"]]}, expect=409)
+    assert r["error"]["code"] == "no_files"
+    await agent.post(f"{url}/review/send", json={"item_ids": [one["id"]]})    # a part can go: the rest can still add it
+    assert await status_of(agent, rid) == "review"

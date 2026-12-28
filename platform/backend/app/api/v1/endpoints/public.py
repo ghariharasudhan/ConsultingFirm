@@ -1,12 +1,10 @@
 """Public endpoints (no session): website enquiries and new-customer registrations."""
 
-import json
 import logging
-import re
 import uuid
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Request, UploadFile
-from pydantic import BaseModel, EmailStr, Field, ValidationError
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -14,17 +12,16 @@ from app.core.config import settings
 from app.core.db import get_db, utcnow
 from app.core.errors import InvalidInput
 from app.core.throttle import throttle
-from app.models import Enquiry, Registration, RegistrationDocument, Role, Service, ServiceField, User, UserRole
+from app.models import Enquiry, Registration, RegistrationDocument, Role, Service, User, UserRole
 from app.services import accounts, doctypes, email, permissions as P
 from app.services.counters import next_registration_number
+from app.services.customers import GSTIN_RE, PAN_RE
 from app.services.files import save_upload
+from app.services.intake import Answer, answers_for, parse
 from app.services.registrations import ensure_email_free
 
 router = APIRouter(prefix="/public", tags=["public"])
 log = logging.getLogger("app.public")
-
-PAN_RE = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
-GSTIN_RE = re.compile(r"^[0-9]{2}[A-Z0-9]{10}[0-9A-Z]Z[0-9A-Z]$")
 
 
 def _ip(request: Request) -> str:
@@ -65,11 +62,6 @@ async def create_enquiry(body: EnquiryIn, request: Request, tasks: BackgroundTas
     return {"ok": True}
 
 
-class Answer(BaseModel):
-    field_id: uuid.UUID
-    value: str = Field(max_length=500)
-
-
 class RegistrationIn(BaseModel):
     full_name: str = Field(min_length=2, max_length=200)
     email: EmailStr
@@ -88,22 +80,6 @@ class RegistrationIn(BaseModel):
     accept_terms: bool
 
 
-async def answers_for(db: AsyncSession, service: Service, given: list[Answer]) -> list[dict]:
-    """Check the answers against the service's questions; returns [{label, value}] in question order."""
-    by_id = {a.field_id: a.value.strip() for a in given}
-    out = []
-    for f in (await db.execute(select(ServiceField).where(ServiceField.service_id == service.id)
-                               .order_by(ServiceField.sort))).scalars():
-        value = by_id.get(f.id, "")
-        if f.required and not value:
-            raise InvalidInput(f"Answer “{f.label}”.")
-        if value and f.kind == "choice" and value not in (f.options or []):
-            raise InvalidInput(f"Pick one of the options for “{f.label}”.")
-        if value:
-            out.append({"label": f.label, "value": value})
-    return out
-
-
 @router.post("/registrations", status_code=201)
 async def register(request: Request, tasks: BackgroundTasks, data: str = Form(...),
                    files: list[UploadFile] = File(default=[]), file_docs: list[str] = Form(default=[]),
@@ -112,10 +88,7 @@ async def register(request: Request, tasks: BackgroundTasks, data: str = Form(..
     """A new customer's registration with their first request and its documents. It waits for approval."""
     throttle(f"register:{_ip(request)}", limit=5, window_s=3600,
              message="Too many registrations from here. Please try again later.")
-    try:
-        body = RegistrationIn.model_validate(json.loads(data))
-    except (ValueError, ValidationError) as exc:
-        raise InvalidInput("Some fields are missing or invalid.") from exc
+    body = parse(RegistrationIn, data)
     if not body.accept_terms:
         raise InvalidInput("Accept the terms to continue.")
     if len(files) != len(file_docs):

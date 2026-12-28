@@ -16,7 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { api, errorMessage, formData } from "@/lib/api";
-import { timelineDays } from "@/lib/format";
+import { BUSINESS_TYPES, timelineDays } from "@/lib/format";
 import type { ServiceCard, ServiceDetail } from "@/lib/types";
 
 type About = {
@@ -25,7 +25,6 @@ type About = {
 };
 const emptyAbout: About = { full_name: "", email: "", phone: "", customer_kind: "business", business_name: "", business_type: "",
   pan: "", gstin: "", city: "", state_name: "" };
-const BUSINESS_TYPES = ["Proprietorship", "Partnership", "LLP", "Private limited", "Public limited", "Other"];
 const STEPS = ["About you", "What you need", "Check and send"];
 
 function aboutProblem(a: About): string | null {

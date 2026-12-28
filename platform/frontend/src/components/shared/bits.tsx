@@ -4,7 +4,7 @@ import { FileText, type LucideIcon, Paperclip } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fileUrl } from "@/lib/api";
 import { fileSize, hoursLabel, PENDING_LABEL } from "@/lib/format";
-import type { FileRef, PendingWith, Sla, Tone } from "@/lib/types";
+import type { FileRef, Origin, PendingWith, Sla, Tone } from "@/lib/types";
 
 export function ServiceIcon({ className }: { className?: string }) {
   return <FileText className={className} aria-hidden />;
@@ -39,6 +39,12 @@ export const PENDING_TONE: Record<string, Tone> = {
 export function PendingChip({ value, team }: { value: PendingWith | string; team?: string }) {
   const text = value === "agent" && team ? team : PENDING_LABEL[value] ?? value;
   return <Chip tone={PENDING_TONE[value] ?? "neutral"}>{text}</Chip>;
+}
+
+/** Who created the request: the customer, or an agent for them. In the portal the customer reads "You" or "Our agent". */
+export function OriginChip({ origin, portal }: { origin: Origin; portal?: boolean }) {
+  const staff = origin.by === "staff";
+  return <Chip tone={staff ? "violet" : "neutral"}>{staff ? (portal ? "Our agent" : "Agent") : portal ? "You" : "Customer"}</Chip>;
 }
 
 /** "On time", "Late", "Paused · 3d left". Empty when there is no SLA. */

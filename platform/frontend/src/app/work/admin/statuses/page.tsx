@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { Chip, PENDING_TONE, Tag } from "@/components/shared/bits";
-import { ActionsHead, Field, PageShell, RowAction, RowActions } from "@/components/shared/kit";
+import { ActionsHead, CheckField, Field, FormSection, PageShell, RowAction, RowActions } from "@/components/shared/kit";
 import { ExportButton, ListTable } from "@/components/shared/list-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -82,18 +82,20 @@ export default function StatusMaster() {
       {form && (
         <FormDrawer open onOpenChange={(o) => !o && setForm(null)} title={form.code ? `Edit ${form.name}` : "Add agent status"} busy={save.isPending} onSubmit={() => save.mutate()}
           description={form.kind === "system" ? "System statuses keep their place in the workflow. You can rename them and change what customers see." : "The agent can pick this status while work is in progress."}>
-          <Field label="Name" required><Input value={form.name} onChange={(e) => set({ name: e.target.value })} required maxLength={80} /></Field>
-          <Field label="Customer sees" required><Input value={form.customer_label} onChange={(e) => set({ customer_label: e.target.value })} required maxLength={120} /></Field>
+          <FormSection n={1} title="Names">
+            <Field label="Name" required><Input value={form.name} onChange={(e) => set({ name: e.target.value })} required maxLength={80} /></Field>
+            <Field label="Customer sees" required><Input value={form.customer_label} onChange={(e) => set({ customer_label: e.target.value })} required maxLength={120} /></Field>
+          </FormSection>
           {form.kind === "agent" && (
-            <>
-              <Field label="Pending with">
+            <FormSection n={2} title="Behaviour">
+              <Field label="Pending with" className="sm:col-span-2">
                 <NativeSelect value={form.pending_with} onChange={(e) => set({ pending_with: e.target.value })}>
                   <option value="customer">Customer</option><option value="third_party">Third party</option><option value="agent">Agent</option>
                 </NativeSelect>
               </Field>
-              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.pauses_sla} onChange={(e) => set({ pauses_sla: e.target.checked })} /> SLA clock pauses in this status</label>
-              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_active} disabled={form.required} onChange={(e) => set({ is_active: e.target.checked })} /> Active{form.required && <span className="text-xs text-muted-foreground"> (used when a ticket waits for the customer)</span>}</label>
-            </>
+              <CheckField label="SLA clock pauses in this status" checked={form.pauses_sla} onChange={(e) => set({ pauses_sla: e.target.checked })} />
+              <CheckField label="Active" hint={form.required && "Always on: used when a ticket waits for the customer"} checked={form.is_active} disabled={form.required} onChange={(e) => set({ is_active: e.target.checked })} />
+            </FormSection>
           )}
         </FormDrawer>
       )}

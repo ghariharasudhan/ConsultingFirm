@@ -1,8 +1,8 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  BadgeCheck, Boxes, FileStack, Briefcase, ChevronDown, ClipboardList, Inbox, ListChecks, LogOut, Moon, PanelLeftClose, PanelLeftOpen, Sun, UserCheck, Users, Wallet,
+  Boxes, FileStack, Briefcase, ChevronDown, ClipboardList, Contact, Inbox, ListChecks, LogOut, Moon, PanelLeftClose, PanelLeftOpen, Sun, UserCheck, Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { BackToMe, WorkAs } from "@/components/work/work-as";
 import { can, useMe } from "@/hooks/use-me";
 import { useRegistrations } from "@/hooks/use-registrations";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -21,13 +22,13 @@ import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
 
-type Item = { href: string; label: string; icon: typeof Inbox; exact?: boolean; count?: number };
+type Item = { href: string; label: string; icon: typeof Inbox; exact?: boolean; count?: number; urgent?: boolean };
 
-/** How many are waiting, next to a menu item. */
-function CountBadge({ count, className }: { count: number; className?: string }) {
+/** How many records a menu item holds. Amber when someone is waiting for a decision. */
+function CountBadge({ count, urgent, className }: { count: number; urgent?: boolean; className?: string }) {
   return (
-    <span className={cn("tone-action grid h-[18px] min-w-[18px] shrink-0 place-items-center rounded-full px-1 text-2xs font-semibold tabular", className)}>
-      {count > 99 ? "99+" : count}<span className="sr-only"> waiting</span>
+    <span className={cn(urgent ? "tone-action" : "tone-info", "grid h-[18px] min-w-[18px] shrink-0 place-items-center rounded-full px-1 text-2xs font-semibold tabular", className)}>
+      {count > 99 ? "99+" : count}<span className="sr-only"> open</span>
     </span>
   );
 }
@@ -38,6 +39,8 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
   const qc = useQueryClient();
   const { data: me } = useMe();
   const waiting = useRegistrations().data?.counts.pending ?? 0;
+  const { data: counts } = useQuery({ queryKey: ["work", "counts"], enabled: me?.kind === "staff", refetchInterval: 60_000,
+    queryFn: () => api.get<{ my: number; team: number; all: number }>("/work/counts") });
   // Icon rail, as in the CRM: by choice, or always between 768 and 1100px (no toggle there).
   const { sidebarCollapsed: collapsed, toggleSidebar } = useUi();
   const midWidth = useMediaQuery("(min-width: 768px) and (max-width: 1100px)");
@@ -58,12 +61,11 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
     if (me && me.kind !== "staff") router.replace("/portal");
   }, [me, router]);
 
-  const work: Item[] = [{ href: "/work", label: "My work", icon: Briefcase, exact: true }];
-  if (me?.teams?.length) work.push({ href: "/work/queue", label: "Team queue", icon: Inbox });
-  if (can(me, "payments")) work.push({ href: "/work/finance", label: "Finance", icon: Wallet });
-  if (can(me, "review")) work.push({ href: "/work/review", label: "Review", icon: BadgeCheck });
-  if (can(me, "view_all")) work.push({ href: "/work/all", label: "All requests", icon: ClipboardList });
-  if (can(me, "approve_customers")) work.push({ href: "/work/approvals", label: "Customer approvals", icon: UserCheck, count: waiting });
+  const work: Item[] = [{ href: "/work", label: "My work", icon: Briefcase, exact: true, count: counts?.my }];
+  if (me?.teams?.length) work.push({ href: "/work/queue", label: "Team queue", icon: Inbox, count: counts?.team });
+  if (can(me, "view_all")) work.push({ href: "/work/all", label: "All requests", icon: ClipboardList, count: counts?.all });
+  if (["work", "view_all", "payments", "review", "approve_customers"].some((p) => can(me, p))) work.push({ href: "/work/customers", label: "Customers", icon: Contact });
+  if (can(me, "approve_customers")) work.push({ href: "/work/approvals", label: "Customer approvals", icon: UserCheck, count: waiting, urgent: true });
   const admin: Item[] = [];
   if (can(me, "manage_catalog")) admin.push({ href: "/work/admin/services", label: "Services", icon: Boxes },
     { href: "/work/admin/document-types", label: "Document types", icon: FileStack });
@@ -95,6 +97,7 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
             {collapsed ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
           </button>
         </div>
+        {!rail && <WorkAs />}
         <nav className="flex flex-col gap-0.5" aria-label="Workspace">
           {groups.map((g, gi) => (
             <div key={g.title} className={cn("flex flex-col gap-0.5", rail && gi > 0 && "mt-2")}>
@@ -105,7 +108,7 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
                     isActive(i) ? "bg-sidebar-active font-semibold text-sidebar-active-foreground" : "hover:bg-sidebar-hover")}>
                   <i.icon className="size-4 shrink-0" />
                   <span className={cn("truncate", rail && "sr-only")}>{i.label}</span>
-                  {!!i.count && <CountBadge count={i.count} className={rail ? "absolute top-0.5 right-0.5" : "ml-auto"} />}
+                  {!!i.count && <CountBadge count={i.count} urgent={i.urgent} className={rail ? "absolute top-0.5 right-0.5" : "ml-auto"} />}
                 </Link>
               ))}
             </div>
@@ -123,7 +126,7 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
               {!rail && <ChevronDown className="size-4 shrink-0 text-sidebar-muted" aria-hidden />}
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" className="w-56">
-              <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{me?.email}</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{me?.email}{me?.signed_in_user && <span className="block">Signed in: {me.signed_in_user.full_name}</span>}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <ThemeSubmenu />
               <DropdownMenuItem onSelect={() => setDark((d) => !d)}>{dark ? <Sun /> : <Moon />} {dark ? "Light" : "Dark"} mode</DropdownMenuItem>
@@ -139,11 +142,17 @@ export function WorkShell({ children }: { children: React.ReactNode }) {
           <nav className="flex gap-1 overflow-x-auto">
             {groups.flatMap((g) => g.items).map((i) => (
               <Link key={i.href} href={i.href} className={cn("flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs", isActive(i) && "bg-primary text-primary-foreground")}>
-                {i.label}{!!i.count && <CountBadge count={i.count} />}
+                {i.label}{!!i.count && <CountBadge count={i.count} urgent={i.urgent} />}
               </Link>
             ))}
           </nav>
         </header>
+        {me?.signed_in_user && (
+          // The picker is hidden on phones and on the icon rail, so say it here.
+          <div className={cn("tone-action flex flex-wrap items-center justify-center gap-x-3 px-4 py-1.5 text-sm", !rail && "md:hidden")}>
+            <span>Working as <b>{me.full_name}</b></span><BackToMe />
+          </div>
+        )}
         <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>

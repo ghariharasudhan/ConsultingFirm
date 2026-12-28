@@ -82,8 +82,7 @@ async def load_catalog(db: AsyncSession, *, refresh: bool = False) -> dict[str, 
     cats = {c.name: c for c in (await db.execute(select(ServiceCategory))).scalars()}
     for i, name in enumerate(data["categories"]):
         if name not in cats:
-            codes = {s["team"] for s in data["services"] if s["category"] == name}
-            cats[name] = ServiceCategory(name=name, sort=(i + 1) * 10, team_id=teams[codes.pop()].id if len(codes) == 1 else None)
+            cats[name] = ServiceCategory(name=name, sort=(i + 1) * 10)
             db.add(cats[name])
             added["categories"] += 1
     await db.flush()
@@ -95,8 +94,7 @@ async def load_catalog(db: AsyncSession, *, refresh: bool = False) -> dict[str, 
             continue
         if svc is None:
             # Like the deployed flag, the team is the admin's to change, so a refresh keeps it.
-            svc = Service(slug=spec["slug"], deployed=spec["deployed"],
-                          team_id=cats[spec["category"]].team_id or teams[spec["team"]].id)
+            svc = Service(slug=spec["slug"], deployed=spec["deployed"], team_id=teams[spec["team"]].id)
             db.add(svc)
             added["services"] += 1
         else:

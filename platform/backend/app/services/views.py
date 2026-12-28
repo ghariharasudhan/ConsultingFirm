@@ -17,6 +17,7 @@ from app.services import permissions as P
 from app.services import statuses as S
 from app.services import workflow as W
 from app.services.actor import Actor
+from app.services.customers import SOURCES
 
 
 def file_out(f: StoredFile) -> dict:
@@ -29,6 +30,11 @@ async def _names(db: AsyncSession, ids) -> dict[uuid.UUID, str]:
     if not ids:
         return {}
     return dict((await db.execute(select(User.id, User.full_name).where(User.id.in_(ids)))).all())
+
+
+def origin(req: ServiceRequest) -> dict:
+    """Who created the request. Only staff give a source, so an empty one means the customer sent it."""
+    return {"by": "staff" if req.source else "customer", "source": SOURCES.get(req.source, req.source) if req.source else None}
 
 
 def payment_out(p: Payment) -> dict:
@@ -135,7 +141,7 @@ async def staff_detail(db: AsyncSession, actor: Actor, req: ServiceRequest) -> d
                                .order_by(AuditEvent.created_at.desc()))).scalars().all()
     payments = (await db.execute(select(Payment).where(Payment.request_id == req.id)
                                  .order_by(Payment.requested_at))).scalars().all()
-    names = await _names(db, [req.assignee_id] + [i.completed_by_id for i in items]
+    names = await _names(db, [req.assignee_id, req.created_by_id] + [i.completed_by_id for i in items]
                          + [f.uploaded_by_id for lst in item_files.values() for _, f in lst])
     names.update(await _names(db, [d for d in (await db.execute(select(RequestDocument.reviewed_by_id).where(
         RequestDocument.request_id == req.id))).scalars()]))
@@ -147,6 +153,12 @@ async def staff_detail(db: AsyncSession, actor: Actor, req: ServiceRequest) -> d
         members = [{"id": i, "name": n} for i, n in (await db.execute(
             select(User.id, User.full_name).join(TeamMember, TeamMember.user_id == User.id)
             .where(TeamMember.team_id == req.team_id, User.is_active.is_(True)).order_by(User.full_name))).all()]
+    reviewers = []
+    if req.uses_review:
+        rows = (await db.execute(select(User.id, User.full_name, Role.permissions).join(UserRole, UserRole.user_id == User.id)
+                                 .join(Role, Role.id == UserRole.role_id)
+                                 .where(User.is_active.is_(True), User.kind != "customer").order_by(User.full_name))).all()
+        reviewers = list({i: n for i, n, perms in rows if P.REVIEW in perms and i != req.assignee_id}.values())
     agent_moves = []
     if is_agent and (status.code == S.IN_PROGRESS or status.kind == "agent"):
         agent_moves = [{"code": s.code, "name": s.name, "pending_with": s.pending_with or "agent", "pauses_sla": s.pauses_sla}
@@ -155,11 +167,12 @@ async def staff_detail(db: AsyncSession, actor: Actor, req: ServiceRequest) -> d
     return {
         "id": req.id, "number": req.number, "service_name": req.service_name, "service_id": req.service_id,
         "status": {"code": status.code, "name": status.name, "kind": status.kind, "customer_label": status.customer_label},
-        "pending_with": W.pending_with(req, status, payment), "path": [{"code": c, "name": statuses[c].name} for c in path_of(req)],
+        "pending_with": W.pending_with(req, status, payment, req.id in await W.asked_customer(db, [req.id])), "path": [{"code": c, "name": statuses[c].name} for c in path_of(req)],
         "team": {"id": team.id, "name": team.name},
         "assignee": {"id": req.assignee_id, "name": names.get(req.assignee_id)} if req.assignee_id else None,
         "customer": {"id": customer.id, "number": customer.number, "name": customer.name, "kind": customer.kind,
                      "email": customer.email, "phone": customer.phone, "pan": customer.pan, "gstin": customer.gstin},
+        "origin": {**origin(req), "name": names.get(req.created_by_id)},
         "answers": req.answers, "urgency": req.urgency, "note": req.note, "submitted_at": req.submitted_at,
         "delivered_at": req.delivered_at, "delivery_message": req.delivery_message, "closed_at": req.closed_at,
         "sla": W.sla_view(req),
@@ -178,7 +191,7 @@ async def staff_detail(db: AsyncSession, actor: Actor, req: ServiceRequest) -> d
         "history": [{"at": e.created_at, "summary": e.summary, "by": e.actor_label} for e in events],
         "me": {"is_agent": is_agent, "is_lead": is_lead, "in_team": req.team_id in actor.team_ids and actor.can(P.WORK),
                "finance": actor.can(P.PAYMENTS), "reviewer": actor.can(P.REVIEW) and req.assignee_id != actor.id},
-        "team_members": members, "agent_moves": agent_moves, "doc_types": W.DOC_TYPES,
+        "team_members": members, "reviewers": reviewers, "agent_moves": agent_moves, "doc_types": W.DOC_TYPES,
     }
 
 
@@ -197,7 +210,7 @@ async def customer_detail(db: AsyncSession, req: ServiceRequest) -> dict:
                                                         AuditEvent.customer_visible.is_(True))
                                .order_by(AuditEvent.created_at.desc()))).scalars().all()
     own = set((await db.execute(select(CustomerUser.user_id).where(CustomerUser.customer_id == req.customer_id))).scalars())
-    pend = W.pending_with(req, status, payment)
+    pend = W.pending_with(req, status, payment, req.id in await W.asked_customer(db, [req.id]))
     docs = await _documents(db, req, {})
     for d in docs:
         d.pop("reviewed_by")
@@ -205,7 +218,7 @@ async def customer_detail(db: AsyncSession, req: ServiceRequest) -> dict:
     return {
         "id": req.id, "number": req.number, "service_name": req.service_name,
         "status": {"code": status.code, "label": status.customer_label},
-        "waiting_on_you": pend == "customer",
+        "origin": origin(req), "waiting_on_you": pend == "customer",
         "path": [{"code": c, "label": statuses[c].customer_label if c != S.SUBMITTED else "Received"} for c in path],
         "answers": req.answers, "urgency": req.urgency, "note": req.note, "submitted_at": req.submitted_at,
         "delivered_at": req.delivered_at, "delivery_message": req.delivery_message, "closed_at": req.closed_at,
@@ -230,19 +243,21 @@ async def staff_rows(db: AsyncSession, reqs: list[ServiceRequest]) -> list[dict]
     customers = dict((await db.execute(select(Customer.id, Customer.name).where(
         Customer.id.in_({r.customer_id for r in reqs})))).all())
     teams = dict((await db.execute(select(Team.id, Team.name).where(Team.id.in_({r.team_id for r in reqs})))).all())
-    names = await _names(db, [r.assignee_id for r in reqs])
+    names = await _names(db, [i for r in reqs for i in (r.assignee_id, r.created_by_id)])
     open_payments = {p.request_id: p for p in (await db.execute(select(Payment).where(
         Payment.request_id.in_(ids), Payment.state != "confirmed"))).scalars()
         if S.PAYMENT_STAGE.get(next(r.status_code for r in reqs if r.id == p.request_id)) == p.stage}
     tickets = dict((await db.execute(select(Ticket.request_id, func.count()).where(
         Ticket.request_id.in_(ids), Ticket.state != "closed").group_by(Ticket.request_id))).all())
+    asked = await W.asked_customer(db, ids)
     out = []
     for r in reqs:
         st = statuses[r.status_code]
         out.append({"id": r.id, "number": r.number, "service_name": r.service_name, "customer": customers.get(r.customer_id),
                     "status": {"code": st.code, "name": st.name, "kind": st.kind},
-                    "pending_with": W.pending_with(r, st, open_payments.get(r.id)),
+                    "pending_with": W.pending_with(r, st, open_payments.get(r.id), r.id in asked),
                     "team": teams.get(r.team_id), "assignee": names.get(r.assignee_id), "assignee_id": r.assignee_id,
+                    "origin": {**origin(r), "name": names.get(r.created_by_id)},
                     "submitted_at": r.submitted_at, "updated_at": r.updated_at, "sla": W.sla_view(r),
                     "open_tickets": tickets.get(r.id, 0)})
     return out
@@ -265,7 +280,7 @@ async def customer_rows(db: AsyncSession, reqs: list[ServiceRequest]) -> list[di
         stage = S.PAYMENT_STAGE.get(r.status_code)
         due = next((p for p in pays[r.id] if p.stage == stage and p.state == "requested"), None)
         out.append({"id": r.id, "number": r.number, "service_name": r.service_name,
-                    "status": {"code": st.code, "label": st.customer_label},
+                    "status": {"code": st.code, "label": st.customer_label}, "origin": origin(r),
                     "closed": r.status_code in S.CLOSED, "submitted_at": r.submitted_at, "updated_at": r.updated_at,
                     "payment_due": str(due.amount) if due and stage != "estimate" else None,
                     "estimate_due": str(due.amount) if due and stage == "estimate" else None, "questions": asks.get(r.id, 0)})

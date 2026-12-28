@@ -20,6 +20,8 @@ class ServiceRequest(IdMixin, TimestampMixin, Base):
     team_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("teams.id"), index=True)  # the service's team
     status_code: Mapped[str] = mapped_column(ForeignKey("statuses.code"), index=True)
     created_by_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    # How it reached us when staff created it for the customer (app/services/customers.py SOURCES); empty when the customer did.
+    source: Mapped[str | None] = mapped_column(String(20))
     assignee_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"), index=True)
 
     # Copied from the service when the request was created.

@@ -5,7 +5,7 @@ import { KeyRound, Mail, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { DevLink } from "@/components/shared/auth-frame";
 import { Chip, Tag } from "@/components/shared/bits";
-import { ActionsHead, Field, FilterBar, PageShell, Person, Pills, RowAction, RowActions, SearchFilter, SelectFilter } from "@/components/shared/kit";
+import { ActionsHead, CheckField, Field, FilterBar, FormSection, PageShell, Person, Pills, RowAction, RowActions, SearchFilter, SelectFilter } from "@/components/shared/kit";
 import { ExportButton, ListTable } from "@/components/shared/list-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +14,7 @@ import { useAction } from "@/hooks/use-action";
 import { api } from "@/lib/api";
 import type { ExportColumn } from "@/lib/export";
 import { dateTime, relative } from "@/lib/format";
-import type { AdminCategory, Role, StaffUser, Team } from "@/lib/types";
+import type { Role, StaffUser, Team } from "@/lib/types";
 
 type TabKey = "staff" | "teams" | "roles";
 
@@ -51,8 +51,9 @@ const STAFF_EXPORT: { title: string; columns: ExportColumn<StaffUser>[] } = { ti
   { header: "Roles", value: roleNames }, { header: "Teams", value: teamNames }, { header: "Status", value: statusOf },
   { header: "Last sign-in", value: (u) => (u.last_login_at ? dateTime(u.last_login_at) : "Never") },
 ] };
+const categoryCounts = (t: Team) => t.categories.map((c) => `${c.name}: ${c.services}`).join(", ");
 const TEAM_EXPORT: { title: string; columns: ExportColumn<Team>[] } = { title: "Teams", columns: [
-  { header: "Team", value: (t) => t.name }, { header: "Description", value: (t) => t.description }, { header: "Service categories", value: (t) => t.categories.join(", ") },
+  { header: "Team", value: (t) => t.name }, { header: "Description", value: (t) => t.description }, { header: "Services by category", value: categoryCounts },
   { header: "Members", value: (t) => t.members },
   { header: "Status", value: (t) => (t.is_active ? "Active" : "Inactive") },
 ] };
@@ -108,26 +109,20 @@ function StaffTab({ tabs, teams, roles, devLink, onLink }: { tabs: React.ReactNo
       {form && (
         <FormDrawer open onOpenChange={(o) => !o && setForm(null)} title={form.id ? `Edit ${form.full_name}` : "Add staff member"} busy={save.isPending} onSubmit={() => save.mutate()}
           description={form.id ? undefined : "They get an email with a link to set their password."}>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <FormSection n={1} title="Details">
             <Field label="Full name" required><Input value={form.full_name} onChange={(e) => set({ full_name: e.target.value })} required /></Field>
             <Field label="Email (user ID)" required><Input type="email" value={form.email} onChange={(e) => set({ email: e.target.value })} required /></Field>
             <Field label="Phone"><Input value={form.phone} onChange={(e) => set({ phone: e.target.value })} /></Field>
-            <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" checked={form.is_active} onChange={(e) => set({ is_active: e.target.checked })} /> Active</label>
-          </div>
-          <div>
-            <div className="mb-2 text-sm font-medium">Roles</div>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <CheckField label="Active" className="sm:self-end sm:pb-2.5" checked={form.is_active} onChange={(e) => set({ is_active: e.target.checked })} />
+          </FormSection>
+          <FormSection n={2} title="Roles" note="What they are allowed to do">
               {roles.map((r) => (
-                <label key={r.id} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={form.role_ids.includes(r.id)} onChange={(e) => set({ role_ids: e.target.checked ? [...form.role_ids, r.id] : form.role_ids.filter((x) => x !== r.id) })} /> {r.name}
-                </label>
+                <CheckField key={r.id} label={r.name} hint={r.description} checked={form.role_ids.includes(r.id)} onChange={(e) => set({ role_ids: e.target.checked ? [...form.role_ids, r.id] : form.role_ids.filter((x) => x !== r.id) })} />
               ))}
               {roles.length === 0 && <span className="text-sm text-muted-foreground">Add roles first.</span>}
-            </div>
-          </div>
-          <div>
-            <div className="mb-2 text-sm font-medium">Teams</div>
-            <ul className="space-y-1.5">
+          </FormSection>
+          <FormSection n={3} title="Teams" note="Whose requests they work on" columns={1}>
+            <ul className="space-y-2.5">
               {teams.filter((t) => t.is_active).map((t) => (
                 <li key={t.id} className="flex items-center gap-4 text-sm">
                   <label className="flex w-72 items-center gap-2"><input type="checkbox" checked={!!member(t.id)}
@@ -138,7 +133,7 @@ function StaffTab({ tabs, teams, roles, devLink, onLink }: { tabs: React.ReactNo
               ))}
               {teams.length === 0 && <li className="text-sm text-muted-foreground">Add teams first.</li>}
             </ul>
-          </div>
+          </FormSection>
         </FormDrawer>
       )}
     </Frame>
@@ -146,61 +141,35 @@ function StaffTab({ tabs, teams, roles, devLink, onLink }: { tabs: React.ReactNo
 }
 
 function TeamsTab({ tabs, teams }: { tabs: React.ReactNode; teams: Team[] }) {
-  const [form, setForm] = useState<{ id?: string; name: string; description: string; is_active: boolean; category_ids: string[] } | null>(null);
-  const { data: cats = [] } = useQuery({ queryKey: ["admin", "categories"], queryFn: () => api.get<AdminCategory[]>("/admin/categories") });
+  const [form, setForm] = useState<{ id?: string; name: string; description: string; is_active: boolean } | null>(null);
   const save = useAction(() => {
-    const body = { name: form!.name, description: form!.description || null, is_active: form!.is_active, category_ids: form!.category_ids };
+    const body = { name: form!.name, description: form!.description || null, is_active: form!.is_active };
     return form!.id ? api.put(`/admin/teams/${form!.id}`, body) : api.post("/admin/teams", body);
   }, { success: "Saved", onDone: () => setForm(null) });
   return (
-    <Frame tabs={tabs} action={<><ExportButton {...TEAM_EXPORT} rows={teams} /><Button onClick={() => setForm({ name: "", description: "", is_active: true, category_ids: [] })}><Plus /> Add team</Button></>}>
+    <Frame tabs={tabs} action={<><ExportButton {...TEAM_EXPORT} rows={teams} /><Button onClick={() => setForm({ name: "", description: "", is_active: true })}><Plus /> Add team</Button></>}>
       <ListTable rows={teams} exportAs={TEAM_EXPORT} empty="No teams yet." rowHeight={64} className="mt-4"
-        head={<><th>Team</th><th>Service categories</th><th>Members</th><th>Status</th><ActionsHead /></>}>
+        head={<><th>Team</th><th>Services by category</th><th>Members</th><th>Status</th><ActionsHead /></>}>
         {(t) => (
             <tr key={t.id}>
               <td><div className="font-medium">{t.name}</div>{t.description && <div className="text-xs text-muted-foreground">{t.description}</div>}</td>
-              <td className="max-w-md">{t.categories.length ? t.categories.join(", ") : <span className="text-muted-foreground">None</span>}</td><td className="tabular">{t.members}</td>
+              <td className="max-w-md">{t.categories.length ? categoryCounts(t) : <span className="text-muted-foreground">None</span>}</td><td className="tabular">{t.members}</td>
               <td>{t.is_active ? <Chip tone="success">Active</Chip> : <Chip tone="muted">Inactive</Chip>}</td>
-              <RowActions><RowAction icon={Pencil} label={`Edit ${t.name}`} onClick={() => setForm({ id: t.id, name: t.name, description: t.description ?? "", is_active: t.is_active, category_ids: [] })} /></RowActions>
+              <RowActions><RowAction icon={Pencil} label={`Edit ${t.name}`} onClick={() => setForm({ id: t.id, name: t.name, description: t.description ?? "", is_active: t.is_active })} /></RowActions>
             </tr>
         )}
       </ListTable>
-      <p className="mt-3 text-xs text-muted-foreground">Add people to teams from the Staff tab.</p>
+      <p className="mt-3 text-xs text-muted-foreground">Add people to teams from the Staff tab. Give a team its services from Services, per category or one at a time.</p>
       {form && (
         <FormDrawer open onOpenChange={(o) => !o && setForm(null)} title={form.id ? "Edit team" : "Add team"} busy={save.isPending} onSubmit={() => save.mutate()}>
-          <Field label="Name" required><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></Field>
-          <Field label="Description"><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} /> Active</label>
-          <CategoryPicker cats={cats} teamId={form.id} picked={form.category_ids} onChange={(category_ids) => setForm({ ...form, category_ids })} />
+          <FormSection n={1} title="Team">
+            <Field label="Name" required><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></Field>
+            <Field label="Description"><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
+            <CheckField label="Active" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
+          </FormSection>
         </FormDrawer>
       )}
     </Frame>
-  );
-}
-
-/** Categories a team does. One it already has stays ticked: every service needs a team, so it moves by ticking it on another. */
-function CategoryPicker({ cats, teamId, picked, onChange }: { cats: AdminCategory[]; teamId?: string; picked: string[]; onChange: (ids: string[]) => void }) {
-  return (
-    <fieldset>
-      <legend className="text-sm font-medium">Service categories</legend>
-      <p className="mt-1 mb-2.5 text-xs text-muted-foreground">Ticking a category gives all its services to this team. New requests come here; existing requests stay with their team. To take a category away, tick it on another team.</p>
-      <ul className="space-y-2">
-        {cats.map((c) => {
-          const mine = !!teamId && c.team_id === teamId;
-          return (
-            <li key={c.id}>
-              <label className="flex items-start gap-2 text-sm">
-                <input type="checkbox" className="mt-0.5" checked={mine || picked.includes(c.id)} disabled={mine}
-                  onChange={(e) => onChange(e.target.checked ? [...picked, c.id] : picked.filter((x) => x !== c.id))} />
-                <span>{c.name}
-                  <span className="block text-xs text-muted-foreground">{c.teams.length ? c.teams.map((t) => `${t.name}: ${t.services}`).join(" · ") : "No services yet"}</span></span>
-              </label>
-            </li>
-          );
-        })}
-        {cats.length === 0 && <li className="text-sm text-muted-foreground">Add categories on the Services page first.</li>}
-      </ul>
-    </fieldset>
   );
 }
 
@@ -231,16 +200,16 @@ function RolesTab({ tabs, roles }: { tabs: React.ReactNode; roles: Role[] }) {
       </ListTable>
       {form && (
         <FormDrawer open onOpenChange={(o) => !o && setForm(null)} title={form.id ? "Edit role" : "Add role"} busy={save.isPending} onSubmit={() => save.mutate()}>
-          <Field label="Name" required><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></Field>
-          <Field label="Description"><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
-          <div className="space-y-2">
+          <FormSection n={1} title="Role">
+            <Field label="Name" required><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></Field>
+            <Field label="Description"><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
+          </FormSection>
+          <FormSection n={2} title="Permissions">
             {perms.map((p) => (
-              <label key={p.code} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={form.permissions.includes(p.code)}
-                  onChange={(e) => setForm({ ...form, permissions: e.target.checked ? [...form.permissions, p.code] : form.permissions.filter((x) => x !== p.code) })} /> {p.label}
-              </label>
+              <CheckField key={p.code} label={p.label} checked={form.permissions.includes(p.code)}
+                onChange={(e) => setForm({ ...form, permissions: e.target.checked ? [...form.permissions, p.code] : form.permissions.filter((x) => x !== p.code) })} />
             ))}
-          </div>
+          </FormSection>
         </FormDrawer>
       )}
     </Frame>

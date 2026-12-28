@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { Chip } from "@/components/shared/bits";
-import { ActionsHead, Field, FilterBar, PageShell, RowAction, RowActions, SearchFilter } from "@/components/shared/kit";
+import { ActionsHead, CheckField, Field, FilterBar, FormSection, PageShell, RowAction, RowActions, SearchFilter } from "@/components/shared/kit";
 import { ExportButton, ListTable } from "@/components/shared/list-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,12 +51,11 @@ export default function DocumentTypes() {
       </ListTable>
       {form && (
         <FormDrawer open onOpenChange={(o) => !o && setForm(null)} title={form.id ? "Edit document type" : "Add document type"} busy={save.isPending} onSubmit={() => save.mutate()}>
-          <Field label="Name" required><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={120} placeholder="e.g. PAN card" /></Field>
-          <Field label="Description" hint="What a valid one looks like"><Textarea rows={3} maxLength={500} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={form.is_active} disabled={form.code === "OTHER"} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
-            Active: can be added to a service
-          </label>
+          <FormSection n={1} title="Document type">
+          <Field label="Name" required className="sm:col-span-2"><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={120} placeholder="e.g. PAN card" /></Field>
+          <Field label="Description" hint="What a valid one looks like" className="sm:col-span-2"><Textarea rows={3} maxLength={500} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
+          <CheckField label="Active" hint="Can be added to a service" checked={form.is_active} disabled={form.code === "OTHER"} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
+          </FormSection>
         </FormDrawer>
       )}
     </PageShell>

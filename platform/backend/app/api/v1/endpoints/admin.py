@@ -37,10 +37,12 @@ def _dev_link(link: str) -> dict:
 @router.get("/teams")
 async def list_teams(db: AsyncSession = Depends(get_db)):
     counts = dict((await db.execute(select(TeamMember.team_id, func.count()).group_by(TeamMember.team_id))).all())
-    categories: dict[uuid.UUID, list[str]] = {}
-    for c in (await db.execute(select(ServiceCategory).where(ServiceCategory.team_id.is_not(None))
-                               .order_by(ServiceCategory.sort, ServiceCategory.name))).scalars():
-        categories.setdefault(c.team_id, []).append(c.name)
+    categories: dict[uuid.UUID, list[dict]] = {}
+    for tid, name, n in (await db.execute(
+            select(Service.team_id, ServiceCategory.name, func.count()).join(ServiceCategory, ServiceCategory.id == Service.category_id)
+            .group_by(Service.team_id, ServiceCategory.id, ServiceCategory.name, ServiceCategory.sort)
+            .order_by(ServiceCategory.sort, ServiceCategory.name))).all():
+        categories.setdefault(tid, []).append({"name": name, "services": n})
     return [{"id": t.id, "name": t.name, "description": t.description, "is_active": t.is_active,
              "members": counts.get(t.id, 0), "categories": categories.get(t.id, [])}
             for t in (await db.execute(select(Team).order_by(Team.name))).scalars()]
@@ -57,22 +59,6 @@ class TeamIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     description: str | None = Field(default=None, max_length=300)
     is_active: bool = True
-    # Categories this team does. Ones left out are not unmapped: a category moves by adding it to another team.
-    category_ids: list[uuid.UUID] = []
-
-
-async def _take_categories(db: AsyncSession, actor: Actor, t: Team, category_ids: list[uuid.UUID]) -> None:
-    """Map categories to the team and move their services to it. Requests already created stay with their team."""
-    cats = (await db.execute(select(ServiceCategory).where(ServiceCategory.id.in_(category_ids)))).scalars().all()
-    if len(cats) != len(set(category_ids)):
-        raise InvalidInput("Pick categories from the list.")
-    new = [c for c in cats if c.team_id != t.id]  # already ours: leave services an admin gave to another team
-    if new and not t.is_active:
-        raise InvalidInput("An inactive team cannot take on categories.")
-    for c in new:
-        c.team_id = t.id
-        await db.execute(update(Service).where(Service.category_id == c.id).values(team_id=t.id))
-        audit.record(db, actor, "admin", f"Category {c.name} mapped to {t.name}")
 
 
 async def _unique(db: AsyncSession, model, column, value: str, exclude: uuid.UUID | None, what: str) -> None:
@@ -90,7 +76,6 @@ async def create_team(body: TeamIn, actor: Actor = Depends(users_admin), db: Asy
     db.add(t)
     await db.flush()
     audit.record(db, actor, "admin", f"Team {t.name} created")
-    await _take_categories(db, actor, t, body.category_ids)
     return {"id": t.id}
 
 
@@ -102,7 +87,6 @@ async def update_team(team_id: uuid.UUID, body: TeamIn, actor: Actor = Depends(u
     await _unique(db, Team, Team.name, body.name, t.id, "team")
     t.name, t.description, t.is_active = body.name.strip(), body.description, body.is_active
     audit.record(db, actor, "admin", f"Team {t.name} updated")
-    await _take_categories(db, actor, t, body.category_ids)
     return {"ok": True}
 
 
@@ -264,6 +248,12 @@ class CategoryIn(BaseModel):
     sort: int = 0
 
 
+class CategoryUpdate(CategoryIn):
+    # Gives every service in the category to this team. An action, not a setting: the category keeps no team,
+    # so services can be moved one by one afterwards. Empty leaves the services where they are.
+    team_id: uuid.UUID | None = None
+
+
 @router.get("/categories")
 async def list_categories(db: AsyncSession = Depends(get_db)):
     by_team: dict[uuid.UUID, list[dict]] = {}
@@ -271,7 +261,7 @@ async def list_categories(db: AsyncSession = Depends(get_db)):
             select(Service.category_id, Team.id, Team.name, func.count()).join(Team, Team.id == Service.team_id)
             .group_by(Service.category_id, Team.id, Team.name).order_by(Team.name))).all():
         by_team.setdefault(cid, []).append({"team_id": tid, "name": name, "services": n})
-    return [{"id": c.id, "name": c.name, "sort": c.sort, "team_id": c.team_id, "teams": by_team.get(c.id, []),
+    return [{"id": c.id, "name": c.name, "sort": c.sort, "teams": by_team.get(c.id, []),
              "services": sum(t["services"] for t in by_team.get(c.id, []))}
             for c in (await db.execute(select(ServiceCategory).order_by(ServiceCategory.sort, ServiceCategory.name))).scalars()]
 
@@ -287,14 +277,23 @@ async def create_category(body: CategoryIn, actor: Actor = Depends(catalog_admin
 
 
 @router.put("/categories/{category_id}")
-async def update_category(category_id: uuid.UUID, body: CategoryIn, actor: Actor = Depends(catalog_admin),
+async def update_category(category_id: uuid.UUID, body: CategoryUpdate, actor: Actor = Depends(catalog_admin),
                           db: AsyncSession = Depends(get_db)):
     c = await db.get(ServiceCategory, category_id)
     if c is None:
         raise NotFound("Category not found.")
     await _unique(db, ServiceCategory, ServiceCategory.name, body.name, c.id, "category")
     c.name, c.sort = body.name.strip(), body.sort
-    return {"ok": True}
+    moved = 0
+    if body.team_id:
+        t = await db.get(Team, body.team_id)
+        if t is None or not t.is_active:
+            raise InvalidInput("Pick an active team.")
+        # Requests already created stay with their team.
+        moved = (await db.execute(update(Service).where(Service.category_id == c.id, Service.team_id != t.id)
+                                  .values(team_id=t.id))).rowcount
+        audit.record(db, actor, "admin", f"Category {c.name}: {moved} service(s) moved to {t.name}")
+    return {"ok": True, "moved": moved}
 
 
 class FieldIn(BaseModel):

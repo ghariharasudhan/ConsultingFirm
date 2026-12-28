@@ -72,8 +72,15 @@ export const PENDING_LABEL: Record<string, string> = {
   agent: "Agent", finance: "Finance", customer: "Customer", reviewer: "Reviewer", third_party: "Third party", none: "Closed",
 };
 
+export const PAY_MODES = [["bank_transfer", "Bank transfer (UTR)"], ["upi", "UPI"], ["cheque", "Cheque"]];
+
 export const STAGE_LABEL: Record<string, string> = {
   estimate: "Estimate", advance: "Advance", pre_delivery: "Before delivery", final: "Final",
 };
+
+export const BUSINESS_TYPES = ["Proprietorship", "Partnership", "LLP", "Private limited", "Public limited", "Other"];
+
+/** How information or a document reached us outside the portal. */
+export const SOURCES: [string, string][] = [["phone", "Phone call"], ["whatsapp", "WhatsApp"], ["email", "Email"], ["in_person", "In person"], ["other", "Other"]];
 
 export const KIND_LABEL: Record<string, string> = { business: "Business", individual: "Individual", trust: "Trust" };

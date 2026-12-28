@@ -9,10 +9,9 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useAction } from "@/hooks/use-action";
 import { api, formData } from "@/lib/api";
-import { money } from "@/lib/format";
+import { money, PAY_MODES } from "@/lib/format";
 import type { Payment } from "@/lib/types";
 
-const MODES = [["bank_transfer", "Bank transfer (UTR)"], ["upi", "UPI"], ["cheque", "Cheque"]];
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** "Payment made": the customer records how they paid. Finance then confirms it. */
@@ -33,7 +32,7 @@ export function PayForm({ requestId, payment }: { requestId: string; payment: Pa
       <div className="grid gap-3 sm:grid-cols-3">
         <Field label="How you paid">
           <NativeSelect value={mode} onChange={(e) => setMode(e.target.value)}>
-            {MODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {PAY_MODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </NativeSelect>
         </Field>
         <Field label={mode === "cheque" ? "Cheque number" : mode === "upi" ? "UPI reference" : "UTR number"} required>

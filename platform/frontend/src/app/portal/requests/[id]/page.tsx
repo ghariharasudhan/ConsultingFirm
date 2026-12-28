@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { PayForm } from "@/components/portal/pay-form";
-import { Chip, FileLink } from "@/components/shared/bits";
+import { Chip, FileLink, OriginChip } from "@/components/shared/bits";
 import { Card, NextStep, PageShell, SectionTitle, type Step, Stepper } from "@/components/shared/kit";
 import { TicketThread } from "@/components/shared/ticket-thread";
 import { AcceptedTypes, TypedUpload } from "@/components/shared/typed-upload";
@@ -51,9 +51,12 @@ export default function PortalRequest() {
 
   return (
     <PageShell crumbs={[{ label: "My requests", href: "/portal" }, { label: r.number }]} title={r.service_name}
-      subtitle={<>{r.number} · submitted {date(r.submitted_at)}</>}
+      subtitle={<span className="flex flex-wrap items-center gap-x-1.5 gap-y-1"><span>{r.number} · submitted {date(r.submitted_at)} · created by</span> <OriginChip origin={r.origin} portal /></span>}
       actions={<Chip tone={r.waiting_on_you ? "danger" : closed ? "success" : "info"} className="px-3 py-1 text-sm">{r.status.label}</Chip>}>
       <Card><Stepper steps={steps} /></Card>
+      {r.origin.by === "staff" && !closed && (
+        <NextStep title="Created for you" className="mt-5">Our agent created this request for you (received by: {r.origin.source}). Check the details under <a href="#details" className="font-semibold underline">Your request</a>, and tell us if anything is wrong.</NextStep>
+      )}
 
       {(due || questions.length > 0 || checking) && (
         <div className="mt-5 space-y-3">
@@ -143,11 +146,13 @@ export default function PortalRequest() {
             </ul>
           )}
         </Card>
-        <Card title="Your request">
+        <Card title="Your request" id="details">
           <dl className="grid gap-3 text-sm sm:grid-cols-2">
             {r.answers.map((a) => <div key={a.label}><dt className="text-xs text-muted-foreground">{a.label}</dt><dd className="font-medium">{a.value}</dd></div>)}
+            <div><dt className="text-xs text-muted-foreground">Created by</dt><dd className="font-medium">{r.origin.by === "staff" ? "Our agent" : "You"}</dd></div>
+            {r.origin.source && <div><dt className="text-xs text-muted-foreground">Received by</dt><dd className="font-medium">{r.origin.source}</dd></div>}
             <div><dt className="text-xs text-muted-foreground">Urgency</dt><dd className="font-medium">{r.urgency ?? "—"}</dd></div>
-            {r.note && <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">Your note</dt><dd className="whitespace-pre-line">{r.note}</dd></div>}
+            {r.note && <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">{r.origin.by === "staff" ? "Note from our agent" : "Your note"}</dt><dd className="whitespace-pre-line">{r.note}</dd></div>}
           </dl>
         </Card>
       </div>

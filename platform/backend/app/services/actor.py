@@ -12,6 +12,7 @@ from app.models import CustomerUser, Role, TeamMember, User, UserRole
 @dataclass
 class Actor:
     user: User
+    signed_in: User | None = None  # who is really at the keyboard, when an administrator works as this person
     permissions: set[str] = field(default_factory=set)
     team_ids: set[uuid.UUID] = field(default_factory=set)
     lead_team_ids: set[uuid.UUID] = field(default_factory=set)
@@ -24,6 +25,10 @@ class Actor:
     @property
     def name(self) -> str:
         return self.user.full_name
+
+    @property
+    def audit_label(self) -> str:
+        return f"{self.name} (by {self.signed_in.full_name})" if self.signed_in else self.name
 
     @property
     def is_customer(self) -> bool:

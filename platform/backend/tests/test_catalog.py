@@ -43,29 +43,33 @@ async def test_loading_again_changes_nothing():
         await db.rollback()
 
 
-async def test_a_team_takes_a_category_with_its_services(client, login):
+async def test_a_category_hands_all_its_services_to_a_team(client, login):
     w = await world(login, client)
     admin, old = w["admin"], w["team"]
+    other = (await admin.post("/admin/teams", json={"name": f"New {w['tag']}"}))["id"]
     _, rid, _ = await register_and_approve(w, client)
     cat = (await admin.get(f"/admin/services/{w['service_id']}"))["category_id"]
 
     async def service_team():
         return (await admin.get(f"/admin/services/{w['service_id']}"))["team_id"]
 
-    new = (await admin.post("/admin/teams", json={"name": f"New {w['tag']}", "category_ids": [cat]}))["id"]
-    assert await service_team() == new
-    row = next(c for c in await admin.get("/admin/categories") if c["id"] == cat)
-    assert row["team_id"] == new and [t["team_id"] for t in row["teams"]] == [new] and row["services"] == 1
+    async def row():
+        return next(c for c in await admin.get("/admin/categories") if c["id"] == cat)
+
+    body = {"name": f"GST {w['tag']}", "sort": 0}
+    assert (await admin.put(f"/admin/categories/{cat}", json={**body, "team_id": other}))["moved"] == 1
+    assert await service_team() == other
+    assert [(t["team_id"], t["services"]) for t in (await row())["teams"]] == [(other, 1)]
+    assert "team_id" not in await row()                                               # nothing kept on the category
     assert (await admin.get(f"/work/requests/{rid}"))["team"]["id"] == old          # existing requests stay
 
-    # Saving a team without the category keeps it; taking it from another team moves it.
-    await admin.put(f"/admin/teams/{new}", json={"name": f"New {w['tag']}"})
-    assert await service_team() == new
-    await admin.put(f"/admin/teams/{old}", json={"name": f"GST team {w['tag']}", "category_ids": [cat]})
-    assert await service_team() == old
-    await admin.post("/admin/teams", json={"name": f"Bad {w['tag']}", "category_ids": [rid]}, expect=422)
-    await admin.post("/admin/teams", json={"name": f"Off {w['tag']}", "is_active": False, "category_ids": [cat]}, expect=422)
-    assert await service_team() == old
+    # Saving without a team leaves the services where they are.
+    assert (await admin.put(f"/admin/categories/{cat}", json=body))["moved"] == 0
+    assert await service_team() == other
+    off = (await admin.post("/admin/teams", json={"name": f"Off {w['tag']}", "is_active": False}))["id"]
+    await admin.put(f"/admin/categories/{cat}", json={**body, "team_id": off}, expect=422)
+    await admin.put(f"/admin/categories/{cat}", json={**body, "team_id": rid}, expect=422)
+    assert await service_team() == other
 
 
 async def test_only_deployed_services_are_public(client, login):

@@ -5,15 +5,16 @@ import { Boxes, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Chip, Empty, Tag } from "@/components/shared/bits";
-import { ActionsHead, Field, FilterBar, PageShell, RowAction, RowActions, SearchFilter, SectionTitle, SelectFilter } from "@/components/shared/kit";
+import { ActionsHead, Field, FilterBar, FormSection, PageShell, RowAction, RowActions, SearchFilter, SectionTitle, SelectFilter } from "@/components/shared/kit";
 import { ExportButton, ListTable } from "@/components/shared/list-table";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { FormDrawer } from "@/components/work/form-drawer";
 import { useAction } from "@/hooks/use-action";
 import { api } from "@/lib/api";
 import type { ExportColumn } from "@/lib/export";
 import { timelineDays } from "@/lib/format";
-import type { AdminCategory, AdminServiceRow } from "@/lib/types";
+import type { AdminCategory, AdminServiceRow, Team } from "@/lib/types";
 
 const USES: [keyof AdminServiceRow["uses"], string][] = [["estimate", "Estimate"], ["advance", "Advance"], ["review", "Review"], ["pre_delivery", "Pre-delivery"], ["final", "Final payment"]];
 
@@ -23,8 +24,10 @@ const EXPORT: { title: string; columns: ExportColumn<AdminServiceRow>[] } = { ti
   { header: "Timeline", value: (s) => timelineDays(s.timeline) ?? s.timeline.condition }, { header: "SLA (days)", value: (s) => s.turnaround_days },
   { header: "Our fee", value: (s) => (s.priced ? "Set" : "Not set") }, { header: "Published", value: (s) => (s.deployed ? "Yes" : "No") },
 ] };
+const teamCounts = (c: AdminCategory) => c.teams.map((t) => `${t.name}: ${t.services}`).join(", ");
 const CATEGORY_EXPORT: { title: string; columns: ExportColumn<AdminCategory>[] } = { title: "Service categories", columns: [
   { header: "Category", value: (c) => c.name }, { header: "Order", value: (c) => c.sort }, { header: "Services", value: (c) => c.services },
+  { header: "Services by team", value: teamCounts },
 ] };
 
 export default function AdminServices() {
@@ -37,9 +40,11 @@ export default function AdminServices() {
   const needle = q.trim().toLowerCase();
   const shown = data.filter((s) => (!inCat || s.category === inCat) && (!needle || `${s.name} ${s.slug}`.toLowerCase().includes(needle)) &&
     (!show || (show === "yes" ? s.deployed : show === "no" ? !s.deployed : show === "no_fee" ? !s.priced : timelineDays(s.timeline) === null)));
-  const [cat, setCat] = useState<{ id: string; name: string; sort: number } | null>(null);
-  const saveCat = useAction(() => api.put(`/admin/categories/${cat!.id}`, cat),
-    { success: "Saved", onDone: () => setCat(null) });
+  const { data: teams = [] } = useQuery({ queryKey: ["admin", "teams"], queryFn: () => api.get<Team[]>("/admin/teams") });
+  const [cat, setCat] = useState<{ id: string; name: string; sort: number; team_id: string } | null>(null);
+  const editing = cats.find((c) => c.id === cat?.id);
+  const saveCat = useAction(() => api.put<{ moved: number }>(`/admin/categories/${cat!.id}`, { ...cat, team_id: cat!.team_id || null }),
+    { success: (r) => (r.moved ? `Saved. ${r.moved} service${r.moved === 1 ? "" : "s"} moved.` : "Saved"), onDone: () => setCat(null) });
   return (
     <PageShell crumbs={[{ label: "Administration" }, { label: "Services" }]} title="Services" subtitle="The catalog customers request from. Each service belongs to a team and says which statuses it goes through. Customers see only published services."
       actions={<ExportButton {...EXPORT} rows={shown} />}>
@@ -77,17 +82,32 @@ export default function AdminServices() {
       )}
 
       <SectionTitle>Categories</SectionTitle>
-      <ListTable rows={cats} exportAs={CATEGORY_EXPORT} empty="No categories yet." rowHeight={52} className="max-w-2xl"
-        head={<><th>Category</th><th>Team</th><th>Order</th><th>Services</th><ActionsHead /></>}>
+      <ListTable rows={cats} exportAs={CATEGORY_EXPORT} empty="No categories yet." rowHeight={52} className="max-w-4xl"
+        head={<><th>Category</th><th>Order</th><th>Services</th><th>Services by team</th><ActionsHead /></>}>
         {(c) => (
-            <tr key={c.id}><td>{c.name}</td><td>{c.teams.map((t) => t.name).join(", ") || "—"}</td><td className="tabular">{c.sort}</td><td className="tabular">{c.services}</td>
-              <RowActions><RowAction icon={Pencil} label={`Edit ${c.name}`} onClick={() => setCat({ id: c.id, name: c.name, sort: c.sort })} /></RowActions></tr>
+            <tr key={c.id}><td>{c.name}</td><td className="tabular">{c.sort}</td><td className="tabular">{c.services}</td>
+              <td><div className="flex flex-wrap gap-1">{c.teams.length ? c.teams.map((t) => <Tag key={t.team_id} tone="info">{t.name}: {t.services}</Tag>) : "—"}</div></td>
+              <RowActions><RowAction icon={Pencil} label={`Edit ${c.name}`} onClick={() => setCat({ id: c.id, name: c.name, sort: c.sort, team_id: "" })} /></RowActions></tr>
         )}
       </ListTable>
       {cat && (
         <FormDrawer open onOpenChange={(o) => !o && setCat(null)} title="Edit category" busy={saveCat.isPending} onSubmit={() => saveCat.mutate()}>
+          <FormSection n={1} title="Category">
           <Field label="Name" required><Input value={cat.name} onChange={(e) => setCat({ ...cat, name: e.target.value })} required /></Field>
           <Field label="Order" hint="Lower numbers show first"><Input type="number" value={cat.sort} onChange={(e) => setCat({ ...cat, sort: Number(e.target.value) })} /></Field>
+          </FormSection>
+          <FormSection n={2} title="Team" note="Picking a team moves every service in this category when you save. You can still change single services afterwards. Existing requests stay with their team.">
+          <div className="space-y-1.5">
+            <div data-slot="field-label" className="text-sm font-medium">Services by team now</div>
+            <div className="flex min-h-10 flex-wrap items-center gap-1">{editing?.teams.length ? editing.teams.map((t) => <Tag key={t.team_id} tone="info">{t.name}: {t.services}</Tag>) : <span className="text-sm text-muted-foreground">No services</span>}</div>
+          </div>
+          <Field label="Assign all services to">
+            <NativeSelect value={cat.team_id} onChange={(e) => setCat({ ...cat, team_id: e.target.value })}>
+              <option value="">Keep current assignments</option>
+              {teams.filter((t) => t.is_active).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </NativeSelect>
+          </Field>
+          </FormSection>
         </FormDrawer>
       )}
     </PageShell>

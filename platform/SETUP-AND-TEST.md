@@ -58,7 +58,7 @@ Open <http://localhost:3000>. Now open the set-password link from step 2, or sig
 
 ## 4. Create roles and staff
 
-Sign in as the admin and go to **Staff, teams & roles**. The seed already made three teams: GST Team, Tax & Audit Team, and Registrations & Compliance Team. Each comes with its service categories. To change them, use the **Teams** tab: edit a team and tick the categories it does.
+Sign in as the admin and go to **Staff, teams & roles**. The seed already made three teams: GST Team, Tax & Audit Team, and Registrations & Compliance Team. Each comes with its services. To change them, go to **Services**: edit a category (bottom of the page) and pick a team to move all its services, or open one service and change its team.
 
 ### Roles tab → Add role
 
@@ -116,13 +116,13 @@ Have any small PDF ready to use for uploads.
 | 2 | A | **Customer approvals** → open it → **Approve and create** | Submitted |
 | 3 | E | Open the set-password link shown on the approval screen | Portal shows the request |
 | 4 | B | **Team queue** → open the request → **Allocate to me** | Submitted |
-| 5 | B | Press **Reviewed** on every document, then **Move to Estimate Approval** | Estimate Approval |
-| 6 | C | **Finance** → open it → enter the estimated amount → **Send estimate** | Estimate Approval |
+| 5 | B | Press **Mark as reviewed** on every document received (upload any required one that is missing first), then **Move to Estimate Approval** in the Next step panel (it appears when every document is ready) | Estimate Approval |
+| 6 | C | **My work** → open it → enter the estimated amount → **Send estimate** | Estimate Approval |
 | 7 | E | Open the request → **Approve estimate** | Advance Payment |
-| 8 | C, E, C | **Payment Requested** with the advance amount; the customer records it with **Payment made**; **Payment confirmed** | Work In Progress |
+| 8 | C, E, C | **Request payment** with the advance amount; the customer records it with **Payment made**; **Acknowledge and move to Work In Progress** | Work In Progress |
 | 9 | B | Open each work item, tick the checklist, add a file (at least one as **Final document**), **Mark complete** | Work In Progress |
-| 10 | B | Tick the completed items → **Send to review** | Review |
-| 11 | D | **Review** → open it → **Approve** each item → **Finish review** | Work In Progress |
+| 10 | B | **Send for review** in the Next step panel. All completed items go; untick one to keep it back. At least one file must be attached | Review |
+| 11 | D | **My work** → open it → **Approve** each item → **Finish review** in the Next step panel (it appears when every item is decided) | Work In Progress |
 | 12 | B | **Ask for pre-delivery payment** | Pre-Delivery Payment |
 | 13 | C, E, C | Request the payment, record it, confirm it (as in 8) | Work In Progress |
 | 14 | B | Under **Delivery**, pick the files and press **Deliver** | Final Payment |
@@ -134,12 +134,13 @@ Have any small PDF ready to use for uploads.
 | Scenario | Steps | Expected |
 |---|---|---|
 | Question to the customer | Agent, during Work In Progress: **Tickets → New → External**, keep **Waiting for customer** ticked. Customer replies under **Questions** | Client Inputs with the SLA paused, then back to Work In Progress |
-| Document problem | Agent, at Submitted: **Raise issue** on a document. Customer uploads again | Customer sees "Please upload again" |
-| Payment not found | Finance: type a reason → **Not found in bank** | Customer is asked to pay or record again |
+| Document problem | Agent, at Submitted: **Raise issue** on a document. Customer uploads again | Request stays Submitted, Pending with Customer, SLA paused. Customer sees "Please upload again"; the upload brings it back to the agent. Closing the ticket also ends the issue: the document is To review again |
+| Payment not found | Finance: type a reason → **Send back** | Customer is asked to pay or record again |
 | Changes in review | Reviewer: write a comment → **Ask for changes** → **Finish review** | Item shows Changes requested; an internal ticket is created |
 | Reject a registration | Register another email, then **Reject with reason** | The reason is in the backend log |
 | Cancel | Agent, before work starts: **Cancel request** | Cancelled |
 | Existing customer | Sign in as the customer → **Request a service** | New request, no approval needed |
+| Request received by email | Agent: **New request** → choose the customer, **Received by: Email**, the service, then **Create request** | The agent sees **Created by: Agent**. The customer sees it in the portal as **Our agent** and is emailed (backend log) |
 | Withdraw a service | Open it and press **Withdraw service** | Gone from `/request` and the portal at once; public website pages update within 5 minutes |
 | Access control | Sign in as the customer and open `/work` | Sent back to `/portal` |
 

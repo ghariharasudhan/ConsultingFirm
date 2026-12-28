@@ -2,19 +2,20 @@
 The session is a signed, HTTP-only cookie."""
 
 import logging
+import uuid
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import get_actor
+from app.api.deps import WORK_AS_PERMISSION, get_actor, get_signed_in
 from app.core.config import settings
 from app.core.db import get_db, utcnow
 from app.core.security import SESSION_COOKIE_NAME, create_session_token, verify_password
 from app.core.throttle import throttle
-from app.models import Customer, CustomerUser, Team, User
-from app.services import accounts
+from app.models import Customer, CustomerUser, Role, Team, User, UserRole
+from app.services import accounts, audit
 from app.services.actor import Actor
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -36,8 +37,8 @@ class SetPassword(BaseModel):
     password: str = Field(max_length=200)
 
 
-def _set_cookie(response: Response, user: User, remember: bool = True) -> None:
-    response.set_cookie(SESSION_COOKIE_NAME, create_session_token(user.id), httponly=True, samesite="lax",
+def _set_cookie(response: Response, user: User, remember: bool = True, acting_as: uuid.UUID | None = None) -> None:
+    response.set_cookie(SESSION_COOKIE_NAME, create_session_token(user.id, acting_as, remember), httponly=True, samesite="lax",
                         secure=settings.session_cookie_secure,
                         max_age=settings.session_ttl_minutes * 60 if remember else None, path="/")
 
@@ -102,14 +103,65 @@ async def logout(response: Response):
     return {"ok": True}
 
 
+# "Work as": an administrator uses the app as another staff member, to help them or to check what they see. The
+# cookie keeps who signed in next to who they work as. Customers are left out: nobody approves an estimate for them.
+
+class WorkAs(BaseModel):
+    user_id: uuid.UUID
+
+
+async def _may_work_as(signed_in: Actor = Depends(get_signed_in)) -> Actor:
+    if not signed_in.can(WORK_AS_PERMISSION):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You do not have access to this area.")
+    return signed_in
+
+
+@router.get("/work-as")
+async def work_as_people(_: Actor = Depends(_may_work_as), db: AsyncSession = Depends(get_db)):
+    """Active staff, with their roles, for the picker. Also answers while working as someone."""
+    roles: dict[uuid.UUID, list[str]] = {}
+    for uid, name in (await db.execute(select(UserRole.user_id, Role.name).join(Role, Role.id == UserRole.role_id)
+                                       .order_by(Role.name))).all():
+        roles.setdefault(uid, []).append(name)
+    users = (await db.execute(select(User).where(User.kind == "staff", User.is_active.is_(True)).order_by(User.full_name))).scalars()
+    return [{"id": u.id, "full_name": u.full_name, "roles": roles.get(u.id, [])} for u in users]
+
+
+@router.put("/work-as")
+async def start_work_as(body: WorkAs, request: Request, response: Response, signed_in: Actor = Depends(_may_work_as),
+                        db: AsyncSession = Depends(get_db)):
+    if body.user_id == signed_in.id:
+        return await stop_work_as(request, response, signed_in, db)
+    target = await db.get(User, body.user_id)
+    if target is None or not target.is_active or target.kind != "staff":
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Pick an active staff member.")
+    audit.record(db, signed_in, "work_as", f"Started working as {target.full_name}")
+    _set_cookie(response, signed_in.user, request.state.session.remember, target.id)
+    return {"ok": True}
+
+
+@router.delete("/work-as")
+async def stop_work_as(request: Request, response: Response, signed_in: Actor = Depends(get_signed_in),
+                       db: AsyncSession = Depends(get_db)):
+    """Back to one's own session. Needs no permission, so it always gets you home."""
+    session = request.state.session
+    if session.acting_as:
+        target = await db.get(User, session.acting_as)
+        audit.record(db, signed_in, "work_as", f"Stopped working as {target.full_name if target else 'a removed user'}")
+    _set_cookie(response, signed_in.user, session.remember)
+    return {"ok": True}
+
+
 @router.get("/me")
-async def me(actor: Actor = Depends(get_actor), db: AsyncSession = Depends(get_db)):
+async def me(actor: Actor = Depends(get_actor), signed_in: Actor = Depends(get_signed_in), db: AsyncSession = Depends(get_db)):
     u = actor.user
     data = {"id": u.id, "email": u.email, "full_name": u.full_name, "kind": u.kind, "firm_name": settings.firm_name}
     if actor.is_staff:
         teams = (await db.execute(select(Team).where(Team.id.in_(actor.team_ids)).order_by(Team.name))).scalars().all() \
             if actor.team_ids else []
         data["permissions"] = sorted(actor.permissions)
+        data["can_work_as"] = signed_in.can(WORK_AS_PERMISSION)
+        data["signed_in_user"] = {"id": signed_in.id, "full_name": signed_in.name} if actor.signed_in else None
         data["teams"] = [{"id": t.id, "name": t.name, "is_lead": t.id in actor.lead_team_ids} for t in teams]
     else:
         c = (await db.execute(select(Customer).where(Customer.id.in_(actor.customer_ids)))).scalars().first() \

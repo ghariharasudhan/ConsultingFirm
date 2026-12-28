@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { FormError } from "@/components/shared/auth-frame";
+import { EditableTextList, type EditableTextListItem } from "@/components/shared/editable-text-list";
 import { Card, ListDetail, PageShell, Row, Rows } from "@/components/shared/kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,23 +14,30 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAction } from "@/hooks/use-action";
 import { api } from "@/lib/api";
+import { unsavedItemsMessage } from "@/lib/unsaved-items";
 import { cn } from "@/lib/utils";
 import type { AdminCategory, AdminService, DocumentTypeRow, Fee, Team } from "@/lib/types";
 
 type FieldRow = { label: string; kind: "text" | "choice"; options: string; required: boolean };
 type DocRow = { name: string; explanation: string; required: boolean; types: { code: string; name: string }[] };
 type FeeRow = { kind: Fee["kind"]; label: string; amount_min: string; amount_max: string; unit: string; note: string };
+type StepRow = { id: string; name: string; checklist: EditableTextListItem[] };
 type Form = {
   name: string; slug: string; category_id: string; team_id: string; summary: string; description: string;
   timeline_min_days: string; timeline_max_days: string; timeline_working_days: boolean; timeline_condition: string;
   turnaround_days: number; deployed: boolean; sort: number; uses_estimate: boolean; uses_advance: boolean; uses_review: boolean;
   uses_pre_delivery: boolean; uses_final: boolean; fields: FieldRow[]; documents: DocRow[];
-  steps: { name: string; checklist: string }[]; fees: FeeRow[]; eligibility: string; deadlines: string; details: string;
+  steps: StepRow[]; fees: FeeRow[]; eligibility: string; deadlines: string; details: string;
 };
+
+/** Ids only tell rows apart on this screen; they are not saved. */
+let lastId = 0;
+const rowId = () => `row-${++lastId}`;
+const newStep = (): StepRow => ({ id: rowId(), name: "", checklist: [] });
 
 const blank: Form = { name: "", slug: "", category_id: "", team_id: "", summary: "", description: "",
   timeline_min_days: "", timeline_max_days: "", timeline_working_days: false, timeline_condition: "", turnaround_days: 7, deployed: false, sort: 0, uses_estimate: true, uses_advance: false, uses_review: false, uses_pre_delivery: false, uses_final: false,
-  fields: [], documents: [], steps: [{ name: "", checklist: "" }], fees: [], eligibility: "", deadlines: "", details: "" };
+  fields: [], documents: [], steps: [newStep()], fees: [], eligibility: "", deadlines: "", details: "" };
 
 const FEE_KINDS: [Fee["kind"], string][] = [["professional", "Our fee"], ["government", "Government fee"], ["late_fee", "Late fee / penalty"], ["requirement", "Capital / deposit"]];
 type StatusKey = "uses_estimate" | "uses_advance" | "uses_review" | "uses_pre_delivery" | "uses_final";
@@ -56,7 +64,7 @@ function fromService(s: AdminService): Form {
     documents: s.documents.map((d) => ({ name: d.name, explanation: d.explanation ?? "", required: d.required, types: d.types })),
     fees: s.fees.map((x) => ({ kind: x.kind, label: x.label, amount_min: text(x.amount_min), amount_max: text(x.amount_max), unit: x.unit ?? "", note: x.note ?? "" })),
     eligibility: s.eligibility.join("\n"), deadlines: s.deadlines.join("\n"), details: s.details.join("\n"),
-    steps: s.steps.map((st) => ({ name: st.name, checklist: st.checklist.join("\n") })) };
+    steps: s.steps.map((st) => ({ id: rowId(), name: st.name, checklist: st.checklist.map((text) => ({ id: rowId(), text })) })) };
 }
 
 export default function ServiceEditor() {
@@ -116,7 +124,7 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
       fees: f.fees.map((x) => ({ ...x, amount_min: x.amount_min || null, amount_max: x.amount_max || null, unit: x.unit || null, note: x.note || null })),
       eligibility: lines(f.eligibility), deadlines: lines(f.deadlines), details: lines(f.details),
       fields: f.fields.map((x) => ({ ...x, options: x.options.split("\n").map((o) => o.trim()).filter(Boolean) })),
-      steps: f.steps.map((s) => ({ name: s.name, checklist: s.checklist.split("\n").map((c) => c.trim()).filter(Boolean) })) };
+      steps: f.steps.map((s) => ({ name: s.name, checklist: s.checklist.map((c) => c.text) })) };
     return id ? api.put(`/admin/services/${id}`, body) : api.post("/admin/services", body);
   }, { success: "Service saved", onDone: () => router.push("/work/admin/services") });
 
@@ -152,6 +160,9 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
     if (!f.steps.length || f.steps.some((s) => !s.name.trim())) return fail("steps", "Every workflow step needs a name, and a service needs at least one step.");
     const untyped = f.documents.find((d) => !d.types.length);
     if (untyped) return fail("documents", `Choose at least one document type for “${untyped.name}”.`);
+    // Text typed in a checklist box but not added would be lost.
+    const unsaved = unsavedItemsMessage();
+    if (unsaved) return fail("steps", unsaved);
     save.mutate();
   }
 
@@ -185,11 +196,14 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
                 <Row label="Name" htmlFor="s-name" required><Input id="s-name" value={f.name} onChange={(e) => set({ name: e.target.value })} required /></Row>
                 <Row label="Web address (slug)" htmlFor="s-slug" hint="Leave empty to make one from the name"><Input id="s-slug" value={f.slug} onChange={(e) => set({ slug: e.target.value })} /></Row>
                 <Row label="Category" htmlFor="s-category" required>
-                  <NativeSelect id="s-category" value={f.category_id} onChange={(e) => set({ category_id: e.target.value, team_id: cats.data?.find((c) => c.id === e.target.value)?.team_id ?? f.team_id })}>
+                  <NativeSelect id="s-category" value={f.category_id} onChange={(e) => {
+                    const held = cats.data?.find((c) => c.id === e.target.value)?.teams; // suggest a team only when one does the whole category
+                    set({ category_id: e.target.value, team_id: held?.length === 1 ? held[0].team_id : f.team_id });
+                  }}>
                     <option value="">Choose…</option>{cats.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </NativeSelect>
                 </Row>
-                <Row label="Team that does it" htmlFor="s-team" hint="Filled from the category. Change it only for an exception." required>
+                <Row label="Team that does it" htmlFor="s-team" hint="Filled in when one team has the whole category. Change it as needed." required>
                   <NativeSelect id="s-team" value={f.team_id} onChange={(e) => set({ team_id: e.target.value })}>
                     <option value="">Choose…</option>{teams.data?.filter((t) => t.is_active || t.id === f.team_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                   </NativeSelect>
@@ -308,10 +322,10 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
           </Panel>
           <Panel id="steps" active={tab}>
             <Card title="Workflow steps" subtitle="Each step becomes a work item on the request, with its checklist" bodyClassName="p-0"
-              actions={<Button type="button" size="sm" variant="outline" onClick={() => set({ steps: [...f.steps, { name: "", checklist: "" }] })}><Plus /> Add step</Button>}>
+              actions={<Button type="button" size="sm" variant="outline" onClick={() => set({ steps: [...f.steps, newStep()] })}><Plus /> Add step</Button>}>
               <Rows>
                 {f.steps.map((s, i) => (
-                  <Row key={i} label={`Step ${i + 1}`}>
+                  <Row key={s.id} label={`Step ${i + 1}`}>
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
                         <Input value={s.name} required aria-label={`Step ${i + 1}`} placeholder="e.g. Reconcile books with returns" onChange={(e) => setStep(i, { name: e.target.value })} />
@@ -319,7 +333,11 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
                         <Button type="button" size="icon-sm" variant="ghost" aria-label="Move down" disabled={i === f.steps.length - 1} onClick={() => set({ steps: move(f.steps, i, 1) })}><ArrowDown /></Button>
                         <Button type="button" size="icon-sm" variant="ghost" aria-label="Remove" disabled={f.steps.length === 1} onClick={() => set({ steps: f.steps.filter((_, j) => j !== i) })}><Trash2 /></Button>
                       </div>
-                      <Textarea rows={2} aria-label="Checklist" placeholder="Checklist (optional): one item per line" value={s.checklist} onChange={(e) => setStep(i, { checklist: e.target.value })} />
+                      <div className="text-xs font-semibold text-muted-foreground">Checklist (optional)</div>
+                      <EditableTextList addOpenByDefault items={s.checklist} addLabel="Add checklist item" draftLabel={`Step ${i + 1} checklist`} emptyLabel="No checklist items yet."
+                        onAdd={(text) => setStep(i, { checklist: [...s.checklist, { id: rowId(), text }] })}
+                        onUpdate={(id, text) => setStep(i, { checklist: s.checklist.map((c) => (c.id === id ? { ...c, text } : c)) })}
+                        onDelete={(id) => setStep(i, { checklist: s.checklist.filter((c) => c.id !== id) })} />
                     </div>
                   </Row>
                 ))}

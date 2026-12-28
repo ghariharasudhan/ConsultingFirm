@@ -22,8 +22,8 @@ export function needsProblem(service: ServiceDetail, d: Draft): string | null {
   return missing ? `Answer “${missing.label}”.` : null;
 }
 
-/** The request's own details: the service's questions, urgency, a note and the documents. */
-export function NeedsStep({ service, draft, onChange }: { service: ServiceDetail; draft: Draft; onChange: (d: Draft) => void }) {
+/** The request's own details: the service's questions, urgency, a note and the documents. `forCustomer`: staff fill it in for a customer. */
+export function NeedsStep({ service, draft, onChange, forCustomer }: { service: ServiceDetail; draft: Draft; onChange: (d: Draft) => void; forCustomer?: boolean }) {
   const set = (patch: Partial<Draft>) => onChange({ ...draft, ...patch });
   const docs: Omit<ServiceDocument, "id">[] = [...service.documents,
     { name: "Other", explanation: "Anything else that helps us", required: false, types: [{ code: "OTHER", name: "Other document" }] }];
@@ -48,18 +48,19 @@ export function NeedsStep({ service, draft, onChange }: { service: ServiceDetail
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="How soon do you need it?">
+        <Field label={forCustomer ? "Urgency" : "How soon do you need it?"}>
           <NativeSelect value={draft.urgency} onChange={(e) => set({ urgency: e.target.value })}>
             {URGENCY.map((u) => <option key={u}>{u}</option>)}
           </NativeSelect>
         </Field>
       </div>
-      <Field label="Anything we should know?" hint="Optional">
+      <Field label={forCustomer ? "What the customer asked for" : "Anything we should know?"} hint={forCustomer ? "Optional. The customer sees this in the portal." : "Optional"}>
         <Textarea rows={3} maxLength={4000} value={draft.note} onChange={(e) => set({ note: e.target.value })} />
       </Field>
       <div>
         <div className="mb-2 text-sm font-medium">Documents</div>
-        <p className="mb-3 text-xs text-muted-foreground">Choose the document type, then add the file. Upload what you have now; you can add the rest later from your request.</p>
+        <p className="mb-3 text-xs text-muted-foreground">{forCustomer ? "Add what the customer sent. To keep their email, save it as a PDF and add it under Other. The customer sees these files and can add the rest in the portal."
+          : "Choose the document type, then add the file. Upload what you have now; you can add the rest later from your request."}</p>
         <ul className="space-y-2.5">
           {docs.map((d) => {
             const files = draft.files[d.name] ?? [];

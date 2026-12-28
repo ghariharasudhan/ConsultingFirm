@@ -3,7 +3,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, ForeignKey, String
+from sqlalchemy import JSON, Boolean, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, UTCDateTime
@@ -83,6 +83,20 @@ class CustomerUser(Base):
 
     customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("customers.id", ondelete="CASCADE"), primary_key=True)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+
+
+class CustomerUpdate(IdMixin, Base):
+    """What staff learnt about a customer and how (a call, WhatsApp, ...): details changed, a note, or both. Append-only."""
+
+    __tablename__ = "customer_updates"
+
+    customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("customers.id", ondelete="CASCADE"), index=True)
+    source: Mapped[str] = mapped_column(String(20))  # see app/services/customers.py SOURCES
+    note: Mapped[str | None] = mapped_column(Text)
+    changes: Mapped[list] = mapped_column(JSON, default=list)  # [{"label", "from", "to"}]
+    by_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    by_label: Mapped[str] = mapped_column(String(200))  # the person's name at the time
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
 
 
 class PasswordToken(IdMixin, Base):

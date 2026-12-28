@@ -37,11 +37,23 @@ async def current_payment(db: AsyncSession, req: ServiceRequest) -> Payment | No
     )).scalar_one_or_none()
 
 
-def pending_with(req: ServiceRequest, status: Status, payment: Payment | None) -> str:
-    """Who the request is waiting for: agent | finance | customer | reviewer | third_party | none."""
+async def asked_customer(db: AsyncSession, request_ids: list[uuid.UUID]) -> set[uuid.UUID]:
+    """The requests still at Submitted with a ticket the customer has not answered. They keep their status but wait for the
+    customer. (From Work In Progress on, the agent chooses to wait, which moves the request to Client Inputs.)"""
+    return set((await db.execute(
+        select(Ticket.request_id).join(ServiceRequest, ServiceRequest.id == Ticket.request_id)
+        .where(Ticket.request_id.in_(request_ids), ServiceRequest.status_code == S.SUBMITTED, Ticket.kind == "external",
+               Ticket.state == "pending_customer"))).scalars())
+
+
+def pending_with(req: ServiceRequest, status: Status, payment: Payment | None, asked: bool) -> str:
+    """Who the request is waiting for: agent | finance | customer | reviewer | third_party | none.
+    `asked` comes from asked_customer()."""
     code = req.status_code
     if code in S.CLOSED:
         return "none"
+    if code == S.SUBMITTED and asked:
+        return "customer"
     if code in S.PAYMENT_STAGE:
         return "customer" if payment and payment.state == "requested" else "finance"
     if code == S.REVIEW:
@@ -59,7 +71,7 @@ async def refresh_sla(db: AsyncSession, req: ServiceRequest, now: datetime | Non
     """Pause the SLA clock while the request waits on the customer, a payment or a third party; stop it at delivery."""
     now = now or utcnow()
     status = await db.get(Status, req.status_code)
-    pend = pending_with(req, status, await current_payment(db, req))
+    pend = pending_with(req, status, await current_payment(db, req), req.id in await asked_customer(db, [req.id]))
     paused = sla_stopped(req) or status.pauses_sla or pend in {"customer", "third_party"}
     if paused and req.sla_paused_at is None:
         req.sla_paused_at = now
@@ -148,14 +160,15 @@ async def move(db: AsyncSession, actor: Actor | None, req: ServiceRequest, to_co
 # ---------------------------------------------------------------- creating a request
 
 async def create_request(db: AsyncSession, *, customer: Customer, service: Service, created_by: User,
-                         answers: list[dict], urgency: str | None, note: str | None) -> ServiceRequest:
+                         answers: list[dict], urgency: str | None, note: str | None,
+                         source: str | None = None) -> ServiceRequest:
     """A new request, already Submitted: it lands in the service team's queue and the SLA clock starts."""
     if not service.deployed:
         raise InvalidInput("This service is not available right now.")
     now = utcnow()
     req = ServiceRequest(
         number=await next_request_number(db, now.date()), customer_id=customer.id, service_id=service.id,
-        team_id=service.team_id, status_code=S.SUBMITTED, created_by_id=created_by.id, service_name=service.name,
+        team_id=service.team_id, status_code=S.SUBMITTED, created_by_id=created_by.id, source=source, service_name=service.name,
         uses_estimate=service.uses_estimate, uses_advance=service.uses_advance,
         uses_review=service.uses_review, uses_pre_delivery=service.uses_pre_delivery, uses_final=service.uses_final,
         turnaround_days=service.turnaround_days, answers=answers, urgency=urgency, note=note, submitted_at=now)
@@ -180,9 +193,17 @@ async def create_request(db: AsyncSession, *, customer: Customer, service: Servi
 async def attach_document_file(db: AsyncSession, document: RequestDocument, file: StoredFile,
                                document_type: DocumentType) -> None:
     db.add(RequestDocumentFile(document_id=document.id, file_id=file.id, document_type_id=document_type.id))
-    if document.review_state == "issue":
-        document.review_state = "pending"  # a corrected file goes back for checking
+    # A new or corrected file has to be checked. After intake the agent no longer reviews, so a reviewed one stays so.
+    req = await db.get(ServiceRequest, document.request_id)
+    if document.review_state == "issue" or req.status_code == S.SUBMITTED:
+        document.review_state, document.reviewed_by_id, document.reviewed_at = "pending", None, None
+    if req.status_code == S.SUBMITTED:
+        # The file answers what we asked about this document.
+        for t in (await db.execute(select(Ticket).where(Ticket.document_id == document.id, Ticket.kind == "external",
+                                                        Ticket.state == "pending_customer"))).scalars():
+            t.state, t.updated_at = "pending_agent", utcnow()
     await db.flush()
+    await refresh_sla(db, req)
 
 
 # ---------------------------------------------------------------- agent: intake
@@ -208,11 +229,19 @@ async def allocate(db: AsyncSession, actor: Actor, req: ServiceRequest, assignee
     audit.record(db, actor, "allocate", f"Allocated to {user.full_name}", request_id=req.id)
 
 
+async def received_ids(db: AsyncSession, req: ServiceRequest) -> set[uuid.UUID]:
+    """The request's documents that have at least one file."""
+    return set((await db.execute(select(RequestDocumentFile.document_id).join(
+        RequestDocument, RequestDocument.id == RequestDocumentFile.document_id).where(RequestDocument.request_id == req.id))).scalars())
+
+
 async def review_document(db: AsyncSession, actor: Actor, req: ServiceRequest, doc: RequestDocument, state: str) -> None:
     ensure_agent(actor, req)
     ensure_status(req, S.SUBMITTED)
     if state not in {"reviewed", "pending"}:
         raise InvalidInput("Unknown document state.")
+    if state == "reviewed" and doc.id not in await received_ids(db, req):
+        raise DomainError(f"{doc.name} has not been received yet, so there is nothing to review.", code="not_received")
     doc.review_state = state
     doc.reviewed_by_id, doc.reviewed_at = (actor.id, utcnow()) if state == "reviewed" else (None, None)
     audit.record(db, actor, "document", f"{doc.name}: {'reviewed' if state == 'reviewed' else 'marked not reviewed'}",
@@ -220,12 +249,18 @@ async def review_document(db: AsyncSession, actor: Actor, req: ServiceRequest, d
 
 
 async def documents_done(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
-    """All customer documents checked: move to the first payment status or straight to work."""
+    """Every required document received, and everything received checked: move to the first payment status or
+    straight to work. Optional documents the customer did not send don't hold the request up."""
     ensure_agent(actor, req)
     ensure_status(req, S.SUBMITTED)
     docs = (await db.execute(select(RequestDocument).where(RequestDocument.request_id == req.id))).scalars().all()
-    if any(d.review_state != "reviewed" for d in docs):
-        raise DomainError("Mark every document Reviewed first.", code="documents_pending")
+    received = await received_ids(db, req)
+    if missing := [d.name for d in docs if d.required and d.id not in received]:
+        raise DomainError(f"Not received yet: {', '.join(missing)}.", code="documents_missing")
+    if any(d.review_state == "issue" for d in docs):
+        raise DomainError("A document still has an open issue.", code="documents_pending")
+    if any(d.review_state != "reviewed" for d in docs if d.id in received):
+        raise DomainError("Mark every document you received Reviewed first.", code="documents_pending")
     to = S.ESTIMATE if req.uses_estimate else S.ADVANCE if req.uses_advance else S.IN_PROGRESS
     await move(db, actor, req, to, "documents reviewed")
 
@@ -263,7 +298,8 @@ async def request_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, a
 
 
 async def report_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, *, mode: str, reference: str,
-                         paid_on: date, proof: StoredFile | None) -> Payment:
+                         paid_on: date, proof: StoredFile | None, how: str | None = None) -> Payment:
+    """The customer records how they paid. `how` is set when Finance records it for them (they told us by phone, ...)."""
     p = await current_payment(db, req)
     if p is None or p.stage == "estimate" or p.state != "requested":
         raise DomainError("There is no payment waiting for you on this request.", code="wrong_status")
@@ -277,12 +313,12 @@ async def report_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, *,
     p.proof_file_id = proof.id if proof else None
     p.reported_by_id, p.reported_at, p.returned_note = actor.id, utcnow(), None
     await refresh_sla(db, req)
-    audit.record(db, actor, "payment", f"Payment Made · {PAY_MODES[mode]} {p.reference}", request_id=req.id,
+    audit.record(db, actor, "payment", f"Payment Made · {PAY_MODES[mode]} {p.reference}" + (f" · told us by {how}" if how else ""), request_id=req.id,
                  customer_visible=True)
     return p
 
 
-async def confirm_payment(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
+async def confirm_payment(db: AsyncSession, actor: Actor, req: ServiceRequest) -> Payment:
     ensure_finance(actor)
     p = await current_payment(db, req)
     if p is None or p.state != "reported":
@@ -290,17 +326,31 @@ async def confirm_payment(db: AsyncSession, actor: Actor, req: ServiceRequest) -
     p.state, p.confirmed_by_id, p.confirmed_at = "confirmed", actor.id, utcnow()
     audit.record(db, actor, "payment", f"Payment confirmed ₹{p.amount:,.2f}", request_id=req.id, customer_visible=True)
     await move(db, actor, req, S.COMPLETED if req.status_code == S.FINAL_PAYMENT else S.IN_PROGRESS, "payment confirmed")
+    return p
 
 
-async def approve_estimate(db: AsyncSession, actor: Actor, req: ServiceRequest) -> None:
-    """The customer accepts the estimated amount. No money moves here: an advance, if the service takes one, comes next."""
+async def record_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, *, mode: str, reference: str, paid_on: date,
+                         proof: StoredFile | None, how: str) -> Payment:
+    """Finance found the payment in the bank and the customer told us outside the portal: record and confirm in one go."""
+    ensure_finance(actor)
+    p = await report_payment(db, actor, req, mode=mode, reference=reference, paid_on=paid_on, proof=proof, how=how)
+    await confirm_payment(db, actor, req)
+    return p
+
+
+async def approve_estimate(db: AsyncSession, actor: Actor, req: ServiceRequest, how: str | None = None) -> Payment:
+    """The customer accepts the estimated amount. No money moves here: an advance, if the service takes one, comes next.
+    `how` is set when Finance records an approval the customer gave outside the portal."""
+    if how:
+        ensure_finance(actor)
     ensure_status(req, S.ESTIMATE)
     p = await current_payment(db, req)
     if p is None:
         raise DomainError("There is no estimate waiting for you on this request.", code="wrong_status")
     p.state, p.confirmed_by_id, p.confirmed_at = "confirmed", actor.id, utcnow()
-    audit.record(db, actor, "payment", f"Estimate approved ₹{p.amount:,.2f}", request_id=req.id, customer_visible=True)
+    audit.record(db, actor, "payment", f"Estimate approved ₹{p.amount:,.2f}" + (f" · told us by {how}" if how else ""), request_id=req.id, customer_visible=True)
     await move(db, actor, req, S.ADVANCE if req.uses_advance else S.IN_PROGRESS, "estimate approved")
+    return p
 
 
 async def return_payment(db: AsyncSession, actor: Actor, req: ServiceRequest, note: str) -> None:
@@ -376,6 +426,14 @@ async def send_for_review(db: AsyncSession, actor: Actor, req: ServiceRequest, i
         raise InvalidInput("Pick at least one completed work item.")
     if any(i.state != "complete" for i in items):
         raise DomainError("Only completed work items can go for review.", code="item_not_complete")
+    # Approved items are locked, so if this is the last of the work there must be something to deliver.
+    unsent = (await db.execute(select(func.count()).select_from(WorkItem).where(
+        WorkItem.request_id == req.id, WorkItem.state != "approved", WorkItem.id.not_in(item_ids)))).scalar()
+    files = (await db.execute(select(func.count()).select_from(WorkItemFile).join(WorkItem, WorkItem.id == WorkItemFile.work_item_id)
+                              .where(WorkItem.request_id == req.id))).scalar()
+    if not unsent and not files:
+        raise DomainError("There is no file for the customer yet. Reopen a work item and add it before the review.",
+                          code="no_files")
     for i in items:
         i.state = "review"
     await move(db, actor, req, S.REVIEW, f"{len(items)} work item{'s' if len(items) > 1 else ''}")
@@ -503,6 +561,7 @@ async def open_ticket(db: AsyncSession, actor: Actor, req: ServiceRequest, *, ki
     db.add(TicketMessage(ticket_id=t.id, author_id=actor.id, body=body.strip(), file_id=file.id if file else None,
                          created_at=now))
     audit.record(db, actor, "ticket", f"{t.number} raised ({kind}): {t.subject}", request_id=req.id)
+    await refresh_sla(db, req)
     if wait:
         await set_waiting(db, actor, req, t, True)
     return t
@@ -529,6 +588,8 @@ async def staff_reply(db: AsyncSession, actor: Actor, req: ServiceRequest, t: Ti
                          created_at=now))
     t.state = "pending_customer" if t.kind == "external" else ("pending_agent" if side == "reviewer" else "pending_reviewer")
     t.updated_at = now
+    await db.flush()
+    await refresh_sla(db, req)
 
 
 async def customer_reply(db: AsyncSession, actor: Actor, req: ServiceRequest, t: Ticket, body: str,
@@ -545,6 +606,8 @@ async def customer_reply(db: AsyncSession, actor: Actor, req: ServiceRequest, t:
     if t.waiting_for_customer:
         t.waiting_for_customer = False
         await _resume_if_no_wait(db, actor, req, f"customer replied on {t.number}")
+    await db.flush()
+    await refresh_sla(db, req)
 
 
 async def _resume_if_no_wait(db: AsyncSession, actor: Actor, req: ServiceRequest, note: str) -> None:
@@ -578,3 +641,13 @@ async def close_ticket(db: AsyncSession, actor: Actor, req: ServiceRequest, t: T
     if t.waiting_for_customer:
         t.waiting_for_customer = False
         await _resume_if_no_wait(db, actor, req, f"{t.number} closed")
+    await db.flush()
+    if t.document_id and req.status_code == S.SUBMITTED:
+        # The last question about the document is settled: it is no longer an issue, and is reviewed again.
+        doc = await db.get(RequestDocument, t.document_id)
+        still_open = (await db.execute(select(func.count()).select_from(Ticket).where(
+            Ticket.document_id == doc.id, Ticket.kind == "external", Ticket.state != "closed"))).scalar()
+        if doc.review_state == "issue" and not still_open:
+            doc.review_state = "pending"
+            await db.flush()
+    await refresh_sla(db, req)

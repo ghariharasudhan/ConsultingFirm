@@ -7,7 +7,7 @@ One application, three experiences:
 | `/` | Public visitors | Website: services (live from the catalog), contact form, "Request a service" |
 | `/request` | Anyone | Existing customers sign in; new customers register together with their first request |
 | `/portal` | Customers | Their requests, documents, payments and tickets |
-| `/work` | Staff | My work, team queue, finance, review, customer approvals, and admin screens |
+| `/work` | Staff | My work, new request for a customer, team queue, customers, customer approvals, and admin screens. Administrators can **Work as** another staff member |
 
 Stack, following `C:\dev\ProjectGovernance`:
 - **Backend:** FastAPI, SQLAlchemy 2 async, Postgres (SQLite for local dev), Alembic
@@ -66,6 +66,12 @@ cd frontend && npx tsc --noEmit && npx eslint src
 
 Customers and staff sign in with email and password (scrypt hashes, session cookie). Passwords are set via one-time links (48 hours) sent on approval, on staff creation and on "forgot password".
 
+### Who created a request
+
+Customers send requests from the portal. Staff create one for an existing customer with **New request** (`/work/requests/new`) when it came by email, phone, WhatsApp or in person. `service_requests.source` holds how it was received and is empty for requests the customer sent. Lists and request screens show **Customer** or **Agent**; the portal shows **You** or **Our agent**, never the agent's name. The customer is emailed about every request created for them.
+
+Who can create one: people with the `work` or `approve_customers` permission, for the customers they can see. Agents see customers with a request in one of their teams.
+
 ### Statuses and workflow
 
 One configurable status list serves every service (`app/services/statuses.py`, editable under Status master):
@@ -75,9 +81,11 @@ Submitted → Estimate Approval → Advance Payment → Work In Progress ↔ age
 Each service turns the optional statuses on or off. A request copies the service's flags, steps and SLA when it is created, so later edits to the service don't change requests already running.
 
 - **Estimate:** Finance sends the amount and the customer approves it; no money moves. Estimate Approval and Advance Payment are switched on separately per service.
-- **Payments:** Finance requests an amount, the customer reports the payment (mode, reference, proof), and Finance confirms it or returns it as not found.
+- **Payments:** Finance requests an amount, the customer reports the payment (mode, reference, proof), and Finance acknowledges it or sends it back as not found. Finance works in the request's Payments tab, where it can also record an approval or payment the customer told us about by phone or WhatsApp.
+- **My work:** one list for every role: an agent's requests (and new ones a lead allocates), payment stages for Finance, reviews for reviewers. The menu shows the count.
+- **Request screen:** tabs, like the service editor. It opens on the tab for the current stage: Submitted on the customer documents, Work In Progress on the work items, payment stages on Payments, Review on Review.
 - **Work items:** one per workflow step, with a checklist, files, remarks and partial review.
-- **Tickets:** external (with the customer) or internal. Waiting for the customer pauses the SLA.
+- **Tickets:** external (with the customer) or internal. Waiting for the customer pauses the SLA. At Submitted, an unanswered external ticket does this by itself and the status stays Submitted; a reply, the document, or closing the ticket ends it. From Work In Progress the agent ticks **Waiting for customer**, which moves the request to Client Inputs.
 - **SLA:** computed on read, and paused while the request waits for the customer or a third party.
 
 ### Service catalog tables
@@ -98,6 +106,7 @@ Each uploaded file stores the document type the customer chose (`request_documen
 |---|---|
 | `workflow.py` | Lifecycle commands |
 | `registrations.py` | Approve or reject a new customer |
+| `intake.py` | A new request for an existing customer, sent by them or created by staff |
 | `accounts.py` | Password links |
 | `doctypes.py` | Document types a document accepts, and checking the one chosen at upload |
 | `views.py` | Read models; customer and staff views are built separately |

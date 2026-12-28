@@ -24,24 +24,29 @@ export const DOC_TONE: Record<string, Tone> = {
 };
 
 /** The service's workflow steps for this request: checklist, files, remarks, complete. */
-export function WorkItems({ r, selected, onSelect, onTicket }: {
+export function WorkItems({ r, choose, selected, onSelect, onTicket }: {
+  /** Several items can go for review: show a box on each to leave some out. */
+  choose: boolean;
   r: StaffRequest; selected: Set<string>; onSelect: (id: string, on: boolean) => void; onTicket: (itemId: string) => void;
 }) {
-  const [open, setOpen] = useState<Set<string>>(() => new Set(r.work_items.filter((i) => i.state === "open" || i.state === "changes").slice(0, 1).map((i) => i.id)));
+  const [open, setOpen] = useState<Set<string>>(() => {
+    const first = r.work_items.find((i) => i.state === "open" || i.state === "changes") ?? r.work_items.find((i) => i.state === "complete");
+    return new Set(first ? [first.id] : []);
+  });
   const canWork = r.me.is_agent && r.status.code === "in_progress";
   const toggle = (id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   return (
     <ul className="space-y-2.5">
       {r.work_items.map((item, idx) => (
-        <Item key={item.id} r={r} item={item} n={idx + 1} open={open.has(item.id)} onToggle={() => toggle(item.id)} canWork={canWork}
+        <Item key={item.id} r={r} item={item} n={idx + 1} open={open.has(item.id)} onToggle={() => toggle(item.id)} canWork={canWork} choose={choose}
           selected={selected.has(item.id)} onSelect={(on) => onSelect(item.id, on)} onTicket={() => onTicket(item.id)} />
       ))}
     </ul>
   );
 }
 
-function Item({ r, item, n, open, onToggle, canWork, selected, onSelect, onTicket }: {
-  r: StaffRequest; item: WorkItem; n: number; open: boolean; onToggle: () => void; canWork: boolean;
+function Item({ r, item, n, open, onToggle, canWork, choose, selected, onSelect, onTicket }: {
+  r: StaffRequest; item: WorkItem; n: number; open: boolean; onToggle: () => void; canWork: boolean; choose: boolean;
   selected: boolean; onSelect: (on: boolean) => void; onTicket: () => void;
 }) {
   const base = `/work/requests/${r.id}/work-items/${item.id}`;
@@ -58,13 +63,13 @@ function Item({ r, item, n, open, onToggle, canWork, selected, onSelect, onTicke
   const reopen = useAction(() => api.post(`${base}/reopen`));
   const done = item.checklist.filter((c) => c.done).length;
   const openTickets = r.tickets.filter((t) => t.work_item_id === item.id && t.state !== "closed").length;
-  const [label, tone] = ITEM_STATE[item.state];
+  const [label, tone] = item.state === "complete" && r.uses.review ? (["Completed · not sent for review", "action"] as const) : ITEM_STATE[item.state];
 
   return (
     <li className={cn("rounded-2xl border bg-glass-card", item.state === "changes" && "border-[var(--tone-danger-fg)]/30")}>
       <div className={cn("flex items-center gap-3 px-4 py-3", open && "border-b bg-muted/40")}>
-        {canWork && item.state === "complete" && r.uses.review ? (
-          <Checkbox checked={selected} onCheckedChange={(v) => onSelect(v === true)} aria-label={`Select ${item.name} for review`} />
+        {choose && canWork && item.state === "complete" ? (
+          <Checkbox checked={selected} onCheckedChange={(v) => onSelect(v === true)} aria-label={`Send ${item.name} for review`} />
         ) : <span className="w-4" />}
         <button onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={open}>
           {open ? <ChevronDown className="size-4 shrink-0" /> : <ChevronRight className="size-4 shrink-0" />}

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ClipboardList, IndianRupee, MessageCircleQuestion } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Chip, Empty } from "@/components/shared/bits";
+import { Chip, Empty, OriginChip } from "@/components/shared/bits";
 import { PageShell, Tile, TileBand } from "@/components/shared/kit";
 import { ListTable } from "@/components/shared/list-table";
 import { Button } from "@/components/ui/button";
@@ -54,11 +54,12 @@ export default function PortalHome() {
         </Empty>
       ) : (
         <ListTable rows={shown} pageKey={filter}
-          head={<><th>Request</th><th>Service</th><th>Status</th><th>Submitted</th><th>Last update</th></>}>
+          head={<><th>Request</th><th>Service</th><th>Created by</th><th>Status</th><th>Submitted</th><th>Last update</th></>}>
           {(r) => (
               <tr key={r.id}>
                 <td><Link href={`/portal/requests/${r.id}`} className="font-medium text-link hover:underline">{r.number}</Link></td>
                 <td>{r.service_name}</td>
+                <td><OriginChip origin={r.origin} portal />{r.origin.source && <div className="mt-0.5 text-xs text-muted-foreground">Received by: {r.origin.source}</div>}</td>
                 <td><Chip tone={r.payment_due || r.estimate_due || r.questions ? "danger" : r.closed ? "success" : "info"}>{r.status.label}</Chip></td>
                 <td className="tabular">{date(r.submitted_at)}</td>
                 <td className="tabular">{date(r.updated_at)}</td>

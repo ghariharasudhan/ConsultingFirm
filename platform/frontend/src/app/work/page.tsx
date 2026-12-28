@@ -4,12 +4,20 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { NextStep } from "@/components/shared/kit";
 import { RequestList } from "@/components/work/request-table";
+import { can, useMe } from "@/hooks/use-me";
 import { useRegistrations } from "@/hooks/use-registrations";
+import type { StaffRow } from "@/lib/types";
 
+/** One list for every role: an agent's requests, payments for Finance, reviews for reviewers. */
 export default function MyWork() {
-  return <RequestList view="my" title="My work" subtitle="Requests allocated to you, and new ones for you to allocate." notice={<ApprovalsNotice />}
-    extraTiles={[{ key: "new", label: "To allocate", test: (r) => !r.assignee_id, tone: "action" },
-      { key: "mine", label: "Waiting on me", test: (r) => !!r.assignee_id && r.pending_with === "agent" }]} />;
+  const { data: me } = useMe();
+  const allocates = can(me, "work") || can(me, "view_all");
+  return <RequestList view="my" title="My work" notice={<ApprovalsNotice />}
+    subtitle={[allocates && "requests allocated to you or for you to allocate", can(me, "payments") && "estimates and payments to handle", can(me, "review") && "work to review"]
+      .filter(Boolean).join(", ").replace(/^./, (c) => c.toUpperCase())}
+    extraTiles={[{ key: "mine", label: "Waiting on me", tone: "danger", test: (r) => (r.pending_with === "agent" && !!r.assignee_id && r.assignee_id === me?.id)
+        || (r.pending_with === "finance" && can(me, "payments")) || (r.pending_with === "reviewer" && can(me, "review") && r.assignee_id !== me?.id) },
+      ...(allocates ? [{ key: "new", label: "To allocate", test: (r: StaffRow) => !r.assignee_id, tone: "action" as const }] : [])]} />;
 }
 
 /** New customers are not requests until approved, so they never show in the list below. */

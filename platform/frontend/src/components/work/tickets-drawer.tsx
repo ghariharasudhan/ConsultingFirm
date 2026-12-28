@@ -4,13 +4,14 @@ import { ArrowLeft, Plus } from "lucide-react";
 import { useState } from "react";
 import { Chip, Tag } from "@/components/shared/bits";
 import { ACCEPT } from "@/components/shared/file-drop";
-import { Field, Pills } from "@/components/shared/kit";
+import { Card, CheckField, Field, FormSection, Pills } from "@/components/shared/kit";
 import { TicketThread } from "@/components/shared/ticket-thread";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
+import { DRAWER_BODY } from "@/components/work/form-drawer";
 import { useAction } from "@/hooks/use-action";
 import { useMe } from "@/hooks/use-me";
 import { api, formData } from "@/lib/api";
@@ -44,10 +45,11 @@ export function TicketsDrawer({ r, state, onState }: { r: StaffRequest; state: D
           <SheetTitle>{thread ? `${thread.number} · ${thread.subject}` : state?.view === "new" ? "New ticket" : "Tickets"}</SheetTitle>
           <SheetDescription>{r.number} · {r.customer.name}</SheetDescription>
         </SheetHeader>
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        {state?.view === "new" ? <NewTicket r={r} init={state} onDone={(id) => onState(id ? { view: "thread", id } : { view: "list" })} /> : (
+        <div className={DRAWER_BODY}>
           {state?.view === "list" && (
             <>
-              <div className="mb-3 flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Pills value={filter} onChange={setFilter} options={[{ value: "all", label: "All" }, { value: "external", label: "External" }, { value: "internal", label: "Internal" }]} />
                 {canAct && r.status.code !== "completed" && r.status.code !== "cancelled" && (
                   <Button size="sm" className="ml-auto" onClick={() => onState({ view: "new" })}><Plus /> New</Button>
@@ -57,7 +59,7 @@ export function TicketsDrawer({ r, state, onState }: { r: StaffRequest; state: D
                 <ul className="space-y-2">
                   {shown.map((t) => (
                     <li key={t.id}>
-                      <button className="w-full rounded-xl border bg-card p-3 text-left hover:border-primary/40" onClick={() => onState({ view: "thread", id: t.id })}>
+                      <button className="w-full rounded-2xl border border-glass-line bg-glass-card p-4 text-left shadow-card hover:border-primary/40" onClick={() => onState({ view: "thread", id: t.id })}>
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-semibold text-muted-foreground">{t.number}</span>
                           <Tag tone={t.kind === "external" ? "neutral" : "violet"}>{t.kind === "external" ? "External" : "Internal"}</Tag>
@@ -75,8 +77,9 @@ export function TicketsDrawer({ r, state, onState }: { r: StaffRequest; state: D
           )}
 
           {thread && (
-            <div className="space-y-4">
-              <button className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" onClick={() => onState({ view: "list" })}><ArrowLeft className="size-4" /> All tickets</button>
+            <>
+              <button className="flex items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground" onClick={() => onState({ view: "list" })}><ArrowLeft className="size-4" /> All tickets</button>
+              <Card bodyClassName="space-y-4 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <Tag tone={thread.kind === "external" ? "neutral" : "violet"}>{thread.kind === "external" ? "External · customer" : "Internal"}</Tag>
                 <Chip tone={STATE[thread.state][1]}>{STATE[thread.state][0]}</Chip>
@@ -94,11 +97,11 @@ export function TicketsDrawer({ r, state, onState }: { r: StaffRequest; state: D
                 canReply={thread.state !== "closed" && canAct}
                 hint={thread.kind === "external" ? "Sending sets the ticket to Pending with Customer." : r.me.reviewer ? "Sending sets the ticket to Pending with Agent." : "Sending sets the ticket to Pending with Reviewer."}
                 onSend={(body, file) => reply.mutateAsync({ id: thread.id, body, file })} />
-            </div>
+              </Card>
+            </>
           )}
-
-          {state?.view === "new" && <NewTicket r={r} init={state} onDone={(id) => onState(id ? { view: "thread", id } : { view: "list" })} />}
         </div>
+        )}
       </SheetContent>
     </Sheet>
   );
@@ -116,8 +119,12 @@ function NewTicket({ r, init, onDone }: { r: StaffRequest; init: Extract<DrawerS
     work_item_id: link.startsWith("w:") ? link.slice(2) : null, wait: kind === "external" && r.me.is_agent && waitOn && r.status.code === "in_progress",
   })), { success: "Ticket raised", onDone: (t) => onDone(t.id) });
   return (
-    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
+    <form className="flex min-h-0 flex-1 flex-col" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
+      <div className={DRAWER_BODY}>
+      <FormSection n={1} title="Who it is for" columns={1}>
       <Pills value={kind} onChange={setKind} options={[{ value: "external", label: "External · customer" }, { value: "internal", label: "Internal · team or review" }]} />
+      </FormSection>
+      <FormSection n={2} title="Ticket">
       <Field label="Subject" required><Input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} required /></Field>
       <Field label="About">
         <NativeSelect value={link} onChange={(e) => setLink(e.target.value)}>
@@ -126,18 +133,20 @@ function NewTicket({ r, init, onDone }: { r: StaffRequest; init: Extract<DrawerS
           <optgroup label="Work items">{r.work_items.map((w) => <option key={w.id} value={`w:${w.id}`}>{w.name}</option>)}</optgroup>
         </NativeSelect>
       </Field>
-      <Field label="Message" required><Textarea rows={5} value={body} onChange={(e) => setBody(e.target.value)} maxLength={4000} required /></Field>
+      <Field label="Message" required className="sm:col-span-2"><Textarea rows={5} value={body} onChange={(e) => setBody(e.target.value)} maxLength={4000} required /></Field>
       <Field label="Attachment"><input type="file" accept={ACCEPT} onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="text-sm" /></Field>
       {kind === "external" && r.me.is_agent && r.status.code === "in_progress" && (
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" className="mt-0.5" checked={waitOn} onChange={(e) => setWaitOn(e.target.checked)} />
-          <span>Waiting for customer <span className="block text-xs text-muted-foreground">Moves the request to Client Inputs; the SLA pauses.</span></span>
-        </label>
+        <CheckField label="Waiting for customer" hint="Moves the request to Client Inputs; the SLA pauses." checked={waitOn} onChange={(e) => setWaitOn(e.target.checked)} />
       )}
-      <div className="flex justify-end gap-2">
-        <Button type="button" variant="ghost" onClick={() => onDone()}>Cancel</Button>
-        <Button type="submit" disabled={create.isPending || !subject.trim() || !body.trim()}>Send</Button>
+      {kind === "external" && r.status.code === "submitted" && (
+        <p className="text-sm text-muted-foreground sm:col-span-2">The request waits for the customer and the SLA pauses until they reply or send the document. It stays at {r.status.name}.</p>
+      )}
+      </FormSection>
       </div>
+      <SheetFooter>
+        <Button type="button" variant="outline" onClick={() => onDone()}>Cancel</Button>
+        <Button type="submit" disabled={create.isPending || !subject.trim() || !body.trim()}>Send</Button>
+      </SheetFooter>
     </form>
   );
 }

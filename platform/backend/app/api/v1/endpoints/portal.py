@@ -1,21 +1,18 @@
 """Customer portal API (/portal). Every route needs a customer session and only reaches the
 customer's own requests."""
 
-import json
 import uuid
 from datetime import date
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
-from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import customer
-from app.api.v1.endpoints.public import Answer, answers_for
 from app.core.db import get_db
 from app.core.errors import InvalidInput, NotFound
-from app.models import Customer, Payment, RequestDocument, Service, ServiceRequest
-from app.services import audit, doctypes, views, workflow as W
+from app.models import Customer, Payment, RequestDocument, ServiceRequest
+from app.services import audit, doctypes, intake, views, workflow as W
 from app.services.actor import Actor
 from app.services.files import save_upload
 
@@ -32,41 +29,13 @@ async def list_requests(actor: Actor = Depends(customer), db: AsyncSession = Dep
     return await views.customer_rows(db, await _own(db, actor))
 
 
-class NewRequest(BaseModel):
-    service_id: uuid.UUID
-    answers: list[Answer] = []
-    urgency: str | None = Field(default=None, max_length=40)
-    note: str | None = Field(default=None, max_length=4000)
-
-
 @router.post("/requests", status_code=201)
 async def create_request(data: str = Form(...), files: list[UploadFile] = File(default=[]),
                          file_docs: list[str] = Form(default=[]), file_types: list[str] = Form(default=[]),
                          actor: Actor = Depends(customer),
                          db: AsyncSession = Depends(get_db)):
-    try:
-        body = NewRequest.model_validate(json.loads(data))
-    except (ValueError, ValidationError) as exc:
-        raise InvalidInput("Some fields are missing or invalid.") from exc
-    if len(files) != len(file_docs):
-        raise InvalidInput("Each file must say which document it is.")
-    service = await db.get(Service, body.service_id)
-    if service is None or not service.deployed:
-        raise InvalidInput("Pick a service.")
-    answers = await answers_for(db, service, body.answers)
-    types = await doctypes.check_uploads(db, service, file_docs, file_types)
     cust = await db.get(Customer, next(iter(actor.customer_ids)))
-    req = await W.create_request(db, customer=cust, service=service, created_by=actor.user, answers=answers,
-                                 urgency=body.urgency, note=(body.note or "").strip() or None)
-    docs = {d.name: d for d in (await db.execute(select(RequestDocument).where(RequestDocument.request_id == req.id))).scalars()}
-    for upload, name, t in zip(files, file_docs, types, strict=True):
-        doc = docs.get(name)
-        if doc is None:
-            doc = docs[name] = await doctypes.add_other_document(db, req.id, name, t)
-        f = await save_upload(db, upload, uploaded_by=actor.id, request_id=req.id, customer_visible=True)
-        await W.attach_document_file(db, doc, f, t)
-    audit.record(db, actor, "customer_status", "Request received", request_id=req.id, customer_visible=True)
-    audit.record(db, actor, "created", f"Request {req.number} submitted by the customer", request_id=req.id)
+    req = await intake.submit(db, actor, cust, intake.parse(intake.NewRequest, data), files, file_docs, file_types)
     return {"id": req.id, "number": req.number}
 
 
